@@ -79,6 +79,13 @@ namespace MixItUp.WPF.Services
 
         public Task<bool> TestConnection() { return Task.FromResult(true); }
 
+        public Task<Result<JObject>> SendRequest(string requestType, JObject requestData)
+        {
+            return this.ExecuteOBSCommand(() => this.OBSWebsocketV5.SendRequest(requestType, requestData),
+                timeout: ConnectTimeoutInMilliseconds + 1000,
+                defaultValue: new Result<JObject>(MixItUp.Base.Resources.OBSWebSocketFailed));
+        }
+
         public async Task ShowScene(string sceneName)
         {
             Logger.Log(LogLevel.Debug, "Showing OBS Scene - " + sceneName);
@@ -356,6 +363,11 @@ namespace MixItUp.WPF.Services
                     }
                     ServiceManager.Get<ITelemetryService>().TrackService("OBS Studio");
                 }
+                AitumService aitum = ServiceManager.Get<AitumService>();
+                if (aitum != null && ChannelSession.Settings.AitumEnabled && (attemptedConnect || !aitum.IsConnected))
+                {
+                    await aitum.Connect();
+                }
                 return new Result();
             }
 
@@ -365,6 +377,7 @@ namespace MixItUp.WPF.Services
         private async Task DisconnectInternal(bool notifyDisconnected)
         {
             bool wasConnected = this.IsConnected || this.OBSWebsocketV5.IsConnected;
+            ServiceManager.Get<AitumService>()?.ClearConnection();
 
             await this.operationSemaphore.WaitAsync();
             try
@@ -399,7 +412,12 @@ namespace MixItUp.WPF.Services
                 {
                     return;
                 }
-
+                if (e.EventType == "VendorEvent")
+                {
+                    AitumService aitum = ServiceManager.Get<AitumService>();
+                    if (aitum != null) { await aitum.HandleVendorEvent(e.Data); }
+                    return;
+                }
                 CommandParametersModel parameters = new CommandParametersModel();
 
                 // Outputs also report STARTING and STOPPING, which we deliberately ignore
@@ -562,6 +580,7 @@ namespace MixItUp.WPF.Services
 
         private void NotifyDisconnected()
         {
+            ServiceManager.Get<AitumService>()?.ClearConnection();
             if (Interlocked.Exchange(ref this.disconnectionNotified, 1) == 1)
             {
                 return;
@@ -732,6 +751,30 @@ namespace MixItUp.WPF.Services
         public async Task SetCurrentScene(string sceneName)
         {
             await Send(new OBSMessageSetCurrentProgramSceneRequest(sceneName));
+        }
+
+        public async Task<Result<JObject>> SendRequest(string requestType, JObject requestData)
+        {
+            OBSMessageRequest<JObject> request = new OBSMessageRequest<JObject>();
+            request.Data.RequestType = requestType;
+            request.Data.Data = requestData;
+
+            string packet = await this.SendAndWait(request);
+            if (packet == null)
+            {
+                return new Result<JObject>(MixItUp.Base.Resources.AitumNoResponse);
+            }
+
+            var response = JSONSerializerHelper.DeserializeFromString<OBSMessageResponse<JObject>>(packet)?.Data;
+            if (response?.Status == null)
+            {
+                return new Result<JObject>(MixItUp.Base.Resources.AitumInvalidResponse);
+            }
+            if (!response.Status.Result)
+            {
+                return new Result<JObject>($"OBS {response.Status.Code} {response.Status.Comment}".TrimEnd());
+            }
+            return new Result<JObject>(response.Data ?? new JObject());
         }
 
         public async Task SetCurrentSceneCollection(string sceneCollectionName)
@@ -1252,7 +1295,7 @@ namespace MixItUp.WPF.Services
                 Data = new IdentifyData
                 {
                     RPCVersion = 1,
-                    EventSubscriptions = (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5) | (1 << 6) | (1 << 7),   // Scene, Input, Transition, Filter, Output, Scene Items events
+                    EventSubscriptions = (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5) | (1 << 6) | (1 << 7) | (1 << 9),   // Scenes, inputs, transitions, filters, outputs, scene items and vendors
                 };
             }
         }
@@ -1622,6 +1665,8 @@ namespace MixItUp.WPF.Services
 
         private class OBSMessageRequest<T> : OBSMessageRequest
         {
+            // The inherited property already serializes this value under the OBS wire name "d".
+            [JsonIgnore]
             public new RequestData<T> Data
             {
                 get => (RequestData<T>)base.Data;

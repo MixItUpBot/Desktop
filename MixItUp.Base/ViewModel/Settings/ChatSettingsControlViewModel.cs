@@ -18,6 +18,7 @@ namespace MixItUp.Base.ViewModel.Settings
         public GenericComboBoxSettingsOptionControlViewModel<ChatEmoteAnimationEnum> EmoteAnimation { get; set; }
 
         public GenericToggleSettingsOptionControlViewModel ShowLatestChatMessagesAtTop { get; set; }
+        public GenericNumberSettingsOptionControlViewModel ChatScrollbackLimit { get; }
         public GenericToggleSettingsOptionControlViewModel ShowMessageTimestamp { get; set; }
         public GenericToggleSettingsOptionControlViewModel TrackWhisperNumbers { get; set; }
 
@@ -66,7 +67,28 @@ namespace MixItUp.Base.ViewModel.Settings
                 });
 
             this.ShowLatestChatMessagesAtTop = new GenericToggleSettingsOptionControlViewModel(MixItUp.Base.Resources.ShowLatestChatMessagesAtTopInsteadOfBottom, ChannelSession.Settings.LatestChatAtTop,
-                (value) => { ChannelSession.Settings.LatestChatAtTop = value; });
+                (value) =>
+                {
+                    if (ChannelSession.Settings.LatestChatAtTop != value)
+                    {
+                        ChannelSession.Settings.LatestChatAtTop = value;
+                        var messages = ServiceManager.Get<ChatService>().Messages;
+                        messages.ClearAndAddRange(messages.Reverse().ToList());
+                        var alerts = ServiceManager.Get<AlertsService>().Alerts;
+                        alerts.ClearAndAddRange(alerts.Reverse().ToList());
+                    }
+                });
+            this.ChatScrollbackLimit = new GenericNumberSettingsOptionControlViewModel(Resources.ChatScrollbackLimit,
+                ChannelSession.Settings.ChatScrollbackLimit, value =>
+                {
+                    ChannelSession.Settings.ChatScrollbackLimit = value;
+                    ServiceManager.Get<ChatService>().TrimScrollback();
+                }, string.Format(Resources.ChatScrollbackRange, SettingsV3Model.MinimumChatScrollback, SettingsV3Model.MaximumChatScrollback))
+            {
+                Minimum = SettingsV3Model.MinimumChatScrollback,
+                Maximum = SettingsV3Model.MaximumChatScrollback,
+                ValueWidth = 70
+            };
             this.ShowMessageTimestamp = new GenericToggleSettingsOptionControlViewModel(MixItUp.Base.Resources.ShowMessageTimestamp, ChannelSession.Settings.ShowChatMessageTimestamps,
                 (value) => { ChannelSession.Settings.ShowChatMessageTimestamps = value; });
             this.TrackWhisperNumbers = new GenericToggleSettingsOptionControlViewModel(MixItUp.Base.Resources.TrackWhispererNumbers, ChannelSession.Settings.TrackWhispererNumber,

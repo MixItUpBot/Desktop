@@ -1532,27 +1532,29 @@ namespace MixItUp.Base.Util
                     if (user.Platform == StreamingPlatformTypeEnum.Twitch && ServiceManager.Get<TwitchSession>().IsConnected)
                     {
                         TwitchUserPlatformV2Model twitchUser = user.GetPlatformData<TwitchUserPlatformV2Model>(StreamingPlatformTypeEnum.Twitch);
-                        if (twitchUser != null)
+                        var twitchService = ServiceManager.Get<TwitchSession>().StreamerService;
+                        var tUser = twitchUser == null ? null : await twitchService.GetNewAPIUserByID(twitchUser.ID);
+                        if (tUser == null)
                         {
-                            MixItUp.Base.Model.Twitch.User.UserModel tUser = await ServiceManager.Get<TwitchSession>().StreamerService.GetNewAPIUserByID(twitchUser.ID);
-                            if (tUser != null)
+                            this.ReplaceSpecialIdentifier(userStreamHeader + "gameimage", null);
+                        }
+                        else
+                        {
+                            var channelTask = twitchService.GetChannelInformation(tUser);
+                            var streamTask = twitchService.GetLatestStream(tUser);
+                            await Task.WhenAll(channelTask, streamTask);
+                            var channel = await channelTask;
+
+                            if (this.ContainsSpecialIdentifier(userStreamHeader + "gameimage"))
                             {
-                                Task<MixItUp.Base.Model.Twitch.Channels.ChannelInformationModel> tChannel = ServiceManager.Get<TwitchSession>().StreamerService.GetChannelInformation(tUser);
-                                Task<MixItUp.Base.Model.Twitch.Streams.StreamModel> stream = ServiceManager.Get<TwitchSession>().StreamerService.GetLatestStream(tUser);
-
-                                await Task.WhenAll(tChannel, stream);
-
-                                if (this.ContainsSpecialIdentifier(userStreamHeader + "gameimage"))
-                                {
-                                    Task<GameModel> game = ServiceManager.Get<TwitchSession>().StreamerService.GetNewAPIGameByID(tChannel.Result?.game_id);
-                                    this.ReplaceSpecialIdentifier(userStreamHeader + "gameimage", game.Result?.box_art_url);
-                                }
-
-                                this.ReplaceSpecialIdentifier(userStreamHeader + "title", tChannel.Result?.title);
-                                this.ReplaceSpecialIdentifier(userStreamHeader + "gamename", tChannel.Result?.game_name);
-                                this.ReplaceSpecialIdentifier(userStreamHeader + "game", tChannel.Result?.game_name);
-                                this.ReplaceSpecialIdentifier(userStreamHeader + "islive", (stream.Result != null).ToString());
+                                GameModel game = string.IsNullOrWhiteSpace(channel?.game_id) ? null : await twitchService.GetNewAPIGameByID(channel.game_id);
+                                this.ReplaceSpecialIdentifier(userStreamHeader + "gameimage", game?.GetBoxArtURL());
                             }
+
+                            this.ReplaceSpecialIdentifier(userStreamHeader + "title", channel?.title);
+                            this.ReplaceSpecialIdentifier(userStreamHeader + "gamename", channel?.game_name);
+                            this.ReplaceSpecialIdentifier(userStreamHeader + "game", channel?.game_name);
+                            this.ReplaceSpecialIdentifier(userStreamHeader + "islive", ((await streamTask) != null).ToString());
                         }
                     }
                     else if (user.Platform == StreamingPlatformTypeEnum.YouTube && ServiceManager.Get<YouTubeSession>().IsConnected)

@@ -84,6 +84,8 @@ namespace MixItUp.Base.Services
 
         public ThreadSafeObservableCollection<ChatMessageViewModel> Messages { get; private set; } = new ThreadSafeObservableCollection<ChatMessageViewModel>();
         private LockedDictionary<string, ChatMessageViewModel> messagesLookup = new LockedDictionary<string, ChatMessageViewModel>();
+        // Hidden messages still participate in replies and moderation, separately from visible scrollback.
+        private readonly Queue<ChatMessageViewModel> hiddenMessages = new Queue<ChatMessageViewModel>();
 
         public event EventHandler ChatCommandsReprocessed = delegate { };
         public IEnumerable<CommandModelBase> ChatMenuCommands { get { return this.chatMenuCommands.ToList(); } }
@@ -337,8 +339,12 @@ namespace MixItUp.Base.Services
                 await this.ClearPlatformMessages(platform);
             }
 
-            this.messagesLookup.Clear();
-            this.Messages.Clear();
+            DispatcherHelper.Dispatcher.Invoke(() =>
+            {
+                this.messagesLookup.Clear();
+                this.hiddenMessages.Clear();
+                this.Messages.Clear();
+            });
 
             ChatService.ChatCleared();
         }
@@ -575,25 +581,58 @@ namespace MixItUp.Base.Services
         {
             if (!(message is AlertChatMessageViewModel) || !ChannelSession.Settings.OnlyShowAlertsInDashboard)
             {
-                this.messagesLookup[message.ID] = message;
-                if (showMessage)
+                DispatcherHelper.Dispatcher.Invoke(() =>
                 {
-                    if (ChannelSession.Settings.LatestChatAtTop)
+                    this.messagesLookup[message.ID] = message;
+                    if (showMessage)
                     {
-                        this.Messages.Insert(0, message);
+                        if (ChannelSession.Settings.LatestChatAtTop)
+                        {
+                            this.Messages.Insert(0, message);
+                        }
+                        else
+                        {
+                            this.Messages.Add(message);
+                        }
                     }
                     else
                     {
-                        this.Messages.Add(message);
+                        this.hiddenMessages.Enqueue(message);
                     }
-                }
+                    this.TrimScrollback();
+                });
+            }
+        }
 
-                if (this.Messages.Count > ChannelSession.Settings.MaxMessagesInChat)
-                {
-                    ChatMessageViewModel removedMessage = (ChannelSession.Settings.LatestChatAtTop) ? this.Messages.Last() : this.Messages.First();
-                    this.messagesLookup.Remove(removedMessage.ID);
-                    this.Messages.Remove(removedMessage);
-                }
+        internal void TrimScrollback()
+        {
+            int limit = ChannelSession.Settings.ChatScrollbackLimit;
+            while (this.Messages.Count > limit)
+            {
+                int index = ChannelSession.Settings.LatestChatAtTop ? this.Messages.Count - 1 : 0;
+                this.RemoveFromLookup(this.Messages[index]);
+                this.Messages.RemoveAt(index);
+            }
+            while (this.hiddenMessages.Count > limit)
+            {
+                this.RemoveFromLookup(this.hiddenMessages.Dequeue());
+            }
+        }
+
+        internal void ClearDisplayedMessages()
+        {
+            DispatcherHelper.Dispatcher.Invoke(() =>
+            {
+                foreach (ChatMessageViewModel message in this.Messages) { this.RemoveFromLookup(message); }
+                this.Messages.Clear();
+            });
+        }
+
+        private void RemoveFromLookup(ChatMessageViewModel message)
+        {
+            if (this.messagesLookup.TryGetValue(message.ID, out var indexed) && ReferenceEquals(indexed, message))
+            {
+                this.messagesLookup.Remove(message.ID);
             }
         }
 
@@ -919,16 +958,26 @@ namespace MixItUp.Base.Services
 
         public async Task RemoveMessage(string messageID)
         {
-            if (!string.IsNullOrEmpty(messageID) && this.messagesLookup.ContainsKey(messageID))
+            if (!string.IsNullOrEmpty(messageID) && this.messagesLookup.TryGetValue(messageID, out var message))
             {
-                await this.RemoveMessage(this.messagesLookup[messageID]);
+                await this.RemoveMessage(message);
             }
         }
 
         public Task RemoveMessage(ChatMessageViewModel message)
         {
-            this.messagesLookup.Remove(message.ID);
-            this.Messages.Remove(message);
+            DispatcherHelper.Dispatcher.Invoke(() =>
+            {
+                this.RemoveFromLookup(message);
+                for (int i = 0; i < this.Messages.Count; i++)
+                {
+                    if (ReferenceEquals(this.Messages[i], message))
+                    {
+                        this.Messages.RemoveAt(i);
+                        break;
+                    }
+                }
+            });
             return Task.CompletedTask;
         }
 
@@ -936,12 +985,15 @@ namespace MixItUp.Base.Services
         {
             if (message.IsDeleted)
             {
-                int index = this.Messages.IndexOf(message);
-                if (index >= 0)
+                DispatcherHelper.Dispatcher.Invoke(() =>
                 {
-                    this.Messages.Remove(message);
-                    this.Messages.Insert(index, message);
-                }
+                    int index = this.Messages.IndexOf(message);
+                    if (index >= 0)
+                    {
+                        this.Messages.RemoveAt(index);
+                        this.Messages.Insert(index, message);
+                    }
+                });
             }
         }
 

@@ -12,11 +12,14 @@ namespace MixItUp.Base.Model.Actions
     {
         TriggerState,
         StopState,
+        GetStateStatus,
     }
 
     [DataContract]
     public class RahiTuberActionModel : ActionModelBase
     {
+        public const string StateStatusSpecialIdentifier = "rahituberstatestatus";
+
         public static RahiTuberActionModel CreateForState(RahiTuberActionTypeEnum actionType, string state)
         {
             return new RahiTuberActionModel(actionType) { State = state };
@@ -26,11 +29,13 @@ namespace MixItUp.Base.Model.Actions
         public RahiTuberActionTypeEnum ActionType { get; set; }
 
         /// <summary>
-        /// The state's name, or its zero-based index. RahiTuber has no way to list what it has, so
-        /// this is whatever the user typed and is sent through as-is.
+        /// The State name, or a zero-based index for a trigger or stop action.
         /// </summary>
         [DataMember]
         public string State { get; set; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public bool AllStates { get; set; }
 
         public RahiTuberActionModel(RahiTuberActionTypeEnum actionType)
             : base(ActionTypeEnum.RahiTuber)
@@ -43,23 +48,38 @@ namespace MixItUp.Base.Model.Actions
 
         protected override async Task PerformInternal(CommandParametersModel parameters)
         {
-            if (ChannelSession.Settings.RahiTuberEnabled && !ServiceManager.Get<RahiTuberService>().IsConnected)
+            RahiTuberService service = ServiceManager.Get<RahiTuberService>();
+            bool query = this.ActionType == RahiTuberActionTypeEnum.GetStateStatus;
+            if (query)
             {
-                Result connection = await ServiceManager.Get<RahiTuberService>().Connect();
+                parameters.SpecialIdentifiers.Remove(StateStatusSpecialIdentifier);
+                if (service == null || !ChannelSession.Settings.RahiTuberEnabled)
+                {
+                    throw new InvalidOperationException(Resources.RahiTuberNotConnected);
+                }
+            }
+            if (service == null) { return; }
+            if (ChannelSession.Settings.RahiTuberEnabled && !service.IsConnected)
+            {
+                Result connection = await service.Connect();
                 if (!connection.Success)
                 {
+                    if (query) { throw new InvalidOperationException(connection.Message, connection.Exception); }
                     return;
                 }
             }
 
-            if (!ServiceManager.Get<RahiTuberService>().IsConnected)
+            if (!query && !service.IsConnected) { return; }
+            string state = query && this.AllStates ? null : await ReplaceStringWithSpecialModifiers(this.State, parameters);
+            if (query)
             {
+                Result<string> status = await service.GetStateStatus(state, this.AllStates);
+                if (!status.Success) { throw new InvalidOperationException(status.Message, status.Exception); }
+                parameters.SpecialIdentifiers[StateStatusSpecialIdentifier] = status.Value;
                 return;
             }
 
-            string state = await ReplaceStringWithSpecialModifiers(this.State, parameters);
-
-            Result result = await ServiceManager.Get<RahiTuberService>().SetState(state, this.ActionType == RahiTuberActionTypeEnum.TriggerState);
+            Result result = await service.SetState(state, this.ActionType == RahiTuberActionTypeEnum.TriggerState);
             if (!result.Success)
             {
                 Logger.Log(LogLevel.Error, "RahiTuber Action - State " + state + " did not change: " + result.Message);

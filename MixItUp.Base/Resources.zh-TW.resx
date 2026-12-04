@@ -158,7 +158,7 @@
     <comment>Manual</comment>
   </data>
   <data name="AccountsDetails" xml:space="preserve">
-    <value>主播帳戶是您從中流式傳輸的實際帳戶。機器人帳戶是單獨的可選帳戶，可用於從頻道中發送消息。機器人帳戶必須由您手動創建，並且您必須確保先登錄到它們，然後再嘗試在Mix It Up 中連接它們。</value>
+    <value>若使用 AltStream 或 Razo，只需連結機器人帳號即可使用 Mix It Up。在其他平台上，請使用實況主帳號登入。如果也使用獨立的機器人帳號，請在連結機器人時使用該帳號登入。</value>
     <comment>Manual</comment>
   </data>
   <data name="AccountsWizardInstructions" xml:space="preserve">
@@ -8653,7 +8653,7 @@ ID 與現有報價相符的匯入報價將變更為下一個最大數量。匯�
     <value>@$username 將 $itemtotal $itemname 交易給 @$targetusername 以獲得 $targetitemtotal $targetitemname</value>
   </data>
   <data name="NewUserWizardAtLeastOneAccountMustBeSignedIn" xml:space="preserve">
-    <value>必須登入至少 1 個主播帳戶</value>
+    <value>請連結實況主帳號或 AltStream 或 Razo 的機器人帳號以繼續。</value>
   </data>
   <data name="SettingsAlreadyExistForAccount" xml:space="preserve">
     <value>已存在針對 {0} 的相同帳戶的設定。請使用其他帳號登入或重新啟動 Mix It Up 以從下拉清單中選擇這些設定。</value>
@@ -11347,11 +11347,7 @@ sendParentMessage({ 型別: "ScriptComplete", ID: "{ID}", 結果: 結果 });</va
     <value>添加引语</value>
   </data>
   <data name="NoStreamerAccountsConnected" xml:space="preserve">
-    <value>目前未连接流媒体账户。
-
-要使用 Mix It Up，您需要连接至少一个流媒体平台账户。
-
-请前往主菜单的 "账户 "页面连接流媒体账户，然后重新启动 Mix It Up。</value>
+    <value>尚未連結帳號。請開啟「帳號」，連結實況主帳號或 AltStream 或 Razo 的機器人帳號。</value>
   </data>
   <data name="DisableHardwareAcceleration" xml:space="preserve">
     <value>禁用硬件加速</value>
@@ -13324,4 +13320,423 @@ sendParentMessage({ 型別: "ScriptComplete", ID: "{ID}", 結果: 結果 });</va
   <data name="RazoSubscriptions" xml:space="preserve">
     <value>Razo 訂閱</value>
   </data>
+  <data name="Aitum" xml:space="preserve">
+    <value>Aitum Vertical + Multistream</value>
+  </data>
+  <data name="AitumVertical" xml:space="preserve">
+    <value>Aitum Vertical</value>
+  </data>
+  <data name="AitumMultistream" xml:space="preserve">
+    <value>Aitum Multistream</value>
+  </data>
+  <data name="AitumGetScenes" xml:space="preserve">
+    <value>取得場景清單</value>
+  </data>
+  <data name="AitumGetCurrentScene" xml:space="preserve">
+    <value>取得目前場景</value>
+  </data>
+  <data name="AitumSwitchScene" xml:space="preserve">
+    <value>切換場景</value>
+  </data>
+  <data name="AitumGetStatus" xml:space="preserve">
+    <value>取得畫布狀態</value>
+  </data>
+  <data name="AitumStartStreaming" xml:space="preserve">
+    <value>開始串流</value>
+  </data>
+  <data name="AitumStopStreaming" xml:space="preserve">
+    <value>停止串流</value>
+  </data>
+  <data name="AitumToggleStreaming" xml:space="preserve">
+    <value>切換串流狀態</value>
+  </data>
+  <data name="AitumStartRecording" xml:space="preserve">
+    <value>開始錄影</value>
+  </data>
+  <data name="AitumStopRecording" xml:space="preserve">
+    <value>停止錄影</value>
+  </data>
+  <data name="AitumToggleRecording" xml:space="preserve">
+    <value>切換錄影狀態</value>
+  </data>
+  <data name="AitumPauseRecording" xml:space="preserve">
+    <value>暫停錄影</value>
+  </data>
+  <data name="AitumResumeRecording" xml:space="preserve">
+    <value>繼續錄影</value>
+  </data>
+  <data name="AitumAddChapter" xml:space="preserve">
+    <value>新增錄影章節</value>
+  </data>
+  <data name="AitumStartBacktrack" xml:space="preserve">
+    <value>啟動 Backtrack</value>
+  </data>
+  <data name="AitumStopBacktrack" xml:space="preserve">
+    <value>停止 Backtrack</value>
+  </data>
+  <data name="AitumSaveBacktrack" xml:space="preserve">
+    <value>儲存重播</value>
+  </data>
+  <data name="AitumStartVirtualCamera" xml:space="preserve">
+    <value>啟動虛擬攝影機</value>
+  </data>
+  <data name="AitumStopVirtualCamera" xml:space="preserve">
+    <value>停止虛擬攝影機</value>
+  </data>
+  <data name="AitumUpdateStreamServer" xml:space="preserve">
+    <value>更新串流伺服器</value>
+  </data>
+  <data name="AitumUpdateStreamKey" xml:space="preserve">
+    <value>更新串流金鑰</value>
+  </data>
+  <data name="AitumGetOutputs" xml:space="preserve">
+    <value>取得輸出清單</value>
+  </data>
+  <data name="AitumStartOutput" xml:space="preserve">
+    <value>啟動輸出</value>
+  </data>
+  <data name="AitumStopOutput" xml:space="preserve">
+    <value>停止輸出</value>
+  </data>
+  <data name="AitumGetOutputStatus" xml:space="preserve">
+    <value>取得輸出狀態</value>
+  </data>
+  <data name="AitumInfo" xml:space="preserve">
+    <value>請連線至 OBS Studio，並在 OBS 安裝其中一個獨立外掛程式。Aitum Stream Suite 可能會阻止獨立外掛程式載入。</value>
+  </data>
+  <data name="AitumUndetected" xml:space="preserve">
+    <value>未偵測到</value>
+  </data>
+  <data name="AitumConnectOBS" xml:space="preserve">
+    <value>請先連線至 OBS Studio。</value>
+  </data>
+  <data name="AitumNoResponse" xml:space="preserve">
+    <value>OBS 未回應要求。</value>
+  </data>
+  <data name="AitumInvalidResponse" xml:space="preserve">
+    <value>回應不完整或格式無效。</value>
+  </data>
+  <data name="AitumNotConnected" xml:space="preserve">
+    <value>請先在服務頁面連線至 Aitum。</value>
+  </data>
+  <data name="AitumUnsupportedAction" xml:space="preserve">
+    <value>此外掛程式不支援選取的動作。</value>
+  </data>
+  <data name="AitumPluginUnavailable" xml:space="preserve">
+    <value>OBS 找不到 {0} 外掛程式。</value>
+  </data>
+  <data name="AitumRequestFailed" xml:space="preserve">
+    <value>外掛程式拒絕了要求。</value>
+  </data>
+  <data name="AitumOutputNotFound" xml:space="preserve">
+    <value>找不到指定名稱的目的地。</value>
+  </data>
+  <data name="AitumOutputNotCreated" xml:space="preserve">
+    <value>OBS 尚未建立此輸出，活動狀態未知。</value>
+  </data>
+  <data name="AitumValueRequired" xml:space="preserve">
+    <value>請輸入此動作的值。</value>
+  </data>
+  <data name="AitumInvalidNumber" xml:space="preserve">
+    <value>請輸入大於或等於零的整數。</value>
+  </data>
+  <data name="AitumReplayFilename" xml:space="preserve">
+    <value>重播檔案名稱（選填）</value>
+  </data>
+  <data name="AitumChapterName" xml:space="preserve">
+    <value>章節名稱</value>
+  </data>
+  <data name="AitumStreamServer" xml:space="preserve">
+    <value>串流伺服器網址</value>
+  </data>
+  <data name="AitumStreamKey" xml:space="preserve">
+    <value>串流金鑰</value>
+  </data>
+  <data name="AitumCanvasSizeHint" xml:space="preserve">
+    <value>將尺寸留空或設為零，即可符合該軸的所有畫布尺寸。</value>
+  </data>
+  <data name="AitumOutputIndex" xml:space="preserve">
+    <value>目的地索引（從 0 開始）</value>
+  </data>
+  <data name="AitumVerticalSceneChanged" xml:space="preserve">
+    <value>Vertical · 場景已切換</value>
+  </data>
+  <data name="AitumVerticalStreamingStarting" xml:space="preserve">
+    <value>Vertical · 串流 · 正在啟動</value>
+  </data>
+  <data name="AitumVerticalStreamingStarted" xml:space="preserve">
+    <value>Vertical · 串流 · 已啟動</value>
+  </data>
+  <data name="AitumVerticalStreamingStopping" xml:space="preserve">
+    <value>Vertical · 串流 · 正在停止</value>
+  </data>
+  <data name="AitumVerticalStreamingStopped" xml:space="preserve">
+    <value>Vertical · 串流 · 已停止</value>
+  </data>
+  <data name="AitumVerticalRecordingStarting" xml:space="preserve">
+    <value>Vertical · 錄影 · 正在啟動</value>
+  </data>
+  <data name="AitumVerticalRecordingStarted" xml:space="preserve">
+    <value>Vertical · 錄影 · 已啟動</value>
+  </data>
+  <data name="AitumVerticalRecordingStopping" xml:space="preserve">
+    <value>Vertical · 錄影 · 正在停止</value>
+  </data>
+  <data name="AitumVerticalRecordingStopped" xml:space="preserve">
+    <value>Vertical · 錄影 · 已停止</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarting" xml:space="preserve">
+    <value>Vertical · Backtrack · 正在啟動</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarted" xml:space="preserve">
+    <value>Vertical · Backtrack · 已啟動</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopping" xml:space="preserve">
+    <value>Vertical · Backtrack · 正在停止</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopped" xml:space="preserve">
+    <value>Vertical · Backtrack · 已停止</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaving" xml:space="preserve">
+    <value>Vertical · Backtrack · 正在儲存</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaved" xml:space="preserve">
+    <value>Vertical · Backtrack · 已儲存</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarting" xml:space="preserve">
+    <value>Vertical · 虛擬攝影機 · 正在啟動</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarted" xml:space="preserve">
+    <value>Vertical · 虛擬攝影機 · 已啟動</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopping" xml:space="preserve">
+    <value>Vertical · 虛擬攝影機 · 正在停止</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopped" xml:space="preserve">
+    <value>Vertical · 虛擬攝影機 · 已停止</value>
+  </data>
+  <data name="AitumMultistreamOutputStarted" xml:space="preserve">
+    <value>Multistream · 輸出 · 已啟動</value>
+  </data>
+  <data name="AitumMultistreamOutputStopped" xml:space="preserve">
+    <value>Multistream · 輸出 · 已停止</value>
+  </data>
+  <data name="Warudo" xml:space="preserve">
+    <value>Warudo</value>
+  </data>
+  <data name="WarudoInfo" xml:space="preserve">
+    <value>在這台電腦上啟動 Warudo 並選擇「連線」。Mix It Up 會安裝場景控制並讀取開啟的場景。</value>
+  </data>
+  <data name="WarudoJsonMessage" xml:space="preserve">
+    <value>JSON 訊息</value>
+  </data>
+  <data name="WarudoMessageHelp" xml:space="preserve">
+    <value>請將特殊識別碼放在 JSON 字串內。</value>
+  </data>
+  <data name="WarudoInvalidMessage" xml:space="preserve">
+    <value>請輸入有效的 JSON 訊息。</value>
+  </data>
+  <data name="WarudoInvalidAddress" xml:space="preserve">
+    <value>請輸入以 ws:// 或 wss:// 開頭的 WebSocket 位址。</value>
+  </data>
+  <data name="ChatScrollbackLimit" xml:space="preserve">
+    <value>聊天室保留的訊息數量</value>
+  </data>
+  <data name="ChatScrollbackRange" xml:space="preserve">
+    <value>保留 {0} 至 {1} 則訊息。</value>
+  </data>
+  <data name="StreamlootsSubscription" xml:space="preserve">
+    <value>訂閱通知</value>
+  </data>
+  <data name="Streamfog" xml:space="preserve">
+    <value>Streamfog</value>
+  </data>
+  <data name="StreamfogInfo" xml:space="preserve">
+    <value>在這台電腦上開啟 Streamfog。在 Integrations 中選取 Streamer.bot，即可查看 UDP 連接埠並複製鏡頭或服裝動作。 Streamfog 會在自己的視窗中顯示動作結果。</value>
+  </data>
+  <data name="StreamfogUnavailable" xml:space="preserve">
+    <value>Streamfog 未在 UDP 連接埠 {0} 接聽。請開啟 Streamfog 並在 Integrations 中確認連接埠。</value>
+  </data>
+  <data name="StreamfogApplyLens" xml:space="preserve">
+    <value>套用鏡頭</value>
+  </data>
+  <data name="StreamfogRemoveLens" xml:space="preserve">
+    <value>移除鏡頭</value>
+  </data>
+  <data name="StreamfogLensAction" xml:space="preserve">
+    <value>觸發鏡頭動作</value>
+  </data>
+  <data name="StreamfogActivateOutfit" xml:space="preserve">
+    <value>啟用服裝</value>
+  </data>
+  <data name="StreamfogLensID" xml:space="preserve">
+    <value>鏡頭 ID</value>
+  </data>
+  <data name="StreamfogGroupID" xml:space="preserve">
+    <value>群組 ID（選填）</value>
+  </data>
+  <data name="StreamfogActionIndex" xml:space="preserve">
+    <value>鏡頭動作索引</value>
+  </data>
+  <data name="StreamfogOutfitIndex" xml:space="preserve">
+    <value>服裝索引</value>
+  </data>
+  <data name="StreamfogPastePayload" xml:space="preserve">
+    <value>從 Streamfog 貼上</value>
+  </data>
+  <data name="StreamfogInvalidPayload" xml:space="preserve">
+    <value>請從 Streamfog 的 UDP 訊息產生器複製動作。</value>
+  </data>
+  <data name="StreamfogInvalidIndex" xml:space="preserve">
+    <value>請輸入大於或等於零的整數作為索引。</value>
+  </data>
+  <data name="GetStateStatus" xml:space="preserve">
+    <value>取得狀態啟用情形</value>
+  </data>
+  <data name="RahiTuberNamedState" xml:space="preserve">
+    <value>狀態名稱</value>
+  </data>
+  <data name="RahiTuberAllStates" xml:space="preserve">
+    <value>所有狀態</value>
+  </data>
+  <data name="RahiTuberStateStatusInfo" xml:space="preserve">
+    <value>後續動作可使用 $rahituberstatestatus。指定的狀態已啟用時會傳回 1，未啟用時會傳回 0。查詢所有狀態時會傳回以狀態名稱為鍵的 JSON 物件。</value>
+  </data>
+  <data name="RahiTuberStateStatusFailed" xml:space="preserve">
+    <value>RahiTuber 無法傳回所要求的狀態。請確認您的版本支援狀態查詢，並確認指定的狀態名稱存在。</value>
+  </data>
+  <data name="RearSilver" xml:space="preserve">
+    <value>RearSilver Avatar Suite</value>
+  </data>
+  <data name="RearSilverInfo" xml:space="preserve">
+    <value>請在這台電腦上開啟 RearSilver Avatar Suite，以控制已儲存的動作、預設、圖層、群組和效果。</value>
+  </data>
+  <data name="RearSilverRunSavedAction" xml:space="preserve">
+    <value>執行已儲存的動作</value>
+  </data>
+  <data name="RearSilverActivatePreset" xml:space="preserve">
+    <value>啟用預設組合</value>
+  </data>
+  <data name="RearSilverLayerVisibility" xml:space="preserve">
+    <value>圖層顯示狀態</value>
+  </data>
+  <data name="RearSilverGroupVisibility" xml:space="preserve">
+    <value>群組顯示狀態</value>
+  </data>
+  <data name="RearSilverEffectEnabled" xml:space="preserve">
+    <value>啟用或停用效果</value>
+  </data>
+  <data name="RearSilverEffectSetting" xml:space="preserve">
+    <value>變更效果設定</value>
+  </data>
+  <data name="RearSilverEffectRestore" xml:space="preserve">
+    <value>還原效果設定</value>
+  </data>
+  <data name="RearSilverRunSequence" xml:space="preserve">
+    <value>執行自訂序列</value>
+  </data>
+  <data name="RearSilverSavedAction" xml:space="preserve">
+    <value>已儲存的動作</value>
+  </data>
+  <data name="RearSilverPreset" xml:space="preserve">
+    <value>預設組合</value>
+  </data>
+  <data name="RearSilverShared" xml:space="preserve">
+    <value>共用</value>
+  </data>
+  <data name="RearSilverShow" xml:space="preserve">
+    <value>顯示</value>
+  </data>
+  <data name="RearSilverEditorOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite 目前離線。請在「服務」中連線以瀏覽目錄。</value>
+  </data>
+  <data name="RearSilverMissingSelection" xml:space="preserve">
+    <value>目前目錄中找不到選取的項目。</value>
+  </data>
+  <data name="RearSilverSelectTarget" xml:space="preserve">
+    <value>請為每個必填欄位選取一個目錄項目。</value>
+  </data>
+  <data name="RearSilverSequenceLength" xml:space="preserve">
+    <value>序列必須包含 1 至 32 個步驟。</value>
+  </data>
+  <data name="RearSilverWaitDuration" xml:space="preserve">
+    <value>等待時間（毫秒）</value>
+  </data>
+  <data name="RearSilverInvalidWait" xml:space="preserve">
+    <value>請輸入至少 100 毫秒的等待時間。</value>
+  </data>
+  <data name="RearSilverInvalidSettingValue" xml:space="preserve">
+    <value>請選擇可用選項，或輸入符合設定範圍與增量的數值。</value>
+  </data>
+  <data name="RearSilverSettingRange" xml:space="preserve">
+    <value>範圍 {0} 至 {1}，增量 {2}</value>
+  </data>
+  <data name="RearSilverSequenceStep" xml:space="preserve">
+    <value>序列步驟</value>
+  </data>
+  <data name="RearSilverOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite 已離線。請在這部電腦上開啟程式以連線。</value>
+  </data>
+  <data name="RearSilverInvalidReply" xml:space="preserve">
+    <value>Avatar Suite 傳回了無效的回應。</value>
+  </data>
+  <data name="RearSilverUnsupportedProtocol" xml:space="preserve">
+    <value>此版本的 Avatar Suite 使用不支援的通訊協定。</value>
+  </data>
+  <data name="RearSilverUnsupportedOperation" xml:space="preserve">
+    <value>此版本的 Avatar Suite 不支援這項操作。</value>
+  </data>
+  <data name="RearSilverInvalidSequence" xml:space="preserve">
+    <value>請選擇 1 至 32 個有效步驟。每次等待至少需要 100 毫秒。</value>
+  </data>
+  <data name="RearSilverStaleSelection" xml:space="preserve">
+    <value>選取的項目已不在目錄中。請重新選取。</value>
+  </data>
+  <data name="RearSilverInvalidSetting" xml:space="preserve">
+    <value>請選擇提供的選項，或輸入符合設定範圍及間距的數值。</value>
+  </data>
+  <data name="RearSilverQueueFull" xml:space="preserve">
+    <value>Avatar Suite 的佇列中有太多請求。請待目前的動作完成後再試。</value>
+  </data>
+  <data name="RearSilverNoReply" xml:space="preserve">
+    <value>Avatar Suite 未確認請求。部分步驟可能已執行。</value>
+  </data>
+  <data name="RearSilverLicenseRequired" xml:space="preserve">
+    <value>請啟用 Avatar Suite 授權以使用自動化功能。</value>
+  </data>
+  <data name="RearSilverBuildExpired" xml:space="preserve">
+    <value>請安裝最新的 Avatar Suite 測試版本以使用自動化功能。</value>
+  </data>
+  <data name="RearSilverRequestTooLarge" xml:space="preserve">
+    <value>請求超過 Avatar Suite 的 65,535 位元組上限。</value>
+  </data>
+  <data name="WarudoActionSendJson" xml:space="preserve"><value>傳送自訂 JSON（進階）</value></data>
+  <data name="WarudoActionGetAssetState" xml:space="preserve"><value>取得資產狀態</value></data>
+  <data name="WarudoActionShowAsset" xml:space="preserve"><value>顯示資產</value></data>
+  <data name="WarudoActionHideAsset" xml:space="preserve"><value>隱藏資產</value></data>
+  <data name="WarudoActionToggleVisibility" xml:space="preserve"><value>切換資產顯示狀態</value></data>
+  <data name="WarudoActionSetPosition" xml:space="preserve"><value>設定位置</value></data>
+  <data name="WarudoActionSetRotation" xml:space="preserve"><value>設定旋轉</value></data>
+  <data name="WarudoActionSetScale" xml:space="preserve"><value>設定縮放</value></data>
+  <data name="WarudoActionEnableExpression" xml:space="preserve"><value>啟用表情</value></data>
+  <data name="WarudoActionDisableExpression" xml:space="preserve"><value>停用表情</value></data>
+  <data name="WarudoActionToggleExpression" xml:space="preserve"><value>切換表情</value></data>
+  <data name="WarudoActionGetExpressionState" xml:space="preserve"><value>取得表情狀態</value></data>
+  <data name="WarudoActionRunBlueprintTrigger" xml:space="preserve"><value>執行藍圖觸發器</value></data>
+  <data name="WarudoAssetLabel" xml:space="preserve"><value>場景資產</value></data>
+  <data name="WarudoCharacterLabel" xml:space="preserve"><value>角色</value></data>
+  <data name="WarudoExpressionLabel" xml:space="preserve"><value>表情</value></data>
+  <data name="WarudoTriggerLabel" xml:space="preserve"><value>藍圖觸發器</value></data>
+  <data name="WarudoStartLocal" xml:space="preserve"><value>在這台電腦上啟動 Warudo 並使用 localhost 位址。</value></data>
+  <data name="WarudoSetupNeeded" xml:space="preserve"><value>請在服務中連線到 Warudo 以載入場景。</value></data>
+  <data name="WarudoSceneTimeout" xml:space="preserve"><value>Warudo 沒有回應。請等 Playground 載入後重新整理。</value></data>
+  <data name="WarudoReadingScene" xml:space="preserve"><value>正在讀取 Warudo 場景…</value></data>
+  <data name="WarudoSceneSummary" xml:space="preserve"><value>{0}（{1} 個資產，{2} 個觸發器）</value></data>
+  <data name="WarudoInvalidSelection" xml:space="preserve"><value>選取目標並填寫此動作的欄位。</value></data>
+  <data name="WarudoAssetHelp" xml:space="preserve"><value>在後續動作中使用 $warudoassetname 和 $warudovisible。</value></data>
+  <data name="WarudoExpressionHelp" xml:space="preserve"><value>在後續動作中使用 $warudoexpressionactive 查詢表情。</value></data>
+  <data name="WarudoVectorHelp" xml:space="preserve"><value>輸入本機 X、Y、Z 的絕對值。旋轉以度為單位。</value></data>
+  <data name="WarudoTriggerHelp" xml:space="preserve"><value>選擇已啟用藍圖中不含資料的 WebSocket 動作節點。</value></data>
+  <data name="WarudoRemoteMode" xml:space="preserve"><value>遠端連線支援自訂 JSON。選取場景物件需要在本機執行 Warudo。</value></data>
+  <data name="WarudoConnectedScene" xml:space="preserve"><value>已連線到 {0}。找到 {1} 個資產、{2} 個表情和 {3} 個藍圖觸發器。</value></data>
 </root>

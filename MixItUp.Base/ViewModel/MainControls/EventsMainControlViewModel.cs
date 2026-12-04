@@ -91,7 +91,7 @@ namespace MixItUp.Base.ViewModel.MainControls
                 {
                     return Resources.JustGiving;
                 }
-                else if (this.EventType == EventTypeEnum.StreamlootsCardRedeemed || this.EventType == EventTypeEnum.StreamlootsPackGifted || this.EventType == EventTypeEnum.StreamlootsPackPurchased || this.EventType == EventTypeEnum.StreamlootsPackCommunityGifted)
+                else if (this.EventType >= EventTypeEnum.StreamlootsCardRedeemed && this.EventType <= EventTypeEnum.StreamlootsSubscription)
                 {
                     return Resources.Streamloots;
                 }
@@ -118,6 +118,10 @@ namespace MixItUp.Base.ViewModel.MainControls
                 else if (eventNumber >= 1180 && eventNumber < 1190)
                 {
                     return Resources.VConnect;
+                }
+                else if (this.EventType >= EventTypeEnum.AitumVerticalSceneChanged && this.EventType <= EventTypeEnum.AitumMultistreamOutputStopped)
+                {
+                    return Resources.Aitum;
                 }
                 else if (eventNumber >= 1200 && eventNumber < 1300)
                 {
@@ -366,6 +370,7 @@ namespace MixItUp.Base.ViewModel.MainControls
             streamlootsCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.StreamlootsPackPurchased));
             streamlootsCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.StreamlootsPackGifted));
             streamlootsCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.StreamlootsPackCommunityGifted));
+            streamlootsCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.StreamlootsSubscription));
             commandGroups.Add(streamlootsCommands);
 
             EventCommandGroupViewModel crowdControlCommands = new EventCommandGroupViewModel(Resources.CrowdControl, brandId: "crowd-control");
@@ -430,6 +435,30 @@ namespace MixItUp.Base.ViewModel.MainControls
             obsStudioCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.OBSStudioSourceVisibilityChanged));
             obsStudioCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.OBSStudioFilterVisibilityChanged));
             commandGroups.Add(obsStudioCommands);
+
+            var aitumCommands = new EventCommandGroupViewModel(Resources.Aitum, brandId: "aitum");
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalSceneChanged));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalStreamingStarting));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalStreamingStarted));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalStreamingStopping));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalStreamingStopped));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalRecordingStarting));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalRecordingStarted));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalRecordingStopping));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalRecordingStopped));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackStarting));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackStarted));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackStopping));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackStopped));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackSaving));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackSaved));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalVirtualCameraStarting));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalVirtualCameraStarted));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalVirtualCameraStopping));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalVirtualCameraStopped));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumMultistreamOutputStarted));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumMultistreamOutputStopped));
+            commandGroups.Add(aitumCommands);
 
             this.RefreshVisibleGroups();
 

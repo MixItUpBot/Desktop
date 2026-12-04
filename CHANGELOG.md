@@ -1,5 +1,80 @@
 # Mix It Up Desktop Changelog
 
+## 1.8.250 (PREVIEW)
+
+Release Date: 2026-12-03
+
+### FEATURES
+- Add Warudo integration
+  - Assets, character expressions, and blueprint triggers available to select in the action editor.
+  - Show or hide an asset, move it, rotate it, resize it, toggle an expression, or run a blueprint trigger.
+  - Check visibility and expressions with `$warudovisible` and `$warudoexpressionactive`. Get the asset’s position, rotation, and scale with `$warudoposition`, `$warudorotation`, and `$warudoscale`.
+  - Use `$warudoscene`, `$warudoassetname`, and `$warudoassetid` for the scene and asset details.
+
+- Add RearSilver Avatar Suite Integration
+  - Actions for running saved actions, switch presets, show or hide layers and groups, and turn effects on or off.
+  - Change or restore individual effect settings, or put several steps into a sequence with waits between them.
+  - *RearSilver requires an active Avatar Suite license for automation.*
+
+- Add Aitum Vertical and Multistream Plugin Integration
+  - Switch vertical scenes, control streaming and recording, add chapters, save a Backtrack replay, or start the virtual camera.
+  - Start or stop individual Multistream outputs and run commands when an output, vertical scene, recording, stream, Backtrack, or virtual camera changes.
+  - Scene and canvas details are available in `$aitumscene`, `$aitumpreviousscene`, `$aitumscenes`, `$aitumwidth`, and `$aitumheight`.
+  - Check what’s running with `$aitumstreaming`, `$aitumrecording`, `$aitumbacktrack`, `$aitumvirtualcamera`, `$aitumoutputs`, `$aitumoutputname`, `$aitumoutputactive`, and `$aitumoutputreconnecting`.
+  - For action results and troubleshooting, use `$aitumsuccess`, `$aitumerror`, `$aitumresponse`, `$aitumversion`, `$aitumcode`, and `$aitumlasterror`.
+
+- Add AltStream and Razo To New User Wizard
+- Add ability to browse AltStream teams on the Channel page.
+- Add **Get State Status** to RahiTuber actions. `$rahituberstatestatus` gives you `1` or `0` for one state, or a JSON object with every state’s status.
+- Added **Wait For Finish** option in a Sound action to wait for playback to finish before running the next action.
+- Added retained message count in **Chat** settings (between 1 and 1000, 100 default)
+
+### FIXES
+
+- Fixed allowing Bot-only platforms to become the "Primary" streaming account.
+- Fixed blocked Twitch messages still triggering commands for Power-Ups, Cheers, User Intros, and highlighted messages, including commands that read the message aloud.
+- Fixed a freeze when a Discord embed used Twitch category artwork from `$userstreamgameimage`, `$streameruserstreamgameimage`, `$targetuserstreamgameimage`, or `$arg1userstreamgameimage`.
+- Fixed the missing Paste icon in command editors and action groups.
+- Fixed Tiltify rate limiting (will need to log out and log back in)
+
+### PERFORMANCE & GENERAL IMPROVEMENTS
+
+- Login UI adjustments and improvements
+- Add another custom Trivia question from the bottom of the list.
+- Updated Velum Studio connections, auto-connect now supported on localhost
+- Additional platform/service logos updated
+
+## 1.8.243 (INTERNAL)
+
+Release Date: 2026-12-03
+
+### FIXES
+
+- Restored the Tiltify application credentials used before 1.8.242.
+
+### PERFORMANCE & GENERAL IMPROVEMENTS
+
+- Tiltify now waits 75 seconds between donation checks.
+
+## 1.8.242 (INTERNAL)
+
+Release Date: 2026-12-03
+
+### FEATURES
+
+- Connect AltStream and Razo accounts in the new-user wizard.
+- Control RearSilver, Aitum, Streamfog, and Warudo from commands.
+- Read the active status of one RahiTuber state or all states from a command.
+
+### FIXES
+
+- Fixed the missing Paste icon in command editors and action groups.
+- Fixed Twitch artwork lookups freezing the window when a Discord embed uses `$userstreamgameimage` or `$streameruserstreamgameimage`.
+
+### PERFORMANCE & GENERAL IMPROVEMENTS
+
+- Updated the Tiltify integration credentials. If your Tiltify connection fails, reconnect it in Services.
+
 ## 1.8.241 (HOTFIX)
 
 Release Date: 2026-11-24

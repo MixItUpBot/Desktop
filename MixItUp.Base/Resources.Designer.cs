@@ -34907,5 +34907,1175 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("ZoomOutUp", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aitum Vertical + Multistream.
+        /// </summary>
+        public static string Aitum {
+            get {
+                return ResourceManager.GetString("Aitum", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aitum Vertical.
+        /// </summary>
+        public static string AitumVertical {
+            get {
+                return ResourceManager.GetString("AitumVertical", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aitum Multistream.
+        /// </summary>
+        public static string AitumMultistream {
+            get {
+                return ResourceManager.GetString("AitumMultistream", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Get Scenes.
+        /// </summary>
+        public static string AitumGetScenes {
+            get {
+                return ResourceManager.GetString("AitumGetScenes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Get Current Scene.
+        /// </summary>
+        public static string AitumGetCurrentScene {
+            get {
+                return ResourceManager.GetString("AitumGetCurrentScene", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Switch Scene.
+        /// </summary>
+        public static string AitumSwitchScene {
+            get {
+                return ResourceManager.GetString("AitumSwitchScene", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Get Canvas Status.
+        /// </summary>
+        public static string AitumGetStatus {
+            get {
+                return ResourceManager.GetString("AitumGetStatus", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Start Streaming.
+        /// </summary>
+        public static string AitumStartStreaming {
+            get {
+                return ResourceManager.GetString("AitumStartStreaming", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stop Streaming.
+        /// </summary>
+        public static string AitumStopStreaming {
+            get {
+                return ResourceManager.GetString("AitumStopStreaming", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Toggle Streaming.
+        /// </summary>
+        public static string AitumToggleStreaming {
+            get {
+                return ResourceManager.GetString("AitumToggleStreaming", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Start Recording.
+        /// </summary>
+        public static string AitumStartRecording {
+            get {
+                return ResourceManager.GetString("AitumStartRecording", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stop Recording.
+        /// </summary>
+        public static string AitumStopRecording {
+            get {
+                return ResourceManager.GetString("AitumStopRecording", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Toggle Recording.
+        /// </summary>
+        public static string AitumToggleRecording {
+            get {
+                return ResourceManager.GetString("AitumToggleRecording", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pause Recording.
+        /// </summary>
+        public static string AitumPauseRecording {
+            get {
+                return ResourceManager.GetString("AitumPauseRecording", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Resume Recording.
+        /// </summary>
+        public static string AitumResumeRecording {
+            get {
+                return ResourceManager.GetString("AitumResumeRecording", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Add Recording Chapter.
+        /// </summary>
+        public static string AitumAddChapter {
+            get {
+                return ResourceManager.GetString("AitumAddChapter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Start Backtrack.
+        /// </summary>
+        public static string AitumStartBacktrack {
+            get {
+                return ResourceManager.GetString("AitumStartBacktrack", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stop Backtrack.
+        /// </summary>
+        public static string AitumStopBacktrack {
+            get {
+                return ResourceManager.GetString("AitumStopBacktrack", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Save Backtrack.
+        /// </summary>
+        public static string AitumSaveBacktrack {
+            get {
+                return ResourceManager.GetString("AitumSaveBacktrack", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Start Virtual Camera.
+        /// </summary>
+        public static string AitumStartVirtualCamera {
+            get {
+                return ResourceManager.GetString("AitumStartVirtualCamera", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stop Virtual Camera.
+        /// </summary>
+        public static string AitumStopVirtualCamera {
+            get {
+                return ResourceManager.GetString("AitumStopVirtualCamera", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Update Stream Server.
+        /// </summary>
+        public static string AitumUpdateStreamServer {
+            get {
+                return ResourceManager.GetString("AitumUpdateStreamServer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Update Stream Key.
+        /// </summary>
+        public static string AitumUpdateStreamKey {
+            get {
+                return ResourceManager.GetString("AitumUpdateStreamKey", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Get Outputs.
+        /// </summary>
+        public static string AitumGetOutputs {
+            get {
+                return ResourceManager.GetString("AitumGetOutputs", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Start Output.
+        /// </summary>
+        public static string AitumStartOutput {
+            get {
+                return ResourceManager.GetString("AitumStartOutput", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stop Output.
+        /// </summary>
+        public static string AitumStopOutput {
+            get {
+                return ResourceManager.GetString("AitumStopOutput", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Get Output Status.
+        /// </summary>
+        public static string AitumGetOutputStatus {
+            get {
+                return ResourceManager.GetString("AitumGetOutputStatus", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connect OBS Studio and install either standalone plugin in OBS. Aitum Stream Suite can prevent the standalone plugins from loading..
+        /// </summary>
+        public static string AitumInfo {
+            get {
+                return ResourceManager.GetString("AitumInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Not detected.
+        /// </summary>
+        public static string AitumUndetected {
+            get {
+                return ResourceManager.GetString("AitumUndetected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connect OBS Studio first..
+        /// </summary>
+        public static string AitumConnectOBS {
+            get {
+                return ResourceManager.GetString("AitumConnectOBS", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to OBS did not reply to the request..
+        /// </summary>
+        public static string AitumNoResponse {
+            get {
+                return ResourceManager.GetString("AitumNoResponse", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The response was incomplete or invalid..
+        /// </summary>
+        public static string AitumInvalidResponse {
+            get {
+                return ResourceManager.GetString("AitumInvalidResponse", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connect Aitum in Services first..
+        /// </summary>
+        public static string AitumNotConnected {
+            get {
+                return ResourceManager.GetString("AitumNotConnected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This plugin does not support the selected action..
+        /// </summary>
+        public static string AitumUnsupportedAction {
+            get {
+                return ResourceManager.GetString("AitumUnsupportedAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to OBS could not find the {0} plugin..
+        /// </summary>
+        public static string AitumPluginUnavailable {
+            get {
+                return ResourceManager.GetString("AitumPluginUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The plugin rejected the request..
+        /// </summary>
+        public static string AitumRequestFailed {
+            get {
+                return ResourceManager.GetString("AitumRequestFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The destination name was not found..
+        /// </summary>
+        public static string AitumOutputNotFound {
+            get {
+                return ResourceManager.GetString("AitumOutputNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to OBS has not created this output. Its activity is unknown..
+        /// </summary>
+        public static string AitumOutputNotCreated {
+            get {
+                return ResourceManager.GetString("AitumOutputNotCreated", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a value for this action..
+        /// </summary>
+        public static string AitumValueRequired {
+            get {
+                return ResourceManager.GetString("AitumValueRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a whole number of zero or greater..
+        /// </summary>
+        public static string AitumInvalidNumber {
+            get {
+                return ResourceManager.GetString("AitumInvalidNumber", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Replay filename (optional).
+        /// </summary>
+        public static string AitumReplayFilename {
+            get {
+                return ResourceManager.GetString("AitumReplayFilename", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Chapter name.
+        /// </summary>
+        public static string AitumChapterName {
+            get {
+                return ResourceManager.GetString("AitumChapterName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stream server URL.
+        /// </summary>
+        public static string AitumStreamServer {
+            get {
+                return ResourceManager.GetString("AitumStreamServer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stream key.
+        /// </summary>
+        public static string AitumStreamKey {
+            get {
+                return ResourceManager.GetString("AitumStreamKey", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Leave a dimension blank or set it to zero to match any canvas on that axis..
+        /// </summary>
+        public static string AitumCanvasSizeHint {
+            get {
+                return ResourceManager.GetString("AitumCanvasSizeHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Destination index (starts at 0).
+        /// </summary>
+        public static string AitumOutputIndex {
+            get {
+                return ResourceManager.GetString("AitumOutputIndex", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical · Scene Changed.
+        /// </summary>
+        public static string AitumVerticalSceneChanged {
+            get {
+                return ResourceManager.GetString("AitumVerticalSceneChanged", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Streaming Starting.
+        /// </summary>
+        public static string AitumVerticalStreamingStarting {
+            get {
+                return ResourceManager.GetString("AitumVerticalStreamingStarting", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Streaming Started.
+        /// </summary>
+        public static string AitumVerticalStreamingStarted {
+            get {
+                return ResourceManager.GetString("AitumVerticalStreamingStarted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Streaming Stopping.
+        /// </summary>
+        public static string AitumVerticalStreamingStopping {
+            get {
+                return ResourceManager.GetString("AitumVerticalStreamingStopping", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Streaming Stopped.
+        /// </summary>
+        public static string AitumVerticalStreamingStopped {
+            get {
+                return ResourceManager.GetString("AitumVerticalStreamingStopped", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Recording Starting.
+        /// </summary>
+        public static string AitumVerticalRecordingStarting {
+            get {
+                return ResourceManager.GetString("AitumVerticalRecordingStarting", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Recording Started.
+        /// </summary>
+        public static string AitumVerticalRecordingStarted {
+            get {
+                return ResourceManager.GetString("AitumVerticalRecordingStarted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Recording Stopping.
+        /// </summary>
+        public static string AitumVerticalRecordingStopping {
+            get {
+                return ResourceManager.GetString("AitumVerticalRecordingStopping", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Recording Stopped.
+        /// </summary>
+        public static string AitumVerticalRecordingStopped {
+            get {
+                return ResourceManager.GetString("AitumVerticalRecordingStopped", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Starting.
+        /// </summary>
+        public static string AitumVerticalBacktrackStarting {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackStarting", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Started.
+        /// </summary>
+        public static string AitumVerticalBacktrackStarted {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackStarted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Stopping.
+        /// </summary>
+        public static string AitumVerticalBacktrackStopping {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackStopping", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Stopped.
+        /// </summary>
+        public static string AitumVerticalBacktrackStopped {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackStopped", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Saving.
+        /// </summary>
+        public static string AitumVerticalBacktrackSaving {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackSaving", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Saved.
+        /// </summary>
+        public static string AitumVerticalBacktrackSaved {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackSaved", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Virtual Camera Starting.
+        /// </summary>
+        public static string AitumVerticalVirtualCameraStarting {
+            get {
+                return ResourceManager.GetString("AitumVerticalVirtualCameraStarting", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Virtual Camera Started.
+        /// </summary>
+        public static string AitumVerticalVirtualCameraStarted {
+            get {
+                return ResourceManager.GetString("AitumVerticalVirtualCameraStarted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Virtual Camera Stopping.
+        /// </summary>
+        public static string AitumVerticalVirtualCameraStopping {
+            get {
+                return ResourceManager.GetString("AitumVerticalVirtualCameraStopping", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Virtual Camera Stopped.
+        /// </summary>
+        public static string AitumVerticalVirtualCameraStopped {
+            get {
+                return ResourceManager.GetString("AitumVerticalVirtualCameraStopped", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Multistream Output Started.
+        /// </summary>
+        public static string AitumMultistreamOutputStarted {
+            get {
+                return ResourceManager.GetString("AitumMultistreamOutputStarted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Multistream Output Stopped.
+        /// </summary>
+        public static string AitumMultistreamOutputStopped {
+            get {
+                return ResourceManager.GetString("AitumMultistreamOutputStopped", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Warudo.
+        /// </summary>
+        public static string Warudo {
+            get {
+                return ResourceManager.GetString("Warudo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Start Warudo and add an On WebSocket Message Received node to your blueprint..
+        /// </summary>
+        public static string WarudoInfo {
+            get {
+                return ResourceManager.GetString("WarudoInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to JSON message.
+        /// </summary>
+        public static string WarudoJsonMessage {
+            get {
+                return ResourceManager.GetString("WarudoJsonMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Place special identifiers inside JSON strings..
+        /// </summary>
+        public static string WarudoMessageHelp {
+            get {
+                return ResourceManager.GetString("WarudoMessageHelp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid JSON message..
+        /// </summary>
+        public static string WarudoInvalidMessage {
+            get {
+                return ResourceManager.GetString("WarudoInvalidMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a WebSocket address starting with ws:// or wss://..
+        /// </summary>
+        public static string WarudoInvalidAddress {
+            get {
+                return ResourceManager.GetString("WarudoInvalidAddress", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Messages retained in chat.
+        /// </summary>
+        public static string ChatScrollbackLimit {
+            get {
+                return ResourceManager.GetString("ChatScrollbackLimit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keep between {0} and {1} messages..
+        /// </summary>
+        public static string ChatScrollbackRange {
+            get {
+                return ResourceManager.GetString("ChatScrollbackRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Subscription Alert.
+        /// </summary>
+        public static string StreamlootsSubscription {
+            get {
+                return ResourceManager.GetString("StreamlootsSubscription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Streamfog.
+        /// </summary>
+        public static string Streamfog {
+            get {
+                return ResourceManager.GetString("Streamfog", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Open Streamfog on this PC. Under Integrations, select Streamer.bot to find the UDP port and copy a lens or outfit action. Streamfog displays action results in its own window.
+        /// </summary>
+        public static string StreamfogInfo {
+            get {
+                return ResourceManager.GetString("StreamfogInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Streamfog is not listening on UDP port {0}. Open Streamfog and check the port under Integrations..
+        /// </summary>
+        public static string StreamfogUnavailable {
+            get {
+                return ResourceManager.GetString("StreamfogUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Apply lens.
+        /// </summary>
+        public static string StreamfogApplyLens {
+            get {
+                return ResourceManager.GetString("StreamfogApplyLens", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Remove lens.
+        /// </summary>
+        public static string StreamfogRemoveLens {
+            get {
+                return ResourceManager.GetString("StreamfogRemoveLens", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Trigger lens action.
+        /// </summary>
+        public static string StreamfogLensAction {
+            get {
+                return ResourceManager.GetString("StreamfogLensAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Activate outfit.
+        /// </summary>
+        public static string StreamfogActivateOutfit {
+            get {
+                return ResourceManager.GetString("StreamfogActivateOutfit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lens ID.
+        /// </summary>
+        public static string StreamfogLensID {
+            get {
+                return ResourceManager.GetString("StreamfogLensID", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Group ID (optional).
+        /// </summary>
+        public static string StreamfogGroupID {
+            get {
+                return ResourceManager.GetString("StreamfogGroupID", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lens action index.
+        /// </summary>
+        public static string StreamfogActionIndex {
+            get {
+                return ResourceManager.GetString("StreamfogActionIndex", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Outfit index.
+        /// </summary>
+        public static string StreamfogOutfitIndex {
+            get {
+                return ResourceManager.GetString("StreamfogOutfitIndex", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Paste from Streamfog.
+        /// </summary>
+        public static string StreamfogPastePayload {
+            get {
+                return ResourceManager.GetString("StreamfogPastePayload", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Copy an action from the UDP payload generator in Streamfog..
+        /// </summary>
+        public static string StreamfogInvalidPayload {
+            get {
+                return ResourceManager.GetString("StreamfogInvalidPayload", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a nonnegative whole number for the index..
+        /// </summary>
+        public static string StreamfogInvalidIndex {
+            get {
+                return ResourceManager.GetString("StreamfogInvalidIndex", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Get State Status.
+        /// </summary>
+        public static string GetStateStatus {
+            get {
+                return ResourceManager.GetString("GetStateStatus", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Named State.
+        /// </summary>
+        public static string RahiTuberNamedState {
+            get {
+                return ResourceManager.GetString("RahiTuberNamedState", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to All States.
+        /// </summary>
+        public static string RahiTuberAllStates {
+            get {
+                return ResourceManager.GetString("RahiTuberAllStates", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Later actions can use $rahituberstatestatus. A named State returns 1 when active and 0 when inactive. All States returns a JSON object keyed by State name..
+        /// </summary>
+        public static string RahiTuberStateStatusInfo {
+            get {
+                return ResourceManager.GetString("RahiTuberStateStatusInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to RahiTuber could not return the requested State status. Check that your version supports status queries and that the State name exists..
+        /// </summary>
+        public static string RahiTuberStateStatusFailed {
+            get {
+                return ResourceManager.GetString("RahiTuberStateStatusFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to RearSilver Avatar Suite.
+        /// </summary>
+        public static string RearSilver {
+            get {
+                return ResourceManager.GetString("RearSilver", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Run RearSilver Avatar Suite on this computer to control saved actions, presets, layers, groups, and effects..
+        /// </summary>
+        public static string RearSilverInfo {
+            get {
+                return ResourceManager.GetString("RearSilverInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Run saved action.
+        /// </summary>
+        public static string RearSilverRunSavedAction {
+            get {
+                return ResourceManager.GetString("RearSilverRunSavedAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Activate preset.
+        /// </summary>
+        public static string RearSilverActivatePreset {
+            get {
+                return ResourceManager.GetString("RearSilverActivatePreset", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Layer visibility.
+        /// </summary>
+        public static string RearSilverLayerVisibility {
+            get {
+                return ResourceManager.GetString("RearSilverLayerVisibility", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Group visibility.
+        /// </summary>
+        public static string RearSilverGroupVisibility {
+            get {
+                return ResourceManager.GetString("RearSilverGroupVisibility", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enable or disable effect.
+        /// </summary>
+        public static string RearSilverEffectEnabled {
+            get {
+                return ResourceManager.GetString("RearSilverEffectEnabled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Change effect setting.
+        /// </summary>
+        public static string RearSilverEffectSetting {
+            get {
+                return ResourceManager.GetString("RearSilverEffectSetting", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Restore effect settings.
+        /// </summary>
+        public static string RearSilverEffectRestore {
+            get {
+                return ResourceManager.GetString("RearSilverEffectRestore", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Run custom sequence.
+        /// </summary>
+        public static string RearSilverRunSequence {
+            get {
+                return ResourceManager.GetString("RearSilverRunSequence", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Saved action.
+        /// </summary>
+        public static string RearSilverSavedAction {
+            get {
+                return ResourceManager.GetString("RearSilverSavedAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Preset.
+        /// </summary>
+        public static string RearSilverPreset {
+            get {
+                return ResourceManager.GetString("RearSilverPreset", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Shared.
+        /// </summary>
+        public static string RearSilverShared {
+            get {
+                return ResourceManager.GetString("RearSilverShared", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show.
+        /// </summary>
+        public static string RearSilverShow {
+            get {
+                return ResourceManager.GetString("RearSilverShow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to RearSilver Avatar Suite is offline. Connect it in Services to browse the catalog..
+        /// </summary>
+        public static string RearSilverEditorOffline {
+            get {
+                return ResourceManager.GetString("RearSilverEditorOffline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This selection is missing from the current catalog..
+        /// </summary>
+        public static string RearSilverMissingSelection {
+            get {
+                return ResourceManager.GetString("RearSilverMissingSelection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select a catalog item for each required field..
+        /// </summary>
+        public static string RearSilverSelectTarget {
+            get {
+                return ResourceManager.GetString("RearSilverSelectTarget", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A sequence must contain between 1 and 32 steps..
+        /// </summary>
+        public static string RearSilverSequenceLength {
+            get {
+                return ResourceManager.GetString("RearSilverSequenceLength", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wait (milliseconds).
+        /// </summary>
+        public static string RearSilverWaitDuration {
+            get {
+                return ResourceManager.GetString("RearSilverWaitDuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a wait of at least 100 milliseconds..
+        /// </summary>
+        public static string RearSilverInvalidWait {
+            get {
+                return ResourceManager.GetString("RearSilverInvalidWait", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose an available option or a number within the setting’s range and step..
+        /// </summary>
+        public static string RearSilverInvalidSettingValue {
+            get {
+                return ResourceManager.GetString("RearSilverInvalidSettingValue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Range {0} to {1}, step {2}.
+        /// </summary>
+        public static string RearSilverSettingRange {
+            get {
+                return ResourceManager.GetString("RearSilverSettingRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sequence step.
+        /// </summary>
+        public static string RearSilverSequenceStep {
+            get {
+                return ResourceManager.GetString("RearSilverSequenceStep", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to RearSilver Avatar Suite is offline. Open it on this computer to connect..
+        /// </summary>
+        public static string RearSilverOffline {
+            get {
+                return ResourceManager.GetString("RearSilverOffline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Avatar Suite returned an invalid response..
+        /// </summary>
+        public static string RearSilverInvalidReply {
+            get {
+                return ResourceManager.GetString("RearSilverInvalidReply", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This version of Avatar Suite uses an unsupported protocol..
+        /// </summary>
+        public static string RearSilverUnsupportedProtocol {
+            get {
+                return ResourceManager.GetString("RearSilverUnsupportedProtocol", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This version of Avatar Suite does not support this operation..
+        /// </summary>
+        public static string RearSilverUnsupportedOperation {
+            get {
+                return ResourceManager.GetString("RearSilverUnsupportedOperation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose 1–32 valid steps. Each wait must be at least 100 ms..
+        /// </summary>
+        public static string RearSilverInvalidSequence {
+            get {
+                return ResourceManager.GetString("RearSilverInvalidSequence", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The selected item is no longer in the catalogue. Choose it again..
+        /// </summary>
+        public static string RearSilverStaleSelection {
+            get {
+                return ResourceManager.GetString("RearSilverStaleSelection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose an advertised option or a number within the setting’s range and step..
+        /// </summary>
+        public static string RearSilverInvalidSetting {
+            get {
+                return ResourceManager.GetString("RearSilverInvalidSetting", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Avatar Suite has too many queued requests. Try again after the current actions finish..
+        /// </summary>
+        public static string RearSilverQueueFull {
+            get {
+                return ResourceManager.GetString("RearSilverQueueFull", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Avatar Suite did not confirm the request. Steps may already have run..
+        /// </summary>
+        public static string RearSilverNoReply {
+            get {
+                return ResourceManager.GetString("RearSilverNoReply", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Activate your Avatar Suite licence to use automation..
+        /// </summary>
+        public static string RearSilverLicenseRequired {
+            get {
+                return ResourceManager.GetString("RearSilverLicenseRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Install a current Avatar Suite test build to use automation..
+        /// </summary>
+        public static string RearSilverBuildExpired {
+            get {
+                return ResourceManager.GetString("RearSilverBuildExpired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The request exceeds Avatar Suite’s 65,535-byte limit..
+        /// </summary>
+        public static string RearSilverRequestTooLarge {
+            get {
+                return ResourceManager.GetString("RearSilverRequestTooLarge", resourceCulture);
+            }
+        }
     }
 }

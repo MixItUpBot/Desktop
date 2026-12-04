@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Management;
 
 namespace MixItUp.WPF.Services
 {
@@ -105,6 +106,36 @@ namespace MixItUp.WPF.Services
             }
             catch (Exception ex) { Logger.Log(ex); }
             return new List<Process>();
+        }
+
+        public bool OwnsLocalUdpPort(string processName, int port)
+        {
+            var processIds = new HashSet<int>();
+            foreach (Process process in this.GetProcessesByName(processName))
+            {
+                using (process) { processIds.Add(process.Id); }
+            }
+            if (processIds.Count == 0)
+            {
+                return false;
+            }
+
+            string query = $"SELECT OwningProcess FROM MSFT_NetUDPEndpoint WHERE LocalPort = {port} AND (LocalAddress = '0.0.0.0' OR LocalAddress = '127.0.0.1')";
+            using var searcher = new ManagementObjectSearcher(@"root\StandardCimv2", query);
+            using var listeners = searcher.Get();
+            bool found = false;
+            foreach (ManagementObject listener in listeners)
+            {
+                using (listener)
+                {
+                    if (!processIds.Contains(Convert.ToInt32(listener["OwningProcess"])))
+                    {
+                        return false;
+                    }
+                    found = true;
+                }
+            }
+            return found;
         }
 
         private string GetRootedPath(string path)

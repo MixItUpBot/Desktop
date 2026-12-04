@@ -168,6 +168,18 @@ namespace MixItUp.Base.Model.Settings
 
         [DataMember]
         public int MaxMessagesInChat { get; set; } = 100;
+        public const int MinimumChatScrollback = 1;
+        public const int MaximumChatScrollback = 1000;
+
+        // Older profiles used MaxMessagesInChat for both chat and dashboard alerts.
+        private int? chatScrollbackLimit;
+        [DataMember]
+        public int ChatScrollbackLimit
+        {
+            get => Math.Clamp(this.chatScrollbackLimit ?? this.MaxMessagesInChat, MinimumChatScrollback, MaximumChatScrollback);
+            set => this.chatScrollbackLimit = Math.Clamp(value, MinimumChatScrollback, MaximumChatScrollback);
+        }
+
         [DataMember]
         public int MaxUsersShownInChat { get; set; } = 100;
 
@@ -669,7 +681,25 @@ namespace MixItUp.Base.Model.Settings
         public int VConnectPortNumber { get; set; } = VConnectService.DefaultPortNumber;
 
         [DataMember]
+        public bool AitumEnabled { get; set; }
+
+        [DataMember]
+        public bool StreamfogEnabled { get; set; }
+
+        [DataMember]
+        public int StreamfogPort { get; set; } = StreamfogService.DefaultPort;
+
+        [DataMember]
+        public bool WarudoEnabled { get; set; }
+
+        [DataMember]
+        public string WarudoWebSocketAddress { get; set; } = WarudoService.DefaultAddress;
+
+        [DataMember]
         public bool RahiTuberEnabled { get; set; }
+
+        [DataMember]
+        public bool RearSilverEnabled { get; set; }
 
         [DataMember]
         public int RahiTuberPortNumber { get; set; } = RahiTuberService.DefaultPortNumber;

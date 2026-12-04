@@ -105,6 +105,12 @@ namespace MixItUp.Base.Services.Razo
             return this.pending.hello.Value<string>("channel");
         }
 
+        protected override void ReleaseVerifiedConnection()
+        {
+            this.pending.socket?.Dispose();
+            this.pending = default;
+        }
+
         protected override async Task Receive(string channel, string token, CancellationToken cancel)
         {
             var connection = this.pending;

@@ -158,7 +158,7 @@
     <comment>Manual</comment>
   </data>
   <data name="AccountsDetails" xml:space="preserve">
-    <value>Streamer-accounts zijn jouw werkelijke accounts waarmee je streamt. Bot-accounts zijn afzonderlijke, optionele accounts die je gebruikt om berichten te verzenden vanuit je kanaal. Bots-accounts moet je zelf handmatig maken en moet je er in aangemeld zijn voordat je deze probeert te verbinden met Mix It Up.</value>
+    <value>Voor AltStream of Razo is één botaccount genoeg. Meld je op andere platforms aan met je streameraccount. Gebruik je ook een apart botaccount, meld je dan met dat account aan wanneer je de bot verbindt.</value>
     <comment>Manual</comment>
   </data>
   <data name="AccountsWizardInstructions" xml:space="preserve">
@@ -8654,7 +8654,7 @@ We zullen proberen indien mogelijk opnieuw verbinding te maken met de service. A
     <value>@$username heeft $itemtotal $itemname geruild voor @$targetusername voor $targetitemtotal $targetitemname</value>
   </data>
   <data name="NewUserWizardAtLeastOneAccountMustBeSignedIn" xml:space="preserve">
-    <value>Er moet minimaal één Streamer-account zijn aangemeld</value>
+    <value>Verbind een streameraccount of een botaccount van AltStream of Razo om door te gaan.</value>
   </data>
   <data name="SettingsAlreadyExistForAccount" xml:space="preserve">
     <value>Er bestaan ​​al instellingen met hetzelfde account voor {0}. Meld u aan met een ander account of start Mix It Up opnieuw om die instellingen in de vervolgkeuzelijst te selecteren.</value>
@@ -11348,11 +11348,7 @@ We hebben gedetecteerd dat u meer dan één overlay-eindpunt heeft gemaakt, wat 
     <value>Citaat toegevoegd</value>
   </data>
   <data name="NoStreamerAccountsConnected" xml:space="preserve">
-    <value>Er zijn momenteel geen streameraccounts verbonden.
-
-Om Mix It Up te gebruiken, moet je ten minste één streamingplatformaccount verbinden.
-
-Ga naar de pagina Accounts in het hoofdmenu om je streamingaccount aan te sluiten en start Mix It Up vervolgens opnieuw.</value>
+    <value>Er zijn geen accounts verbonden. Open Accounts om een streameraccount of een bot van AltStream of Razo te verbinden.</value>
   </data>
   <data name="DisableHardwareAcceleration" xml:space="preserve">
     <value>Hardwareversnelling uitschakelen</value>
@@ -13294,4 +13290,423 @@ Dit kun je doen door op Kanaalpuntbeloning maken te klikken op de Kanaalpuntenpa
   <data name="RazoSubscriptions" xml:space="preserve">
     <value>Razo-abonnementen</value>
   </data>
+  <data name="Aitum" xml:space="preserve">
+    <value>Aitum Vertical + Multistream</value>
+  </data>
+  <data name="AitumVertical" xml:space="preserve">
+    <value>Aitum Vertical</value>
+  </data>
+  <data name="AitumMultistream" xml:space="preserve">
+    <value>Aitum Multistream</value>
+  </data>
+  <data name="AitumGetScenes" xml:space="preserve">
+    <value>Scènes ophalen</value>
+  </data>
+  <data name="AitumGetCurrentScene" xml:space="preserve">
+    <value>Huidige scène ophalen</value>
+  </data>
+  <data name="AitumSwitchScene" xml:space="preserve">
+    <value>Scène wisselen</value>
+  </data>
+  <data name="AitumGetStatus" xml:space="preserve">
+    <value>Canvasstatus ophalen</value>
+  </data>
+  <data name="AitumStartStreaming" xml:space="preserve">
+    <value>Stream starten</value>
+  </data>
+  <data name="AitumStopStreaming" xml:space="preserve">
+    <value>Stream stoppen</value>
+  </data>
+  <data name="AitumToggleStreaming" xml:space="preserve">
+    <value>Stream in- of uitschakelen</value>
+  </data>
+  <data name="AitumStartRecording" xml:space="preserve">
+    <value>Opname starten</value>
+  </data>
+  <data name="AitumStopRecording" xml:space="preserve">
+    <value>Opname stoppen</value>
+  </data>
+  <data name="AitumToggleRecording" xml:space="preserve">
+    <value>Opname in- of uitschakelen</value>
+  </data>
+  <data name="AitumPauseRecording" xml:space="preserve">
+    <value>Opname pauzeren</value>
+  </data>
+  <data name="AitumResumeRecording" xml:space="preserve">
+    <value>Opname hervatten</value>
+  </data>
+  <data name="AitumAddChapter" xml:space="preserve">
+    <value>Hoofdstuk toevoegen</value>
+  </data>
+  <data name="AitumStartBacktrack" xml:space="preserve">
+    <value>Backtrack starten</value>
+  </data>
+  <data name="AitumStopBacktrack" xml:space="preserve">
+    <value>Backtrack stoppen</value>
+  </data>
+  <data name="AitumSaveBacktrack" xml:space="preserve">
+    <value>Backtrack opslaan</value>
+  </data>
+  <data name="AitumStartVirtualCamera" xml:space="preserve">
+    <value>Virtuele camera starten</value>
+  </data>
+  <data name="AitumStopVirtualCamera" xml:space="preserve">
+    <value>Virtuele camera stoppen</value>
+  </data>
+  <data name="AitumUpdateStreamServer" xml:space="preserve">
+    <value>Streamserver wijzigen</value>
+  </data>
+  <data name="AitumUpdateStreamKey" xml:space="preserve">
+    <value>Streamsleutel wijzigen</value>
+  </data>
+  <data name="AitumGetOutputs" xml:space="preserve">
+    <value>Uitgangen ophalen</value>
+  </data>
+  <data name="AitumStartOutput" xml:space="preserve">
+    <value>Uitgang starten</value>
+  </data>
+  <data name="AitumStopOutput" xml:space="preserve">
+    <value>Uitgang stoppen</value>
+  </data>
+  <data name="AitumGetOutputStatus" xml:space="preserve">
+    <value>Uitgangsstatus ophalen</value>
+  </data>
+  <data name="AitumInfo" xml:space="preserve">
+    <value>Verbind OBS Studio en installeer minstens één zelfstandige plug-in in OBS. Aitum Stream Suite kan voorkomen dat deze plug-ins worden geladen.</value>
+  </data>
+  <data name="AitumUndetected" xml:space="preserve">
+    <value>Niet gedetecteerd</value>
+  </data>
+  <data name="AitumConnectOBS" xml:space="preserve">
+    <value>Verbind eerst OBS Studio.</value>
+  </data>
+  <data name="AitumNoResponse" xml:space="preserve">
+    <value>OBS heeft niet gereageerd op het verzoek.</value>
+  </data>
+  <data name="AitumInvalidResponse" xml:space="preserve">
+    <value>Het antwoord was onvolledig of ongeldig.</value>
+  </data>
+  <data name="AitumNotConnected" xml:space="preserve">
+    <value>Verbind eerst Aitum onder Diensten.</value>
+  </data>
+  <data name="AitumUnsupportedAction" xml:space="preserve">
+    <value>Deze plug-in ondersteunt de gekozen actie niet.</value>
+  </data>
+  <data name="AitumPluginUnavailable" xml:space="preserve">
+    <value>OBS kon de plug-in {0} niet vinden.</value>
+  </data>
+  <data name="AitumRequestFailed" xml:space="preserve">
+    <value>De plug-in heeft het verzoek geweigerd.</value>
+  </data>
+  <data name="AitumOutputNotFound" xml:space="preserve">
+    <value>De naam van de bestemming is niet gevonden.</value>
+  </data>
+  <data name="AitumOutputNotCreated" xml:space="preserve">
+    <value>OBS heeft deze uitgang nog niet aangemaakt. De activiteit is onbekend.</value>
+  </data>
+  <data name="AitumValueRequired" xml:space="preserve">
+    <value>Voer een waarde voor deze actie in.</value>
+  </data>
+  <data name="AitumInvalidNumber" xml:space="preserve">
+    <value>Voer een geheel getal van nul of hoger in.</value>
+  </data>
+  <data name="AitumReplayFilename" xml:space="preserve">
+    <value>Bestandsnaam voor de replay (optioneel)</value>
+  </data>
+  <data name="AitumChapterName" xml:space="preserve">
+    <value>Hoofdstuknaam</value>
+  </data>
+  <data name="AitumStreamServer" xml:space="preserve">
+    <value>URL van de streamserver</value>
+  </data>
+  <data name="AitumStreamKey" xml:space="preserve">
+    <value>Streamsleutel</value>
+  </data>
+  <data name="AitumCanvasSizeHint" xml:space="preserve">
+    <value>Laat een afmeting leeg of stel deze in op nul om alle maten op die as te accepteren.</value>
+  </data>
+  <data name="AitumOutputIndex" xml:space="preserve">
+    <value>Bestemmingsindex (begint bij 0)</value>
+  </data>
+  <data name="AitumVerticalSceneChanged" xml:space="preserve">
+    <value>Vertical · Scène gewijzigd</value>
+  </data>
+  <data name="AitumVerticalStreamingStarting" xml:space="preserve">
+    <value>Vertical · Stream · Bezig met starten</value>
+  </data>
+  <data name="AitumVerticalStreamingStarted" xml:space="preserve">
+    <value>Vertical · Stream · Gestart</value>
+  </data>
+  <data name="AitumVerticalStreamingStopping" xml:space="preserve">
+    <value>Vertical · Stream · Bezig met stoppen</value>
+  </data>
+  <data name="AitumVerticalStreamingStopped" xml:space="preserve">
+    <value>Vertical · Stream · Gestopt</value>
+  </data>
+  <data name="AitumVerticalRecordingStarting" xml:space="preserve">
+    <value>Vertical · Opname · Bezig met starten</value>
+  </data>
+  <data name="AitumVerticalRecordingStarted" xml:space="preserve">
+    <value>Vertical · Opname · Gestart</value>
+  </data>
+  <data name="AitumVerticalRecordingStopping" xml:space="preserve">
+    <value>Vertical · Opname · Bezig met stoppen</value>
+  </data>
+  <data name="AitumVerticalRecordingStopped" xml:space="preserve">
+    <value>Vertical · Opname · Gestopt</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarting" xml:space="preserve">
+    <value>Vertical · Backtrack · Bezig met starten</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarted" xml:space="preserve">
+    <value>Vertical · Backtrack · Gestart</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopping" xml:space="preserve">
+    <value>Vertical · Backtrack · Bezig met stoppen</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopped" xml:space="preserve">
+    <value>Vertical · Backtrack · Gestopt</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaving" xml:space="preserve">
+    <value>Vertical · Backtrack · Bezig met opslaan</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaved" xml:space="preserve">
+    <value>Vertical · Backtrack · Opgeslagen</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarting" xml:space="preserve">
+    <value>Vertical · Virtuele camera · Bezig met starten</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarted" xml:space="preserve">
+    <value>Vertical · Virtuele camera · Gestart</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopping" xml:space="preserve">
+    <value>Vertical · Virtuele camera · Bezig met stoppen</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopped" xml:space="preserve">
+    <value>Vertical · Virtuele camera · Gestopt</value>
+  </data>
+  <data name="AitumMultistreamOutputStarted" xml:space="preserve">
+    <value>Multistream · Uitgang · Gestart</value>
+  </data>
+  <data name="AitumMultistreamOutputStopped" xml:space="preserve">
+    <value>Multistream · Uitgang · Gestopt</value>
+  </data>
+  <data name="Warudo" xml:space="preserve">
+    <value>Warudo</value>
+  </data>
+  <data name="WarudoInfo" xml:space="preserve">
+    <value>Start Warudo op deze pc en kies Verbinden. Mix It Up installeert de scènebediening en leest de geopende scène.</value>
+  </data>
+  <data name="WarudoJsonMessage" xml:space="preserve">
+    <value>JSON-bericht</value>
+  </data>
+  <data name="WarudoMessageHelp" xml:space="preserve">
+    <value>Plaats speciale identificatoren binnen JSON-tekenreeksen.</value>
+  </data>
+  <data name="WarudoInvalidMessage" xml:space="preserve">
+    <value>Voer een geldig JSON-bericht in.</value>
+  </data>
+  <data name="WarudoInvalidAddress" xml:space="preserve">
+    <value>Voer een WebSocket-adres in dat begint met ws:// of wss://.</value>
+  </data>
+  <data name="ChatScrollbackLimit" xml:space="preserve">
+    <value>Aantal berichten in de chatgeschiedenis</value>
+  </data>
+  <data name="ChatScrollbackRange" xml:space="preserve">
+    <value>Bewaar tussen {0} en {1} berichten.</value>
+  </data>
+  <data name="StreamlootsSubscription" xml:space="preserve">
+    <value>Abonnementsmelding</value>
+  </data>
+  <data name="Streamfog" xml:space="preserve">
+    <value>Streamfog</value>
+  </data>
+  <data name="StreamfogInfo" xml:space="preserve">
+    <value>Open Streamfog op deze pc. Kies Streamer.bot onder Integrations om de UDP-poort te bekijken en een actie voor een lens of outfit te kopiëren. Streamfog toont de resultaten van acties in zijn eigen venster.</value>
+  </data>
+  <data name="StreamfogUnavailable" xml:space="preserve">
+    <value>Streamfog luistert niet op UDP-poort {0}. Open Streamfog en controleer de poort onder Integrations.</value>
+  </data>
+  <data name="StreamfogApplyLens" xml:space="preserve">
+    <value>Lens toepassen</value>
+  </data>
+  <data name="StreamfogRemoveLens" xml:space="preserve">
+    <value>Lens verwijderen</value>
+  </data>
+  <data name="StreamfogLensAction" xml:space="preserve">
+    <value>Lensactie uitvoeren</value>
+  </data>
+  <data name="StreamfogActivateOutfit" xml:space="preserve">
+    <value>Outfit activeren</value>
+  </data>
+  <data name="StreamfogLensID" xml:space="preserve">
+    <value>Lens-ID</value>
+  </data>
+  <data name="StreamfogGroupID" xml:space="preserve">
+    <value>Groeps-ID (optioneel)</value>
+  </data>
+  <data name="StreamfogActionIndex" xml:space="preserve">
+    <value>Index van de lensactie</value>
+  </data>
+  <data name="StreamfogOutfitIndex" xml:space="preserve">
+    <value>Outfitindex</value>
+  </data>
+  <data name="StreamfogPastePayload" xml:space="preserve">
+    <value>Plakken vanuit Streamfog</value>
+  </data>
+  <data name="StreamfogInvalidPayload" xml:space="preserve">
+    <value>Kopieer een actie uit de UDP-berichtgenerator in Streamfog.</value>
+  </data>
+  <data name="StreamfogInvalidIndex" xml:space="preserve">
+    <value>Voer voor de index een geheel getal van nul of hoger in.</value>
+  </data>
+  <data name="GetStateStatus" xml:space="preserve">
+    <value>Status van state opvragen</value>
+  </data>
+  <data name="RahiTuberNamedState" xml:space="preserve">
+    <value>Statenaam</value>
+  </data>
+  <data name="RahiTuberAllStates" xml:space="preserve">
+    <value>Alle states</value>
+  </data>
+  <data name="RahiTuberStateStatusInfo" xml:space="preserve">
+    <value>Volgende acties kunnen $rahituberstatestatus gebruiken. Een afzonderlijke state geeft 1 terug als deze actief is en anders 0. De optie voor alle states geeft een JSON-object terug met de statenamen als sleutels.</value>
+  </data>
+  <data name="RahiTuberStateStatusFailed" xml:space="preserve">
+    <value>RahiTuber kon de gevraagde status niet teruggeven. Controleer of je versie statusaanvragen ondersteunt en of de statenaam bestaat.</value>
+  </data>
+  <data name="RearSilver" xml:space="preserve">
+    <value>RearSilver Avatar Suite</value>
+  </data>
+  <data name="RearSilverInfo" xml:space="preserve">
+    <value>Start RearSilver Avatar Suite op deze computer om opgeslagen acties, voorinstellingen, lagen, groepen en effecten te bedienen.</value>
+  </data>
+  <data name="RearSilverRunSavedAction" xml:space="preserve">
+    <value>Opgeslagen actie uitvoeren</value>
+  </data>
+  <data name="RearSilverActivatePreset" xml:space="preserve">
+    <value>Voorinstelling activeren</value>
+  </data>
+  <data name="RearSilverLayerVisibility" xml:space="preserve">
+    <value>Zichtbaarheid van laag</value>
+  </data>
+  <data name="RearSilverGroupVisibility" xml:space="preserve">
+    <value>Zichtbaarheid van groep</value>
+  </data>
+  <data name="RearSilverEffectEnabled" xml:space="preserve">
+    <value>Effect in- of uitschakelen</value>
+  </data>
+  <data name="RearSilverEffectSetting" xml:space="preserve">
+    <value>Effectinstelling wijzigen</value>
+  </data>
+  <data name="RearSilverEffectRestore" xml:space="preserve">
+    <value>Effectinstellingen herstellen</value>
+  </data>
+  <data name="RearSilverRunSequence" xml:space="preserve">
+    <value>Eigen reeks uitvoeren</value>
+  </data>
+  <data name="RearSilverSavedAction" xml:space="preserve">
+    <value>Opgeslagen actie</value>
+  </data>
+  <data name="RearSilverPreset" xml:space="preserve">
+    <value>Voorinstelling</value>
+  </data>
+  <data name="RearSilverShared" xml:space="preserve">
+    <value>Gedeeld</value>
+  </data>
+  <data name="RearSilverShow" xml:space="preserve">
+    <value>Tonen</value>
+  </data>
+  <data name="RearSilverEditorOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite is offline. Maak verbinding via Diensten om de catalogus te bekijken.</value>
+  </data>
+  <data name="RearSilverMissingSelection" xml:space="preserve">
+    <value>Deze selectie ontbreekt in de huidige catalogus.</value>
+  </data>
+  <data name="RearSilverSelectTarget" xml:space="preserve">
+    <value>Kies voor elk verplicht veld een item uit de catalogus.</value>
+  </data>
+  <data name="RearSilverSequenceLength" xml:space="preserve">
+    <value>Een reeks moet 1 tot 32 stappen bevatten.</value>
+  </data>
+  <data name="RearSilverWaitDuration" xml:space="preserve">
+    <value>Wachttijd (milliseconden)</value>
+  </data>
+  <data name="RearSilverInvalidWait" xml:space="preserve">
+    <value>Voer een wachttijd van minstens 100 milliseconden in.</value>
+  </data>
+  <data name="RearSilverInvalidSettingValue" xml:space="preserve">
+    <value>Kies een beschikbare optie of een getal dat binnen het bereik en de stapgrootte van de instelling past.</value>
+  </data>
+  <data name="RearSilverSettingRange" xml:space="preserve">
+    <value>Bereik van {0} tot {1}, stapgrootte {2}</value>
+  </data>
+  <data name="RearSilverSequenceStep" xml:space="preserve">
+    <value>Stap in de reeks</value>
+  </data>
+  <data name="RearSilverOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite is offline. Open het programma op deze computer om verbinding te maken.</value>
+  </data>
+  <data name="RearSilverInvalidReply" xml:space="preserve">
+    <value>Avatar Suite heeft een ongeldig antwoord gegeven.</value>
+  </data>
+  <data name="RearSilverUnsupportedProtocol" xml:space="preserve">
+    <value>Deze versie van Avatar Suite gebruikt een niet-ondersteund protocol.</value>
+  </data>
+  <data name="RearSilverUnsupportedOperation" xml:space="preserve">
+    <value>Deze versie van Avatar Suite ondersteunt deze bewerking niet.</value>
+  </data>
+  <data name="RearSilverInvalidSequence" xml:space="preserve">
+    <value>Kies 1–32 geldige stappen. Elke wachttijd moet minstens 100 ms zijn.</value>
+  </data>
+  <data name="RearSilverStaleSelection" xml:space="preserve">
+    <value>Het geselecteerde item staat niet meer in de catalogus. Kies het opnieuw.</value>
+  </data>
+  <data name="RearSilverInvalidSetting" xml:space="preserve">
+    <value>Kies een beschikbare optie of een getal dat binnen het bereik en de stapgrootte van de instelling valt.</value>
+  </data>
+  <data name="RearSilverQueueFull" xml:space="preserve">
+    <value>Avatar Suite heeft te veel verzoeken in de wachtrij. Probeer het opnieuw nadat de huidige acties zijn voltooid.</value>
+  </data>
+  <data name="RearSilverNoReply" xml:space="preserve">
+    <value>Avatar Suite heeft het verzoek niet bevestigd. Mogelijk zijn er al stappen uitgevoerd.</value>
+  </data>
+  <data name="RearSilverLicenseRequired" xml:space="preserve">
+    <value>Activeer je Avatar Suite-licentie om automatisering te gebruiken.</value>
+  </data>
+  <data name="RearSilverBuildExpired" xml:space="preserve">
+    <value>Installeer een actuele testversie van Avatar Suite om automatisering te gebruiken.</value>
+  </data>
+  <data name="RearSilverRequestTooLarge" xml:space="preserve">
+    <value>Het verzoek overschrijdt de limiet van 65.535 bytes van Avatar Suite.</value>
+  </data>
+  <data name="WarudoActionSendJson" xml:space="preserve"><value>Aangepaste JSON verzenden (geavanceerd)</value></data>
+  <data name="WarudoActionGetAssetState" xml:space="preserve"><value>Objectstatus ophalen</value></data>
+  <data name="WarudoActionShowAsset" xml:space="preserve"><value>Object tonen</value></data>
+  <data name="WarudoActionHideAsset" xml:space="preserve"><value>Object verbergen</value></data>
+  <data name="WarudoActionToggleVisibility" xml:space="preserve"><value>Zichtbaarheid wisselen</value></data>
+  <data name="WarudoActionSetPosition" xml:space="preserve"><value>Positie instellen</value></data>
+  <data name="WarudoActionSetRotation" xml:space="preserve"><value>Rotatie instellen</value></data>
+  <data name="WarudoActionSetScale" xml:space="preserve"><value>Schaal instellen</value></data>
+  <data name="WarudoActionEnableExpression" xml:space="preserve"><value>Expressie inschakelen</value></data>
+  <data name="WarudoActionDisableExpression" xml:space="preserve"><value>Expressie uitschakelen</value></data>
+  <data name="WarudoActionToggleExpression" xml:space="preserve"><value>Expressie wisselen</value></data>
+  <data name="WarudoActionGetExpressionState" xml:space="preserve"><value>Expressiestatus ophalen</value></data>
+  <data name="WarudoActionRunBlueprintTrigger" xml:space="preserve"><value>Blueprint-trigger uitvoeren</value></data>
+  <data name="WarudoAssetLabel" xml:space="preserve"><value>Scèneobject</value></data>
+  <data name="WarudoCharacterLabel" xml:space="preserve"><value>Personage</value></data>
+  <data name="WarudoExpressionLabel" xml:space="preserve"><value>Expressie</value></data>
+  <data name="WarudoTriggerLabel" xml:space="preserve"><value>Blueprint-trigger</value></data>
+  <data name="WarudoStartLocal" xml:space="preserve"><value>Start Warudo op deze pc en gebruik het localhost-adres.</value></data>
+  <data name="WarudoSetupNeeded" xml:space="preserve"><value>Maak bij Diensten verbinding met Warudo om de scène te laden.</value></data>
+  <data name="WarudoSceneTimeout" xml:space="preserve"><value>Warudo reageert niet. Wacht tot Playground klaar is en vernieuw de lijst.</value></data>
+  <data name="WarudoReadingScene" xml:space="preserve"><value>Warudo-scène lezen…</value></data>
+  <data name="WarudoSceneSummary" xml:space="preserve"><value>{0} ({1} objecten, {2} triggers)</value></data>
+  <data name="WarudoInvalidSelection" xml:space="preserve"><value>Kies een doel en vul de velden in.</value></data>
+  <data name="WarudoAssetHelp" xml:space="preserve"><value>Gebruik $warudoassetname en $warudovisible in volgende acties.</value></data>
+  <data name="WarudoExpressionHelp" xml:space="preserve"><value>Controleer de expressie met $warudoexpressionactive in een volgende actie.</value></data>
+  <data name="WarudoVectorHelp" xml:space="preserve"><value>Voer absolute lokale waarden voor X, Y en Z in. Rotatie is in graden.</value></data>
+  <data name="WarudoTriggerHelp" xml:space="preserve"><value>Kies een WebSocket-actieknooppunt zonder gegevens in een ingeschakelde blueprint.</value></data>
+  <data name="WarudoRemoteMode" xml:space="preserve"><value>Externe verbindingen ondersteunen aangepaste JSON. Scèneselectie vereist Warudo op deze pc.</value></data>
+  <data name="WarudoConnectedScene" xml:space="preserve"><value>Verbonden met {0}. Gevonden: {1} objecten, {2} expressies en {3} blueprint-triggers.</value></data>
 </root>

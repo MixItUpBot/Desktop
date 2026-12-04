@@ -284,6 +284,7 @@ namespace MixItUp.Base.Services
         StreamlootsPackPurchased = 1091,
         StreamlootsPackGifted = 1092,
         StreamlootsPackCommunityGifted = 1093,
+        StreamlootsSubscription = 1094,
 
         StreamElementsDonation = 1100,
         [Obsolete]
@@ -331,6 +332,28 @@ namespace MixItUp.Base.Services
         OBSStudioSceneTransitionEnded = 1207,
         OBSStudioSourceVisibilityChanged = 1208,
         OBSStudioReplayBufferSaved = 1209,
+
+        AitumVerticalSceneChanged = 1300,
+        AitumVerticalStreamingStarting = 1301,
+        AitumVerticalStreamingStarted = 1302,
+        AitumVerticalStreamingStopping = 1303,
+        AitumVerticalStreamingStopped = 1304,
+        AitumVerticalRecordingStarting = 1305,
+        AitumVerticalRecordingStarted = 1306,
+        AitumVerticalRecordingStopping = 1307,
+        AitumVerticalRecordingStopped = 1308,
+        AitumVerticalBacktrackStarting = 1309,
+        AitumVerticalBacktrackStarted = 1310,
+        AitumVerticalBacktrackStopping = 1311,
+        AitumVerticalBacktrackStopped = 1312,
+        AitumVerticalBacktrackSaving = 1313,
+        AitumVerticalBacktrackSaved = 1314,
+        AitumVerticalVirtualCameraStarting = 1315,
+        AitumVerticalVirtualCameraStarted = 1316,
+        AitumVerticalVirtualCameraStopping = 1317,
+        AitumVerticalVirtualCameraStopped = 1318,
+        AitumMultistreamOutputStarted = 1319,
+        AitumMultistreamOutputStopped = 1320,
     }
 
     public class SubscriptionDetailsModel

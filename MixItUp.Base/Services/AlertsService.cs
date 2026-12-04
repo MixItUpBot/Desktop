@@ -48,23 +48,25 @@ namespace MixItUp.Base.Services
         {
             if (!string.IsNullOrEmpty(alert.Color))
             {
-                this.alertsLookup[alert.ID] = alert;
+                DispatcherHelper.Dispatcher.Invoke(() =>
+                {
+                    this.alertsLookup[alert.ID] = alert;
+                    if (ChannelSession.Settings.LatestChatAtTop)
+                    {
+                        this.Alerts.Insert(0, alert);
+                    }
+                    else
+                    {
+                        this.Alerts.Add(alert);
+                    }
 
-                if (ChannelSession.Settings.LatestChatAtTop)
-                {
-                    this.Alerts.Insert(0, alert);
-                }
-                else
-                {
-                    this.Alerts.Add(alert);
-                }
-
-                if (this.Alerts.Count > ChannelSession.Settings.MaxMessagesInChat)
-                {
-                    AlertChatMessageViewModel removedAlert = (ChannelSession.Settings.LatestChatAtTop) ? this.Alerts.Last() : this.Alerts.First();
-                    this.alertsLookup.Remove(removedAlert.ID);
-                    this.Alerts.Remove(removedAlert);
-                }
+                    if (this.Alerts.Count > ChannelSession.Settings.MaxMessagesInChat)
+                    {
+                        int index = ChannelSession.Settings.LatestChatAtTop ? this.Alerts.Count - 1 : 0;
+                        this.alertsLookup.Remove(this.Alerts[index].ID);
+                        this.Alerts.RemoveAt(index);
+                    }
+                });
 
                 await ServiceManager.Get<ChatService>().WriteToChatEventLog(alert);
 

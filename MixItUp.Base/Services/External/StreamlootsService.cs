@@ -217,32 +217,7 @@ namespace MixItUp.Base.Services.External
                                         {
                                             Logger.Log(LogLevel.Debug, "Streamloots Packet Received: " + sseItem.Data);
 
-                                            JObject jobj = JObject.Parse(sseItem.Data);
-                                            if (jobj != null && jobj.ContainsKey("data"))
-                                            {
-                                                Logger.Log(LogLevel.Debug, "Streamloots Full Packet Received: " + sseItem.Data);
-
-                                                JObject dataObj = jobj.Value<JObject>("data");
-                                                if (dataObj != null && dataObj.ContainsKey("type"))
-                                                {
-                                                    var type = dataObj.Value<string>("type");
-                                                    switch (type?.ToLower())
-                                                    {
-                                                        case "purchase":
-                                                            await ProcessPurchase(jobj);
-                                                            break;
-                                                        case "redemption":
-                                                            await ProcessCardRedemption(jobj);
-                                                            break;
-                                                        case "random-community-gift":
-                                                            await ProcessCommunityGift(jobj);
-                                                            break;
-                                                        default:
-                                                            Logger.Log(LogLevel.Debug, $"Unknown Streamloots packet type: {type}");
-                                                            break;
-                                                    }
-                                                }
-                                            }
+                                            await this.ProcessAlert(JObject.Parse(sseItem.Data));
                                         }
                                         catch (Exception ex)
                                         {
@@ -267,6 +242,57 @@ namespace MixItUp.Base.Services.External
                         await Task.Delay(10000, cancellationToken);
                     }
                 }
+            }
+        }
+
+        internal static EventTypeEnum? GetAlertEventType(JObject alert)
+        {
+            if (alert?["data"] is not JObject data) { return null; }
+            // Legacy card and pack packets can omit the outer media type.
+            JToken mediaType = alert["type"];
+            if (mediaType != null && (mediaType.Type != JTokenType.String || mediaType.Value<string>() != "alert")) { return null; }
+            // Streamloots marks a subscription announcement on the reaction. Ordinary subscriber reactions use the same widget.
+            if (mediaType != null && data["reaction"] is JObject reaction && reaction["isSubscriptionAlert"]?.Type == JTokenType.Boolean &&
+                reaction.Value<bool>("isSubscriptionAlert"))
+            {
+                return EventTypeEnum.StreamlootsSubscription;
+            }
+            if (data["type"]?.Type != JTokenType.String) { return null; }
+            return data.Value<string>("type")?.ToLowerInvariant() switch
+            {
+                "purchase" => string.IsNullOrEmpty(GetField(data, "giftee")) ? EventTypeEnum.StreamlootsPackPurchased : EventTypeEnum.StreamlootsPackGifted,
+                "redemption" => EventTypeEnum.StreamlootsCardRedeemed,
+                "random-community-gift" => EventTypeEnum.StreamlootsPackCommunityGifted,
+                _ => null
+            };
+        }
+
+        private static string GetField(JObject data, string name)
+        {
+            return (data["fields"] as JArray)?.OfType<JObject>()
+                .FirstOrDefault(field => string.Equals(field.Value<string>("name"), name, StringComparison.OrdinalIgnoreCase))?.Value<string>("value");
+        }
+
+        internal async Task ProcessAlert(JObject alert)
+        {
+            switch (GetAlertEventType(alert))
+            {
+                case EventTypeEnum.StreamlootsPackPurchased:
+                case EventTypeEnum.StreamlootsPackGifted:
+                    await this.ProcessPurchase(alert);
+                    break;
+                case EventTypeEnum.StreamlootsCardRedeemed:
+                    await this.ProcessCardRedemption(alert);
+                    break;
+                case EventTypeEnum.StreamlootsPackCommunityGifted:
+                    await this.ProcessCommunityGift(alert);
+                    break;
+                case EventTypeEnum.StreamlootsSubscription:
+                    JObject data = (JObject)alert["data"];
+                    var parameters = new CommandParametersModel(this.GetUser(GetField(data, "username") ?? Resources.Unknown));
+                    parameters.SpecialIdentifiers["streamlootsmessage"] = alert.Value<string>("message") ?? string.Empty;
+                    await ServiceManager.Get<EventService>().PerformEvent(EventTypeEnum.StreamlootsSubscription, parameters);
+                    break;
             }
         }
 

@@ -62,6 +62,17 @@ namespace MixItUp.Base.ViewModel.Actions
         }
         private int volume = 100;
 
+        public bool WaitForFinish
+        {
+            get { return this.waitForFinish; }
+            set
+            {
+                this.waitForFinish = value;
+                this.NotifyPropertyChanged();
+            }
+        }
+        private bool waitForFinish;
+
         public SoundActionEditorControlViewModel(SoundActionModel action)
             : base(action)
         {
@@ -73,6 +84,7 @@ namespace MixItUp.Base.ViewModel.Actions
                 this.FilePath = action.FilePath;
                 this.SelectedAudioDevice = (action.OutputDevice != null) ? action.OutputDevice : ServiceManager.Get<IAudioService>().DefaultAudioDevice;
                 this.Volume = action.VolumeScale;
+                this.WaitForFinish = action.WaitForFinish;
             }
         }
 
@@ -99,14 +111,8 @@ namespace MixItUp.Base.ViewModel.Actions
         {
             if (this.ShowPlaySoundGrid)
             {
-                if (!string.Equals(this.SelectedAudioDevice, ServiceManager.Get<IAudioService>().DefaultAudioDevice))
-                {
-                    return Task.FromResult<ActionModelBase>(new SoundActionModel(this.FilePath, this.Volume, this.SelectedAudioDevice));
-                }
-                else
-                {
-                    return Task.FromResult<ActionModelBase>(new SoundActionModel(this.FilePath, this.Volume));
-                }
+                string device = string.Equals(this.SelectedAudioDevice, ServiceManager.Get<IAudioService>().DefaultAudioDevice) ? null : this.SelectedAudioDevice;
+                return Task.FromResult<ActionModelBase>(new SoundActionModel(this.FilePath, this.Volume, device) { WaitForFinish = this.WaitForFinish });
             }
             else
             {

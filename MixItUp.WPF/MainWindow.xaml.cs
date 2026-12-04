@@ -6,11 +6,12 @@ using MixItUp.Base.Util;
 using MixItUp.Base.ViewModel;
 using MixItUp.Base.ViewModel.CommunityCommands;
 using MixItUp.WPF.Branding;
+using MixItUp.WPF.Controls;
 using MixItUp.WPF.Controls.Dialogs;
 using MixItUp.WPF.Controls.MainControls;
 using MixItUp.WPF.Windows;
+using MixItUp.WPF.Windows.Wizard;
 using System;
-using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Interop;
@@ -18,7 +19,7 @@ using System.Windows.Interop;
 namespace MixItUp.WPF
 {
     /// <summary>
-    /// Interaction logic for StreamerWindow.xaml
+    /// Interaction logic for MainWindow.xaml
     /// </summary>
     public partial class MainWindow : LoadingWindowBase
     {
@@ -32,14 +33,18 @@ namespace MixItUp.WPF
         private bool shutdownStarted = false;
         private bool shutdownComplete = false;
 
+        private MainMenuControl mainMenu;
         private MainWindowViewModel viewModel;
 
         public MainWindow()
             : base(new MainWindowUIViewModel())
         {
             InitializeComponent();
+            this.RestoreWindowPosition();
 
+            this.Title = MixItUp.Base.Resources.MixItUpLogin + " - v" + VersionHelper.GetFullVersionString() + BuildChannelHelper.BUILD_CHANNEL_SUFFIX;
             ChannelSession.OnRestartRequested += ChannelSession_OnRestartRequested;
+            this.Closed += (sender, args) => ChannelSession.OnRestartRequested -= ChannelSession_OnRestartRequested;
 
             this.Closing += MainWindow_Closing;
             this.Initialize(this.StatusBar);
@@ -53,7 +58,10 @@ namespace MixItUp.WPF
             {
                 this.EndLoadingOperation();
             };
+        }
 
+        private void RestoreWindowPosition()
+        {
             if (ChannelSession.AppSettings.Width > 0 && !ChannelSession.AppSettings.DontSaveLastWindowPosition)
             {
                 this.WindowStartupLocation = WindowStartupLocation.Manual;
@@ -100,6 +108,11 @@ namespace MixItUp.WPF
 
         public void Restart()
         {
+            if (this.mainMenu == null)
+            {
+                _ = this.RestartFromLogin(null);
+                return;
+            }
             this.restartApplication = true;
             this.Close();
         }
@@ -107,13 +120,55 @@ namespace MixItUp.WPF
         internal void RestartForUpdate()
         {
             if (this.shutdownStarted) { return; }
+            if (this.mainMenu == null)
+            {
+                _ = this.RestartFromLogin(Guid.Empty);
+                return;
+            }
             this.restartApplication = true;
             this.shutdownStarted = true;
             _ = this.StartShutdownProcess();
         }
 
+        private async Task RestartFromLogin(Guid? profile)
+        {
+            if (this.shutdownStarted) { return; }
+            this.shutdownStarted = true;
+            await ChannelSession.AppSettings.Save();
+            Services.BackgroundUpdates.Relaunch(profile);
+            this.Close();
+        }
+
         protected override async Task OnLoaded()
         {
+            var login = new LoginControl(this);
+            this.PageHost.Content = login;
+            await login.Open();
+        }
+
+        internal async Task OpenSession(bool runWizard)
+        {
+            if (this.shutdownStarted || this.mainMenu != null) { return; }
+            try
+            {
+                ServiceManager.Get<IThemeService>().ApplyFont(ChannelSession.AppSettings.UIFontFamily);
+                ServiceManager.Get<IThemeService>().ApplyFontScale(ChannelSession.AppSettings.UIScale / 100.0);
+            }
+            catch (Exception ex) { Logger.Log(ex); }
+
+            if (runWizard)
+            {
+                var wizard = new NewUserWizardWindow { Owner = this };
+                if (wizard.ShowDialog() != true)
+                {
+                    this.Close();
+                    return;
+                }
+            }
+
+            this.mainMenu = new MainMenuControl();
+            this.PageHost.Content = this.mainMenu;
+            this.Title = "Mix It Up";
             ServiceManager.Get<IInputService>().Initialize(new WindowInteropHelper(this).Handle);
             foreach (HotKeyConfiguration hotKeyConfiguration in ChannelSession.Settings.HotKeys.Values)
             {
@@ -131,54 +186,54 @@ namespace MixItUp.WPF
 
             this.Title += " - v" + VersionHelper.GetFullVersionString() + BuildChannelHelper.BUILD_CHANNEL_SUFFIX;
 
-            await this.MainMenu.Initialize(this);
+            await this.mainMenu.Initialize(this);
 
-            //await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.MixItUpOnline, new MixItUpOnlineControl(), "https://online.mixitup.bot/alpha");
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Channel, new ChannelControl(), "https://wiki.mixitup.bot/channel", feature: Features.Channel);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Chat, new ChatControl(), "https://wiki.mixitup.bot/chat", canHide: false, feature: Features.Chat);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Commands, new ChatCommandsControl(), "https://wiki.mixitup.bot/commands/chat-commands", feature: Features.ChatCommands);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Events, new EventsControl(), "https://wiki.mixitup.bot/commands/event-commands", feature: Features.EventCommands);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Timers, new TimerControl(), "https://wiki.mixitup.bot/commands/timer-commands", feature: Features.TimerCommands);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.ActionGroups, new ActionGroupControl(), "https://wiki.mixitup.bot/commands/action-groups", feature: Features.ActionGroups);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.CommunityCommands, new CommunityCommandsControl(), "https://wiki.mixitup.bot/commands/community-commands", feature: Features.CommunityCommands);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Users, new UsersControl(), "https://wiki.mixitup.bot/users", feature: Features.Users);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.MusicPlayer, new MusicPlayerControl(), "https://wiki.mixitup.bot/music-player", feature: Features.MusicPlayer);
-            //await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Statistics, new StatisticsControl(), "https://wiki.mixitup.bot/statistics");
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.CurrencyRankInventory, new CurrencyRankInventoryControl(), "https://wiki.mixitup.bot/consumables", feature: Features.Consumables);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.TwitchChannelPoints, new TwitchChannelPointsControl(), "https://wiki.mixitup.bot/commands/twitch-channel-point-commands", brand: Brands.Twitch);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.TwitchCustomPowerUps, new TwitchCustomPowerUpsControl(), "https://wiki.mixitup.bot/commands/twitch-custom-power-up-commands", brand: Brands.Twitch);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.TwitchBits, new TwitchBitsControl(), "https://wiki.mixitup.bot/commands/twitch-bits-commands", brand: Brands.Twitch);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.KickChannelPoints, new KickChannelPointsControl(), "https://wiki.mixitup.bot/commands/kick-channel-point-commands", brand: Brands.Kick);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.KickKicks, new KickKicksControl(), "https://wiki.mixitup.bot/commands/kick-kicks-commands", brand: Brands.Kick);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.VeloraChannelPoints, new VeloraChannelPointsControl(), "https://wiki.mixitup.bot/en/platforms/velora/channel-points", brand: Brands.Velora);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.VPZoneChannelPoints, new VPZoneChannelPointsControl(), "https://wiki.mixitup.bot/en/platforms/vpzone/channel-points", brand: Brands.VPZone);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.ResourceManager.GetString("AltStreamChannelPoints"), new AltStreamChannelPointsControl(), "https://altstream.online/documentation?tab=api-v2", brand: Brands.AltStream);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.StreamlootsCards, new StreamlootsCardsControl(), "https://wiki.mixitup.bot/commands/streamloots-card-commands", brand: Brands.Streamloots);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.CrowdControl, new CrowdControlControl(), "https://wiki.mixitup.bot/commands/crowd-control-commands", brand: Brands.CrowdControl);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.StreamPass, new StreamPassControl(), "https://wiki.mixitup.bot/consumables/stream-pass", feature: Features.StreamPass);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.RedemptionStore, new RedemptionStoreControl(), "https://wiki.mixitup.bot/redemption-store", feature: Features.RedemptionStore);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.OverlayWidgets, new OverlayWidgetsControl(), "https://wiki.mixitup.bot/overlay-widgets", feature: Features.OverlayWidgets);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Games, new GamesControl(), "https://wiki.mixitup.bot/commands/game-commands", feature: Features.Games);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Giveaway, new GiveawayControl(), "https://wiki.mixitup.bot/giveaways", feature: Features.Giveaways);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.GameQueue, new GameQueueControl(), "https://wiki.mixitup.bot/game-queue", feature: Features.GameQueue);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Quotes, new QuoteControl(), "https://wiki.mixitup.bot/quotes", feature: Features.Quotes);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Moderation, new ModerationControl(), "https://wiki.mixitup.bot/moderation", feature: Features.Moderation);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.CommandHistory, new CommandHistoryControl(), "https://wiki.mixitup.bot/commands/command-history", feature: Features.CommandHistory);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Services, new ServicesControl(), "https://wiki.mixitup.bot/services", canHide: false, feature: Features.Services);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Webhooks, new WebhooksControl(), "https://wiki.mixitup.bot/commands/webhook-commands", feature: Features.WebhookCommands);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Accounts, new AccountsControl(), "https://wiki.mixitup.bot/accounts", canHide: false, feature: Features.Accounts);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Changelog, new ChangelogControl(), "https://wiki.mixitup.bot/", feature: Features.Changelog);
-            await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.About, new AboutControl(), "https://wiki.mixitup.bot/", canHide: false, feature: Features.About);
+            //await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.MixItUpOnline, new MixItUpOnlineControl(), "https://online.mixitup.bot/alpha");
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Channel, new ChannelControl(), "https://wiki.mixitup.bot/channel", feature: Features.Channel);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Chat, new ChatControl(), "https://wiki.mixitup.bot/chat", canHide: false, feature: Features.Chat);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Commands, new ChatCommandsControl(), "https://wiki.mixitup.bot/commands/chat-commands", feature: Features.ChatCommands);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Events, new EventsControl(), "https://wiki.mixitup.bot/commands/event-commands", feature: Features.EventCommands);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Timers, new TimerControl(), "https://wiki.mixitup.bot/commands/timer-commands", feature: Features.TimerCommands);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.ActionGroups, new ActionGroupControl(), "https://wiki.mixitup.bot/commands/action-groups", feature: Features.ActionGroups);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.CommunityCommands, new CommunityCommandsControl(), "https://wiki.mixitup.bot/commands/community-commands", feature: Features.CommunityCommands);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Users, new UsersControl(), "https://wiki.mixitup.bot/users", feature: Features.Users);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.MusicPlayer, new MusicPlayerControl(), "https://wiki.mixitup.bot/music-player", feature: Features.MusicPlayer);
+            //await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Statistics, new StatisticsControl(), "https://wiki.mixitup.bot/statistics");
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.CurrencyRankInventory, new CurrencyRankInventoryControl(), "https://wiki.mixitup.bot/consumables", feature: Features.Consumables);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.TwitchChannelPoints, new TwitchChannelPointsControl(), "https://wiki.mixitup.bot/commands/twitch-channel-point-commands", brand: Brands.Twitch);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.TwitchCustomPowerUps, new TwitchCustomPowerUpsControl(), "https://wiki.mixitup.bot/commands/twitch-custom-power-up-commands", brand: Brands.Twitch);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.TwitchBits, new TwitchBitsControl(), "https://wiki.mixitup.bot/commands/twitch-bits-commands", brand: Brands.Twitch);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.KickChannelPoints, new KickChannelPointsControl(), "https://wiki.mixitup.bot/commands/kick-channel-point-commands", brand: Brands.Kick);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.KickKicks, new KickKicksControl(), "https://wiki.mixitup.bot/commands/kick-kicks-commands", brand: Brands.Kick);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.VeloraChannelPoints, new VeloraChannelPointsControl(), "https://wiki.mixitup.bot/en/platforms/velora/channel-points", brand: Brands.Velora);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.VPZoneChannelPoints, new VPZoneChannelPointsControl(), "https://wiki.mixitup.bot/en/platforms/vpzone/channel-points", brand: Brands.VPZone);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.ResourceManager.GetString("AltStreamChannelPoints"), new AltStreamChannelPointsControl(), "https://altstream.online/documentation?tab=api-v2", brand: Brands.AltStream);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.StreamlootsCards, new StreamlootsCardsControl(), "https://wiki.mixitup.bot/commands/streamloots-card-commands", brand: Brands.Streamloots);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.CrowdControl, new CrowdControlControl(), "https://wiki.mixitup.bot/commands/crowd-control-commands", brand: Brands.CrowdControl);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.StreamPass, new StreamPassControl(), "https://wiki.mixitup.bot/consumables/stream-pass", feature: Features.StreamPass);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.RedemptionStore, new RedemptionStoreControl(), "https://wiki.mixitup.bot/redemption-store", feature: Features.RedemptionStore);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.OverlayWidgets, new OverlayWidgetsControl(), "https://wiki.mixitup.bot/overlay-widgets", feature: Features.OverlayWidgets);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Games, new GamesControl(), "https://wiki.mixitup.bot/commands/game-commands", feature: Features.Games);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Giveaway, new GiveawayControl(), "https://wiki.mixitup.bot/giveaways", feature: Features.Giveaways);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.GameQueue, new GameQueueControl(), "https://wiki.mixitup.bot/game-queue", feature: Features.GameQueue);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Quotes, new QuoteControl(), "https://wiki.mixitup.bot/quotes", feature: Features.Quotes);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Moderation, new ModerationControl(), "https://wiki.mixitup.bot/moderation", feature: Features.Moderation);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.CommandHistory, new CommandHistoryControl(), "https://wiki.mixitup.bot/commands/command-history", feature: Features.CommandHistory);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Services, new ServicesControl(), "https://wiki.mixitup.bot/services", canHide: false, feature: Features.Services);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Webhooks, new WebhooksControl(), "https://wiki.mixitup.bot/commands/webhook-commands", feature: Features.WebhookCommands);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Accounts, new AccountsControl(), "https://wiki.mixitup.bot/accounts", canHide: false, feature: Features.Accounts);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Changelog, new ChangelogControl(), "https://wiki.mixitup.bot/", feature: Features.Changelog);
+            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.About, new AboutControl(), "https://wiki.mixitup.bot/", canHide: false, feature: Features.About);
 
             if (ChannelSession.IsDebug())
             {
-                await this.MainMenu.AddMenuItem(MixItUp.Base.Resources.Debug, new DebugControl(), "https://wiki.mixitup.bot/", feature: Features.Debug);
-                await this.MainMenu.AddMenuItem("Icon Map", new IconMapControl(), feature: Features.IconMap);
+                await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Debug, new DebugControl(), "https://wiki.mixitup.bot/", feature: Features.Debug);
+                await this.mainMenu.AddMenuItem("Icon Map", new IconMapControl(), feature: Features.IconMap);
             }
 
-            this.MainMenu.LoadMenuOrder();
+            this.mainMenu.LoadMenuOrder();
 
-            this.MainMenu.MenuItemSelected(MixItUp.Base.Resources.Chat);
+            this.mainMenu.MenuItemSelected(MixItUp.Base.Resources.Chat);
 
 
             await ServiceManager.Get<MixItUpService>().StartNotificationPolling();
@@ -222,7 +277,7 @@ namespace MixItUp.WPF
                 Properties.Settings.Default.Save();
 
                 this.ShuttingDownGrid.Visibility = Visibility.Visible;
-                this.MainMenu.Visibility = Visibility.Collapsed;
+                this.mainMenu.Visibility = Visibility.Collapsed;
 
                 await ServiceManager.Get<SettingsService>().Save(ChannelSession.Settings);
 
@@ -248,6 +303,11 @@ namespace MixItUp.WPF
 
         private async void MainWindow_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            if (this.mainMenu == null)
+            {
+                this.shutdownStarted = true;
+                return;
+            }
             this.Activate();
             if (!this.shutdownStarted)
             {

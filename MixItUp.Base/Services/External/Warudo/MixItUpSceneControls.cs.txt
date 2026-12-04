@@ -1,0 +1,149 @@
+// Mix It Up Desktop Warudo scene controls
+using System;
+using System.Collections.Concurrent;
+using System.Linq;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
+using Warudo.Core;
+using Warudo.Core.Attributes;
+using Warudo.Core.Graphs;
+using Warudo.Core.Plugins;
+using Warudo.Core.Scenes;
+using Warudo.Plugins.Core.Assets;
+using Warudo.Plugins.Core.Assets.Character;
+using Warudo.Plugins.Core.Events;
+using Warudo.Plugins.Core.Nodes.External;
+
+[PluginType(Id = "bot.mixitup.scenecontrols", Name = "Mix It Up Scene Controls", Author = "Mix It Up", Version = "1.0.0")]
+public class MixItUpSceneControls : Plugin
+{
+    private const string Prefix = "{\"mixItUpSceneRequest\":\"";
+    private const string Folder = "MixItUpSceneControls/";
+    private readonly ConcurrentQueue<string> pending = new ConcurrentQueue<string>();
+
+    protected override void OnCreate()
+    {
+        base.OnCreate();
+        Subscribe<WebSocketRawMessageEvent>(e =>
+        {
+            string frame = e.RawMessage;
+            if (frame == null || frame.Length != Prefix.Length + 34 || !frame.StartsWith(Prefix, StringComparison.Ordinal)
+                || !frame.EndsWith("\"}", StringComparison.Ordinal) || pending.Count >= 64) return;
+            string id = frame.Substring(Prefix.Length, 32);
+            if (Guid.TryParseExact(id, "N", out _)) pending.Enqueue(id);
+        });
+    }
+
+    public override void OnUpdate()
+    {
+        base.OnUpdate();
+        if (!pending.TryDequeue(out string id)) return;
+        string input = Folder + id + ".request";
+        var files = Context.PersistentDataManager;
+        if (!files.HasFile(input)) return;
+        JObject response;
+        try
+        {
+            JObject request = JObject.Parse(files.ReadFile(input));
+            files.DeleteFile(input);
+            if ((long?)request["expires"] is long deadline && DateTime.UtcNow.Ticks > deadline) return;
+            response = Execute(request);
+        }
+        catch (Exception ex) { response = new JObject { ["error"] = ex.Message }; }
+        files.WriteFile(Folder + id + ".response", response.ToString(Newtonsoft.Json.Formatting.None));
+    }
+
+    private static JObject Execute(JObject request)
+    {
+        var scene = Context.OpenedScene;
+        if (scene == null) throw new InvalidOperationException("Open a scene in Warudo first.");
+        string action = (string)request["action"];
+        if (action == "Catalog")
+        {
+            var assets = new JArray();
+            foreach (var asset in scene.GetAssetList().OfType<GameObjectAsset>())
+            {
+                var item = new JObject { ["id"] = asset.Id.ToString(), ["name"] = asset.Name, ["type"] = asset.GetType().Name };
+                if (asset.Transform != null)
+                {
+                    item["position"] = Vector(asset.Transform.Position);
+                    item["rotation"] = Vector(asset.Transform.Rotation);
+                    item["scale"] = Vector(asset.Transform.Scale);
+                }
+                if (asset is CharacterAsset character) item["expressions"] = new JArray(character.ExpressionNames);
+                assets.Add(item);
+            }
+            var triggers = new JArray();
+            foreach (var graph in scene.GetGraphList().Where(g => g.Enabled))
+            {
+                foreach (var node in graph.GetNodes().Values.OfType<OnWebSocketActionNode>())
+                {
+                    if (node.DataType == WebSocketActionDataType.None && !string.IsNullOrWhiteSpace(node.Action))
+                        triggers.Add(new JObject { ["id"] = node.Id.ToString(), ["name"] = graph.Name + " / " + node.Action });
+                }
+            }
+            return new JObject { ["scene"] = scene.Name, ["assets"] = assets, ["triggers"] = triggers };
+        }
+        if (!Guid.TryParse((string)request["target"], out Guid target)) throw new InvalidOperationException("Select a Warudo target.");
+        if (action == "RunBlueprintTrigger")
+        {
+            foreach (var graph in scene.GetGraphList().Where(g => g.Enabled))
+            {
+                if (graph.GetNodes().TryGetValue(target, out Node candidate) && candidate is OnWebSocketActionNode node && node.DataType == WebSocketActionDataType.None)
+                {
+                    node.InvokeFlow(nameof(node.Exit));
+                    return new JObject { ["scene"] = scene.Name };
+                }
+            }
+            throw new InvalidOperationException("The selected trigger is missing or its blueprint is disabled.");
+        }
+        var selected = scene.GetAsset(target) as GameObjectAsset;
+        if (selected == null) throw new InvalidOperationException("The selected asset is no longer in the open Warudo scene.");
+        var reply = new JObject { ["scene"] = scene.Name, ["id"] = selected.Id.ToString(), ["name"] = selected.Name };
+        switch (action)
+        {
+            case "ShowAsset":
+            case "HideAsset":
+            case "ToggleVisibility":
+                selected.SetDataInput(nameof(selected.Enabled), action == "ShowAsset" || (action == "ToggleVisibility" && !selected.Enabled), broadcast: true);
+                break;
+            case "GetAssetState":
+                break;
+            case "SetPosition":
+            case "SetRotation":
+            case "SetScale":
+                var transform = selected.Transform;
+                if (transform == null) throw new InvalidOperationException("This asset has no transform.");
+                var vector = new Vector3((float)request["x"], (float)request["y"], (float)request["z"]);
+                string field = action == "SetPosition" ? nameof(transform.Position) : action == "SetRotation" ? nameof(transform.Rotation) : nameof(transform.Scale);
+                transform.SetDataInput(field, vector, broadcast: true);
+                selected.BroadcastDataInput(nameof(selected.Transform));
+                break;
+            case "EnableExpression":
+            case "DisableExpression":
+            case "ToggleExpression":
+            case "GetExpressionState":
+                var avatar = selected as CharacterAsset;
+                string expression = (string)request["expression"];
+                if (avatar == null || string.IsNullOrWhiteSpace(expression) || !avatar.HasExpression(expression))
+                    throw new InvalidOperationException("The selected expression is no longer on this character.");
+                bool active = avatar.IsExpressionActive(expression);
+                if (action == "EnableExpression" || (action == "ToggleExpression" && !active)) avatar.EnterExpression(expression, false);
+                if (action == "DisableExpression" || (action == "ToggleExpression" && active)) avatar.ExitExpression(expression);
+                reply["expressionActive"] = avatar.IsExpressionActive(expression);
+                break;
+            default:
+                throw new InvalidOperationException("Unknown Mix It Up action.");
+        }
+        reply["visible"] = selected.Enabled;
+        if (selected.Transform != null)
+        {
+            reply["position"] = Vector(selected.Transform.Position);
+            reply["rotation"] = Vector(selected.Transform.Rotation);
+            reply["scale"] = Vector(selected.Transform.Scale);
+        }
+        return reply;
+    }
+
+    private static JArray Vector(Vector3 value) => new JArray(value.x, value.y, value.z);
+}

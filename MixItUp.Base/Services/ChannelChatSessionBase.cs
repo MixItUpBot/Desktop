@@ -23,6 +23,15 @@ namespace MixItUp.Base.Services
 
         public virtual bool RequiresChannelName => true;
         public virtual bool RequiresToken => false;
+        public string ProfileChannelName
+        {
+            get
+            {
+                if (this.IsConnected) { return this.ChannelID; }
+                var account = this.GetAuthenticationSettings();
+                return string.IsNullOrWhiteSpace(account?.BotOAuthToken?.accessToken) ? null : account.ChannelID;
+            }
+        }
         protected virtual TimeSpan VerificationTimeout => TimeSpan.FromSeconds(12);
         public override OAuthServiceBase StreamerOAuthService => null;
         public override OAuthServiceBase BotOAuthService => null;
@@ -48,9 +57,10 @@ namespace MixItUp.Base.Services
             finally { if (this.restore == lifetime) this.restore = null; }
         }
 
-        public Task<Result> ConnectChannel(string channel, string token, bool save = true) => this.ConnectChannel(channel, token, save, CancellationToken.None);
+        public Task<Result> ConnectChannel(string channel, string token, bool save = true, bool deferUntilSession = false) =>
+            this.ConnectChannel(channel, token, save, CancellationToken.None, deferUntilSession);
 
-        private async Task<Result> ConnectChannel(string channel, string token, bool save, CancellationToken cancel)
+        private async Task<Result> ConnectChannel(string channel, string token, bool save, CancellationToken cancel, bool deferUntilSession = false)
         {
             await this.connectionLock.WaitAsync(cancel);
             try
@@ -65,6 +75,7 @@ namespace MixItUp.Base.Services
                 try
                 {
                     channel = await this.VerifyChannel(channel, token, timeout.Token);
+                    if (deferUntilSession) { this.ReleaseVerifiedConnection(); }
                 }
                 catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.Unauthorized)
                 {
@@ -78,7 +89,6 @@ namespace MixItUp.Base.Services
                 this.Token = token;
                 this.IsConnected = true;
                 this.IsBotConnected = !string.IsNullOrEmpty(token);
-                this.cancellation = new CancellationTokenSource();
                 if (save)
                 {
                     ChannelSession.Settings.StreamingPlatformAuthentications[this.Platform] = new StreamingPlatformAuthenticationSettingsModel(this.Platform)
@@ -86,9 +96,9 @@ namespace MixItUp.Base.Services
                         ChannelID = channel,
                         BotOAuthToken = !string.IsNullOrWhiteSpace(token) ? new OAuthTokenModel { accessToken = token } : null
                     };
-                    await ChannelSession.SaveSettings();
+                    if (!deferUntilSession) { await ChannelSession.SaveSettings(); }
                 }
-                this.receiver = this.RunReceiver(channel, token, this.cancellation.Token);
+                if (!deferUntilSession) { this.StartReceiving(); }
                 this.NotifyAccountChanged();
                 return new Result();
             }
@@ -98,6 +108,15 @@ namespace MixItUp.Base.Services
                 return new Result(Resources.AuthenticationFailedGeneric);
             }
             finally { this.connectionLock.Release(); }
+        }
+
+        internal void StartReceiving()
+        {
+            if (this.IsConnected && this.cancellation == null)
+            {
+                this.cancellation = new CancellationTokenSource();
+                this.receiver = this.RunReceiver(this.ChannelID, this.Token, this.cancellation.Token);
+            }
         }
 
         private async Task RunReceiver(string channel, string token, CancellationToken cancel)
@@ -138,7 +157,7 @@ namespace MixItUp.Base.Services
             }
         }
 
-        public async Task ForgetChannel()
+        public async Task ForgetChannel(bool deferUntilSession = false)
         {
             this.restore?.Cancel();
             await this.connectionLock.WaitAsync();
@@ -146,13 +165,14 @@ namespace MixItUp.Base.Services
             {
                 await this.StopReceiver();
                 ChannelSession.Settings.StreamingPlatformAuthentications.Remove(this.Platform);
-                await ChannelSession.SaveSettings();
+                if (!deferUntilSession) { await ChannelSession.SaveSettings(); }
                 this.NotifyAccountChanged();
             }
             finally { this.connectionLock.Release(); }
         }
 
         protected abstract Task<string> VerifyChannel(string channel, string token, CancellationToken cancellation);
+        protected virtual void ReleaseVerifiedConnection() { }
         protected abstract Task Receive(string channel, string token, CancellationToken cancellation);
 
         private async Task StopReceiver()

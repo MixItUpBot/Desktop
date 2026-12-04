@@ -459,7 +459,60 @@ namespace MixItUp.Base.ViewModel.MainControls
 
     public class AltStreamChannelControlViewModel : PlatformChannelControlViewModelBase
     {
-        public AltStreamChannelControlViewModel() { this.Platform = StreamingPlatformTypeEnum.AltStream; }
+        private int teamPageNumber;
+        public AltStreamSession.TeamPage TeamPage { get; private set; }
+        public AltStreamSession.Team TeamDetails { get; private set; }
+        public string TeamStatus { get; private set; }
+        public bool HasTeams => this.TeamPage?.Teams.Count > 0;
+        public bool HasPreviousTeamPage => this.teamPageNumber > 1;
+        public bool HasTeamDetails => this.TeamDetails != null;
+        public ICommand BrowseTeamsCommand { get; }
+        public ICommand PreviousTeamPageCommand { get; }
+        public ICommand NextTeamPageCommand { get; }
+        public ICommand ShowTeamCommand { get; }
+
+        public AltStreamChannelControlViewModel()
+        {
+            this.Platform = StreamingPlatformTypeEnum.AltStream;
+            this.BrowseTeamsCommand = this.CreateCommand(() => this.LoadTeams(1));
+            this.PreviousTeamPageCommand = this.CreateCommand(() => this.LoadTeams(this.teamPageNumber - 1));
+            this.NextTeamPageCommand = this.CreateCommand(() => this.LoadTeams(this.teamPageNumber + 1));
+            this.ShowTeamCommand = this.CreateCommand((object team) => this.ShowTeam((AltStreamSession.Team)team));
+        }
+
+        private async Task LoadTeams(int pageNumber)
+        {
+            var page = await ServiceManager.Get<AltStreamSession>().GetTeams(pageNumber);
+            if (page != null)
+            {
+                this.TeamPage = page;
+                this.teamPageNumber = pageNumber;
+                this.NotifyPropertyChanged(nameof(this.TeamPage));
+                this.NotifyPropertyChanged(nameof(this.HasTeams));
+                this.NotifyPropertyChanged(nameof(this.HasPreviousTeamPage));
+            }
+            this.SetTeamDetails(null, page == null ? Resources.FailedToGetChannelInformation : page.Teams.Count == 0 ? Resources.None : null);
+        }
+
+        private async Task ShowTeam(AltStreamSession.Team selected)
+        {
+            var team = await ServiceManager.Get<AltStreamSession>().GetTeam(selected.Name);
+            string status = null;
+            if (team == null) status = Resources.FailedToGetChannelInformation;
+            else if (team.Members == null) status = Resources.Unknown;
+            else if (team.Members.Count == 0) status = Resources.NoUsersFound;
+            this.SetTeamDetails(team, status);
+        }
+
+        private void SetTeamDetails(AltStreamSession.Team team, string status)
+        {
+            this.TeamDetails = team;
+            this.TeamStatus = status;
+            this.NotifyPropertyChanged(nameof(this.TeamDetails));
+            this.NotifyPropertyChanged(nameof(this.HasTeamDetails));
+            this.NotifyPropertyChanged(nameof(this.TeamStatus));
+        }
+
         public bool CanUpdateTitle => false;
         protected override Task<Result> UpdateChannelInformation() => Task.FromResult(new Result(false));
         protected override Task SearchChannelsToRaid() => Task.CompletedTask;

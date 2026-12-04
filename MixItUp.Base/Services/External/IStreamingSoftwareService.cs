@@ -1,4 +1,6 @@
 using MixItUp.Base.Model.Actions;
+using MixItUp.Base.Util;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Threading.Tasks;
 
@@ -39,5 +41,6 @@ namespace MixItUp.Base.Services.External
     public interface IOBSStudioService : IStreamingSoftwareService
     {
         Task<bool> SetInputMute(string inputName, bool? muted);
+        Task<Result<JObject>> SendRequest(string requestType, JObject requestData);
     }
 }

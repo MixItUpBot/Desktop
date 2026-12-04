@@ -6,7 +6,6 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
-using Velum.Studio;
 
 namespace MixItUp.Base.Services.External
 {
@@ -26,15 +25,13 @@ namespace MixItUp.Base.Services.External
             {
                 if (this.IsConnected) { return new Result(); }
                 if (this.client != null) { await this.client.DisposeAsync(); this.client = null; }
-                VelumClientOptions options = new VelumClientOptions()
-                {
-                    ClientName = "Mix It Up",
-                    RequestTimeout = TimeSpan.FromSeconds(30),
-                };
+                Uri endpoint = null;
+                byte[] certificatePin = null;
+                string token = ChannelSession.Settings.VelumStudioToken?.Trim();
                 string address = ChannelSession.Settings.VelumStudioWebSocketAddress?.Trim();
                 if (!string.IsNullOrEmpty(address))
                 {
-                    if (!Uri.TryCreate(address, UriKind.Absolute, out Uri endpoint)
+                    if (!Uri.TryCreate(address, UriKind.Absolute, out endpoint)
                         || (endpoint.Scheme != "ws" && endpoint.Scheme != "wss")
                         || !string.IsNullOrEmpty(endpoint.UserInfo) || !string.IsNullOrEmpty(endpoint.Query)
                         || !string.IsNullOrEmpty(endpoint.Fragment))
@@ -42,20 +39,20 @@ namespace MixItUp.Base.Services.External
                         return new Result(Resources.VelumStudioInvalidConnection);
                     }
                     string fingerprint = ChannelSession.Settings.VelumStudioCertificateFingerprint?.Replace(":", string.Empty).Replace(" ", string.Empty).Trim();
-                    if (!string.IsNullOrEmpty(fingerprint) && !Pairing.IsFingerprint(fingerprint))
+                    if (!string.IsNullOrEmpty(fingerprint))
                     {
-                        return new Result(Resources.VelumStudioInvalidConnection);
+                        if (endpoint.Scheme != "wss" || fingerprint.Length != 64 || !fingerprint.All(Uri.IsHexDigit))
+                        {
+                            return new Result(Resources.VelumStudioInvalidConnection);
+                        }
+                        certificatePin = Convert.FromHexString(fingerprint);
                     }
-                    options.Url = endpoint;
-                    options.Token = string.IsNullOrWhiteSpace(ChannelSession.Settings.VelumStudioToken) ? null : ChannelSession.Settings.VelumStudioToken.Trim();
-                    options.Fingerprint = string.IsNullOrEmpty(fingerprint) ? null : fingerprint;
-                    if (endpoint.IsLoopback && string.IsNullOrEmpty(options.Token))
+                    if (!endpoint.IsLoopback && string.IsNullOrWhiteSpace(token))
                     {
-                        options.TokenProvider = () => StudioDiscovery.FindRunning().FirstOrDefault(instance => instance.Port == endpoint.Port)?.Token;
+                        return new Result(Resources.VelumStudioInfo);
                     }
                 }
-                this.client = await VelumStudioClient.ConnectAsync(options, cancellationToken);
-                await this.client.SubscribeAsync(new[] { TopicType.Scenes, TopicType.Layers, TopicType.Sources, TopicType.Audio, TopicType.Stream, TopicType.Record, TopicType.Replay }, cancellationToken);
+                this.client = await VelumStudioClient.ConnectAsync(endpoint, token, certificatePin, () => VelumStudioDiscovery.FindRunning(), cancellationToken);
                 return new Result();
             }
             catch (Exception ex)
@@ -102,6 +99,7 @@ namespace MixItUp.Base.Services.External
                 Result result = await this.AutomaticConnect();
                 if (!result.Success) { throw new InvalidOperationException(result.Message); }
             }
+            VelumStudioClient connection = this.client ?? throw new InvalidOperationException(Resources.ServiceConnectFailed);
             string method;
             JsonObject args = new JsonObject();
             switch (type)
@@ -110,15 +108,16 @@ namespace MixItUp.Base.Services.External
                     method = "scene.switch"; args["scene"] = name; break;
                 case StreamingSoftwareActionTypeEnum.SourceVisibility:
                 case StreamingSoftwareActionTypeEnum.ToggleSourceVisibility:
+                case StreamingSoftwareActionTypeEnum.TextSource:
+                    if (type == StreamingSoftwareActionTypeEnum.TextSource)
+                    {
+                        await connection.CallAsync("text.set", new JsonObject { ["source"] = name, ["text"] = text ?? string.Empty });
+                    }
                     method = "layer.visibility";
                     args["layer"] = name;
                     if (!string.IsNullOrWhiteSpace(parent)) { args["scene"] = parent; }
                     args["mode"] = type == StreamingSoftwareActionTypeEnum.ToggleSourceVisibility ? "toggle" : visible ? "show" : "hide";
                     break;
-                case StreamingSoftwareActionTypeEnum.TextSource:
-                    await this.client.RunAsync("text.set", new JsonObject { ["source"] = name, ["text"] = text ?? string.Empty });
-                    await this.PerformAction(StreamingSoftwareActionTypeEnum.SourceVisibility, name, parent, visible, null);
-                    return;
                 case StreamingSoftwareActionTypeEnum.SourceFilterVisibility:
                     method = "filter.toggle"; args["filter"] = name; args["owner"] = parent; args["mode"] = visible ? "on" : "off"; break;
                 case StreamingSoftwareActionTypeEnum.SceneCollection:
@@ -128,7 +127,7 @@ namespace MixItUp.Base.Services.External
                 case StreamingSoftwareActionTypeEnum.SaveReplayBuffer:
                     method = "replay.save"; break;
                 case StreamingSoftwareActionTypeEnum.StartStopStream:
-                    JsonElement streamState = await this.client.CallAsync("state.get", new JsonObject { ["topics"] = new JsonArray("stream") });
+                    JsonElement streamState = await connection.CallAsync("state.get", new JsonObject { ["topics"] = new JsonArray("stream") });
                     method = streamState.GetProperty("stream").GetProperty("live").GetBoolean() ? "stream.stop" : "stream.golive";
                     if (method == "stream.stop") { args["confirm"] = true; }
                     break;
@@ -137,7 +136,7 @@ namespace MixItUp.Base.Services.External
                     args["mode"] = type == StreamingSoftwareActionTypeEnum.ToggleAudioMute ? "toggle" : type == StreamingSoftwareActionTypeEnum.MuteAudioSource ? "mute" : "unmute";
                     break;
             }
-            await this.client.RunAsync(method, args);
+            await connection.CallAsync(method, args);
         }
     }
 }

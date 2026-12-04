@@ -25,7 +25,8 @@ namespace MixItUp.WPF.Services
         private readonly Dictionary<CancellationTokenSource, Task> audioTasks = new Dictionary<CancellationTokenSource, Task>();
         private static readonly HttpClient audioClient = HttpConnectionFactory.CreateClient();
 
-        private HashSet<Guid> activeOverlaySounds = new HashSet<Guid>();
+        private readonly Dictionary<Guid, Task> activeOverlaySounds = new Dictionary<Guid, Task>();
+        private OverlayEndpointV3Service activeSoundEndpoint;
         private static readonly TimeSpan WaitForFinishTimeout = TimeSpan.FromMinutes(5);
 
         public async Task Play(string filePath, int volume, string deviceName, bool waitForFinish = false)
@@ -104,39 +105,47 @@ namespace MixItUp.WPF.Services
         public async Task PlayOnOverlay(string filePath, double volume, bool waitForFinish = false)
         {
             OverlayEndpointV3Service overlay = ServiceManager.Get<OverlayV3Service>().GetDefaultOverlayEndpointService();
-            if (overlay != null)
+            if (overlay == null) { return; }
+
+            Guid id = Guid.NewGuid();
+            var sent = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            lock (this.activeOverlaySounds)
             {
-                Guid id = Guid.NewGuid();
-                lock (this.activeOverlaySounds) { this.activeOverlaySounds.Add(id); }
-                try { await overlay.PlayAudio(filePath, volume, id); }
-                catch { this.OverlaySoundFinished(id); throw; }
-
-                if (waitForFinish)
+                if (overlay.ConnectedClients == 0 && (waitForFinish || !overlay.IsBatching)) { return; }
+                if (this.activeSoundEndpoint != overlay)
                 {
-                    bool contains = false;
-                    TimeSpan timeout = WaitForFinishTimeout;
-                    try
-                    {
-                        if (File.Exists(filePath)) { timeout = GetWaitForFinishTimeout(TimeSpan.FromSeconds(new ATL.Track(filePath).Duration)); }
-                    }
-                    catch (Exception ex) { Logger.Log(ex); }
-                    var elapsed = System.Diagnostics.Stopwatch.StartNew();
-                    do
-                    {
-                        await Task.Delay(100);
-
-                        lock (this.activeOverlaySounds)
-                        {
-                            contains = this.activeOverlaySounds.Contains(id);
-                        }
-
-                    } while (contains && elapsed.Elapsed < timeout);
-                    if (contains)
-                    {
-                        Logger.Log(LogLevel.Warning, "Timed out waiting for overlay audio to finish");
-                    }
+                    this.activeOverlaySounds.Clear();
+                    this.activeSoundEndpoint = overlay;
                 }
+                this.activeOverlaySounds.Add(id, sent.Task);
             }
+            try
+            {
+                await overlay.PlayAudio(filePath, volume, id).WaitAsync(WaitForFinishTimeout);
+            }
+            catch { this.OverlaySoundFinished(id); throw; }
+            finally { sent.TrySetResult(true); }
+            if (!waitForFinish) { return; }
+
+            TimeSpan timeout = WaitForFinishTimeout;
+            try
+            {
+                if (File.Exists(filePath)) { timeout = GetWaitForFinishTimeout(TimeSpan.FromSeconds(new ATL.Track(filePath).Duration)); }
+            }
+            catch (Exception ex) { Logger.Log(ex); }
+
+            var elapsed = System.Diagnostics.Stopwatch.StartNew();
+            while (overlay.ConnectedClients > 0)
+            {
+                lock (this.activeOverlaySounds) { if (!this.activeOverlaySounds.ContainsKey(id)) { return; } }
+                if (elapsed.Elapsed >= timeout)
+                {
+                    Logger.Log(LogLevel.Warning, "Timed out waiting for overlay audio to finish");
+                    return;
+                }
+                await Task.Delay(100);
+            }
+            this.OverlaySoundFinished(id);
         }
 
         public async Task PlayNotification(string filePath, int volume)
@@ -170,21 +179,24 @@ namespace MixItUp.WPF.Services
                 stopping = this.audioTasks.Values.ToArray();
                 foreach (var source in this.audioTasks.Keys.ToArray()) { source.Cancel(); }
             }
-            await Task.WhenAll(stopping);
-
-            OverlayEndpointV3Service overlay = ServiceManager.Get<OverlayV3Service>().GetDefaultOverlayEndpointService();
-            if (overlay != null)
+            KeyValuePair<Guid, Task>[] overlaySounds;
+            OverlayEndpointV3Service overlay;
+            lock (this.activeOverlaySounds)
             {
-                foreach (var id in this.activeOverlaySounds.ToList())
-                {
-                    await overlay.Function(id.ToString(), "remove", new Dictionary<string, object>());
-                }
-
-                lock (this.activeOverlaySounds)
-                {
-                    this.activeOverlaySounds.Clear();
-                }
+                overlaySounds = this.activeOverlaySounds.ToArray();
+                overlay = this.activeSoundEndpoint;
+                this.activeOverlaySounds.Clear();
+                this.activeSoundEndpoint = null;
             }
+            async Task StopOverlaySound(KeyValuePair<Guid, Task> sound)
+            {
+                // A stop can arrive while the sound's Add packet is being prepared.
+                await sound.Value;
+                await overlay.Function(sound.Key.ToString(), "remove", new Dictionary<string, object>());
+            }
+            var cleanup = overlay == null ? stopping.AsEnumerable() : stopping.Concat(overlaySounds.Select(StopOverlaySound));
+            try { await Task.WhenAll(cleanup).WaitAsync(TimeSpan.FromSeconds(5)); }
+            catch (TimeoutException) { Logger.Log(LogLevel.Warning, "Timed out stopping audio playback"); }
         }
 
         public void OverlaySoundFinished(Guid id)
@@ -192,6 +204,19 @@ namespace MixItUp.WPF.Services
             lock (this.activeOverlaySounds)
             {
                 this.activeOverlaySounds.Remove(id);
+                if (this.activeOverlaySounds.Count == 0) { this.activeSoundEndpoint = null; }
+            }
+        }
+
+        public void OverlaySoundsDisconnected(OverlayEndpointV3Service endpoint)
+        {
+            lock (this.activeOverlaySounds)
+            {
+                if (endpoint == this.activeSoundEndpoint)
+                {
+                    this.activeOverlaySounds.Clear();
+                    this.activeSoundEndpoint = null;
+                }
             }
         }
 
@@ -227,12 +252,13 @@ namespace MixItUp.WPF.Services
 
         public Tuple<WaveOutEvent, WaveStream> PlayWithOutput(string filePath, int volume, string deviceName)
         {
+            WaveStream stream = null;
             try
             {
-                var stream = this.OpenAudio(filePath, CancellationToken.None).GetAwaiter().GetResult();
+                stream = this.OpenAudio(filePath, CancellationToken.None).GetAwaiter().GetResult();
                 return Tuple.Create(this.StartOutput(stream, deviceName, volume), stream);
             }
-            catch (Exception ex) { Logger.Log(ex); return null; }
+            catch (Exception ex) { stream?.Dispose(); Logger.Log(ex); return null; }
         }
 
         private static WaveStream OpenLocalAudio(string path)
@@ -287,7 +313,7 @@ namespace MixItUp.WPF.Services
                 output.Play();
                 return output;
             }
-            catch { output?.Dispose(); stream.Dispose(); throw; }
+            catch { output?.Dispose(); throw; }
         }
 
         public float ConvertVolumeAmount(int amount) { return MathHelper.Clamp(amount, 0, 100) / 100.0f; }
@@ -319,44 +345,53 @@ namespace MixItUp.WPF.Services
         private async Task PlayNative(Func<CancellationToken, Task<WaveStream>> open, string deviceName, int volume, bool waitForFinish)
         {
             var source = new CancellationTokenSource();
+            CancellationToken token = source.Token;
+            var started = new TaskCompletionSource<TimeSpan>(TaskCreationOptions.RunContinuationsAsynchronously);
             var finished = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             lock (this.audioTasks) { this.audioTasks.Add(source, finished.Task); }
-            bool started = false;
-            try
+
+            async Task PlayToEnd()
             {
-                var stream = await open(source.Token);
-                if (source.IsCancellationRequested) { stream.Dispose(); return; }
-                var output = this.StartOutput(stream, deviceName, volume);
-                started = true;
-                var timeout = GetWaitForFinishTimeout(stream.TotalTime);
-                var playback = FinishPlayback();
-                async Task FinishPlayback()
+                try
                 {
-                    try
+                    using var stream = await open(token).ConfigureAwait(false);
+                    token.ThrowIfCancellationRequested();
+                    using var output = this.StartOutput(stream, deviceName, volume);
+                    TimeSpan timeout = WaitForFinishTimeout;
+                    if (waitForFinish)
                     {
-                        using (stream)
-                        using (output)
-                        {
-                            while (output.PlaybackState == PlaybackState.Playing) { await Task.Delay(50, source.Token); }
-                        }
+                        try { timeout = GetWaitForFinishTimeout(stream.TotalTime); }
+                        catch (Exception ex) { Logger.Log(ex); }
                     }
-                    catch (OperationCanceledException) when (source.IsCancellationRequested) { }
-                    catch (Exception ex) { Logger.Log(ex); }
-                    finally { Complete(); }
+                    started.TrySetResult(timeout);
+                    while (output.PlaybackState == PlaybackState.Playing) { await Task.Delay(50, token).ConfigureAwait(false); }
                 }
-                if (waitForFinish && await Task.WhenAny(playback, Task.Delay(timeout)) != playback)
+                catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+                catch (Exception ex) { Logger.Log(ex); }
+                finally
                 {
-                    Logger.Log(LogLevel.Warning, "Timed out waiting for audio to finish");
+                    lock (this.audioTasks) { this.audioTasks.Remove(source); }
+                    finished.TrySetResult(true);
+                    started.TrySetResult(TimeSpan.Zero);
+                    source.Dispose();
                 }
             }
-            catch (OperationCanceledException) when (source.IsCancellationRequested) { }
-            finally { if (!started) { Complete(); } }
 
-            void Complete()
+            // A Windows media reader can block synchronously while opening a remote source.
+            _ = waitForFinish ? Task.Run(PlayToEnd) : PlayToEnd();
+            try
             {
-                lock (this.audioTasks) { this.audioTasks.Remove(source); }
-                finished.TrySetResult(true);
-                source.Dispose();
+                TimeSpan timeout = await started.Task.WaitAsync(WaitForFinishTimeout, token);
+                if (waitForFinish) { await finished.Task.WaitAsync(timeout, token); }
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+            catch (TimeoutException)
+            {
+                if (!started.Task.IsCompleted)
+                {
+                    lock (this.audioTasks) { if (this.audioTasks.ContainsKey(source)) { source.Cancel(); } }
+                }
+                Logger.Log(LogLevel.Warning, "Timed out waiting for audio playback");
             }
         }
 

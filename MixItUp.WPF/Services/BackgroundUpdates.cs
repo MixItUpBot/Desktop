@@ -53,7 +53,6 @@ namespace MixItUp.WPF.Services
             {
                 if (!HasStagedUpdate() || restartRequested) return;
                 if (Application.Current.MainWindow is MainWindow main) { restartRequested = true; main.RestartForUpdate(); }
-                else if (Application.Current.MainWindow is LoginWindow login) { restartRequested = true; login.RestartForUpdate(); }
             }
             catch (Exception ex) { Logger.Log(ex); }
         }

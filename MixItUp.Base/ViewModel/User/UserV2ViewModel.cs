@@ -209,18 +209,18 @@ namespace MixItUp.Base.ViewModel.User
         {
             get
             {
-                if (this.Platform == StreamingPlatformTypeEnum.Twitch) { return "twitch-color_sm.png"; }
-                else if (this.Platform == StreamingPlatformTypeEnum.YouTube) { return "youtube-color_sm.png"; }
-                else if (this.Platform == StreamingPlatformTypeEnum.Kick) { return "kick-color_sm.png"; }
-                else if (this.Platform == StreamingPlatformTypeEnum.Velora) { return "velora-color_sm.png"; }
-                else if (this.Platform == StreamingPlatformTypeEnum.VPZone) { return "vpzone-color_sm.png"; }
-                else if (this.Platform == StreamingPlatformTypeEnum.Joystick) { return "joystick-color_sm.png"; }
-                else if (this.Platform == StreamingPlatformTypeEnum.AltStream) { return "altstream-color_sm.png"; }
-                else if (this.Platform == StreamingPlatformTypeEnum.Razo) { return "razo-color_sm.png"; }
+                if (this.Platform == StreamingPlatformTypeEnum.Twitch) { return "twitch_color-light_sm.png"; }
+                else if (this.Platform == StreamingPlatformTypeEnum.YouTube) { return "youtube_color-light_sm.png"; }
+                else if (this.Platform == StreamingPlatformTypeEnum.Kick) { return "kick_color-light_sm.png"; }
+                else if (this.Platform == StreamingPlatformTypeEnum.Velora) { return "velora_color-light_sm.png"; }
+                else if (this.Platform == StreamingPlatformTypeEnum.VPZone) { return "vpzone_color-light_sm.png"; }
+                else if (this.Platform == StreamingPlatformTypeEnum.Joystick) { return "joystick_color-light_sm.png"; }
+                else if (this.Platform == StreamingPlatformTypeEnum.AltStream) { return "altstream_color-light_sm.png"; }
+                else if (this.Platform == StreamingPlatformTypeEnum.Razo) { return "razo_color-light_sm.png"; }
                 return null;
             }
         }
-        public string PlatformBadgeFullLink { get { return $"https://files.mixitup.bot/static/logos/{this.PlatformBadgeLink}"; } }
+        public string PlatformBadgeFullLink { get { return this.PlatformBadgeLink is string badge ? $"https://files.mixitup.bot/static/brands/{badge}" : null; } }
         public bool ShowPlatformBadge { get { return true; } }
 
         public DateTimeOffset? AccountDate { get { return this.PlatformModel.AccountDate; } set { this.PlatformModel.AccountDate = value; } }

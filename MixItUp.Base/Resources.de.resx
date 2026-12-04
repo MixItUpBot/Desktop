@@ -158,7 +158,7 @@
     <comment>Manual</comment>
   </data>
   <data name="AccountsDetails" xml:space="preserve">
-    <value>Streamer-Konten sind Ihre eigentlichen Konten, über die Sie streamen. Bot-Konten sind separate, optionale Konten, die Sie zum Senden von Nachrichten in Ihrem Kanal verwenden können. Bot-Konten müssen von Ihnen manuell erstellt werden und Sie müssen sicherstellen, dass Sie bei ihnen angemeldet sind, bevor Sie versuchen, sie mit Mix It Up zu verbinden.</value>
+    <value>Für AltStream oder Razo genügt ein Bot-Konto. Melde dich auf anderen Plattformen mit deinem Streamer-Konto an. Wenn du zusätzlich ein separates Bot-Konto nutzt, melde dich beim Verbinden des Bots mit diesem Konto an.</value>
     <comment>Manual</comment>
   </data>
   <data name="AccountsWizardInstructions" xml:space="preserve">
@@ -8656,7 +8656,7 @@ Wir werden versuchen, nach Möglichkeit wieder eine Verbindung zum Dienst herzus
     <value>@$username tauschte $itemtotal $itemname an @$targetusername gegen $targetitemtotal $targetitemname</value>
   </data>
   <data name="NewUserWizardAtLeastOneAccountMustBeSignedIn" xml:space="preserve">
-    <value>Es muss mindestens 1 Streamer-Konto angemeldet sein</value>
+    <value>Verbinde ein Streamer-Konto oder ein Bot-Konto von AltStream oder Razo, um fortzufahren.</value>
   </data>
   <data name="SettingsAlreadyExistForAccount" xml:space="preserve">
     <value>Für {0} sind bereits Einstellungen mit demselben Konto vorhanden. Bitte melden Sie sich mit einem anderen Konto an oder starten Sie Mix It Up neu, um diese Einstellungen aus der Dropdown-Liste auszuwählen.</value>
@@ -11353,11 +11353,7 @@ Wir haben festgestellt, dass Sie mehr als einen Overlay-Endpunkt erstellt haben,
     <value>Zitat hinzugefügt</value>
   </data>
   <data name="NoStreamerAccountsConnected" xml:space="preserve">
-    <value>Derzeit sind keine Streamer-Konten verbunden.
-
-Um Mix It Up zu nutzen, müssen Sie mindestens ein Streaming-Plattform-Konto verbinden.
-
-Bitte gehen Sie auf die Seite Konten im Hauptmenü, um Ihr Streaming-Konto zu verbinden, und starten Sie dann Mix It Up neu.</value>
+    <value>Kein Plattformkonto verbunden. Öffne „Konten“, um ein Streamer-Konto oder einen Bot von AltStream oder Razo zu verbinden.</value>
   </data>
   <data name="DisableHardwareAcceleration" xml:space="preserve">
     <value>Hardware-Beschleunigung deaktivieren</value>
@@ -13299,4 +13295,423 @@ Dies kann durch Klicken auf „Channel Point Reward erstellen“ auf der Channel
   <data name="RazoSubscriptions" xml:space="preserve">
     <value>Razo-Abonnements</value>
   </data>
+  <data name="Aitum" xml:space="preserve">
+    <value>Aitum Vertical + Multistream</value>
+  </data>
+  <data name="AitumVertical" xml:space="preserve">
+    <value>Aitum Vertical</value>
+  </data>
+  <data name="AitumMultistream" xml:space="preserve">
+    <value>Aitum Multistream</value>
+  </data>
+  <data name="AitumGetScenes" xml:space="preserve">
+    <value>Szenen abrufen</value>
+  </data>
+  <data name="AitumGetCurrentScene" xml:space="preserve">
+    <value>Aktuelle Szene abrufen</value>
+  </data>
+  <data name="AitumSwitchScene" xml:space="preserve">
+    <value>Szene wechseln</value>
+  </data>
+  <data name="AitumGetStatus" xml:space="preserve">
+    <value>Leinwandstatus abrufen</value>
+  </data>
+  <data name="AitumStartStreaming" xml:space="preserve">
+    <value>Stream starten</value>
+  </data>
+  <data name="AitumStopStreaming" xml:space="preserve">
+    <value>Stream stoppen</value>
+  </data>
+  <data name="AitumToggleStreaming" xml:space="preserve">
+    <value>Stream umschalten</value>
+  </data>
+  <data name="AitumStartRecording" xml:space="preserve">
+    <value>Aufnahme starten</value>
+  </data>
+  <data name="AitumStopRecording" xml:space="preserve">
+    <value>Aufnahme stoppen</value>
+  </data>
+  <data name="AitumToggleRecording" xml:space="preserve">
+    <value>Aufnahme umschalten</value>
+  </data>
+  <data name="AitumPauseRecording" xml:space="preserve">
+    <value>Aufnahme pausieren</value>
+  </data>
+  <data name="AitumResumeRecording" xml:space="preserve">
+    <value>Aufnahme fortsetzen</value>
+  </data>
+  <data name="AitumAddChapter" xml:space="preserve">
+    <value>Aufnahmekapitel hinzufügen</value>
+  </data>
+  <data name="AitumStartBacktrack" xml:space="preserve">
+    <value>Backtrack starten</value>
+  </data>
+  <data name="AitumStopBacktrack" xml:space="preserve">
+    <value>Backtrack stoppen</value>
+  </data>
+  <data name="AitumSaveBacktrack" xml:space="preserve">
+    <value>Backtrack speichern</value>
+  </data>
+  <data name="AitumStartVirtualCamera" xml:space="preserve">
+    <value>Virtuelle Kamera starten</value>
+  </data>
+  <data name="AitumStopVirtualCamera" xml:space="preserve">
+    <value>Virtuelle Kamera stoppen</value>
+  </data>
+  <data name="AitumUpdateStreamServer" xml:space="preserve">
+    <value>Streamingserver aktualisieren</value>
+  </data>
+  <data name="AitumUpdateStreamKey" xml:space="preserve">
+    <value>Streamschlüssel aktualisieren</value>
+  </data>
+  <data name="AitumGetOutputs" xml:space="preserve">
+    <value>Ausgaben abrufen</value>
+  </data>
+  <data name="AitumStartOutput" xml:space="preserve">
+    <value>Ausgabe starten</value>
+  </data>
+  <data name="AitumStopOutput" xml:space="preserve">
+    <value>Ausgabe stoppen</value>
+  </data>
+  <data name="AitumGetOutputStatus" xml:space="preserve">
+    <value>Ausgabestatus abrufen</value>
+  </data>
+  <data name="AitumInfo" xml:space="preserve">
+    <value>Verbinde OBS Studio und installiere mindestens eines der eigenständigen Plugins in OBS. Aitum Stream Suite kann das Laden dieser Plugins verhindern.</value>
+  </data>
+  <data name="AitumUndetected" xml:space="preserve">
+    <value>Nicht erkannt</value>
+  </data>
+  <data name="AitumConnectOBS" xml:space="preserve">
+    <value>Verbinde zuerst OBS Studio.</value>
+  </data>
+  <data name="AitumNoResponse" xml:space="preserve">
+    <value>OBS hat auf die Anfrage nicht geantwortet.</value>
+  </data>
+  <data name="AitumInvalidResponse" xml:space="preserve">
+    <value>Die Antwort war unvollständig oder ungültig.</value>
+  </data>
+  <data name="AitumNotConnected" xml:space="preserve">
+    <value>Verbinde zuerst Aitum unter Dienste.</value>
+  </data>
+  <data name="AitumUnsupportedAction" xml:space="preserve">
+    <value>Das Plugin unterstützt die ausgewählte Aktion nicht.</value>
+  </data>
+  <data name="AitumPluginUnavailable" xml:space="preserve">
+    <value>OBS konnte das Plugin {0} nicht finden.</value>
+  </data>
+  <data name="AitumRequestFailed" xml:space="preserve">
+    <value>Das Plugin hat die Anfrage abgelehnt.</value>
+  </data>
+  <data name="AitumOutputNotFound" xml:space="preserve">
+    <value>Das Ziel mit diesem Namen wurde nicht gefunden.</value>
+  </data>
+  <data name="AitumOutputNotCreated" xml:space="preserve">
+    <value>OBS hat diese Ausgabe noch nicht erstellt. Ihr Status ist unbekannt.</value>
+  </data>
+  <data name="AitumValueRequired" xml:space="preserve">
+    <value>Gib einen Wert für diese Aktion ein.</value>
+  </data>
+  <data name="AitumInvalidNumber" xml:space="preserve">
+    <value>Gib eine ganze Zahl ab null ein.</value>
+  </data>
+  <data name="AitumReplayFilename" xml:space="preserve">
+    <value>Dateiname für die Wiederholung (optional)</value>
+  </data>
+  <data name="AitumChapterName" xml:space="preserve">
+    <value>Kapitelname</value>
+  </data>
+  <data name="AitumStreamServer" xml:space="preserve">
+    <value>URL des Streamingservers</value>
+  </data>
+  <data name="AitumStreamKey" xml:space="preserve">
+    <value>Streamschlüssel</value>
+  </data>
+  <data name="AitumCanvasSizeHint" xml:space="preserve">
+    <value>Lasse ein Maß leer oder setze es auf null, um jedes Maß auf dieser Achse zuzulassen.</value>
+  </data>
+  <data name="AitumOutputIndex" xml:space="preserve">
+    <value>Zielindex (beginnt bei 0)</value>
+  </data>
+  <data name="AitumVerticalSceneChanged" xml:space="preserve">
+    <value>Vertical · Szene gewechselt</value>
+  </data>
+  <data name="AitumVerticalStreamingStarting" xml:space="preserve">
+    <value>Vertical · Stream · Start läuft</value>
+  </data>
+  <data name="AitumVerticalStreamingStarted" xml:space="preserve">
+    <value>Vertical · Stream · Gestartet</value>
+  </data>
+  <data name="AitumVerticalStreamingStopping" xml:space="preserve">
+    <value>Vertical · Stream · Stopp läuft</value>
+  </data>
+  <data name="AitumVerticalStreamingStopped" xml:space="preserve">
+    <value>Vertical · Stream · Gestoppt</value>
+  </data>
+  <data name="AitumVerticalRecordingStarting" xml:space="preserve">
+    <value>Vertical · Aufnahme · Start läuft</value>
+  </data>
+  <data name="AitumVerticalRecordingStarted" xml:space="preserve">
+    <value>Vertical · Aufnahme · Gestartet</value>
+  </data>
+  <data name="AitumVerticalRecordingStopping" xml:space="preserve">
+    <value>Vertical · Aufnahme · Stopp läuft</value>
+  </data>
+  <data name="AitumVerticalRecordingStopped" xml:space="preserve">
+    <value>Vertical · Aufnahme · Gestoppt</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarting" xml:space="preserve">
+    <value>Vertical · Backtrack · Start läuft</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarted" xml:space="preserve">
+    <value>Vertical · Backtrack · Gestartet</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopping" xml:space="preserve">
+    <value>Vertical · Backtrack · Stopp läuft</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopped" xml:space="preserve">
+    <value>Vertical · Backtrack · Gestoppt</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaving" xml:space="preserve">
+    <value>Vertical · Backtrack · Wird gespeichert</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaved" xml:space="preserve">
+    <value>Vertical · Backtrack · Gespeichert</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarting" xml:space="preserve">
+    <value>Vertical · Virtuelle Kamera · Start läuft</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarted" xml:space="preserve">
+    <value>Vertical · Virtuelle Kamera · Gestartet</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopping" xml:space="preserve">
+    <value>Vertical · Virtuelle Kamera · Stopp läuft</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopped" xml:space="preserve">
+    <value>Vertical · Virtuelle Kamera · Gestoppt</value>
+  </data>
+  <data name="AitumMultistreamOutputStarted" xml:space="preserve">
+    <value>Multistream · Ausgabe · Gestartet</value>
+  </data>
+  <data name="AitumMultistreamOutputStopped" xml:space="preserve">
+    <value>Multistream · Ausgabe · Gestoppt</value>
+  </data>
+  <data name="Warudo" xml:space="preserve">
+    <value>Warudo</value>
+  </data>
+  <data name="WarudoInfo" xml:space="preserve">
+    <value>Starte Warudo auf diesem PC und wähle Verbinden. Mix It Up installiert die Szenensteuerung und liest die offene Szene.</value>
+  </data>
+  <data name="WarudoJsonMessage" xml:space="preserve">
+    <value>JSON-Nachricht</value>
+  </data>
+  <data name="WarudoMessageHelp" xml:space="preserve">
+    <value>Setze spezielle Bezeichner innerhalb von JSON-Zeichenfolgen ein.</value>
+  </data>
+  <data name="WarudoInvalidMessage" xml:space="preserve">
+    <value>Gib eine gültige JSON-Nachricht ein.</value>
+  </data>
+  <data name="WarudoInvalidAddress" xml:space="preserve">
+    <value>Gib eine WebSocket-Adresse ein, die mit ws:// oder wss:// beginnt.</value>
+  </data>
+  <data name="ChatScrollbackLimit" xml:space="preserve">
+    <value>Im Chat gespeicherte Nachrichten</value>
+  </data>
+  <data name="ChatScrollbackRange" xml:space="preserve">
+    <value>Zwischen {0} und {1} Nachrichten behalten.</value>
+  </data>
+  <data name="StreamlootsSubscription" xml:space="preserve">
+    <value>Abonnement-Benachrichtigung</value>
+  </data>
+  <data name="Streamfog" xml:space="preserve">
+    <value>Streamfog</value>
+  </data>
+  <data name="StreamfogInfo" xml:space="preserve">
+    <value>Öffne Streamfog auf diesem PC. Wähle unter „Integrations“ den Eintrag „Streamer.bot“, um den UDP-Port zu sehen und eine Linsen- oder Outfit-Aktion zu kopieren. Streamfog zeigt die Ergebnisse in seinem eigenen Fenster an.</value>
+  </data>
+  <data name="StreamfogUnavailable" xml:space="preserve">
+    <value>Streamfog lauscht nicht auf UDP-Port {0}. Öffne Streamfog und prüfe den Port unter „Integrations“.</value>
+  </data>
+  <data name="StreamfogApplyLens" xml:space="preserve">
+    <value>Linse anwenden</value>
+  </data>
+  <data name="StreamfogRemoveLens" xml:space="preserve">
+    <value>Linse entfernen</value>
+  </data>
+  <data name="StreamfogLensAction" xml:space="preserve">
+    <value>Linsenaktion auslösen</value>
+  </data>
+  <data name="StreamfogActivateOutfit" xml:space="preserve">
+    <value>Outfit aktivieren</value>
+  </data>
+  <data name="StreamfogLensID" xml:space="preserve">
+    <value>Linsen-ID</value>
+  </data>
+  <data name="StreamfogGroupID" xml:space="preserve">
+    <value>Gruppen-ID (optional)</value>
+  </data>
+  <data name="StreamfogActionIndex" xml:space="preserve">
+    <value>Index der Linsenaktion</value>
+  </data>
+  <data name="StreamfogOutfitIndex" xml:space="preserve">
+    <value>Outfit-Index</value>
+  </data>
+  <data name="StreamfogPastePayload" xml:space="preserve">
+    <value>Aus Streamfog einfügen</value>
+  </data>
+  <data name="StreamfogInvalidPayload" xml:space="preserve">
+    <value>Kopiere eine Aktion aus dem UDP-Nutzdatengenerator in Streamfog.</value>
+  </data>
+  <data name="StreamfogInvalidIndex" xml:space="preserve">
+    <value>Gib für den Index eine nichtnegative ganze Zahl ein.</value>
+  </data>
+  <data name="GetStateStatus" xml:space="preserve">
+    <value>State-Status abrufen</value>
+  </data>
+  <data name="RahiTuberNamedState" xml:space="preserve">
+    <value>State-Name</value>
+  </data>
+  <data name="RahiTuberAllStates" xml:space="preserve">
+    <value>Alle States</value>
+  </data>
+  <data name="RahiTuberStateStatusInfo" xml:space="preserve">
+    <value>Nachfolgende Aktionen können $rahituberstatestatus verwenden. Ein einzelner State liefert 1, wenn er aktiv ist, und sonst 0. Für alle States wird ein JSON-Objekt mit den State-Namen als Schlüsseln zurückgegeben.</value>
+  </data>
+  <data name="RahiTuberStateStatusFailed" xml:space="preserve">
+    <value>RahiTuber konnte den angeforderten State-Status nicht zurückgeben. Prüfe, ob deine Version Statusabfragen unterstützt und der State-Name existiert.</value>
+  </data>
+  <data name="RearSilver" xml:space="preserve">
+    <value>RearSilver Avatar Suite</value>
+  </data>
+  <data name="RearSilverInfo" xml:space="preserve">
+    <value>Starte RearSilver Avatar Suite auf diesem Computer, um gespeicherte Aktionen, Presets, Ebenen, Gruppen und Effekte zu steuern.</value>
+  </data>
+  <data name="RearSilverRunSavedAction" xml:space="preserve">
+    <value>Gespeicherte Aktion ausführen</value>
+  </data>
+  <data name="RearSilverActivatePreset" xml:space="preserve">
+    <value>Voreinstellung aktivieren</value>
+  </data>
+  <data name="RearSilverLayerVisibility" xml:space="preserve">
+    <value>Sichtbarkeit der Ebene</value>
+  </data>
+  <data name="RearSilverGroupVisibility" xml:space="preserve">
+    <value>Sichtbarkeit der Gruppe</value>
+  </data>
+  <data name="RearSilverEffectEnabled" xml:space="preserve">
+    <value>Effekt aktivieren oder deaktivieren</value>
+  </data>
+  <data name="RearSilverEffectSetting" xml:space="preserve">
+    <value>Effekteinstellung ändern</value>
+  </data>
+  <data name="RearSilverEffectRestore" xml:space="preserve">
+    <value>Effekteinstellungen wiederherstellen</value>
+  </data>
+  <data name="RearSilverRunSequence" xml:space="preserve">
+    <value>Eigene Sequenz ausführen</value>
+  </data>
+  <data name="RearSilverSavedAction" xml:space="preserve">
+    <value>Gespeicherte Aktion</value>
+  </data>
+  <data name="RearSilverPreset" xml:space="preserve">
+    <value>Voreinstellung</value>
+  </data>
+  <data name="RearSilverShared" xml:space="preserve">
+    <value>Gemeinsam</value>
+  </data>
+  <data name="RearSilverShow" xml:space="preserve">
+    <value>Anzeigen</value>
+  </data>
+  <data name="RearSilverEditorOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite ist offline. Verbinde sie unter Dienste, um den Katalog zu durchsuchen.</value>
+  </data>
+  <data name="RearSilverMissingSelection" xml:space="preserve">
+    <value>Diese Auswahl fehlt im aktuellen Katalog.</value>
+  </data>
+  <data name="RearSilverSelectTarget" xml:space="preserve">
+    <value>Wähle für jedes Pflichtfeld einen Katalogeintrag aus.</value>
+  </data>
+  <data name="RearSilverSequenceLength" xml:space="preserve">
+    <value>Eine Sequenz muss zwischen 1 und 32 Schritte enthalten.</value>
+  </data>
+  <data name="RearSilverWaitDuration" xml:space="preserve">
+    <value>Wartezeit (Millisekunden)</value>
+  </data>
+  <data name="RearSilverInvalidWait" xml:space="preserve">
+    <value>Gib eine Wartezeit von mindestens 100 Millisekunden ein.</value>
+  </data>
+  <data name="RearSilverInvalidSettingValue" xml:space="preserve">
+    <value>Wähle eine verfügbare Option oder eine Zahl, die zum Wertebereich und zur Schrittweite passt.</value>
+  </data>
+  <data name="RearSilverSettingRange" xml:space="preserve">
+    <value>Bereich {0} bis {1}, Schrittweite {2}</value>
+  </data>
+  <data name="RearSilverSequenceStep" xml:space="preserve">
+    <value>Sequenzschritt</value>
+  </data>
+  <data name="RearSilverOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite ist offline. Öffne die Anwendung auf diesem Computer, um eine Verbindung herzustellen.</value>
+  </data>
+  <data name="RearSilverInvalidReply" xml:space="preserve">
+    <value>Avatar Suite hat eine ungültige Antwort gesendet.</value>
+  </data>
+  <data name="RearSilverUnsupportedProtocol" xml:space="preserve">
+    <value>Diese Version von Avatar Suite verwendet ein nicht unterstütztes Protokoll.</value>
+  </data>
+  <data name="RearSilverUnsupportedOperation" xml:space="preserve">
+    <value>Diese Version von Avatar Suite unterstützt diesen Vorgang nicht.</value>
+  </data>
+  <data name="RearSilverInvalidSequence" xml:space="preserve">
+    <value>Wähle 1–32 gültige Schritte. Jede Wartezeit muss mindestens 100 ms betragen.</value>
+  </data>
+  <data name="RearSilverStaleSelection" xml:space="preserve">
+    <value>Der ausgewählte Eintrag ist nicht mehr im Katalog. Wähle ihn erneut aus.</value>
+  </data>
+  <data name="RearSilverInvalidSetting" xml:space="preserve">
+    <value>Wähle eine angebotene Option oder eine Zahl innerhalb des Wertebereichs und der Schrittweite.</value>
+  </data>
+  <data name="RearSilverQueueFull" xml:space="preserve">
+    <value>Bei Avatar Suite warten zu viele Anfragen. Versuche es nach Abschluss der laufenden Aktionen erneut.</value>
+  </data>
+  <data name="RearSilverNoReply" xml:space="preserve">
+    <value>Avatar Suite hat die Anfrage nicht bestätigt. Schritte wurden möglicherweise bereits ausgeführt.</value>
+  </data>
+  <data name="RearSilverLicenseRequired" xml:space="preserve">
+    <value>Aktiviere deine Avatar Suite-Lizenz, um die Automatisierung zu verwenden.</value>
+  </data>
+  <data name="RearSilverBuildExpired" xml:space="preserve">
+    <value>Installiere eine aktuelle Testversion von Avatar Suite, um die Automatisierung zu verwenden.</value>
+  </data>
+  <data name="RearSilverRequestTooLarge" xml:space="preserve">
+    <value>Die Anfrage überschreitet das Limit von 65.535 Byte für Avatar Suite.</value>
+  </data>
+  <data name="WarudoActionSendJson" xml:space="preserve"><value>Eigenes JSON senden (erweitert)</value></data>
+  <data name="WarudoActionGetAssetState" xml:space="preserve"><value>Objektstatus abfragen</value></data>
+  <data name="WarudoActionShowAsset" xml:space="preserve"><value>Objekt einblenden</value></data>
+  <data name="WarudoActionHideAsset" xml:space="preserve"><value>Objekt ausblenden</value></data>
+  <data name="WarudoActionToggleVisibility" xml:space="preserve"><value>Sichtbarkeit umschalten</value></data>
+  <data name="WarudoActionSetPosition" xml:space="preserve"><value>Position festlegen</value></data>
+  <data name="WarudoActionSetRotation" xml:space="preserve"><value>Drehung festlegen</value></data>
+  <data name="WarudoActionSetScale" xml:space="preserve"><value>Skalierung festlegen</value></data>
+  <data name="WarudoActionEnableExpression" xml:space="preserve"><value>Ausdruck aktivieren</value></data>
+  <data name="WarudoActionDisableExpression" xml:space="preserve"><value>Ausdruck deaktivieren</value></data>
+  <data name="WarudoActionToggleExpression" xml:space="preserve"><value>Ausdruck umschalten</value></data>
+  <data name="WarudoActionGetExpressionState" xml:space="preserve"><value>Ausdrucksstatus abfragen</value></data>
+  <data name="WarudoActionRunBlueprintTrigger" xml:space="preserve"><value>Blueprint-Auslöser ausführen</value></data>
+  <data name="WarudoAssetLabel" xml:space="preserve"><value>Szenenobjekt</value></data>
+  <data name="WarudoCharacterLabel" xml:space="preserve"><value>Charakter</value></data>
+  <data name="WarudoExpressionLabel" xml:space="preserve"><value>Ausdruck</value></data>
+  <data name="WarudoTriggerLabel" xml:space="preserve"><value>Blueprint-Auslöser</value></data>
+  <data name="WarudoStartLocal" xml:space="preserve"><value>Starte Warudo auf diesem PC und verwende die localhost-Adresse.</value></data>
+  <data name="WarudoSetupNeeded" xml:space="preserve"><value>Verbinde Warudo unter Dienste, um die Szene zu laden.</value></data>
+  <data name="WarudoSceneTimeout" xml:space="preserve"><value>Keine Antwort von Warudo. Warte, bis Playground geladen ist, und aktualisiere die Liste.</value></data>
+  <data name="WarudoReadingScene" xml:space="preserve"><value>Warudo-Szene wird gelesen…</value></data>
+  <data name="WarudoSceneSummary" xml:space="preserve"><value>{0} ({1} Objekte, {2} Auslöser)</value></data>
+  <data name="WarudoInvalidSelection" xml:space="preserve"><value>Wähle ein Ziel und fülle die Felder aus.</value></data>
+  <data name="WarudoAssetHelp" xml:space="preserve"><value>Verwende $warudoassetname und $warudovisible in späteren Aktionen.</value></data>
+  <data name="WarudoExpressionHelp" xml:space="preserve"><value>Prüfe den Ausdruck mit $warudoexpressionactive in einer späteren Aktion.</value></data>
+  <data name="WarudoVectorHelp" xml:space="preserve"><value>Gib absolute lokale X-, Y- und Z-Werte ein. Drehung in Grad.</value></data>
+  <data name="WarudoTriggerHelp" xml:space="preserve"><value>Wähle in einem aktiven Blueprint einen WebSocket-Aktionsknoten ohne Daten.</value></data>
+  <data name="WarudoRemoteMode" xml:space="preserve"><value>Fernverbindungen unterstützen eigenes JSON. Die Szenenauswahl benötigt Warudo auf diesem PC.</value></data>
+  <data name="WarudoConnectedScene" xml:space="preserve"><value>Mit {0} verbunden. Gefunden: {1} Objekte, {2} Ausdrücke und {3} Blueprint-Auslöser.</value></data>
 </root>

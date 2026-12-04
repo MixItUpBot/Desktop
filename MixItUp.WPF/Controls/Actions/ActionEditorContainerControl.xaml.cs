@@ -118,6 +118,7 @@ namespace MixItUp.WPF.Controls.Actions
                 case ActionTypeEnum.PixelChat: return new PixelChatActionEditorControl();
                 case ActionTypeEnum.PolyPop: return new PolyPopActionEditorControl();
                 case ActionTypeEnum.RahiTuber: return new RahiTuberActionEditorControl();
+                case ActionTypeEnum.RearSilver: return new RearSilverActionEditorControl();
                 case ActionTypeEnum.Random: return new RandomActionEditorControl();
                 case ActionTypeEnum.Repeat: return new RepeatActionEditorControl();
                 case ActionTypeEnum.SAMMI: return new SAMMIActionEditorControl();
@@ -133,6 +134,9 @@ namespace MixItUp.WPF.Controls.Actions
                 case ActionTypeEnum.Twitch: return new TwitchActionEditorControl();
                 case ActionTypeEnum.UserLookup: return new UserLookupActionEditorControl();
                 case ActionTypeEnum.VConnect: return new VConnectActionEditorControl();
+                case ActionTypeEnum.Aitum: return new AitumActionEditorControl();
+                // case ActionTypeEnum.Streamfog: return new StreamfogActionEditorControl();
+                case ActionTypeEnum.Warudo: return new WarudoActionEditorControl();
                 case ActionTypeEnum.Veadotube: return new VeadotubeActionEditorControl();
                 case ActionTypeEnum.Velora: return new VeloraActionEditorControl();
                 case ActionTypeEnum.AltStream: return new AltStreamActionEditorControl();

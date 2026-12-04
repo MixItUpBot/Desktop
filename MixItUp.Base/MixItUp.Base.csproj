@@ -3,8 +3,8 @@
   	<PropertyGroup>
 		<TargetFramework>net8.0</TargetFramework>
 		<AssemblyTitle>MixItUp.Base</AssemblyTitle>
-    <AssemblyVersion>1.8.241.0</AssemblyVersion>
-    <FileVersion>1.8.241.0</FileVersion>
+    <AssemblyVersion>1.8.250.0</AssemblyVersion>
+    <FileVersion>1.8.250.0</FileVersion>
     <Version>1.8.210</Version>
 		<Company>Blazing Cacti LLC</Company>
 		<Copyright>Copyright © 2026 Blazing Cacti LLC, All Rights Reserved. </Copyright>
@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <None Remove="XSplit\Mix It Up.html" />
+    <EmbeddedResource Include="Services\External\Warudo\MixItUpSceneControls.cs.txt" WithCulture="false" LogicalName="MixItUp.Warudo.SceneControls" />
   </ItemGroup>
 
   <ItemGroup>
@@ -59,7 +60,7 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 
-		<None Update="ThirdPartyNotices\AngleSharp.txt">
+		<None Update="ThirdPartyNotices\AngleSharp.txt;ThirdPartyNotices\VelumStudio.txt">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 		<None Update="SettingsTemplateDatabase.db">

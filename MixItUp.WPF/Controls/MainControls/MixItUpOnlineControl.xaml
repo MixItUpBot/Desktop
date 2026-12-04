@@ -24,8 +24,8 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Image x:Name="LightMode" Grid.Row="0" Width="549" Height="149" HorizontalAlignment="Center" Source="https://files.mixitup.bot/static/branding/mixitup_logo-spiral_color_lg.png" />
-        <Image x:Name="DarkMode" Grid.Row="0" Width="549" Height="149" HorizontalAlignment="Center" Source="https://files.mixitup.bot/static/branding/mixitup_logo-spiral_color_lg.png" />
+        <Image x:Name="LightMode" Grid.Row="0" Width="549" Height="149" HorizontalAlignment="Center" Source="https://files.mixitup.bot/static/brands/mix-it-up_color-light_lg.png" />
+        <Image x:Name="DarkMode" Grid.Row="0" Width="549" Height="149" HorizontalAlignment="Center" Source="https://files.mixitup.bot/static/brands/mix-it-up_color-dark_lg.png" />
 
         <TextBlock Grid.Row="2" HorizontalAlignment="Center" TextWrapping="Wrap" Width="500" Text="{x:Static resx:Resources.MixItUpOnlineAlphaRegistrationInfo}" />
 

@@ -158,7 +158,7 @@
     <comment>Manual</comment>
   </data>
   <data name="AccountsDetails" xml:space="preserve">
-    <value>ストリーマーアカウントは、ストリーミングを行う実際のアカウントです。ボット アカウントは、チャネル内でメッセージを送信するために使用できる、オプションのアカウントです。ボットアカウントは手動で作成する必要があり、Mix It Up で接続する前に、それらにサインインしていることを確認する必要があります。</value>
+    <value>AltStream または Razo のボットアカウントだけで Mix It Up を利用できます。他のプラットフォームでは配信者アカウントでログインしてください。別のボットアカウントも使う場合は、ボットを接続するときにそのアカウントでログインしてください。</value>
     <comment>Manual</comment>
   </data>
   <data name="AccountsWizardInstructions" xml:space="preserve">
@@ -8653,7 +8653,7 @@ Mix It Up の実行中にまだチャンネルにアクセスしていないユ�
     <value>@$username は $itemtotal $itemname を @$targetusername と $targetitemtotal $targetitemname で交換しました</value>
   </data>
   <data name="NewUserWizardAtLeastOneAccountMustBeSignedIn" xml:space="preserve">
-    <value>少なくとも 1 つの Streamer アカウントにサインインする必要があります</value>
+    <value>続行するには、配信者アカウントまたは AltStream か Razo のボットアカウントを接続してください。</value>
   </data>
   <data name="SettingsAlreadyExistForAccount" xml:space="preserve">
     <value>{0} には同じアカウントの設定がすでに存在します。別のアカウントでサインインするか、Mix It Up を再起動してドロップダウンからこれらの設定を選択してください。</value>
@@ -11347,11 +11347,7 @@ sendParentMessage({ タイプ: "ScriptComplete"、ID: "{ID}"、結果: 結果 })
     <value>引用を追加</value>
   </data>
   <data name="NoStreamerAccountsConnected" xml:space="preserve">
-    <value>現在、接続中のストリーマーアカウントはありません。
-
-Mix It Upを使用するには、少なくとも1つのストリーミング・プラットフォームのアカウントを接続する必要があります。
-
-メインメニューのアカウントページでストリーミングアカウントを接続し、ミックスイットアップを再起動してください。</value>
+    <value>接続中のアカウントがありません。「アカウント」を開き、配信者アカウントまたは AltStream か Razo のボットを接続してください。</value>
   </data>
   <data name="DisableHardwareAcceleration" xml:space="preserve">
     <value>ハードウェアアクセラレーションを無効にする</value>
@@ -13293,4 +13289,423 @@ Mix It Upを使用するには、少なくとも1つのストリーミング・�
   <data name="RazoSubscriptions" xml:space="preserve">
     <value>Razoのサブスクリプション</value>
   </data>
+  <data name="Aitum" xml:space="preserve">
+    <value>Aitum Vertical + Multistream</value>
+  </data>
+  <data name="AitumVertical" xml:space="preserve">
+    <value>Aitum Vertical</value>
+  </data>
+  <data name="AitumMultistream" xml:space="preserve">
+    <value>Aitum Multistream</value>
+  </data>
+  <data name="AitumGetScenes" xml:space="preserve">
+    <value>シーン一覧を取得</value>
+  </data>
+  <data name="AitumGetCurrentScene" xml:space="preserve">
+    <value>現在のシーンを取得</value>
+  </data>
+  <data name="AitumSwitchScene" xml:space="preserve">
+    <value>シーンを切り替え</value>
+  </data>
+  <data name="AitumGetStatus" xml:space="preserve">
+    <value>キャンバスの状態を取得</value>
+  </data>
+  <data name="AitumStartStreaming" xml:space="preserve">
+    <value>配信を開始</value>
+  </data>
+  <data name="AitumStopStreaming" xml:space="preserve">
+    <value>配信を停止</value>
+  </data>
+  <data name="AitumToggleStreaming" xml:space="preserve">
+    <value>配信の開始・停止を切り替え</value>
+  </data>
+  <data name="AitumStartRecording" xml:space="preserve">
+    <value>録画を開始</value>
+  </data>
+  <data name="AitumStopRecording" xml:space="preserve">
+    <value>録画を停止</value>
+  </data>
+  <data name="AitumToggleRecording" xml:space="preserve">
+    <value>録画の開始・停止を切り替え</value>
+  </data>
+  <data name="AitumPauseRecording" xml:space="preserve">
+    <value>録画を一時停止</value>
+  </data>
+  <data name="AitumResumeRecording" xml:space="preserve">
+    <value>録画を再開</value>
+  </data>
+  <data name="AitumAddChapter" xml:space="preserve">
+    <value>録画にチャプターを追加</value>
+  </data>
+  <data name="AitumStartBacktrack" xml:space="preserve">
+    <value>バックトラックを開始</value>
+  </data>
+  <data name="AitumStopBacktrack" xml:space="preserve">
+    <value>バックトラックを停止</value>
+  </data>
+  <data name="AitumSaveBacktrack" xml:space="preserve">
+    <value>バックトラックを保存</value>
+  </data>
+  <data name="AitumStartVirtualCamera" xml:space="preserve">
+    <value>仮想カメラを開始</value>
+  </data>
+  <data name="AitumStopVirtualCamera" xml:space="preserve">
+    <value>仮想カメラを停止</value>
+  </data>
+  <data name="AitumUpdateStreamServer" xml:space="preserve">
+    <value>配信サーバーを更新</value>
+  </data>
+  <data name="AitumUpdateStreamKey" xml:space="preserve">
+    <value>ストリームキーを更新</value>
+  </data>
+  <data name="AitumGetOutputs" xml:space="preserve">
+    <value>出力一覧を取得</value>
+  </data>
+  <data name="AitumStartOutput" xml:space="preserve">
+    <value>出力を開始</value>
+  </data>
+  <data name="AitumStopOutput" xml:space="preserve">
+    <value>出力を停止</value>
+  </data>
+  <data name="AitumGetOutputStatus" xml:space="preserve">
+    <value>出力の状態を取得</value>
+  </data>
+  <data name="AitumInfo" xml:space="preserve">
+    <value>OBS Studio に接続し、どちらかの単体プラグインを OBS にインストールしてください。Aitum Stream Suite が単体プラグインの読み込みを妨げる場合があります。</value>
+  </data>
+  <data name="AitumUndetected" xml:space="preserve">
+    <value>未検出</value>
+  </data>
+  <data name="AitumConnectOBS" xml:space="preserve">
+    <value>先に OBS Studio に接続してください。</value>
+  </data>
+  <data name="AitumNoResponse" xml:space="preserve">
+    <value>OBS から応答がありませんでした。</value>
+  </data>
+  <data name="AitumInvalidResponse" xml:space="preserve">
+    <value>応答が不完全または無効です。</value>
+  </data>
+  <data name="AitumNotConnected" xml:space="preserve">
+    <value>先にサービス画面で Aitum に接続してください。</value>
+  </data>
+  <data name="AitumUnsupportedAction" xml:space="preserve">
+    <value>選択した操作はこのプラグインでサポートされていません。</value>
+  </data>
+  <data name="AitumPluginUnavailable" xml:space="preserve">
+    <value>OBS でプラグイン {0} が見つかりませんでした。</value>
+  </data>
+  <data name="AitumRequestFailed" xml:space="preserve">
+    <value>プラグインがリクエストを拒否しました。</value>
+  </data>
+  <data name="AitumOutputNotFound" xml:space="preserve">
+    <value>指定した名前の配信先が見つかりませんでした。</value>
+  </data>
+  <data name="AitumOutputNotCreated" xml:space="preserve">
+    <value>この出力は OBS でまだ作成されていないため、稼働状態は不明です。</value>
+  </data>
+  <data name="AitumValueRequired" xml:space="preserve">
+    <value>この操作に使用する値を入力してください。</value>
+  </data>
+  <data name="AitumInvalidNumber" xml:space="preserve">
+    <value>0 以上の整数を入力してください。</value>
+  </data>
+  <data name="AitumReplayFilename" xml:space="preserve">
+    <value>リプレイのファイル名（任意）</value>
+  </data>
+  <data name="AitumChapterName" xml:space="preserve">
+    <value>チャプター名</value>
+  </data>
+  <data name="AitumStreamServer" xml:space="preserve">
+    <value>配信サーバーの URL</value>
+  </data>
+  <data name="AitumStreamKey" xml:space="preserve">
+    <value>ストリームキー</value>
+  </data>
+  <data name="AitumCanvasSizeHint" xml:space="preserve">
+    <value>寸法を空欄または 0 にすると、その軸のすべてのサイズが対象になります。</value>
+  </data>
+  <data name="AitumOutputIndex" xml:space="preserve">
+    <value>配信先のインデックス（0 から開始）</value>
+  </data>
+  <data name="AitumVerticalSceneChanged" xml:space="preserve">
+    <value>Vertical · シーン変更</value>
+  </data>
+  <data name="AitumVerticalStreamingStarting" xml:space="preserve">
+    <value>Vertical · 配信 · 開始中</value>
+  </data>
+  <data name="AitumVerticalStreamingStarted" xml:space="preserve">
+    <value>Vertical · 配信 · 開始済み</value>
+  </data>
+  <data name="AitumVerticalStreamingStopping" xml:space="preserve">
+    <value>Vertical · 配信 · 停止中</value>
+  </data>
+  <data name="AitumVerticalStreamingStopped" xml:space="preserve">
+    <value>Vertical · 配信 · 停止済み</value>
+  </data>
+  <data name="AitumVerticalRecordingStarting" xml:space="preserve">
+    <value>Vertical · 録画 · 開始中</value>
+  </data>
+  <data name="AitumVerticalRecordingStarted" xml:space="preserve">
+    <value>Vertical · 録画 · 開始済み</value>
+  </data>
+  <data name="AitumVerticalRecordingStopping" xml:space="preserve">
+    <value>Vertical · 録画 · 停止中</value>
+  </data>
+  <data name="AitumVerticalRecordingStopped" xml:space="preserve">
+    <value>Vertical · 録画 · 停止済み</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarting" xml:space="preserve">
+    <value>Vertical · バックトラック · 開始中</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarted" xml:space="preserve">
+    <value>Vertical · バックトラック · 開始済み</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopping" xml:space="preserve">
+    <value>Vertical · バックトラック · 停止中</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopped" xml:space="preserve">
+    <value>Vertical · バックトラック · 停止済み</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaving" xml:space="preserve">
+    <value>Vertical · バックトラック · 保存中</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaved" xml:space="preserve">
+    <value>Vertical · バックトラック · 保存済み</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarting" xml:space="preserve">
+    <value>Vertical · 仮想カメラ · 開始中</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarted" xml:space="preserve">
+    <value>Vertical · 仮想カメラ · 開始済み</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopping" xml:space="preserve">
+    <value>Vertical · 仮想カメラ · 停止中</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopped" xml:space="preserve">
+    <value>Vertical · 仮想カメラ · 停止済み</value>
+  </data>
+  <data name="AitumMultistreamOutputStarted" xml:space="preserve">
+    <value>Multistream · 出力 · 開始済み</value>
+  </data>
+  <data name="AitumMultistreamOutputStopped" xml:space="preserve">
+    <value>Multistream · 出力 · 停止済み</value>
+  </data>
+  <data name="Warudo" xml:space="preserve">
+    <value>Warudo</value>
+  </data>
+  <data name="WarudoInfo" xml:space="preserve">
+    <value>この PC で Warudo を起動して「接続」を選択してください。Mix It Up がシーン操作をインストールし、開いているシーンを読み込みます。</value>
+  </data>
+  <data name="WarudoJsonMessage" xml:space="preserve">
+    <value>JSON メッセージ</value>
+  </data>
+  <data name="WarudoMessageHelp" xml:space="preserve">
+    <value>特殊識別子は JSON の文字列内に記述してください。</value>
+  </data>
+  <data name="WarudoInvalidMessage" xml:space="preserve">
+    <value>有効な JSON メッセージを入力してください。</value>
+  </data>
+  <data name="WarudoInvalidAddress" xml:space="preserve">
+    <value>ws:// または wss:// で始まる WebSocket アドレスを入力してください。</value>
+  </data>
+  <data name="ChatScrollbackLimit" xml:space="preserve">
+    <value>チャットに保持するメッセージ数</value>
+  </data>
+  <data name="ChatScrollbackRange" xml:space="preserve">
+    <value>{0} ～ {1} 件のメッセージを保持します。</value>
+  </data>
+  <data name="StreamlootsSubscription" xml:space="preserve">
+    <value>サブスクリプション通知</value>
+  </data>
+  <data name="Streamfog" xml:space="preserve">
+    <value>Streamfog</value>
+  </data>
+  <data name="StreamfogInfo" xml:space="preserve">
+    <value>この PC で Streamfog を開きます。Integrations で Streamer.bot を選ぶと、UDP ポートを確認し、レンズや衣装のアクションをコピーできます。 アクションの結果は Streamfog のウィンドウに表示されます。</value>
+  </data>
+  <data name="StreamfogUnavailable" xml:space="preserve">
+    <value>Streamfog は UDP ポート {0} で待ち受けていません。Streamfog を開き、Integrations でポートを確認してください。</value>
+  </data>
+  <data name="StreamfogApplyLens" xml:space="preserve">
+    <value>レンズを適用</value>
+  </data>
+  <data name="StreamfogRemoveLens" xml:space="preserve">
+    <value>レンズを解除</value>
+  </data>
+  <data name="StreamfogLensAction" xml:space="preserve">
+    <value>レンズアクションを実行</value>
+  </data>
+  <data name="StreamfogActivateOutfit" xml:space="preserve">
+    <value>衣装を適用</value>
+  </data>
+  <data name="StreamfogLensID" xml:space="preserve">
+    <value>レンズ ID</value>
+  </data>
+  <data name="StreamfogGroupID" xml:space="preserve">
+    <value>グループ ID（任意）</value>
+  </data>
+  <data name="StreamfogActionIndex" xml:space="preserve">
+    <value>レンズアクションのインデックス</value>
+  </data>
+  <data name="StreamfogOutfitIndex" xml:space="preserve">
+    <value>衣装のインデックス</value>
+  </data>
+  <data name="StreamfogPastePayload" xml:space="preserve">
+    <value>Streamfog から貼り付け</value>
+  </data>
+  <data name="StreamfogInvalidPayload" xml:space="preserve">
+    <value>Streamfog の UDP ペイロード生成画面からアクションをコピーしてください。</value>
+  </data>
+  <data name="StreamfogInvalidIndex" xml:space="preserve">
+    <value>インデックスには 0 以上の整数を入力してください。</value>
+  </data>
+  <data name="GetStateStatus" xml:space="preserve">
+    <value>ステートの状態を取得</value>
+  </data>
+  <data name="RahiTuberNamedState" xml:space="preserve">
+    <value>ステート名</value>
+  </data>
+  <data name="RahiTuberAllStates" xml:space="preserve">
+    <value>すべてのステート</value>
+  </data>
+  <data name="RahiTuberStateStatusInfo" xml:space="preserve">
+    <value>後続のアクションで $rahituberstatestatus を使用できます。指定したステートが有効なら 1、無効なら 0 が返ります。すべてのステートを選ぶと、ステート名をキーとする JSON オブジェクトが返ります。</value>
+  </data>
+  <data name="RahiTuberStateStatusFailed" xml:space="preserve">
+    <value>RahiTuber からステートの状態を取得できませんでした。お使いのバージョンが状態の取得に対応していることと、指定したステート名が存在することを確認してください。</value>
+  </data>
+  <data name="RearSilver" xml:space="preserve">
+    <value>RearSilver Avatar Suite</value>
+  </data>
+  <data name="RearSilverInfo" xml:space="preserve">
+    <value>このコンピューターで RearSilver Avatar Suite を起動すると、保存したアクション、プリセット、レイヤー、グループ、エフェクトを操作できます。</value>
+  </data>
+  <data name="RearSilverRunSavedAction" xml:space="preserve">
+    <value>保存済みアクションを実行</value>
+  </data>
+  <data name="RearSilverActivatePreset" xml:space="preserve">
+    <value>プリセットを有効にする</value>
+  </data>
+  <data name="RearSilverLayerVisibility" xml:space="preserve">
+    <value>レイヤーの表示</value>
+  </data>
+  <data name="RearSilverGroupVisibility" xml:space="preserve">
+    <value>グループの表示</value>
+  </data>
+  <data name="RearSilverEffectEnabled" xml:space="preserve">
+    <value>エフェクトの有効・無効を切り替える</value>
+  </data>
+  <data name="RearSilverEffectSetting" xml:space="preserve">
+    <value>エフェクト設定を変更</value>
+  </data>
+  <data name="RearSilverEffectRestore" xml:space="preserve">
+    <value>エフェクト設定を復元</value>
+  </data>
+  <data name="RearSilverRunSequence" xml:space="preserve">
+    <value>カスタムシーケンスを実行</value>
+  </data>
+  <data name="RearSilverSavedAction" xml:space="preserve">
+    <value>保存済みアクション</value>
+  </data>
+  <data name="RearSilverPreset" xml:space="preserve">
+    <value>プリセット</value>
+  </data>
+  <data name="RearSilverShared" xml:space="preserve">
+    <value>共有</value>
+  </data>
+  <data name="RearSilverShow" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="RearSilverEditorOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite はオフラインです。カタログを参照するには「サービス」で接続してください。</value>
+  </data>
+  <data name="RearSilverMissingSelection" xml:space="preserve">
+    <value>選択した項目が現在のカタログにありません。</value>
+  </data>
+  <data name="RearSilverSelectTarget" xml:space="preserve">
+    <value>各必須項目についてカタログから選択してください。</value>
+  </data>
+  <data name="RearSilverSequenceLength" xml:space="preserve">
+    <value>シーケンスには 1～32 個のステップを追加してください。</value>
+  </data>
+  <data name="RearSilverWaitDuration" xml:space="preserve">
+    <value>待機時間（ミリ秒）</value>
+  </data>
+  <data name="RearSilverInvalidWait" xml:space="preserve">
+    <value>100 ミリ秒以上の待機時間を入力してください。</value>
+  </data>
+  <data name="RearSilverInvalidSettingValue" xml:space="preserve">
+    <value>利用できる選択肢、または設定の範囲と刻みに合う数値を選択してください。</value>
+  </data>
+  <data name="RearSilverSettingRange" xml:space="preserve">
+    <value>範囲 {0}～{1}、刻み {2}</value>
+  </data>
+  <data name="RearSilverSequenceStep" xml:space="preserve">
+    <value>シーケンスのステップ</value>
+  </data>
+  <data name="RearSilverOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite はオフラインです。このコンピューターで起動して接続してください。</value>
+  </data>
+  <data name="RearSilverInvalidReply" xml:space="preserve">
+    <value>Avatar Suite から無効な応答が返されました。</value>
+  </data>
+  <data name="RearSilverUnsupportedProtocol" xml:space="preserve">
+    <value>このバージョンの Avatar Suite のプロトコルには対応していません。</value>
+  </data>
+  <data name="RearSilverUnsupportedOperation" xml:space="preserve">
+    <value>このバージョンの Avatar Suite ではこの操作を使用できません。</value>
+  </data>
+  <data name="RearSilverInvalidSequence" xml:space="preserve">
+    <value>有効なステップを 1～32 個選択してください。各待機時間は 100 ミリ秒以上にしてください。</value>
+  </data>
+  <data name="RearSilverStaleSelection" xml:space="preserve">
+    <value>選択した項目がカタログにありません。選択し直してください。</value>
+  </data>
+  <data name="RearSilverInvalidSetting" xml:space="preserve">
+    <value>表示された選択肢か、設定の範囲と刻み幅に合う数値を選択してください。</value>
+  </data>
+  <data name="RearSilverQueueFull" xml:space="preserve">
+    <value>Avatar Suite の待機中の要求が多すぎます。現在のアクションが完了してから再試行してください。</value>
+  </data>
+  <data name="RearSilverNoReply" xml:space="preserve">
+    <value>Avatar Suite から要求の確認がありませんでした。一部のステップは既に実行された可能性があります。</value>
+  </data>
+  <data name="RearSilverLicenseRequired" xml:space="preserve">
+    <value>自動化を使用するには Avatar Suite のライセンスを有効化してください。</value>
+  </data>
+  <data name="RearSilverBuildExpired" xml:space="preserve">
+    <value>自動化を使用するには最新の Avatar Suite テスト版をインストールしてください。</value>
+  </data>
+  <data name="RearSilverRequestTooLarge" xml:space="preserve">
+    <value>要求が Avatar Suite の上限である 65,535 バイトを超えています。</value>
+  </data>
+  <data name="WarudoActionSendJson" xml:space="preserve"><value>カスタム JSON を送信（詳細）</value></data>
+  <data name="WarudoActionGetAssetState" xml:space="preserve"><value>アセットの状態を取得</value></data>
+  <data name="WarudoActionShowAsset" xml:space="preserve"><value>アセットを表示</value></data>
+  <data name="WarudoActionHideAsset" xml:space="preserve"><value>アセットを非表示</value></data>
+  <data name="WarudoActionToggleVisibility" xml:space="preserve"><value>表示状態を切り替え</value></data>
+  <data name="WarudoActionSetPosition" xml:space="preserve"><value>位置を設定</value></data>
+  <data name="WarudoActionSetRotation" xml:space="preserve"><value>回転を設定</value></data>
+  <data name="WarudoActionSetScale" xml:space="preserve"><value>スケールを設定</value></data>
+  <data name="WarudoActionEnableExpression" xml:space="preserve"><value>表情を有効化</value></data>
+  <data name="WarudoActionDisableExpression" xml:space="preserve"><value>表情を無効化</value></data>
+  <data name="WarudoActionToggleExpression" xml:space="preserve"><value>表情を切り替え</value></data>
+  <data name="WarudoActionGetExpressionState" xml:space="preserve"><value>表情の状態を取得</value></data>
+  <data name="WarudoActionRunBlueprintTrigger" xml:space="preserve"><value>ブループリントのトリガーを実行</value></data>
+  <data name="WarudoAssetLabel" xml:space="preserve"><value>シーンのアセット</value></data>
+  <data name="WarudoCharacterLabel" xml:space="preserve"><value>キャラクター</value></data>
+  <data name="WarudoExpressionLabel" xml:space="preserve"><value>表情</value></data>
+  <data name="WarudoTriggerLabel" xml:space="preserve"><value>ブループリントのトリガー</value></data>
+  <data name="WarudoStartLocal" xml:space="preserve"><value>この PC で Warudo を起動し、localhost アドレスを使用してください。</value></data>
+  <data name="WarudoSetupNeeded" xml:space="preserve"><value>サービスで Warudo に接続してシーンを読み込んでください。</value></data>
+  <data name="WarudoSceneTimeout" xml:space="preserve"><value>Warudo が応答しません。Playground の読み込み後に更新してください。</value></data>
+  <data name="WarudoReadingScene" xml:space="preserve"><value>Warudo のシーンを読み込み中…</value></data>
+  <data name="WarudoSceneSummary" xml:space="preserve"><value>{0}（アセット {1} 個、トリガー {2} 個）</value></data>
+  <data name="WarudoInvalidSelection" xml:space="preserve"><value>対象を選び、必要な項目を入力してください。</value></data>
+  <data name="WarudoAssetHelp" xml:space="preserve"><value>後続のアクションで $warudoassetname と $warudovisible を使用できます。</value></data>
+  <data name="WarudoExpressionHelp" xml:space="preserve"><value>後続のアクションで $warudoexpressionactive を使用して表情の状態を確認できます。</value></data>
+  <data name="WarudoVectorHelp" xml:space="preserve"><value>ローカルの絶対値 X、Y、Z を入力してください。回転の単位は度です。</value></data>
+  <data name="WarudoTriggerHelp" xml:space="preserve"><value>有効なブループリントからデータなしの WebSocket アクションノードを選択してください。</value></data>
+  <data name="WarudoRemoteMode" xml:space="preserve"><value>リモート接続ではカスタム JSON を利用できます。シーンの選択にはこの PC 上の Warudo が必要です。</value></data>
+  <data name="WarudoConnectedScene" xml:space="preserve"><value>{0} に接続しました。アセット {1} 個、表情 {2} 個、ブループリントのトリガー {3} 個が見つかりました。</value></data>
 </root>

@@ -1147,7 +1147,7 @@ namespace MixItUp.Base.Services.Twitch.New
                 ChannelSession.Settings.LatestSpecialIdentifiersData[SpecialIdentifierStringBuilder.LatestBitsCheeredUserData] = user.ID;
                 ChannelSession.Settings.LatestSpecialIdentifiersData[SpecialIdentifierStringBuilder.LatestBitsCheeredAmountData] = bits;
 
-                if (string.IsNullOrEmpty(await ServiceManager.Get<ModerationService>().ShouldTextBeModerated(user, message.PlainTextMessageNoCheermotes)))
+                if (message.CanRunChatEvents && string.IsNullOrEmpty(await ServiceManager.Get<ModerationService>().ShouldTextBeModerated(user, message.PlainTextMessageNoCheermotes)))
                 {
                     CommandParametersModel parameters = new CommandParametersModel(user, StreamingPlatformTypeEnum.Twitch, message.ToArguments());
                     parameters.SpecialIdentifiers["bitsamount"] = bits.ToString();
@@ -1180,13 +1180,18 @@ namespace MixItUp.Base.Services.Twitch.New
                 parameters.SpecialIdentifiers["messagenoemotes"] = message.TextOnlyMessageContents;
                 parameters.SpecialIdentifiers["messageemotecount"] = message.EmotesOnlyContents.Count().ToString();
 
+                Task PerformChatEvent(EventTypeEnum type)
+                {
+                    return message.CanRunChatEvents ? ServiceManager.Get<EventService>().PerformEvent(type, parameters) : Task.CompletedTask;
+                }
+
                 if (messageNotification.MessageType == ChatNotificationMessageType.user_intro)
                 {
-                    await ServiceManager.Get<EventService>().PerformEvent(EventTypeEnum.TwitchChannelUserIntro, parameters);
+                    await PerformChatEvent(EventTypeEnum.TwitchChannelUserIntro);
                 }
                 else if (messageNotification.MessageType == ChatNotificationMessageType.power_ups_message_effect)
                 {
-                    await ServiceManager.Get<EventService>().PerformEvent(EventTypeEnum.TwitchChannelPowerUpMessageEffect, parameters);
+                    await PerformChatEvent(EventTypeEnum.TwitchChannelPowerUpMessageEffect);
 
                     EventService.TwitchPowerUpOccurred(user);
                 }
@@ -1198,14 +1203,14 @@ namespace MixItUp.Base.Services.Twitch.New
                         parameters.SpecialIdentifiers["emotename"] = emote.Name;
                         parameters.SpecialIdentifiers["emoteurl"] = emote.OverlayAnimatedOrStaticImageURL;
 
-                        await ServiceManager.Get<EventService>().PerformEvent(EventTypeEnum.TwitchChannelPowerUpGigantifiedEmote, parameters);
+                        await PerformChatEvent(EventTypeEnum.TwitchChannelPowerUpGigantifiedEmote);
 
                         EventService.TwitchPowerUpOccurred(user);
                     }
                 }
                 else if (messageNotification.MessageType == ChatNotificationMessageType.channel_points_highlighted)
                 {
-                    await ServiceManager.Get<EventService>().PerformEvent(EventTypeEnum.TwitchChannelHighlightedMessage, parameters);
+                    await PerformChatEvent(EventTypeEnum.TwitchChannelHighlightedMessage);
                 }
             }
         }

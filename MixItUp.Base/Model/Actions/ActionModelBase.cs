@@ -75,6 +75,10 @@ namespace MixItUp.Base.Model.Actions
         VConnect = 50,
         RahiTuber = 51,
         AltStream = 52,
+        Aitum = 53,
+        Streamfog = 54,
+        Warudo = 55,
+        RearSilver = 56,
         // Values are persisted numerically in saved command data. Always append new
         // actions with the next value, never insert into the order above.
     }

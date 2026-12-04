@@ -12,6 +12,7 @@ namespace MixItUp.WPF.Controls.Accounts
     public partial class ChannelChatAccountControl : UserControl
     {
         public StreamingPlatformTypeEnum Platform { get; set; }
+        public bool DeferUntilSession { get; set; }
         private ChannelChatSessionBase Session => (ChannelChatSessionBase)StreamingPlatforms.GetPlatformSession(this.Platform);
         public ChannelChatAccountControl() { this.InitializeComponent(); }
 
@@ -64,7 +65,7 @@ namespace MixItUp.WPF.Controls.Accounts
             this.IsEnabled = false;
             try
             {
-                var result = await this.Session.ConnectChannel(this.Channel.Text, this.Token.Password);
+                var result = await this.Session.ConnectChannel(this.Channel.Text, this.Token.Password, deferUntilSession: this.DeferUntilSession);
                 if (result.Success) this.UpdateFields();
                 else
                 {
@@ -79,7 +80,7 @@ namespace MixItUp.WPF.Controls.Accounts
         private async void DisconnectClicked(object sender, RoutedEventArgs e)
         {
             this.IsEnabled = false;
-            try { await this.Session.ForgetChannel(); this.UpdateFields(); }
+            try { await this.Session.ForgetChannel(this.DeferUntilSession); this.UpdateFields(); }
             catch (Exception ex) { Logger.Log(ex); await DialogHelper.ShowMessage(Strings.SaveFailed); }
             finally { this.IsEnabled = true; }
         }

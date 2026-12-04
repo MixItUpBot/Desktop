@@ -32,26 +32,25 @@ namespace MixItUp.Base
 
         public static ApplicationSettingsV2Model AppSettings { get; private set; }
         public static SettingsV3Model Settings { get; private set; }
+
+        private static StreamingPlatformSessionBase GetProfileSession()
+        {
+            var selected = StreamingPlatforms.GetPlatformSession(Settings.DefaultStreamingPlatform);
+            if (selected?.IsConnected == true) { return selected; }
+            var sessions = StreamingPlatforms.GetPlatformSessions();
+            var connected = sessions.FirstOrDefault(s => s?.IsConnected == true);
+            if (connected != null) { return connected; }
+            // Bot channels reconnect after the command and event services are initialized.
+            if (selected is ChannelChatSessionBase channel && !string.IsNullOrWhiteSpace(channel.ProfileChannelName)) { return channel; }
+            return sessions.OfType<ChannelChatSessionBase>().FirstOrDefault(s => !string.IsNullOrWhiteSpace(s.ProfileChannelName));
+        }
+
         public static UserV2ViewModel User
         {
             get
             {
-                StreamingPlatformSessionBase session = StreamingPlatforms.GetPlatformSession(ChannelSession.Settings.DefaultStreamingPlatform);
-                if (session != null && session.IsConnected)
-                {
-                    return session.Streamer;
-                }
-
-                foreach (StreamingPlatformTypeEnum platform in StreamingPlatforms.SupportedPlatforms)
-                {
-                    session = StreamingPlatforms.GetPlatformSession(platform);
-                    if (session != null && session.IsConnected)
-                    {
-                        return session.Streamer;
-                    }
-                }
-
-                return UserV2ViewModel.CreateUnassociated(Resources.Anonymous);
+                var session = GetProfileSession();
+                return session?.Streamer ?? UserV2ViewModel.CreateUnassociated((session as ChannelChatSessionBase)?.ProfileChannelName);
             }
         }
 
@@ -141,7 +140,11 @@ namespace MixItUp.Base
             ServiceManager.Add(new VTubeStudioService());
             ServiceManager.Add(new VeadotubeService());
             ServiceManager.Add(new VConnectService());
+            ServiceManager.Add(new AitumService());
+            // ServiceManager.Add(new StreamfogService());
+            ServiceManager.Add(new WarudoService());
             ServiceManager.Add(new RahiTuberService());
+            ServiceManager.Add(new RearSilverService());
             ServiceManager.Add(new CrowdControlService());
             ServiceManager.Add(new SAMMIService());
             ServiceManager.Add(new TITSService());
@@ -198,10 +201,16 @@ namespace MixItUp.Base
 
             foreach (IExternalService service in ServiceManager.GetAll<IExternalService>())
             {
-                if (service.IsConnected)
+                if (service.IsConnected || service is RearSilverService)
                 {
                     await service.Disconnect();
                 }
+            }
+
+            // The Velum client owns a reconnect loop even while its socket is offline.
+            if (ServiceManager.Get<VelumStudioService>() is VelumStudioService velumStudio)
+            {
+                await velumStudio.Disconnect();
             }
 
             if (ChannelSession.Settings != null)
@@ -239,7 +248,7 @@ namespace MixItUp.Base
             StreamingPlatforms.ForEachPlatform((p) =>
             {
                 StreamingPlatformSessionBase session = StreamingPlatforms.GetPlatformSession(p);
-                if (session.IsEnabled)
+                if (session is not ChannelChatSessionBase && session.IsEnabled)
                 {
                     streamerTasks[session.Platform] = session.AutomaticConnectStreamer();
                     if (session.IsBotEnabled)
@@ -330,7 +339,10 @@ namespace MixItUp.Base
             if (ChannelSession.Settings.MtionStudioEnabled) { externalServiceToConnect[ServiceManager.Get<MtionStudioService>()] = null; }
             if (ChannelSession.Settings.VeadotubeEnabled) { externalServiceToConnect[ServiceManager.Get<VeadotubeService>()] = null; }
             if (ChannelSession.Settings.VConnectEnabled) { externalServiceToConnect[ServiceManager.Get<VConnectService>()] = null; }
+            // if (ChannelSession.Settings.StreamfogEnabled) { externalServiceToConnect[ServiceManager.Get<StreamfogService>()] = null; }
+            if (ChannelSession.Settings.WarudoEnabled) { externalServiceToConnect[ServiceManager.Get<WarudoService>()] = null; }
             if (ChannelSession.Settings.RahiTuberEnabled) { externalServiceToConnect[ServiceManager.Get<RahiTuberService>()] = null; }
+            if (ChannelSession.Settings.RearSilverEnabled) { externalServiceToConnect[ServiceManager.Get<RearSilverService>()] = null; }
             if (ChannelSession.Settings.EnableDeveloperAPI) { externalServiceToConnect[ServiceManager.Get<IDeveloperAPIService>()] = null; }
             if (ChannelSession.Settings.EnableMCPServer) { externalServiceToConnect[ServiceManager.Get<IMCPService>()] = null; }
             return externalServiceToConnect;
@@ -359,7 +371,13 @@ namespace MixItUp.Base
                     failures.Add(service.Name);
                 }
             }
-            foreach (var service in GetConfiguredExternalServices())
+            var configuredServices = GetConfiguredExternalServices();
+            // OBS probes its vendors on socket reconnect. Retry discovery here when the socket is already open.
+            if (ChannelSession.Settings.AitumEnabled && ServiceManager.Get<IOBSStudioService>().IsConnected)
+            {
+                configuredServices[ServiceManager.Get<AitumService>()] = null;
+            }
+            foreach (var service in configuredServices)
             {
                 if (service.Key.IsConnected)
                 {
@@ -404,22 +422,16 @@ namespace MixItUp.Base
                     streamingPlatformSession.SaveAuthenticationSettings();
                 }
 
-                if (!StreamingPlatforms.SupportedPlatforms.Contains(ChannelSession.Settings.DefaultStreamingPlatform) ||
-                    StreamingPlatforms.GetPlatformSession(ChannelSession.Settings.DefaultStreamingPlatform) is ChannelChatSessionBase)
+                var profileSession = GetProfileSession();
+                var defaultSession = StreamingPlatforms.GetPlatformSession(ChannelSession.Settings.DefaultStreamingPlatform);
+                if (defaultSession == null || (defaultSession is ChannelChatSessionBase botChannel && string.IsNullOrWhiteSpace(botChannel.ProfileChannelName)))
                 {
-                    ChannelSession.Settings.DefaultStreamingPlatform = StreamingPlatforms.GetConnectedPlatformSessions().FirstOrDefault(p => p is not ChannelChatSessionBase)?.Platform ?? StreamingPlatformTypeEnum.None;
+                    ChannelSession.Settings.DefaultStreamingPlatform = profileSession?.Platform ?? StreamingPlatformTypeEnum.None;
                 }
 
                 if (string.IsNullOrEmpty(ChannelSession.Settings.Name))
                 {
-                    if (StreamingPlatforms.GetPlatformSession(ChannelSession.Settings.DefaultStreamingPlatform)?.IsConnected == true)
-                    {
-                        ChannelSession.Settings.Name = StreamingPlatforms.GetPlatformSession(ChannelSession.Settings.DefaultStreamingPlatform).StreamerUsername;
-                    }
-                    else
-                    {
-                        ChannelSession.Settings.Name = "Test";
-                    }
+                    ChannelSession.Settings.Name = profileSession?.StreamerUsername ?? (profileSession as ChannelChatSessionBase)?.ProfileChannelName ?? "Test";
                 }
 
                 if (ChannelSession.User == null)
@@ -561,7 +573,7 @@ namespace MixItUp.Base
                     }
                 }
 
-                if (!StreamingPlatforms.GetConnectedPlatformSessions().Any(p => p is not ChannelChatSessionBase))
+                if (profileSession == null)
                 {
                     await DialogHelper.ShowMessage(MixItUp.Base.Resources.NoStreamerAccountsConnected);
                 }
@@ -583,6 +595,11 @@ namespace MixItUp.Base
                     await ServiceManager.Get<ModerationService>().Initialize();
                     foreach (var channel in StreamingPlatforms.GetPlatformSessions().OfType<ChannelChatSessionBase>())
                     {
+                        if (channel.IsConnected)
+                        {
+                            channel.StartReceiving();
+                            continue;
+                        }
                         var account = channel.GetAuthenticationSettings();
                         if (!string.IsNullOrWhiteSpace(account?.ChannelID))
                             _ = channel.RestoreChannel(account);

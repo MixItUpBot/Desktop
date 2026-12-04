@@ -414,6 +414,61 @@ namespace MixItUp.Base.Services.AltStream
             public string CoverUrl { get; set; }
         }
 
+        public sealed class Team
+        {
+            public string Name { get; set; }
+            public string DisplayName { get; set; }
+            public DateTimeOffset? CreatedAt { get; set; }
+            public int? MembersCount { get; set; }
+            public string DisplayLabel => string.IsNullOrWhiteSpace(this.DisplayName) ? this.Name : this.DisplayName;
+            [JsonIgnore]
+            public IReadOnlyList<TeamMember> Members { get; internal set; }
+        }
+
+        public sealed class TeamMember
+        {
+            public string Username { get; set; }
+            public string Name { get; set; }
+            public string Role { get; set; }
+        }
+
+        public sealed class TeamPage
+        {
+            public IReadOnlyList<Team> Teams { get; init; }
+            public bool HasMore { get; init; }
+        }
+
+        public async Task<TeamPage> GetTeams(int page = 1)
+        {
+            if (page < 1) throw new ArgumentOutOfRangeException(nameof(page));
+            return await AsyncRunner.RunAsync(async () =>
+            {
+                var response = await this.Get(FormattableString.Invariant($"api/teams?page={page}&limit=50"), null, CancellationToken.None) as JObject;
+                if (!(response?["teams"] is JArray teams)) return null;
+                return new TeamPage
+                {
+                    Teams = teams.ToObject<List<Team>>().Where(team => !string.IsNullOrWhiteSpace(team?.Name)).ToList(),
+                    HasMore = (response["pagination"] as JObject)?.Value<bool?>("hasMore") == true
+                };
+            });
+        }
+
+        public async Task<Team> GetTeam(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name)) return null;
+            return await AsyncRunner.RunAsync(async () =>
+            {
+                var response = await this.Get("api/teams?name=" + Uri.EscapeDataString(name), null, CancellationToken.None) as JObject;
+                if (!(response?["team"] is JObject data)) return null;
+                var team = data.ToObject<Team>();
+                if (!string.Equals(team.Name, name, StringComparison.OrdinalIgnoreCase)) return null;
+                // The deployed API also serves the roster under its original "members" name.
+                var members = data["team_members"] as JArray ?? data["members"] as JArray;
+                team.Members = members?.ToObject<List<TeamMember>>();
+                return team;
+            });
+        }
+
         internal async Task<ChannelDetails> GetChannelDetails(string channel)
         {
             if (!this.IsConnected || string.IsNullOrWhiteSpace(channel)) return null;

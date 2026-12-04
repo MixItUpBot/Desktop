@@ -21,5 +21,7 @@ namespace MixItUp.Base.Services
         void LaunchProgram(string filePath, string arguments = "");
 
         IEnumerable<Process> GetProcessesByName(string name);
+
+        bool OwnsLocalUdpPort(string processName, int port);
     }
 }

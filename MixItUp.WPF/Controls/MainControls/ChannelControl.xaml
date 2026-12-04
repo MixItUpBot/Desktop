@@ -405,22 +405,52 @@
                         </Grid>
                     </Expander.Header>
 
-                    <Grid Background="{DynamicResource MaterialDesign.Brush.Background}">
-                        <Grid Margin="10">
-                            <GroupBox Header="{x:Static resx:Resources.ChannelInfo}">
-                                <Grid Margin="10">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="20" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-
-                                    <TextBox Grid.Row="0" Text="{Binding Title}" IsReadOnly="True" MaterialDesign:HintAssist.Hint="{x:Static resx:Resources.Title}" />
-
-                                </Grid>
-                            </GroupBox>
-                        </Grid>
-                    </Grid>
+                    <StackPanel Background="{DynamicResource MaterialDesign.Brush.Background}">
+                        <GroupBox Margin="10" Header="{x:Static resx:Resources.ChannelInfo}">
+                            <TextBox Margin="10" Text="{Binding Title}" IsReadOnly="True" MaterialDesign:HintAssist.Hint="{x:Static resx:Resources.Title}" />
+                        </GroupBox>
+                        <GroupBox Margin="10,0,10,10" Header="{x:Static resx:Resources.Team}" IsEnabled="{Binding IsNotLoading}">
+                            <StackPanel Margin="10">
+                                <WrapPanel>
+                                    <Button Content="{x:Static resx:Resources.Browse}" Command="{Binding BrowseTeamsCommand}" AutomationProperties.AutomationId="AltStreamChannel.BrowseTeams" />
+                                    <Button Margin="8,0,0,0" Content="{x:Static resx:Resources.Previous}" Command="{Binding PreviousTeamPageCommand}" Visibility="{Binding HasPreviousTeamPage, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    <Button Margin="8,0,0,0" Content="{x:Static resx:Resources.Next}" Command="{Binding NextTeamPageCommand}" Visibility="{Binding TeamPage.HasMore, FallbackValue=Collapsed, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                </WrapPanel>
+                                <DataGrid Margin="0,8,0,0" MaxHeight="250" ItemsSource="{Binding TeamPage.Teams}" Visibility="{Binding HasTeams, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                          Style="{StaticResource StandardDataGrid}" CellStyle="{StaticResource StandardDataGridCell}" IsReadOnly="True" AutomationProperties.Name="{x:Static resx:Resources.Team}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="{x:Static resx:Resources.TeamName}" Binding="{Binding DisplayLabel}" Width="2*" />
+                                        <DataGridTextColumn Header="{x:Static resx:Resources.Date}" Binding="{Binding CreatedAt, StringFormat=d, TargetNullValue={x:Static resx:Resources.Unknown}}" Width="*" />
+                                        <DataGridTextColumn Header="{x:Static resx:Resources.TeamMembers}" Binding="{Binding MembersCount, TargetNullValue={x:Static resx:Resources.Unknown}}" Width="Auto" />
+                                        <DataGridTemplateColumn Width="Auto">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="{x:Static resx:Resources.Details}" Command="{Binding DataContext.ShowTeamCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" />
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <GroupBox Margin="0,8,0,0" Header="{Binding TeamDetails.DisplayLabel}" Visibility="{Binding HasTeamDetails, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <StackPanel Margin="8">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{x:Static resx:Resources.Date}" />
+                                            <TextBlock Margin="8,0,0,0" Text="{Binding TeamDetails.CreatedAt, StringFormat=d, TargetNullValue={x:Static resx:Resources.Unknown}}" />
+                                        </StackPanel>
+                                        <DataGrid Margin="0,8,0,0" MaxHeight="250" ItemsSource="{Binding TeamDetails.Members}" Style="{StaticResource StandardDataGrid}"
+                                                  CellStyle="{StaticResource StandardDataGridCell}" IsReadOnly="True" AutomationProperties.Name="{x:Static resx:Resources.TeamMembers}">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="{x:Static resx:Resources.Username}" Binding="{Binding Username}" Width="*" />
+                                                <DataGridTextColumn Header="{x:Static resx:Resources.DisplayName}" Binding="{Binding Name}" Width="*" />
+                                                <DataGridTextColumn Header="{x:Static resx:Resources.Role}" Binding="{Binding Role}" Width="Auto" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </StackPanel>
+                                </GroupBox>
+                                <TextBlock Text="{Binding TeamStatus}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
                 </Expander>
             </Border>
             <!-- Razo -->

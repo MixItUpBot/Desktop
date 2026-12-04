@@ -1,0 +1,201 @@
+using MixItUp.Base.Model.Actions;
+using MixItUp.Base.Services;
+using MixItUp.Base.Services.External;
+using MixItUp.Base.Util;
+using Newtonsoft.Json.Linq;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Input;
+
+namespace MixItUp.Base.ViewModel.Actions
+{
+    public class AitumActionEditorControlViewModel : ActionEditorControlViewModelBase
+    {
+        private AitumPluginTypeEnum plugin = AitumPluginTypeEnum.AitumVertical;
+        private AitumActionTypeEnum actionType = AitumActionTypeEnum.AitumSwitchScene;
+        private string value;
+        private IEnumerable<string> scenes = Array.Empty<string>();
+        private IEnumerable<string> outputs = Array.Empty<string>();
+
+        public override ActionTypeEnum Type { get { return ActionTypeEnum.Aitum; } }
+        public IEnumerable<AitumPluginTypeEnum> Plugins { get { return EnumHelper.GetEnumList<AitumPluginTypeEnum>(); } }
+        public IEnumerable<AitumActionTypeEnum> ActionTypes { get { return AitumActionModel.GetActionTypes(this.Plugin); } }
+        public AitumPluginTypeEnum Plugin
+        {
+            get { return this.plugin; }
+            set
+            {
+                if (this.plugin == value) { return; }
+                this.plugin = value;
+                this.ActionType = value == AitumPluginTypeEnum.AitumVertical ? AitumActionTypeEnum.AitumSwitchScene : AitumActionTypeEnum.AitumStartOutput;
+                this.NotifyPropertyChanged();
+                this.NotifyPropertyChanged(nameof(this.ActionTypes));
+                this.NotifyPropertyChanged(nameof(this.ActionType));
+                this.NotifyPropertyChanged(nameof(this.ConnectionHint));
+            }
+        }
+        public AitumActionTypeEnum ActionType
+        {
+            get { return this.actionType; }
+            set
+            {
+                if (AitumActionModel.GetValueField(this.actionType) != AitumActionModel.GetValueField(value)) { this.Value = string.Empty; }
+                this.actionType = value;
+                this.NotifyPropertyChanged();
+                this.NotifyPropertyChanged(nameof(this.ShowChoices));
+                this.NotifyPropertyChanged(nameof(this.ShowValue));
+                this.NotifyPropertyChanged(nameof(this.ShowDimensions));
+                this.NotifyPropertyChanged(nameof(this.ShowIndex));
+                this.NotifyPropertyChanged(nameof(this.ValueLabel));
+                this.NotifyPropertyChanged(nameof(this.Choices));
+                this.NotifyPropertyChanged(nameof(this.ResultIdentifiers));
+            }
+        }
+        public bool ShowChoices { get { return this.ActionType == AitumActionTypeEnum.AitumSwitchScene || AitumActionModel.GetValueField(this.ActionType) == "name"; } }
+        public bool ShowValue { get { return AitumActionModel.GetValueField(this.ActionType) != null && !this.ShowChoices; } }
+        public bool ShowDimensions { get { return AitumActionModel.UsesCanvasSize(this.Plugin, this.ActionType); } }
+        public bool ShowIndex { get { return AitumActionModel.UsesOutputIndex(this.ActionType); } }
+        public IEnumerable<string> Choices { get { return this.Plugin == AitumPluginTypeEnum.AitumVertical ? this.scenes : this.outputs; } }
+        public string Value
+        {
+            get { return this.value; }
+            set { this.value = value; this.NotifyPropertyChanged(); }
+        }
+        public string Width { get; set; }
+        public string Height { get; set; }
+        public string OutputIndex { get; set; }
+        public ICommand RefreshCommand { get; private set; }
+
+        public string ConnectionHint
+        {
+            get
+            {
+                AitumService service = ServiceManager.Get<AitumService>();
+                if (service?.IsConnected != true) { return Resources.AitumNotConnected; }
+                string version = this.Plugin == AitumPluginTypeEnum.AitumVertical ? service.VerticalVersion : service.MultistreamVersion;
+                return version == null ? string.Format(Resources.AitumPluginUnavailable, EnumLocalizationHelper.GetLocalizedName(this.Plugin)) : string.Empty;
+            }
+        }
+
+        public string ValueLabel
+        {
+            get
+            {
+                switch (this.ActionType)
+                {
+                    case AitumActionTypeEnum.AitumSwitchScene: return Resources.SceneName;
+                    case AitumActionTypeEnum.AitumSaveBacktrack: return Resources.AitumReplayFilename;
+                    case AitumActionTypeEnum.AitumAddChapter: return $"{Resources.AitumChapterName} ({Resources.Optional})";
+                    case AitumActionTypeEnum.AitumUpdateStreamServer: return Resources.AitumStreamServer;
+                    case AitumActionTypeEnum.AitumUpdateStreamKey: return Resources.AitumStreamKey;
+                    default: return Resources.Output;
+                }
+            }
+        }
+        public string ResultIdentifiers
+        {
+            get
+            {
+                const string common = "$aitumsuccess  $aitumerror  $aitumresponse";
+                switch (this.ActionType)
+                {
+                    case AitumActionTypeEnum.Version: return common + "  $aitumversion";
+                    case AitumActionTypeEnum.AitumGetScenes: return common + "  $aitumscenes";
+                    case AitumActionTypeEnum.AitumGetCurrentScene: return common + "  $aitumscene";
+                    case AitumActionTypeEnum.AitumGetStatus: return common + "  $aitumstreaming  $aitumrecording  $aitumbacktrack  $aitumvirtualcamera";
+                    case AitumActionTypeEnum.AitumGetOutputs: return common + "  $aitumoutputs";
+                    case AitumActionTypeEnum.AitumGetOutputStatus: return common + "  $aitumoutputname  $aitumoutputactive  $aitumoutputreconnecting";
+                    default: return common;
+                }
+            }
+        }
+
+        public AitumActionEditorControlViewModel() { }
+
+        public AitumActionEditorControlViewModel(AitumActionModel action) : base(action)
+        {
+            this.plugin = action.Plugin;
+            this.actionType = action.ActionType;
+            this.value = action.Value;
+            this.Width = action.Width.ToString(CultureInfo.InvariantCulture);
+            this.Height = action.Height.ToString(CultureInfo.InvariantCulture);
+            this.OutputIndex = action.OutputIndex.ToString(CultureInfo.InvariantCulture);
+        }
+
+        public override Task<Result> Validate()
+        {
+            if (AitumActionModel.RequiresValue(this.ActionType) && string.IsNullOrWhiteSpace(this.Value))
+            {
+                return Task.FromResult(new Result(Resources.AitumValueRequired));
+            }
+            if ((this.ShowDimensions && (!TryGetNumber(this.Width, out _) || !TryGetNumber(this.Height, out _))) ||
+                (this.ShowIndex && !TryGetNumber(this.OutputIndex, out _)))
+            {
+                return Task.FromResult(new Result(Resources.AitumInvalidNumber));
+            }
+            return Task.FromResult(new Result());
+        }
+
+        private static bool TryGetNumber(string input, out int number)
+        {
+            number = 0;
+            return string.IsNullOrWhiteSpace(input) || (int.TryParse(input, NumberStyles.Integer, CultureInfo.InvariantCulture, out number) && number >= 0);
+        }
+
+        protected override Task<ActionModelBase> GetActionInternal()
+        {
+            TryGetNumber(this.Width, out int width);
+            TryGetNumber(this.Height, out int height);
+            TryGetNumber(this.OutputIndex, out int index);
+            return Task.FromResult<ActionModelBase>(new AitumActionModel(this.Plugin, this.ActionType)
+            {
+                Value = this.ShowValue || this.ShowChoices ? this.Value : null,
+                Width = this.ShowDimensions ? width : 0,
+                Height = this.ShowDimensions ? height : 0,
+                OutputIndex = this.ShowIndex ? index : 0,
+            });
+        }
+
+        protected override async Task OnOpenInternal()
+        {
+            await base.OnOpenInternal();
+            this.RefreshCommand = this.CreateCommand(async () => await this.RefreshChoices(true));
+            await this.RefreshChoices(false);
+        }
+
+        private async Task RefreshChoices(bool showErrors)
+        {
+            AitumService service = ServiceManager.Get<AitumService>();
+            this.NotifyPropertyChanged(nameof(this.ConnectionHint));
+            if (!service.IsConnected)
+            {
+                if (showErrors) { await DialogHelper.ShowMessage(Resources.AitumNotConnected); }
+                return;
+            }
+            var errors = new List<string>();
+            if (service.VerticalVersion != null)
+            {
+                var result = await service.Perform(AitumPluginTypeEnum.AitumVertical, AitumActionTypeEnum.AitumGetScenes, new JObject());
+                if (result.Success) { this.scenes = GetNames(result.Value, "scenes"); }
+                else { errors.Add(result.Message); }
+            }
+            if (service.MultistreamVersion != null)
+            {
+                var result = await service.Perform(AitumPluginTypeEnum.AitumMultistream, AitumActionTypeEnum.AitumGetOutputs, new JObject());
+                if (result.Success) { this.outputs = GetNames(result.Value, "outputs"); }
+                else { errors.Add(result.Message); }
+            }
+            this.NotifyPropertyChanged(nameof(this.Choices));
+            if (showErrors && errors.Count > 0) { await DialogHelper.ShowMessage(string.Join(Environment.NewLine, errors)); }
+        }
+
+        private static IEnumerable<string> GetNames(JObject data, string key)
+        {
+            return (data[key] as JArray)?.OfType<JObject>().Select(item => (string)item["name"])
+                .Where(name => !string.IsNullOrEmpty(name)).Distinct(StringComparer.Ordinal).ToList() ?? new List<string>();
+        }
+    }
+}

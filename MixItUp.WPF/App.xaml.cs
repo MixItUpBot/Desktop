@@ -98,7 +98,7 @@ namespace MixItUp.WPF
                 return;
             }
             MainWindow = null;
-            StartupUri = new Uri("LoginWindow.xaml", UriKind.Relative);
+            StartupUri = new Uri("MainWindow.xaml", UriKind.Relative);
             ShutdownMode = ShutdownMode.OnMainWindowClose;
             ActivationProtocolHandler.Initialize();
 
@@ -143,8 +143,7 @@ namespace MixItUp.WPF
                     ChannelSession.AppSettings.FullThemeName
                 );
 
-                // The login window is pinned to the packaged font at 100%. The user's own font and
-                // scale are applied once they are past login, in LoadingWindowBase.ShowMainWindow.
+                // Keep login readable until MainWindow opens the profile and applies its font and scale.
                 ServiceManager.Get<IThemeService>().ApplyFont(ApplicationSettingsV2Model.DefaultUIFontFamily);
                 ServiceManager.Get<IThemeService>().ApplyFontScale(ApplicationSettingsV2Model.DefaultUIScale / 100.0);
             }

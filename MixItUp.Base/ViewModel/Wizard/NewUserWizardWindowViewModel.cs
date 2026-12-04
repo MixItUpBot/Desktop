@@ -7,6 +7,7 @@ using MixItUp.Base.ViewModels;
 using System;
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -161,19 +162,12 @@ namespace MixItUp.Base.ViewModel.Wizard
             this.YouTubeCommand = this.CreateCommand(() => { ServiceManager.Get<IProcessService>().LaunchLink("https://www.youtube.com/c/MixItUpApp"); });
             this.WikiCommand = this.CreateCommand(() => { ServiceManager.Get<IProcessService>().LaunchLink("https://wiki.mixitup.bot/"); });
 
-            this.Twitch.StartLoadingOperationOccurred += (sender, eventArgs) => { this.StartLoadingOperation(); };
-            this.Twitch.EndLoadingOperationOccurred += (sender, eventArgs) => { this.EndLoadingOperation(); };
-            this.YouTube.StartLoadingOperationOccurred += (sender, eventArgs) => { this.StartLoadingOperation(); };
-            this.YouTube.EndLoadingOperationOccurred += (sender, eventArgs) => { this.EndLoadingOperation(); };
-            this.Kick.StartLoadingOperationOccurred += (sender, eventArgs) => { this.StartLoadingOperation(); };
-            this.Kick.EndLoadingOperationOccurred += (sender, eventArgs) => { this.EndLoadingOperation(); };
-            this.Velora.StartLoadingOperationOccurred += (sender, eventArgs) => { this.StartLoadingOperation(); };
-            this.Velora.EndLoadingOperationOccurred += (sender, eventArgs) => { this.EndLoadingOperation(); };
-
-            this.VPZone.StartLoadingOperationOccurred += (sender, eventArgs) => { this.StartLoadingOperation(); };
-            this.Joystick.StartLoadingOperationOccurred += (sender, eventArgs) => { this.StartLoadingOperation(); };
-            this.VPZone.EndLoadingOperationOccurred += (sender, eventArgs) => { this.EndLoadingOperation(); };
-            this.Joystick.EndLoadingOperationOccurred += (sender, eventArgs) => { this.EndLoadingOperation(); };
+            var accounts = new[] { this.Twitch, this.YouTube, this.Kick, this.Velora, this.VPZone, this.Joystick };
+            foreach (var account in accounts)
+            {
+                account.StartLoadingOperationOccurred += (sender, eventArgs) => this.StartLoadingOperation();
+                account.EndLoadingOperationOccurred += (sender, eventArgs) => this.EndLoadingOperation();
+            }
 
             this.SetBackupLocationCommand = this.CreateCommand(() =>
             {
@@ -203,7 +197,7 @@ namespace MixItUp.Base.ViewModel.Wizard
                 }
                 else if (this.StreamerAccountsPageVisible)
                 {
-                    if (!this.Twitch.IsStreamerAccountConnected && !this.YouTube.IsStreamerAccountConnected && !this.Kick.IsStreamerAccountConnected && !this.Velora.IsStreamerAccountConnected && !this.VPZone.IsStreamerAccountConnected && !this.Joystick.IsStreamerAccountConnected)
+                    if (!StreamingPlatforms.GetConnectedPlatformSessions().Any())
                     {
                         this.StatusMessage = MixItUp.Base.Resources.NewUserWizardAtLeastOneAccountMustBeSignedIn;
                         return;

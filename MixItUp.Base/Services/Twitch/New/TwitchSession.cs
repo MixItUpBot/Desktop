@@ -1008,10 +1008,7 @@ namespace MixItUp.Base.Services.Twitch.New
 
         private void SetCategoryImageURL(GameModel game)
         {
-            string image = game.box_art_url;
-            image = image.Replace("{width}", "264");
-            image = image.Replace("{height}", "352");
-            this.StreamCategoryImageURL = image;
+            this.StreamCategoryImageURL = game.GetBoxArtURL();
         }
     }
 }

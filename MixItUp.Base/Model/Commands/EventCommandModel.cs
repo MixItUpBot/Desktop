@@ -658,6 +658,9 @@ namespace MixItUp.Base.Model.Commands
                 case EventTypeEnum.StreamlootsPackCommunityGifted:
                     specialIdentifiers["streamlootspurchasequantity"] = "1";
                     break;
+                case EventTypeEnum.StreamlootsSubscription:
+                    specialIdentifiers["streamlootsmessage"] = "Test Message";
+                    break;
                 case EventTypeEnum.CrowdControlEffectRedeemed:
                     foreach (var kvp in CrowdControlEffectCommandModel.GetEffectTestSpecialIdentifiers())
                     {
@@ -675,6 +678,26 @@ namespace MixItUp.Base.Model.Commands
                     break;
                 case EventTypeEnum.VeadotubePushToTalkChanged:
                     specialIdentifiers["veadotubepushtotalk"] = "True";
+                    break;
+
+                // Aitum
+                case >= EventTypeEnum.AitumVerticalSceneChanged and <= EventTypeEnum.AitumVerticalVirtualCameraStopped:
+                    specialIdentifiers["aitumwidth"] = "1080";
+                    specialIdentifiers["aitumheight"] = "1920";
+                    if (eventType == EventTypeEnum.AitumVerticalSceneChanged)
+                    {
+                        specialIdentifiers["aitumscene"] = "Gameplay";
+                        specialIdentifiers["aitumpreviousscene"] = "Intro";
+                    }
+                    else if (eventType == EventTypeEnum.AitumVerticalStreamingStopped || eventType == EventTypeEnum.AitumVerticalRecordingStopped)
+                    {
+                        specialIdentifiers["aitumcode"] = "0";
+                        specialIdentifiers["aitumlasterror"] = string.Empty;
+                    }
+                    break;
+                case EventTypeEnum.AitumMultistreamOutputStarted:
+                case EventTypeEnum.AitumMultistreamOutputStopped:
+                    specialIdentifiers["aitumoutputname"] = "aitum_multi_output_YouTube";
                     break;
 
                 // VConnect

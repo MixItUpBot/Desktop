@@ -219,7 +219,9 @@ namespace MixItUp.Base.ViewModel.Chat
         private void ChatService_OnChatVisualSettingsChanged(object sender, EventArgs e)
         {
             this.NotifyPropertyChanged("AlternationCount");
-            this.Messages.Clear();
+            ChatService chat = ServiceManager.Get<ChatService>();
+            if (chat != null && ReferenceEquals(this.Messages, chat.Messages)) { chat.ClearDisplayedMessages(); }
+            else { this.Messages?.Clear(); }
         }
 
         private void Chat_ChatCommandsReprocessed(object sender, EventArgs e)

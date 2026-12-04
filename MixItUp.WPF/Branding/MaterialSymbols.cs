@@ -133,6 +133,7 @@ namespace MixItUp.WPF.Branding
             { "code", "\uE86F" },
             { "contact_support", "\uE94C" },
             { "content_copy", "\uE14D" },
+            { "content_paste", "\uE14F" },
             { "coronavirus", "\uF221" },
             { "dangerous", "\uE99A" },
             { "delete", "\uE92E" },

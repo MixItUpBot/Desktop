@@ -44,6 +44,9 @@ namespace MixItUp.Base.ViewModel.Chat
         }
         private bool isDeleted;
 
+        internal bool CanRunChatEvents => this.passedModeration && !this.IsDeleted;
+        private bool passedModeration;
+
         public string DeletedBy
         {
             get { return this.deletedBy; }
@@ -181,6 +184,7 @@ namespace MixItUp.Base.ViewModel.Chat
 
         public async Task<bool> CheckForModeration()
         {
+            this.passedModeration = false;
             if (this.User != null && !this.IsWhisper)
             {
                 if (!ServiceManager.Get<ModerationService>().DoesUserMeetChatInteractiveParticipationRequirement(this.User, this))
@@ -199,6 +203,7 @@ namespace MixItUp.Base.ViewModel.Chat
                     return true;
                 }
             }
+            this.passedModeration = true;
             return false;
         }
 
