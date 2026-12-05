@@ -13776,4 +13776,17 @@ This can be done by clicking on Create Channel Point Reward on the Kick Channel 
   <data name="WarudoTriggerHelp" xml:space="preserve"><value>Choose an On WebSocket Action node with no data from an enabled blueprint.</value></data>
   <data name="WarudoRemoteMode" xml:space="preserve"><value>Remote connections support custom JSON. Scene pickers require Warudo on this PC.</value></data>
   <data name="WarudoConnectedScene" xml:space="preserve"><value>Connected to {0}. Found {1} assets, {2} expressions and {3} blueprint triggers.</value></data>
+  <data name="StreamfogPartnerSetup" xml:space="preserve"><value>In Streamfog, open Automation → Stream Deck &amp; tools → Elgato. Copy your Remote Key and paste it here.</value></data>
+  <data name="StreamfogRemoteKey" xml:space="preserve"><value>Remote Key</value></data>
+  <data name="StreamfogRandomLens" xml:space="preserve"><value>Random lens</value></data>
+  <data name="StreamfogPlayAnimation" xml:space="preserve"><value>Play animation</value></data>
+  <data name="StreamfogStopAnimation" xml:space="preserve"><value>Stop animation</value></data>
+  <data name="StreamfogBeautyOn" xml:space="preserve"><value>Turn Beauty on</value></data>
+  <data name="StreamfogBeautyOff" xml:space="preserve"><value>Turn Beauty off</value></data>
+  <data name="StreamfogCameraStatus" xml:space="preserve"><value>Camera status</value></data>
+  <data name="StreamfogOutfitID" xml:space="preserve"><value>Outfit ID</value></data>
+  <data name="StreamfogDuration" xml:space="preserve"><value>Duration (ms, optional)</value></data>
+  <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Only my lenses</value></data>
+  <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog queued the command. The camera is offline.</value></data>
+  <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
 </root>

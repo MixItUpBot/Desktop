@@ -22,13 +22,29 @@
                 </ComboBox.ItemTemplate>
             </ComboBox>
         </DockPanel>
+        <ComboBox Margin="0,10,0,0" ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedChoice}"
+                  Visibility="{Binding ShowValue, Converter={StaticResource BooleanToVisibilityConverter}}"
+                  Style="{StaticResource MaterialDesignFloatingHintComboBox}" materialDesign:HintAssist.Hint="{Binding ValueLabel}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Width="24" Height="24" Margin="0,0,5,0" Source="{Binding Icon}" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock Text="{Binding PickerError}" TextWrapping="Wrap" />
         <TextBox Margin="0,10,0,0" Visibility="{Binding ShowValue, Converter={StaticResource BooleanToVisibilityConverter}}"
                  Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
                  Style="{StaticResource MaterialDesignFloatingHintTextBox}" materialDesign:HintAssist.Hint="{Binding ValueLabel}"
                  AutomationProperties.AutomationId="StreamfogActionEditor.ValueTextBox" AutomationProperties.Name="{Binding ValueLabel}" />
-        <TextBox Margin="0,10,0,0" Visibility="{Binding ShowGroup, Converter={StaticResource BooleanToVisibilityConverter}}"
-                 Text="{Binding GroupID, UpdateSourceTrigger=PropertyChanged}"
-                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" materialDesign:HintAssist.Hint="{x:Static resx:Resources.StreamfogGroupID}"
-                 AutomationProperties.AutomationId="StreamfogActionEditor.GroupTextBox" AutomationProperties.Name="{x:Static resx:Resources.StreamfogGroupID}" />
+        <TextBox Margin="0,10,0,0" Visibility="{Binding ShowDuration, Converter={StaticResource BooleanToVisibilityConverter}}"
+                 Text="{Binding Duration, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                 materialDesign:HintAssist.Hint="{x:Static resx:Resources.StreamfogDuration}" />
+        <CheckBox Margin="0,10,0,0" IsChecked="{Binding OwnedOnly}" Content="{x:Static resx:Resources.StreamfogOwnedOnly}"
+                  Visibility="{Binding ShowRandom, Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <TextBlock Text="{x:Static resx:Resources.StreamfogStatusIdentifiers}" TextWrapping="Wrap"
+                   Visibility="{Binding ShowStatus, Converter={StaticResource BooleanToVisibilityConverter}}" />
     </StackPanel>
 </local:ActionEditorControlBase>

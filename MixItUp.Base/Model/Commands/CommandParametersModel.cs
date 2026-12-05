@@ -96,6 +96,8 @@ namespace MixItUp.Base.Model.Commands
         [DataMember]
         public Guid InitialCommandID { get; set; } = Guid.Empty;
 
+        internal string ActionNotice { get; set; }
+
         public TwitchRedemptionContext TwitchRedemption { get; set; }
 
         public CommandParametersModel() : this(ChannelSession.User) { }

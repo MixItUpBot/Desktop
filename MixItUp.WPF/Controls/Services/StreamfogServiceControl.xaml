@@ -13,12 +13,12 @@
             <ColumnDefinition Width="20" />
             <ColumnDefinition Width="200" />
         </Grid.ColumnDefinitions>
-        <TextBlock TextWrapping="Wrap" Text="{x:Static resx:Resources.StreamfogInfo}" />
+        <TextBlock TextWrapping="Wrap" Text="{x:Static resx:Resources.StreamfogPartnerSetup}" />
         <StackPanel Grid.Column="2">
             <StackPanel Visibility="{Binding IsNotConnected, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <TextBox Text="{Binding PortNumber, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MaterialDesignFloatingHintTextBox}"
-                         materialDesign:HintAssist.Hint="{x:Static resx:Resources.PortNumber}"
-                         AutomationProperties.Name="{x:Static resx:Resources.PortNumber}" AutomationProperties.AutomationId="StreamfogService.PortNumberTextBox" />
+                <PasswordBox x:Name="RemoteKeyBox" Style="{StaticResource MaterialDesignPasswordBox}"
+                         materialDesign:HintAssist.Hint="{x:Static resx:Resources.StreamfogRemoteKey}"
+                         AutomationProperties.Name="{x:Static resx:Resources.StreamfogRemoteKey}" AutomationProperties.AutomationId="StreamfogService.RemoteKeyBox" />
                 <Button Margin="0,12,0,0" Command="{Binding ConnectCommand}" Content="{x:Static resx:Resources.Connect}"
                         HorizontalAlignment="Center" MinWidth="90" AutomationProperties.AutomationId="StreamfogService.ConnectButton" />
             </StackPanel>

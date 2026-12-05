@@ -20,11 +20,13 @@ namespace MixItUp.WPF.Controls.Chat
 
         public ChatMessageViewModel Message { get; private set; }
 
+        private WrapPanel currentLine;
         private List<TextBlock> textBlocks = new List<TextBlock>();
 
         public ChatMessageControl()
         {
             InitializeComponent();
+            this.currentLine = this.FirstLine;
 
             this.Loaded += ChatMessageControl_Loaded;
             this.DataContextChanged += ChatMessageControl_DataContextChanged;
@@ -70,13 +72,13 @@ namespace MixItUp.WPF.Controls.Chat
                         }
                     }
                     this.AddStringMessage(alert.PlainTextMessage, foreground: foreground);
-                    this.MessageWrapPanel.HorizontalAlignment = HorizontalAlignment.Center;
+                    this.MessageLines.HorizontalAlignment = HorizontalAlignment.Center;
                 }
                 else
                 {
                     ChatMessageHeaderControl header = new ChatMessageHeaderControl();
                     header.DataContext = this.DataContext;
-                    this.MessageWrapPanel.Children.Add(header);
+                    this.currentLine.Children.Add(header);
 
                     bool showMessage = true;
 
@@ -111,7 +113,7 @@ namespace MixItUp.WPF.Controls.Chat
                                 // animated path; genuinely static bytes fall back to the static pipeline.
                                 string emoteUrl = (emote.IsAnimated && !string.IsNullOrEmpty(emote.AnimatedImageURL)) ? emote.AnimatedImageURL : emote.ImageURL;
                                 ImageHelper.SetAnimatedImageSource(image, emoteUrl, ChannelSession.Settings.ChatFontSize * 2, ChannelSession.Settings.ChatFontSize * 2, emote.Name);
-                                this.MessageWrapPanel.Children.Add(image);
+                                this.currentLine.Children.Add(image);
 
                                 if (emote is TwitchBitsCheerViewModel)
                                 {
@@ -136,7 +138,21 @@ namespace MixItUp.WPF.Controls.Chat
 
         private void AddStringMessage(string text, bool isHighlighted = false, bool isItalicized = false, SolidColorBrush foreground = null)
         {
-            foreach (string word in text.Split(new string[] { " " }, StringSplitOptions.None))
+            string[] lines = text.ReplaceLineEndings("\n").Split('\n');
+            for (int i = 0; i < lines.Length; i++)
+            {
+                if (i > 0)
+                {
+                    this.currentLine = new WrapPanel();
+                    this.MessageLines.Children.Add(this.currentLine);
+                }
+                this.AddLine(lines[i], isHighlighted, isItalicized, foreground);
+            }
+        }
+
+        private void AddLine(string line, bool isHighlighted, bool isItalicized, SolidColorBrush foreground)
+        {
+            foreach (string word in line.Split(' '))
             {
                 TextBlock textBlock = new TextBlock();
                 textBlock.DataContext = this.Message;
@@ -166,7 +182,7 @@ namespace MixItUp.WPF.Controls.Chat
                 }
 
                 this.textBlocks.Add(textBlock);
-                this.MessageWrapPanel.Children.Add(textBlock);
+                this.currentLine.Children.Add(textBlock);
             }
         }
     }

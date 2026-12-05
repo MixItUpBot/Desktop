@@ -15,7 +15,13 @@ namespace MixItUp.Base.Model.Actions
         [Name("StreamfogApplyLens")] ApplyLens,
         [Name("StreamfogRemoveLens")] RemoveLens,
         [Name("StreamfogLensAction")] LensAction,
-        [Name("StreamfogActivateOutfit")] ActivateOutfit
+        [Name("StreamfogActivateOutfit")] ActivateOutfit,
+        [Name("StreamfogRandomLens")] RandomLens,
+        [Name("StreamfogPlayAnimation")] PlayAnimation,
+        [Name("StreamfogStopAnimation")] StopAnimation,
+        [Name("StreamfogBeautyOn")] BeautyOn,
+        [Name("StreamfogBeautyOff")] BeautyOff,
+        [Name("StreamfogCameraStatus")] CameraStatus
     }
 
     [DataContract]
@@ -24,6 +30,10 @@ namespace MixItUp.Base.Model.Actions
         [DataMember] public StreamfogActionTypeEnum ActionType { get; set; }
         [DataMember] public string Value { get; set; }
         [DataMember] public string GroupID { get; set; }
+
+        [DataMember(EmitDefaultValue = false)] public string Duration { get; set; }
+        [DataMember(EmitDefaultValue = false)] public bool OwnedOnly { get; set; }
+        [DataMember(EmitDefaultValue = false)] public bool UsesOutfitID { get; set; }
 
         public StreamfogActionModel(StreamfogActionTypeEnum actionType, string value, string groupID) : base(ActionTypeEnum.Streamfog)
         {
@@ -40,43 +50,84 @@ namespace MixItUp.Base.Model.Actions
         protected override async Task PerformInternal(CommandParametersModel parameters)
         {
             var service = ServiceManager.Get<StreamfogService>();
-            if (service == null) { return; }
+            if (service == null) { throw new InvalidOperationException(Resources.NotConnected); }
+            if (this.ActionType == StreamfogActionTypeEnum.CameraStatus)
+            {
+                var status = (await service.Camera("status"))["data"];
+                parameters.SpecialIdentifiers["streamfogconnected"] = ((bool)status["connected"]).ToString();
+                parameters.SpecialIdentifiers["streamfogactivelensid"] = (string)status["activeLensId"] ?? string.Empty;
+                parameters.SpecialIdentifiers["streamfogbeautyon"] = ((bool)status["beautyOn"]).ToString();
+                parameters.SpecialIdentifiers["streamfogplayinganim"] = ((bool)status["playingAnim"]).ToString();
+                parameters.SpecialIdentifiers["streamfogsource"] = (string)status["source"] ?? string.Empty;
+                return;
+            }
 
-            JObject payload;
+            string value = string.IsNullOrEmpty(this.Value) ? null : await ReplaceStringWithSpecialModifiers(this.Value, parameters);
+            var body = new JObject();
+            string endpoint;
             switch (this.ActionType)
             {
                 case StreamfogActionTypeEnum.ApplyLens:
-                    string lensId = await ReplaceStringWithSpecialModifiers(this.Value, parameters);
-                    if (string.IsNullOrWhiteSpace(lensId))
-                    {
-                        throw new InvalidOperationException(Resources.ValidValueMustBeSpecified);
-                    }
-                    payload = new JObject { ["messageType"] = "applyLens", ["lensId"] = lensId };
-                    if (!string.IsNullOrWhiteSpace(this.GroupID))
-                    {
-                        string group = await ReplaceStringWithSpecialModifiers(this.GroupID, parameters);
-                        if (!string.IsNullOrWhiteSpace(group)) { payload["groupId"] = group; }
-                    }
+                    if (string.IsNullOrWhiteSpace(value)) { throw new InvalidOperationException(Resources.ValidValueMustBeSpecified); }
+                    endpoint = "lens/activate";
+                    body["lensId"] = value;
+                    break;
+                case StreamfogActionTypeEnum.RandomLens:
+                    endpoint = "lens/random";
+                    body["ownedOnly"] = this.OwnedOnly;
+                    if (!string.IsNullOrWhiteSpace(value)) { body["category"] = value; }
                     break;
                 case StreamfogActionTypeEnum.RemoveLens:
-                    payload = new JObject { ["messageType"] = "removeLens" };
+                    endpoint = "lens/disable";
                     break;
                 case StreamfogActionTypeEnum.LensAction:
+                    if (!TryGetIndex(value, out int index)) { throw new InvalidOperationException(Resources.StreamfogInvalidIndex); }
+                    endpoint = "lens/action";
+                    body["actionIdx"] = index;
+                    break;
                 case StreamfogActionTypeEnum.ActivateOutfit:
-                    string value = await ReplaceStringWithSpecialModifiers(this.Value, parameters);
-                    if (!TryGetIndex(value, out int index))
+                    endpoint = "outfit/activate";
+                    if (!this.UsesOutfitID)
                     {
-                        throw new InvalidOperationException(Resources.StreamfogInvalidIndex);
+                        // Saved UDP actions addressed outfits by zero-based index.
+                        var outfits = await service.GetChoices(StreamfogChoiceType.Outfits);
+                        if (!TryGetIndex(value, out int outfitIndex) || outfitIndex >= outfits.Count)
+                        {
+                            throw new InvalidOperationException(Resources.StreamfogInvalidIndex);
+                        }
+                        value = (string)outfits[outfitIndex]["id"];
                     }
-                    payload = this.ActionType == StreamfogActionTypeEnum.LensAction
-                        ? new JObject { ["messageType"] = "lensAction", ["actionIdx"] = index }
-                        : new JObject { ["messageType"] = "activateOutfit", ["outfitIndex"] = index };
+                    body["outfitId"] = string.IsNullOrWhiteSpace(value) ? null : value;
+                    break;
+                case StreamfogActionTypeEnum.PlayAnimation:
+                    if (string.IsNullOrWhiteSpace(value)) { throw new InvalidOperationException(Resources.ValidValueMustBeSpecified); }
+                    endpoint = "anim/play";
+                    body["animId"] = value;
+                    break;
+                case StreamfogActionTypeEnum.StopAnimation:
+                    endpoint = "anim/stop";
+                    break;
+                case StreamfogActionTypeEnum.BeautyOn:
+                case StreamfogActionTypeEnum.BeautyOff:
+                    endpoint = "beauty";
+                    body["enabled"] = this.ActionType == StreamfogActionTypeEnum.BeautyOn;
                     break;
                 default:
                     throw new InvalidOperationException(Resources.ValidValueMustBeSpecified);
             }
-            Result result = await service.Send(payload);
-            if (!result.Success) { throw new InvalidOperationException(result.Message); }
+            if (!string.IsNullOrWhiteSpace(this.Duration) &&
+                this.ActionType is StreamfogActionTypeEnum.ApplyLens or StreamfogActionTypeEnum.RandomLens)
+            {
+                string duration = await ReplaceStringWithSpecialModifiers(this.Duration, parameters);
+                if (!TryGetIndex(duration, out int milliseconds) || milliseconds == 0) { throw new InvalidOperationException(Resources.ValidValueMustBeSpecified); }
+                body["duration"] = milliseconds;
+            }
+            var result = await service.Camera(endpoint, body);
+            if ((bool?)result["browserConnected"] == false)
+            {
+                parameters.ActionNotice = Resources.StreamfogCameraOffline;
+                Logger.Log(LogLevel.Warning, parameters.ActionNotice);
+            }
         }
     }
 }

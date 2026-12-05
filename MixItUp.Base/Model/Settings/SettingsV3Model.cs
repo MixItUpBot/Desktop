@@ -687,7 +687,7 @@ namespace MixItUp.Base.Model.Settings
         public bool StreamfogEnabled { get; set; }
 
         [DataMember]
-        public int StreamfogPort { get; set; } = StreamfogService.DefaultPort;
+        public string StreamfogRemoteKey { get; set; }
 
         [DataMember]
         public bool WarudoEnabled { get; set; }

@@ -1,5 +1,37 @@
 # Mix It Up Desktop Changelog
 
+## 1.8.260 (PREVIEW)
+
+Release Date: 2026-12-04
+
+### FEATURES
+
+- Add Streamfog integration
+  - Connect Streamfog in Services using the Remote Key from Streamfog (will need to use Elgato Stream Deck Remote Key until they add Mix It Up in their next update)
+  - Streamfog actions to select a lens or outfit, trigger a lens action, play or stop an animation, or turn Beauty on or off.
+  - Read Streamfog camera status with `$streamfogconnected`, `$streamfogactivelensid`, `$streamfogbeautyon`, `$streamfogplayinganim`, and `$streamfogsource`.
+
+- Show or hide a source in a selected Aitum Vertical scene.
+
+### FIXES
+
+- Fixed multiline chat messages losing line breaks or displaying words out of order in Desktop chat and the default chat overlay.
+
+## 1.8.251 (INTERNAL)
+
+Release Date: 2026-12-04
+
+### FEATURES
+
+- Connect Streamfog in Services using the Remote Key from Streamfog’s Elgato Stream Deck settings. Existing Streamfog connections need the Remote Key.
+- Use Streamfog actions to select a lens or outfit, trigger a lens action, play or stop an animation, or turn Beauty on or off.
+- Read Streamfog camera status with `$streamfogconnected`, `$streamfogactivelensid`, `$streamfogbeautyon`, `$streamfogplayinganim`, and `$streamfogsource`.
+- Show or hide a source in a selected Aitum Vertical scene.
+
+### FIXES
+
+- Fixed multiline chat messages losing line breaks or displaying words out of order in Desktop chat and the default chat overlay.
+
 ## 1.8.250 (PREVIEW)
 
 Release Date: 2026-12-03

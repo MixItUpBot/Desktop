@@ -55,8 +55,7 @@ namespace MixItUp.WPF.Controls.MainControls
             services.Add(new ServiceContainerControl(this.Window, new StreamAvatarsServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new StreamDeckServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new StreamElementsServiceControl()));
-            // Temporarily hidden pending Streamfog API access.
-            // services.Add(new ServiceContainerControl(this.Window, new StreamfogServiceControl()));
+            services.Add(new ServiceContainerControl(this.Window, new StreamfogServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new StreamlabsServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new StreamlabsDesktopServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new StreamlootsServiceControl()));

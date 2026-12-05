@@ -124,6 +124,18 @@ namespace MixItUp.Base.Services.External
                 return new Result<JObject>(string.Format(Resources.AitumPluginUnavailable, EnumLocalizationHelper.GetLocalizedName(plugin)));
             }
 
+            if (action == AitumActionTypeEnum.AitumSourceVisibility)
+            {
+                var layers = await this.GetLayers((string)data["scene"]);
+                if (!layers.Success) { return new Result<JObject>(layers.Message); }
+                var layer = layers.Value.FirstOrDefault(item => item.ID == (int?)data["sceneItemId"] &&
+                    item.Name == (string)data["sourceName"] && item.Group == (string)data["groupName"]);
+                if (layer == null) { return new Result<JObject>(Resources.SourceName + " - " + Resources.ValidValueMustBeSpecified); }
+                var request = (JObject)layer.Owner.DeepClone();
+                request["sceneItemId"] = layer.ID;
+                request["sceneItemEnabled"] = (bool)data["sceneItemEnabled"];
+                return await this.OBS.SendRequest("SetSceneItemEnabled", request);
+            }
             if (action == AitumActionTypeEnum.AitumGetOutputStatus)
             {
                 return await this.GetOutputStatus((string)data["name"]);
@@ -133,6 +145,82 @@ namespace MixItUp.Base.Services.External
                 return await this.GetOutputs();
             }
             return await this.CallVendor(vertical ? VerticalVendor : MultistreamVendor, AitumActionModel.RequestNames[action], data);
+        }
+
+        public sealed record Layer(string Name, string Group, int ID, JObject Owner)
+        {
+            public string Label => (this.Group == null ? "" : this.Group + " / ") + this.Name + " (#" + this.ID + ")";
+        }
+
+        public async Task<Result<List<Layer>>> GetLayers(string scene)
+        {
+            var inventory = await this.Perform(AitumPluginTypeEnum.AitumVertical, AitumActionTypeEnum.AitumGetScenes, new JObject());
+            if (!inventory.Success) { return new Result<List<Layer>>(inventory.Message); }
+            if (string.IsNullOrEmpty(scene) || !inventory.Value["scenes"].Any(row => (string)row["name"] == scene))
+            {
+                return new Result<List<Layer>>(Resources.SceneName + " - " + Resources.ValidValueMustBeSpecified);
+            }
+
+            var owner = await this.ResolveVerticalScene(scene);
+            if (!owner.Success) { return new Result<List<Layer>>(owner.Message); }
+            var items = await this.OBS.SendRequest("GetSceneItemList", owner.Value);
+            if (!items.Success || items.Value?["sceneItems"] is not JArray rows)
+            {
+                return new Result<List<Layer>>(items.Message ?? Resources.AitumInvalidResponse);
+            }
+            var layers = new List<Layer>();
+            foreach (var row in rows)
+            {
+                string name = (string)row["sourceName"];
+                layers.Add(new Layer(name, null, (int)row["sceneItemId"], owner.Value));
+                if ((bool?)row["isGroup"] != true) { continue; }
+
+                var group = (JObject)owner.Value.DeepClone();
+                group.Remove("sceneUuid");
+                group["sceneName"] = name;
+                if (row["sourceUuid"]?.Type == JTokenType.String)
+                {
+                    group.Remove("sceneName");
+                    group["sceneUuid"] = (string)row["sourceUuid"];
+                }
+                var children = await this.OBS.SendRequest("GetGroupSceneItemList", group);
+                if (!children.Success || children.Value?["sceneItems"] is not JArray groupRows)
+                {
+                    return new Result<List<Layer>>(children.Message ?? Resources.AitumInvalidResponse);
+                }
+                foreach (var child in groupRows)
+                {
+                    layers.Add(new Layer((string)child["sourceName"], name, (int)child["sceneItemId"], group));
+                }
+            }
+            return new Result<List<Layer>>(layers);
+        }
+
+        private async Task<Result<JObject>> ResolveVerticalScene(string scene)
+        {
+            // Older Vertical releases use globally named scenes. Newer releases use a separate OBS canvas.
+            if (Version.TryParse(this.VerticalVersion, out var version) && version < new Version(1, 6))
+            {
+                return new Result<JObject>(new JObject { ["sceneName"] = scene });
+            }
+            var canvases = await this.OBS.SendRequest("GetCanvasList", new JObject());
+            if (!canvases.Success)
+            {
+                return canvases;
+            }
+            JObject owner = null;
+            foreach (var canvas in (canvases.Value["canvases"] as JArray ?? new JArray())
+                .Where(canvas => (string)canvas["canvasName"] == "Aitum Vertical"))
+            {
+                var scenes = await this.OBS.SendRequest("GetSceneList", new JObject { ["canvasUuid"] = canvas["canvasUuid"] });
+                if (!scenes.Success) { return scenes; }
+                foreach (var match in scenes.Value["scenes"].Where(row => (string)row["sceneName"] == scene))
+                {
+                    if (owner != null || string.IsNullOrEmpty((string)match["sceneUuid"])) { return new Result<JObject>(Resources.AitumInvalidResponse); }
+                    owner = new JObject { ["sceneUuid"] = match["sceneUuid"] };
+                }
+            }
+            return owner == null ? new Result<JObject>(Resources.SceneName + " - " + Resources.ValidValueMustBeSpecified) : new Result<JObject>(owner);
         }
 
         private async Task<Result<JObject>> CallVendor(string vendor, string requestType, JObject data)

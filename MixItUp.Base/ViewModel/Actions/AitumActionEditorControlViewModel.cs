@@ -46,6 +46,8 @@ namespace MixItUp.Base.ViewModel.Actions
                 this.actionType = value;
                 this.NotifyPropertyChanged();
                 this.NotifyPropertyChanged(nameof(this.ShowChoices));
+                this.NotifyPropertyChanged(nameof(this.ShowLayers));
+                _ = this.RefreshLayers();
                 this.NotifyPropertyChanged(nameof(this.ShowValue));
                 this.NotifyPropertyChanged(nameof(this.ShowDimensions));
                 this.NotifyPropertyChanged(nameof(this.ShowIndex));
@@ -54,7 +56,24 @@ namespace MixItUp.Base.ViewModel.Actions
                 this.NotifyPropertyChanged(nameof(this.ResultIdentifiers));
             }
         }
-        public bool ShowChoices { get { return this.ActionType == AitumActionTypeEnum.AitumSwitchScene || AitumActionModel.GetValueField(this.ActionType) == "name"; } }
+        public bool ShowLayers => this.ActionType == AitumActionTypeEnum.AitumSourceVisibility;
+        public bool LayerVisible { get; set; } = true;
+        public IReadOnlyList<AitumService.Layer> Layers { get; private set; } = Array.Empty<AitumService.Layer>();
+        private AitumService.Layer selectedLayer;
+        private int layerRequest;
+        public string LayerError { get; private set; }
+        public AitumService.Layer SelectedLayer
+        {
+            get => this.selectedLayer;
+            set
+            {
+                if (value == null) { return; }
+                this.selectedLayer = value;
+                this.NotifyPropertyChanged();
+            }
+        }
+
+        public bool ShowChoices { get { return AitumActionModel.GetValueField(this.ActionType) == "scene" || AitumActionModel.GetValueField(this.ActionType) == "name"; } }
         public bool ShowValue { get { return AitumActionModel.GetValueField(this.ActionType) != null && !this.ShowChoices; } }
         public bool ShowDimensions { get { return AitumActionModel.UsesCanvasSize(this.Plugin, this.ActionType); } }
         public bool ShowIndex { get { return AitumActionModel.UsesOutputIndex(this.ActionType); } }
@@ -62,7 +81,14 @@ namespace MixItUp.Base.ViewModel.Actions
         public string Value
         {
             get { return this.value; }
-            set { this.value = value; this.NotifyPropertyChanged(); }
+            set
+            {
+                if (this.value == value) { return; }
+                this.value = value;
+                this.selectedLayer = null;
+                this.NotifyPropertyChanged();
+                _ = this.RefreshLayers();
+            }
         }
         public string Width { get; set; }
         public string Height { get; set; }
@@ -86,6 +112,7 @@ namespace MixItUp.Base.ViewModel.Actions
             {
                 switch (this.ActionType)
                 {
+                    case AitumActionTypeEnum.AitumSourceVisibility:
                     case AitumActionTypeEnum.AitumSwitchScene: return Resources.SceneName;
                     case AitumActionTypeEnum.AitumSaveBacktrack: return Resources.AitumReplayFilename;
                     case AitumActionTypeEnum.AitumAddChapter: return $"{Resources.AitumChapterName} ({Resources.Optional})";
@@ -120,6 +147,12 @@ namespace MixItUp.Base.ViewModel.Actions
             this.plugin = action.Plugin;
             this.actionType = action.ActionType;
             this.value = action.Value;
+            if (action.SceneItemID.HasValue)
+            {
+                this.selectedLayer = new AitumService.Layer(action.LayerName, action.GroupName, action.SceneItemID.Value, null);
+                this.Layers = new[] { this.selectedLayer };
+                this.LayerVisible = action.Visible;
+            }
             this.Width = action.Width.ToString(CultureInfo.InvariantCulture);
             this.Height = action.Height.ToString(CultureInfo.InvariantCulture);
             this.OutputIndex = action.OutputIndex.ToString(CultureInfo.InvariantCulture);
@@ -127,7 +160,8 @@ namespace MixItUp.Base.ViewModel.Actions
 
         public override Task<Result> Validate()
         {
-            if (AitumActionModel.RequiresValue(this.ActionType) && string.IsNullOrWhiteSpace(this.Value))
+            if ((AitumActionModel.RequiresValue(this.ActionType) && string.IsNullOrWhiteSpace(this.Value)) ||
+                (this.ShowLayers && this.SelectedLayer == null))
             {
                 return Task.FromResult(new Result(Resources.AitumValueRequired));
             }
@@ -153,6 +187,10 @@ namespace MixItUp.Base.ViewModel.Actions
             return Task.FromResult<ActionModelBase>(new AitumActionModel(this.Plugin, this.ActionType)
             {
                 Value = this.ShowValue || this.ShowChoices ? this.Value : null,
+                SceneItemID = this.ShowLayers ? this.SelectedLayer?.ID : null,
+                LayerName = this.ShowLayers ? this.SelectedLayer?.Name : null,
+                GroupName = this.ShowLayers ? this.SelectedLayer?.Group : null,
+                Visible = this.ShowLayers && this.LayerVisible,
                 Width = this.ShowDimensions ? width : 0,
                 Height = this.ShowDimensions ? height : 0,
                 OutputIndex = this.ShowIndex ? index : 0,
@@ -189,7 +227,36 @@ namespace MixItUp.Base.ViewModel.Actions
                 else { errors.Add(result.Message); }
             }
             this.NotifyPropertyChanged(nameof(this.Choices));
+            await this.RefreshLayers();
             if (showErrors && errors.Count > 0) { await DialogHelper.ShowMessage(string.Join(Environment.NewLine, errors)); }
+        }
+
+        private async Task RefreshLayers()
+        {
+            int request = ++this.layerRequest;
+            var selected = this.selectedLayer;
+            this.LayerError = null;
+            this.Layers = selected == null ? Array.Empty<AitumService.Layer>() : new[] { selected };
+            this.NotifyPropertyChanged(nameof(this.Layers));
+            this.NotifyPropertyChanged(nameof(this.SelectedLayer));
+            this.NotifyPropertyChanged(nameof(this.LayerError));
+            if (!this.ShowLayers || !this.scenes.Contains(this.Value) || ServiceManager.Get<AitumService>()?.IsConnected != true) { return; }
+
+            var result = await ServiceManager.Get<AitumService>().GetLayers(this.Value);
+            if (request != this.layerRequest) { return; }
+            if (result.Success)
+            {
+                this.Layers = result.Value;
+                this.selectedLayer = this.Layers.FirstOrDefault(layer => selected != null &&
+                    layer.Name == selected.Name && layer.Group == selected.Group && layer.ID == selected.ID);
+                this.NotifyPropertyChanged(nameof(this.Layers));
+                this.NotifyPropertyChanged(nameof(this.SelectedLayer));
+            }
+            else
+            {
+                this.LayerError = result.Message;
+                this.NotifyPropertyChanged(nameof(this.LayerError));
+            }
         }
 
         private static IEnumerable<string> GetNames(JObject data, string key)

@@ -13709,4 +13709,17 @@ Dit kun je doen door op Kanaalpuntbeloning maken te klikken op de Kanaalpuntenpa
   <data name="WarudoTriggerHelp" xml:space="preserve"><value>Kies een WebSocket-actieknooppunt zonder gegevens in een ingeschakelde blueprint.</value></data>
   <data name="WarudoRemoteMode" xml:space="preserve"><value>Externe verbindingen ondersteunen aangepaste JSON. Scèneselectie vereist Warudo op deze pc.</value></data>
   <data name="WarudoConnectedScene" xml:space="preserve"><value>Verbonden met {0}. Gevonden: {1} objecten, {2} expressies en {3} blueprint-triggers.</value></data>
+  <data name="StreamfogPartnerSetup" xml:space="preserve"><value>Open in Streamfog Automation → Stream Deck &amp; tools → Elgato. Kopieer je Remote Key en plak deze hier.</value></data>
+  <data name="StreamfogRemoteKey" xml:space="preserve"><value>Remote Key</value></data>
+  <data name="StreamfogRandomLens" xml:space="preserve"><value>Willekeurige lens</value></data>
+  <data name="StreamfogPlayAnimation" xml:space="preserve"><value>Animatie afspelen</value></data>
+  <data name="StreamfogStopAnimation" xml:space="preserve"><value>Animatie stoppen</value></data>
+  <data name="StreamfogBeautyOn" xml:space="preserve"><value>Beauty aanzetten</value></data>
+  <data name="StreamfogBeautyOff" xml:space="preserve"><value>Beauty uitzetten</value></data>
+  <data name="StreamfogCameraStatus" xml:space="preserve"><value>Camerastatus</value></data>
+  <data name="StreamfogOutfitID" xml:space="preserve"><value>Outfit-ID</value></data>
+  <data name="StreamfogDuration" xml:space="preserve"><value>Duur (ms, optioneel)</value></data>
+  <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Alleen mijn lenzen</value></data>
+  <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog heeft de opdracht in de wachtrij gezet. De camera is offline.</value></data>
+  <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
 </root>

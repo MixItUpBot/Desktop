@@ -13714,4 +13714,17 @@ Dies kann durch Klicken auf „Channel Point Reward erstellen“ auf der Channel
   <data name="WarudoTriggerHelp" xml:space="preserve"><value>Wähle in einem aktiven Blueprint einen WebSocket-Aktionsknoten ohne Daten.</value></data>
   <data name="WarudoRemoteMode" xml:space="preserve"><value>Fernverbindungen unterstützen eigenes JSON. Die Szenenauswahl benötigt Warudo auf diesem PC.</value></data>
   <data name="WarudoConnectedScene" xml:space="preserve"><value>Mit {0} verbunden. Gefunden: {1} Objekte, {2} Ausdrücke und {3} Blueprint-Auslöser.</value></data>
+  <data name="StreamfogPartnerSetup" xml:space="preserve"><value>Öffne in Streamfog Automation → Stream Deck &amp; tools → Elgato. Kopiere deinen Remote Key und füge ihn hier ein.</value></data>
+  <data name="StreamfogRemoteKey" xml:space="preserve"><value>Remote Key</value></data>
+  <data name="StreamfogRandomLens" xml:space="preserve"><value>Zufällige Linse</value></data>
+  <data name="StreamfogPlayAnimation" xml:space="preserve"><value>Animation abspielen</value></data>
+  <data name="StreamfogStopAnimation" xml:space="preserve"><value>Animation stoppen</value></data>
+  <data name="StreamfogBeautyOn" xml:space="preserve"><value>Beauty einschalten</value></data>
+  <data name="StreamfogBeautyOff" xml:space="preserve"><value>Beauty ausschalten</value></data>
+  <data name="StreamfogCameraStatus" xml:space="preserve"><value>Kamerastatus</value></data>
+  <data name="StreamfogOutfitID" xml:space="preserve"><value>Outfit-ID</value></data>
+  <data name="StreamfogDuration" xml:space="preserve"><value>Dauer (ms, optional)</value></data>
+  <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Nur meine Linsen</value></data>
+  <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog hat den Befehl vorgemerkt. Die Kamera ist offline.</value></data>
+  <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
 </root>

@@ -48,6 +48,9 @@ function add(data)
         if (messagePart.Type === "Text")
         {
             let text = textTemplate.content.cloneNode(true);
+            // Preserve the sender's hard breaks inside this inline span. Template
+            // indentation outside the span still collapses to normal word spacing.
+            text.firstElementChild.style.whiteSpace = "pre-line";
             text.firstElementChild.textContent = messagePart.Content;
             messageSpan.appendChild(text);
         }

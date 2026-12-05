@@ -16,6 +16,7 @@ namespace MixItUp.WPF.Controls.Services
         {
             this.DataContext = this.ViewModel = this.viewModel = new StreamfogServiceControlViewModel();
             this.InitializeComponent();
+            this.viewModel.GetRemoteKey = () => this.Dispatcher.Invoke(() => this.RemoteKeyBox.Password);
             this.Unloaded += (sender, args) => ServiceManager.Get<StreamfogService>().ConnectionChanged -= this.Service_ConnectionChanged;
         }
 
@@ -27,6 +28,10 @@ namespace MixItUp.WPF.Controls.Services
             return this.viewModel.OnOpen();
         }
 
-        private void Service_ConnectionChanged(object sender, EventArgs e) => this.Dispatcher.InvokeAsync(this.viewModel.RefreshConnectionState);
+        private void Service_ConnectionChanged(object sender, EventArgs e) => this.Dispatcher.InvokeAsync(() =>
+        {
+            this.RemoteKeyBox.Clear();
+            this.viewModel.RefreshConnectionState();
+        });
     }
 }

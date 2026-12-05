@@ -38,7 +38,6 @@ namespace MixItUp.Base.ViewModel.Actions
         {
             List<ActionTypeEnum> actionTypes = new List<ActionTypeEnum>(EnumHelper.GetEnumList<ActionTypeEnum>());
             actionTypes.Remove(ActionTypeEnum.Custom);
-            actionTypes.Remove(ActionTypeEnum.Streamfog); // Temporarily hidden pending Streamfog API access.
             actionTypes.RemoveAll(action => ChannelSession.Settings.PlatformsToHide.Any(platform => platform.ToString() == action.ToString()));
             foreach (ActionTypeEnum hiddenActions in ChannelSession.Settings.ActionsToHide)
             {
@@ -94,7 +93,7 @@ namespace MixItUp.Base.ViewModel.Actions
                         case ActionTypeEnum.UserLookup: editorViewModel = new UserLookupActionEditorControlViewModel(); break;
                         case ActionTypeEnum.VConnect: editorViewModel = new VConnectActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Aitum: editorViewModel = new AitumActionEditorControlViewModel(); break;
-                        // case ActionTypeEnum.Streamfog: editorViewModel = new StreamfogActionEditorControlViewModel(); break;
+                        case ActionTypeEnum.Streamfog: editorViewModel = new StreamfogActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Warudo: editorViewModel = new WarudoActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Veadotube: editorViewModel = new VeadotubeActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Velora: editorViewModel = new VeloraActionEditorControlViewModel(); break;
@@ -321,7 +320,7 @@ namespace MixItUp.Base.ViewModel.Actions
                 case ActionTypeEnum.UserLookup: return new UserLookupActionEditorControlViewModel((UserLookupActionModel)action);
                 case ActionTypeEnum.VConnect: return new VConnectActionEditorControlViewModel((VConnectActionModel)action);
                 case ActionTypeEnum.Aitum: return new AitumActionEditorControlViewModel((AitumActionModel)action);
-                // case ActionTypeEnum.Streamfog: return new StreamfogActionEditorControlViewModel((StreamfogActionModel)action);
+                case ActionTypeEnum.Streamfog: return new StreamfogActionEditorControlViewModel((StreamfogActionModel)action);
                 case ActionTypeEnum.Warudo: return new WarudoActionEditorControlViewModel((WarudoActionModel)action);
                 case ActionTypeEnum.Veadotube: return new VeadotubeActionEditorControlViewModel((VeadotubeActionModel)action);
                 case ActionTypeEnum.Velora: return new VeloraActionEditorControlViewModel((VeloraActionModel)action);

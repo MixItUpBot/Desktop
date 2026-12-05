@@ -712,6 +712,11 @@ namespace MixItUp.Base.Services
                     }
 
                     await action.Perform(parameters);
+                    if (parameters.ActionNotice != null)
+                    {
+                        commandInstance.ErrorMessage = parameters.ActionNotice;
+                        parameters.ActionNotice = null;
+                    }
 
                     if (parameters.ExitCommand)
                     {

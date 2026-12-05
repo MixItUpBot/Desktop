@@ -141,7 +141,7 @@ namespace MixItUp.Base
             ServiceManager.Add(new VeadotubeService());
             ServiceManager.Add(new VConnectService());
             ServiceManager.Add(new AitumService());
-            // ServiceManager.Add(new StreamfogService());
+            ServiceManager.Add(new StreamfogService());
             ServiceManager.Add(new WarudoService());
             ServiceManager.Add(new RahiTuberService());
             ServiceManager.Add(new RearSilverService());
@@ -339,7 +339,7 @@ namespace MixItUp.Base
             if (ChannelSession.Settings.MtionStudioEnabled) { externalServiceToConnect[ServiceManager.Get<MtionStudioService>()] = null; }
             if (ChannelSession.Settings.VeadotubeEnabled) { externalServiceToConnect[ServiceManager.Get<VeadotubeService>()] = null; }
             if (ChannelSession.Settings.VConnectEnabled) { externalServiceToConnect[ServiceManager.Get<VConnectService>()] = null; }
-            // if (ChannelSession.Settings.StreamfogEnabled) { externalServiceToConnect[ServiceManager.Get<StreamfogService>()] = null; }
+            if (ChannelSession.Settings.StreamfogEnabled) { externalServiceToConnect[ServiceManager.Get<StreamfogService>()] = null; }
             if (ChannelSession.Settings.WarudoEnabled) { externalServiceToConnect[ServiceManager.Get<WarudoService>()] = null; }
             if (ChannelSession.Settings.RahiTuberEnabled) { externalServiceToConnect[ServiceManager.Get<RahiTuberService>()] = null; }
             if (ChannelSession.Settings.RearSilverEnabled) { externalServiceToConnect[ServiceManager.Get<RearSilverService>()] = null; }

@@ -100,7 +100,6 @@ namespace MixItUp.Base.ViewModel.Settings
 
             List<ActionTypeEnum> actions = new List<ActionTypeEnum>(EnumHelper.GetEnumList<ActionTypeEnum>());
             actions.Remove(ActionTypeEnum.Custom);
-            actions.Remove(ActionTypeEnum.Streamfog); // Temporarily hidden pending Streamfog API access.
             foreach (ActionTypeEnum action in actions.OrderBy(at => EnumLocalizationHelper.GetLocalizedName(at)))
             {
                 string name = EnumHelper.GetEnumName(action);

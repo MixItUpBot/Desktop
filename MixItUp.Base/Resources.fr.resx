@@ -13709,4 +13709,17 @@ Cela peut être fait en cliquant sur Créer une récompense de points de chaîne
   <data name="WarudoTriggerHelp" xml:space="preserve"><value>Choisissez un nœud d’action WebSocket sans données dans un blueprint actif.</value></data>
   <data name="WarudoRemoteMode" xml:space="preserve"><value>Les connexions distantes acceptent le JSON personnalisé. La sélection de scène nécessite Warudo sur ce PC.</value></data>
   <data name="WarudoConnectedScene" xml:space="preserve"><value>Connexion à {0}. La scène contient {1} objets, {2} expressions et {3} déclencheurs de blueprint.</value></data>
+  <data name="StreamfogPartnerSetup" xml:space="preserve"><value>Dans Streamfog, ouvrez Automation → Stream Deck &amp; tools → Elgato. Copiez votre Remote Key et collez-la ici.</value></data>
+  <data name="StreamfogRemoteKey" xml:space="preserve"><value>Remote Key</value></data>
+  <data name="StreamfogRandomLens" xml:space="preserve"><value>Lentille aléatoire</value></data>
+  <data name="StreamfogPlayAnimation" xml:space="preserve"><value>Lire une animation</value></data>
+  <data name="StreamfogStopAnimation" xml:space="preserve"><value>Arrêter l’animation</value></data>
+  <data name="StreamfogBeautyOn" xml:space="preserve"><value>Activer Beauty</value></data>
+  <data name="StreamfogBeautyOff" xml:space="preserve"><value>Désactiver Beauty</value></data>
+  <data name="StreamfogCameraStatus" xml:space="preserve"><value>État de la caméra</value></data>
+  <data name="StreamfogOutfitID" xml:space="preserve"><value>ID de tenue</value></data>
+  <data name="StreamfogDuration" xml:space="preserve"><value>Durée (ms, facultatif)</value></data>
+  <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Mes lentilles uniquement</value></data>
+  <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog a mis la commande en attente. La caméra est hors ligne.</value></data>
+  <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
 </root>

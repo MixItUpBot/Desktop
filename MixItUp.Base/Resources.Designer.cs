@@ -36077,5 +36077,18 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("RearSilverRequestTooLarge", resourceCulture);
             }
         }
+        public static string StreamfogPartnerSetup => ResourceManager.GetString("StreamfogPartnerSetup", resourceCulture);
+        public static string StreamfogRemoteKey => ResourceManager.GetString("StreamfogRemoteKey", resourceCulture);
+        public static string StreamfogRandomLens => ResourceManager.GetString("StreamfogRandomLens", resourceCulture);
+        public static string StreamfogPlayAnimation => ResourceManager.GetString("StreamfogPlayAnimation", resourceCulture);
+        public static string StreamfogStopAnimation => ResourceManager.GetString("StreamfogStopAnimation", resourceCulture);
+        public static string StreamfogBeautyOn => ResourceManager.GetString("StreamfogBeautyOn", resourceCulture);
+        public static string StreamfogBeautyOff => ResourceManager.GetString("StreamfogBeautyOff", resourceCulture);
+        public static string StreamfogCameraStatus => ResourceManager.GetString("StreamfogCameraStatus", resourceCulture);
+        public static string StreamfogOutfitID => ResourceManager.GetString("StreamfogOutfitID", resourceCulture);
+        public static string StreamfogDuration => ResourceManager.GetString("StreamfogDuration", resourceCulture);
+        public static string StreamfogOwnedOnly => ResourceManager.GetString("StreamfogOwnedOnly", resourceCulture);
+        public static string StreamfogCameraOffline => ResourceManager.GetString("StreamfogCameraOffline", resourceCulture);
+        public static string StreamfogStatusIdentifiers => ResourceManager.GetString("StreamfogStatusIdentifiers", resourceCulture);
     }
 }

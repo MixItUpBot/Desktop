@@ -13708,4 +13708,17 @@ Questo può essere fatto facendo clic su Crea ricompensa punti canale nella pagi
   <data name="WarudoTriggerHelp" xml:space="preserve"><value>Seleziona un nodo azione WebSocket senza dati in un blueprint attivo.</value></data>
   <data name="WarudoRemoteMode" xml:space="preserve"><value>Le connessioni remote supportano JSON personalizzato. La selezione della scena richiede Warudo su questo PC.</value></data>
   <data name="WarudoConnectedScene" xml:space="preserve"><value>Connesso a {0}. Trovati {1} oggetti, {2} espressioni e {3} trigger di blueprint.</value></data>
+  <data name="StreamfogPartnerSetup" xml:space="preserve"><value>In Streamfog, apri Automation → Stream Deck &amp; tools → Elgato. Copia la tua Remote Key e incollala qui.</value></data>
+  <data name="StreamfogRemoteKey" xml:space="preserve"><value>Remote Key</value></data>
+  <data name="StreamfogRandomLens" xml:space="preserve"><value>Lente casuale</value></data>
+  <data name="StreamfogPlayAnimation" xml:space="preserve"><value>Riproduci animazione</value></data>
+  <data name="StreamfogStopAnimation" xml:space="preserve"><value>Ferma animazione</value></data>
+  <data name="StreamfogBeautyOn" xml:space="preserve"><value>Attiva Beauty</value></data>
+  <data name="StreamfogBeautyOff" xml:space="preserve"><value>Disattiva Beauty</value></data>
+  <data name="StreamfogCameraStatus" xml:space="preserve"><value>Stato della videocamera</value></data>
+  <data name="StreamfogOutfitID" xml:space="preserve"><value>ID abito</value></data>
+  <data name="StreamfogDuration" xml:space="preserve"><value>Durata (ms, facoltativa)</value></data>
+  <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Solo le mie lenti</value></data>
+  <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog ha messo in coda il comando. La videocamera è offline.</value></data>
+  <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
 </root>

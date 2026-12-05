@@ -13708,4 +13708,17 @@ Można to zrobić, klikając opcję Utwórz nagrodę za punkty kanału na stroni
   <data name="WarudoTriggerHelp" xml:space="preserve"><value>Wybierz węzeł akcji WebSocket bez danych w aktywnym blueprincie.</value></data>
   <data name="WarudoRemoteMode" xml:space="preserve"><value>Połączenia zdalne obsługują własny JSON. Wybór elementów sceny wymaga Warudo na tym komputerze.</value></data>
   <data name="WarudoConnectedScene" xml:space="preserve"><value>Połączono z {0}. Obiekty: {1}, ekspresje: {2}, wyzwalacze blueprintów: {3}.</value></data>
+  <data name="StreamfogPartnerSetup" xml:space="preserve"><value>W Streamfog otwórz Automation → Stream Deck &amp; tools → Elgato. Skopiuj swój Remote Key i wklej go tutaj.</value></data>
+  <data name="StreamfogRemoteKey" xml:space="preserve"><value>Remote Key</value></data>
+  <data name="StreamfogRandomLens" xml:space="preserve"><value>Losowy filtr</value></data>
+  <data name="StreamfogPlayAnimation" xml:space="preserve"><value>Odtwórz animację</value></data>
+  <data name="StreamfogStopAnimation" xml:space="preserve"><value>Zatrzymaj animację</value></data>
+  <data name="StreamfogBeautyOn" xml:space="preserve"><value>Włącz Beauty</value></data>
+  <data name="StreamfogBeautyOff" xml:space="preserve"><value>Wyłącz Beauty</value></data>
+  <data name="StreamfogCameraStatus" xml:space="preserve"><value>Stan kamery</value></data>
+  <data name="StreamfogOutfitID" xml:space="preserve"><value>ID stroju</value></data>
+  <data name="StreamfogDuration" xml:space="preserve"><value>Czas trwania (ms, opcjonalnie)</value></data>
+  <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Tylko moje filtry</value></data>
+  <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog dodał polecenie do kolejki. Kamera jest offline.</value></data>
+  <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
 </root>

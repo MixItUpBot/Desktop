@@ -36,6 +36,13 @@
                       MaterialDesign:HintAssist.Hint="{Binding ValueLabel}" Style="{StaticResource MaterialDesignFloatingHintComboBox}"
                       AutomationProperties.AutomationId="AitumActionEditor.Choice" AutomationProperties.Name="{Binding ValueLabel}" />
         </DockPanel>
+        <StackPanel Visibility="{Binding ShowLayers, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <ComboBox ItemsSource="{Binding Layers}" SelectedItem="{Binding SelectedLayer}" DisplayMemberPath="Label"
+                      MaterialDesign:HintAssist.Hint="{x:Static resx:Resources.SourceName}" Style="{StaticResource MaterialDesignFloatingHintComboBox}"
+                      AutomationProperties.AutomationId="AitumActionEditor.Layer" />
+            <CheckBox Content="{x:Static resx:Resources.Visible}" IsChecked="{Binding LayerVisible}" Margin="0,8,0,0" />
+            <TextBlock Text="{Binding LayerError}" TextWrapping="Wrap" />
+        </StackPanel>
         <TextBox Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding ShowValue, Converter={StaticResource BooleanToVisibilityConverter}}"
                  MaterialDesign:HintAssist.Hint="{Binding ValueLabel}" Style="{StaticResource MaterialDesignFloatingHintTextBox}"
                  AutomationProperties.AutomationId="AitumActionEditor.Value" AutomationProperties.Name="{Binding ValueLabel}" />

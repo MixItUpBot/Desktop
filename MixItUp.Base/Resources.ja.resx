@@ -13708,4 +13708,17 @@ sendParentMessage({ タイプ: "ScriptComplete"、ID: "{ID}"、結果: 結果 })
   <data name="WarudoTriggerHelp" xml:space="preserve"><value>有効なブループリントからデータなしの WebSocket アクションノードを選択してください。</value></data>
   <data name="WarudoRemoteMode" xml:space="preserve"><value>リモート接続ではカスタム JSON を利用できます。シーンの選択にはこの PC 上の Warudo が必要です。</value></data>
   <data name="WarudoConnectedScene" xml:space="preserve"><value>{0} に接続しました。アセット {1} 個、表情 {2} 個、ブループリントのトリガー {3} 個が見つかりました。</value></data>
+  <data name="StreamfogPartnerSetup" xml:space="preserve"><value>Streamfog で Automation → Stream Deck &amp; tools → Elgato を開き、Remote Key をコピーしてここに貼り付けます。</value></data>
+  <data name="StreamfogRemoteKey" xml:space="preserve"><value>Remote Key</value></data>
+  <data name="StreamfogRandomLens" xml:space="preserve"><value>ランダムなレンズ</value></data>
+  <data name="StreamfogPlayAnimation" xml:space="preserve"><value>アニメーションを再生</value></data>
+  <data name="StreamfogStopAnimation" xml:space="preserve"><value>アニメーションを停止</value></data>
+  <data name="StreamfogBeautyOn" xml:space="preserve"><value>Beauty をオン</value></data>
+  <data name="StreamfogBeautyOff" xml:space="preserve"><value>Beauty をオフ</value></data>
+  <data name="StreamfogCameraStatus" xml:space="preserve"><value>カメラの状態</value></data>
+  <data name="StreamfogOutfitID" xml:space="preserve"><value>衣装 ID</value></data>
+  <data name="StreamfogDuration" xml:space="preserve"><value>時間 (ミリ秒、省略可)</value></data>
+  <data name="StreamfogOwnedOnly" xml:space="preserve"><value>自分のレンズのみ</value></data>
+  <data name="StreamfogCameraOffline" xml:space="preserve"><value>カメラがオフラインのため、Streamfog はコマンドをキューに追加しました。</value></data>
+  <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
 </root>
