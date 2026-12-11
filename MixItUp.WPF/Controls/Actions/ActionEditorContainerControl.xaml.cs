@@ -135,6 +135,7 @@ namespace MixItUp.WPF.Controls.Actions
                 case ActionTypeEnum.UserLookup: return new UserLookupActionEditorControl();
                 case ActionTypeEnum.VConnect: return new VConnectActionEditorControl();
                 case ActionTypeEnum.Aitum: return new AitumActionEditorControl();
+                case ActionTypeEnum.VelumAvatars: return new VelumAvatarsActionEditorControl();
                 case ActionTypeEnum.Streamfog: return new StreamfogActionEditorControl();
                 case ActionTypeEnum.Warudo: return new WarudoActionEditorControl();
                 case ActionTypeEnum.Veadotube: return new VeadotubeActionEditorControl();

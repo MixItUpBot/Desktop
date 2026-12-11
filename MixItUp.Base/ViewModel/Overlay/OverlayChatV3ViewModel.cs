@@ -327,8 +327,8 @@ namespace MixItUp.Base.ViewModel.Overlay
             {
                 Height = this.height,
 
-                BackgroundColor = this.BackgroundColor,
-                BorderColor = this.BorderColor,
+                BackgroundColor = OverlayChatV3Model.NormalizeBoxColor(this.BackgroundColor),
+                BorderColor = OverlayChatV3Model.NormalizeBoxColor(this.BorderColor),
 
                 MessageDelayTime = this.MessageDelayTime,
                 MessageRemovalTime = this.MessageRemovalTime,

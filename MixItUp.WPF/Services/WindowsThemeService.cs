@@ -64,6 +64,10 @@ namespace MixItUp.WPF.Services
                 theme.SetBaseTheme(baseThemeEnum);
                 this.IsDarkTheme = baseThemeEnum == BaseTheme.Dark;
 
+                string themeMode = this.IsDarkTheme ? "Dark" : "Light";
+                Application.Current.Resources["MIU.Brush.Secondary"] = Application.Current.FindResource($"MIU.Brush.{themeMode}.Secondary");
+                Application.Current.Resources["MIU.Brush.OnSecondary"] = Application.Current.FindResource($"MIU.Brush.{themeMode}.OnSecondary");
+
                 // Color scheme
                 colorScheme = (colorScheme ?? "Indigo").Replace(" ", "");
                 if (Enum.TryParse<MaterialDesignColor>(colorScheme, out var materialColor))

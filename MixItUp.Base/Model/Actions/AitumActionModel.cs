@@ -46,6 +46,7 @@ namespace MixItUp.Base.Model.Actions
         AitumStopOutput,
         AitumGetOutputStatus,
         [Name("SourceVisibility")] AitumSourceVisibility,
+        [Name("SourceFilterVisibility")] AitumSourceFilterVisibility,
     }
 
     [DataContract]
@@ -90,7 +91,8 @@ namespace MixItUp.Base.Model.Actions
             if (plugin == AitumPluginTypeEnum.AitumMultistream) { return multistreamActions; }
             if (plugin == AitumPluginTypeEnum.AitumVertical)
             {
-                return RequestNames.Keys.Where(a => a == AitumActionTypeEnum.Version || !multistreamActions.Contains(a)).Append(AitumActionTypeEnum.AitumSourceVisibility);
+                return RequestNames.Keys.Where(a => a == AitumActionTypeEnum.Version || !multistreamActions.Contains(a))
+                    .Append(AitumActionTypeEnum.AitumSourceVisibility).Append(AitumActionTypeEnum.AitumSourceFilterVisibility);
             }
             return Array.Empty<AitumActionTypeEnum>();
         }
@@ -100,6 +102,7 @@ namespace MixItUp.Base.Model.Actions
             switch (action)
             {
                 case AitumActionTypeEnum.AitumSourceVisibility:
+                case AitumActionTypeEnum.AitumSourceFilterVisibility:
                 case AitumActionTypeEnum.AitumSwitchScene: return "scene";
                 case AitumActionTypeEnum.AitumAddChapter: return "chapter_name";
                 case AitumActionTypeEnum.AitumSaveBacktrack: return "filename";
@@ -143,6 +146,7 @@ namespace MixItUp.Base.Model.Actions
         [DataMember(EmitDefaultValue = false)] public string GroupName { get; set; }
         [DataMember(EmitDefaultValue = false)] public int? SceneItemID { get; set; }
         [DataMember(EmitDefaultValue = false)] public bool Visible { get; set; }
+        [DataMember(EmitDefaultValue = false)] public string FilterName { get; set; }
 
         public AitumActionModel(AitumPluginTypeEnum plugin, AitumActionTypeEnum actionType)
             : base(ActionTypeEnum.Aitum)
@@ -177,12 +181,17 @@ namespace MixItUp.Base.Model.Actions
                     if (this.Height > 0) { data["height"] = this.Height; }
                 }
                 if (field != null && (field != "filename" || !string.IsNullOrEmpty(value))) { data[field] = value; }
-                if (this.ActionType == AitumActionTypeEnum.AitumSourceVisibility)
+                if (this.ActionType is AitumActionTypeEnum.AitumSourceVisibility or AitumActionTypeEnum.AitumSourceFilterVisibility)
                 {
                     data["sourceName"] = this.LayerName;
                     data["groupName"] = this.GroupName;
                     data["sceneItemId"] = this.SceneItemID;
                     data["sceneItemEnabled"] = this.Visible;
+                }
+                if (this.ActionType == AitumActionTypeEnum.AitumSourceFilterVisibility)
+                {
+                    data["filterName"] = await ReplaceStringWithSpecialModifiers(this.FilterName ?? string.Empty, parameters);
+                    data["filterEnabled"] = this.Visible;
                 }
                 if (UsesOutputIndex(this.ActionType)) { data["index"] = this.OutputIndex; }
                 result = await ServiceManager.Get<AitumService>().Perform(this.Plugin, this.ActionType, data);

@@ -16,7 +16,10 @@ namespace MixItUp.Base.ViewModel.Settings
 
         public string AutomaticBackupLocationFolderPath { get { return !string.IsNullOrEmpty(ChannelSession.Settings.SettingsBackupLocation) ? ChannelSession.Settings.SettingsBackupLocation : MixItUp.Base.Resources.MixItUpInstallFolder; } }
 
+        public string ProfileUserID { get { return $"User ID: {ChannelSession.Settings.ID:D}"; } }
+
         public GenericToggleSettingsOptionControlViewModel PreviewProgram { get; set; }
+        public GenericToggleSettingsOptionControlViewModel ShowUpdateHighlights { get; set; }
 
         public GenericButtonSettingsOptionControlViewModel InstallationFolder { get; set; }
         public GenericToggleSettingsOptionControlViewModel DiagnosticLogging { get; set; }
@@ -69,6 +72,18 @@ namespace MixItUp.Base.ViewModel.Settings
                 },
                 MixItUp.Base.Resources.UpdatePreviewProgramTooltip);
 
+            this.ShowUpdateHighlights = new GenericToggleSettingsOptionControlViewModel(
+                Resources.ShowUpdateHighlights,
+                !ChannelSession.Settings.DontShowUpdateHighlights,
+                async (value) =>
+                {
+                    var settings = ChannelSession.Settings;
+                    if (settings.DontShowUpdateHighlights == !value) { return; }
+                    settings.DontShowUpdateHighlights = !value;
+                    await ChannelSession.SaveSettings();
+                },
+                Resources.ShowUpdateHighlightsTooltip);
+
             this.InstallationFolder = new GenericButtonSettingsOptionControlViewModel(MixItUp.Base.Resources.AccessTheFolderWhereMixItUpIsInstalled, MixItUp.Base.Resources.InstallationFolder, this.CreateCommand(() =>
             {
                 ServiceManager.Get<IProcessService>().LaunchFolder(Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location));
@@ -100,6 +115,12 @@ namespace MixItUp.Base.ViewModel.Settings
                     ChannelSession.RestartRequested();
                 }
             }));
+        }
+
+        protected override System.Threading.Tasks.Task OnOpenInternal()
+        {
+            this.ShowUpdateHighlights.Value = !ChannelSession.Settings.DontShowUpdateHighlights;
+            return base.OnOpenInternal();
         }
     }
 }

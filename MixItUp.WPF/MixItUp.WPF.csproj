@@ -11,8 +11,8 @@
     <AssemblyTitle>MixItUp.Client</AssemblyTitle>
     <Company>Blazing Cacti LLC</Company>
 		<Copyright>Copyright © 2026 Blazing Cacti LLC, All Rights Reserved.</Copyright>
-    <AssemblyVersion>1.8.260.0</AssemblyVersion>
-    <FileVersion>1.8.260.0</FileVersion>
+    <AssemblyVersion>1.8.270.0</AssemblyVersion>
+    <FileVersion>1.8.270.0</FileVersion>
 		<Version>1.8.210</Version>
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <PublishUrl>publish\</PublishUrl>
@@ -179,6 +179,14 @@ del $(TargetDir)MixItUp.zip</PostBuildEvent>
     </Content>
     <Content Include="..\CHANGELOG.md">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\CHANGELOG-HIGHLIGHTS.txt" Link="CHANGELOG-HIGHLIGHTS.txt" Condition="Exists('..\CHANGELOG-HIGHLIGHTS.txt')">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="Assets\UpdateHighlights\*.png;Assets\UpdateHighlights\*.jpg;Assets\UpdateHighlights\*.jpeg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
     <Content Include="Assets\CommunityBannedWords.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

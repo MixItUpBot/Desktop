@@ -44,9 +44,15 @@ namespace MixItUp.Base.ViewModel.Actions
             {
                 if (AitumActionModel.GetValueField(this.actionType) != AitumActionModel.GetValueField(value)) { this.Value = string.Empty; }
                 this.actionType = value;
+                if (!this.ShowFilter && this.selectedLayer?.ID == AitumService.SceneFilterOwnerID)
+                {
+                    this.selectedLayer = null;
+                }
                 this.NotifyPropertyChanged();
                 this.NotifyPropertyChanged(nameof(this.ShowChoices));
                 this.NotifyPropertyChanged(nameof(this.ShowLayers));
+                this.NotifyPropertyChanged(nameof(this.ShowFilter));
+                this.NotifyPropertyChanged(nameof(this.VisibilityLabel));
                 _ = this.RefreshLayers();
                 this.NotifyPropertyChanged(nameof(this.ShowValue));
                 this.NotifyPropertyChanged(nameof(this.ShowDimensions));
@@ -56,7 +62,10 @@ namespace MixItUp.Base.ViewModel.Actions
                 this.NotifyPropertyChanged(nameof(this.ResultIdentifiers));
             }
         }
-        public bool ShowLayers => this.ActionType == AitumActionTypeEnum.AitumSourceVisibility;
+        public bool ShowLayers => this.ActionType == AitumActionTypeEnum.AitumSourceVisibility || this.ShowFilter;
+        public bool ShowFilter => this.ActionType == AitumActionTypeEnum.AitumSourceFilterVisibility;
+        public string VisibilityLabel => this.ShowFilter ? Resources.Enable : Resources.Visible;
+        public string FilterName { get; set; }
         public bool LayerVisible { get; set; } = true;
         public IReadOnlyList<AitumService.Layer> Layers { get; private set; } = Array.Empty<AitumService.Layer>();
         private AitumService.Layer selectedLayer;
@@ -113,6 +122,7 @@ namespace MixItUp.Base.ViewModel.Actions
                 switch (this.ActionType)
                 {
                     case AitumActionTypeEnum.AitumSourceVisibility:
+                    case AitumActionTypeEnum.AitumSourceFilterVisibility:
                     case AitumActionTypeEnum.AitumSwitchScene: return Resources.SceneName;
                     case AitumActionTypeEnum.AitumSaveBacktrack: return Resources.AitumReplayFilename;
                     case AitumActionTypeEnum.AitumAddChapter: return $"{Resources.AitumChapterName} ({Resources.Optional})";
@@ -147,6 +157,7 @@ namespace MixItUp.Base.ViewModel.Actions
             this.plugin = action.Plugin;
             this.actionType = action.ActionType;
             this.value = action.Value;
+            this.FilterName = action.FilterName;
             if (action.SceneItemID.HasValue)
             {
                 this.selectedLayer = new AitumService.Layer(action.LayerName, action.GroupName, action.SceneItemID.Value, null);
@@ -161,7 +172,8 @@ namespace MixItUp.Base.ViewModel.Actions
         public override Task<Result> Validate()
         {
             if ((AitumActionModel.RequiresValue(this.ActionType) && string.IsNullOrWhiteSpace(this.Value)) ||
-                (this.ShowLayers && this.SelectedLayer == null))
+                (this.ShowLayers && this.SelectedLayer == null) ||
+                (this.ShowFilter && string.IsNullOrWhiteSpace(this.FilterName)))
             {
                 return Task.FromResult(new Result(Resources.AitumValueRequired));
             }
@@ -191,6 +203,7 @@ namespace MixItUp.Base.ViewModel.Actions
                 LayerName = this.ShowLayers ? this.SelectedLayer?.Name : null,
                 GroupName = this.ShowLayers ? this.SelectedLayer?.Group : null,
                 Visible = this.ShowLayers && this.LayerVisible,
+                FilterName = this.ShowFilter ? this.FilterName : null,
                 Width = this.ShowDimensions ? width : 0,
                 Height = this.ShowDimensions ? height : 0,
                 OutputIndex = this.ShowIndex ? index : 0,
@@ -242,7 +255,7 @@ namespace MixItUp.Base.ViewModel.Actions
             this.NotifyPropertyChanged(nameof(this.LayerError));
             if (!this.ShowLayers || !this.scenes.Contains(this.Value) || ServiceManager.Get<AitumService>()?.IsConnected != true) { return; }
 
-            var result = await ServiceManager.Get<AitumService>().GetLayers(this.Value);
+            var result = await ServiceManager.Get<AitumService>().GetLayers(this.Value, includeScene: this.ShowFilter);
             if (request != this.layerRequest) { return; }
             if (result.Success)
             {

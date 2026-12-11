@@ -157,6 +157,7 @@ namespace MixItUp.Base
             ServiceManager.Add(new TikTokTTSService());
             ServiceManager.Add(new MeldStudioService());
             ServiceManager.Add(new VelumStudioService());
+            ServiceManager.Add(new VelumAvatarsService());
             ServiceManager.Add(new EdgeTTSService());
             ServiceManager.Add(new GoogleCloudTTSService());
 
@@ -211,6 +212,10 @@ namespace MixItUp.Base
             if (ServiceManager.Get<VelumStudioService>() is VelumStudioService velumStudio)
             {
                 await velumStudio.Disconnect();
+            }
+            if (ServiceManager.Get<VelumAvatarsService>() is VelumAvatarsService velumAvatars)
+            {
+                await velumAvatars.Disconnect();
             }
 
             if (ChannelSession.Settings != null)

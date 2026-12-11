@@ -34,6 +34,7 @@ namespace MixItUp.WPF
         private bool shutdownComplete = false;
 
         private MainMenuControl mainMenu;
+        private MainMenuItem changelogMenuItem;
         private MainWindowViewModel viewModel;
 
         public MainWindow()
@@ -222,7 +223,7 @@ namespace MixItUp.WPF
             await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Services, new ServicesControl(), "https://wiki.mixitup.bot/services", canHide: false, feature: Features.Services);
             await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Webhooks, new WebhooksControl(), "https://wiki.mixitup.bot/commands/webhook-commands", feature: Features.WebhookCommands);
             await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Accounts, new AccountsControl(), "https://wiki.mixitup.bot/accounts", canHide: false, feature: Features.Accounts);
-            await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Changelog, new ChangelogControl(), "https://wiki.mixitup.bot/", feature: Features.Changelog);
+            this.changelogMenuItem = await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.Changelog, new ChangelogControl(), "https://wiki.mixitup.bot/", feature: Features.Changelog);
             await this.mainMenu.AddMenuItem(MixItUp.Base.Resources.About, new AboutControl(), "https://wiki.mixitup.bot/", canHide: false, feature: Features.About);
 
             if (ChannelSession.IsDebug())
@@ -245,6 +246,53 @@ namespace MixItUp.WPF
             {
                 await DialogHelper.ShowCustom(new OverlayEndpointsUpdateDialogControl());
             }
+
+            // Login disables the window while it loads. Open the dialog after input is restored.
+            if (this.IsEnabled)
+            {
+                _ = this.ShowUpdateHighlights();
+            }
+            else
+            {
+                this.IsEnabledChanged += this.ShowUpdateHighlightsWhenEnabled;
+            }
+        }
+
+        private async void ShowUpdateHighlightsWhenEnabled(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (!this.IsEnabled) { return; }
+            this.IsEnabledChanged -= this.ShowUpdateHighlightsWhenEnabled;
+            await this.Dispatcher.InvokeAsync(() => this.ShowUpdateHighlights(), System.Windows.Threading.DispatcherPriority.Loaded).Task.Unwrap();
+        }
+
+        private async Task ShowUpdateHighlights()
+        {
+            var settings = ChannelSession.Settings;
+            if (settings == null || settings.DontShowUpdateHighlights || this.shutdownStarted) { return; }
+
+            bool debugPreview = false;
+#if DEBUG
+            debugPreview = Array.Exists(Environment.GetCommandLineArgs(), arg => arg == "--preview-update-highlights");
+#endif
+            try
+            {
+                if (this.MDDialogHost.IsOpen) { return; }
+
+                var deck = UpdateHighlightsDeck.Load(AppContext.BaseDirectory, VersionHelper.GetFullVersionString(), settings.LastUpdateHighlightsVersion, debugPreview);
+                if (deck == null) { return; }
+
+                var dialog = new UpdateHighlightsDialogControl(deck, this.HighlightsDialogHost.ActualWidth, this.HighlightsDialogHost.ActualHeight);
+                MaterialDesignThemes.Wpf.DialogOpenedEventHandler focus = (sender, args) => dialog.FocusCarousel();
+                if (await MaterialDesignThemes.Wpf.DialogHost.Show(dialog, this.HighlightsDialogHost.Identifier, focus)
+                    is UpdateHighlightsDialogControl.Result result && !this.shutdownStarted && ReferenceEquals(settings, ChannelSession.Settings))
+                {
+                    if (result.OpenChangelog) { this.mainMenu.MenuItemSelected(this.changelogMenuItem); }
+                    if (!debugPreview) { settings.LastUpdateHighlightsVersion = deck.Version; }
+                    if (result.DontShowAgain) { settings.DontShowUpdateHighlights = true; }
+                    if (!debugPreview || result.DontShowAgain) { await ChannelSession.SaveSettings(); }
+                }
+            }
+            catch (Exception ex) { Logger.Log(ex); }
         }
 
         private async Task StartShutdownProcess()

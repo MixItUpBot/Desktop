@@ -19,52 +19,66 @@
     mc:Ignorable="d">
 
     <MaterialDesign:DialogHost x:Name="MDDialogHost" Identifier="RootDialog" AutomationProperties.AutomationId="Main.DialogHost">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-
-            <ContentControl x:Name="PageHost" Grid.Row="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
-
-            <Grid
-                x:Name="ShuttingDownGrid"
-                Grid.Row="0"
-                Margin="16"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Visibility="Collapsed">
+        <MaterialDesign:DialogHost x:Name="HighlightsDialogHost" Identifier="UpdateHighlightsDialog"
+                                   Style="{StaticResource MaterialDesignEmbeddedDialogHost}"
+                                   DialogContentUniformCornerRadius="28" DialogMargin="16">
+            <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="10" />
+                    <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <ProgressBar
-                    Margin="12"
+                <ContentControl x:Name="PageHost" Grid.Row="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                    <ContentControl.Style>
+                        <Style TargetType="{x:Type ContentControl}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsOpen, ElementName=HighlightsDialogHost}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentControl.Style>
+                </ContentControl>
+
+                <Grid
+                    x:Name="ShuttingDownGrid"
+                    Grid.Row="0"
+                    Margin="16"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    IsIndeterminate="True"
-                    Style="{StaticResource MaterialDesignCircularProgressBar}"
-                    Value="0" />
+                    Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="10" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
 
-                <TextBlock
-                    x:Name="SavingTextBlock"
-                    Grid.Row="2"
-                    HorizontalAlignment="Center"
-                    Text="{x:Static resx:Resources.ClosingPleaseWait}"
-                    TextAlignment="Center" />
+                    <ProgressBar
+                        Margin="12"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        IsIndeterminate="True"
+                        Style="{StaticResource MaterialDesignCircularProgressBar}"
+                        Value="0" />
 
-                <TextBlock
-                    x:Name="FailedSaveTextBlock"
-                    Grid.Row="2"
-                    HorizontalAlignment="Center"
-                    Text="{x:Static resx:Resources.SaveFailed}"
-                    TextAlignment="Center"
-                    Visibility="Collapsed" />
+                    <TextBlock
+                        x:Name="SavingTextBlock"
+                        Grid.Row="2"
+                        HorizontalAlignment="Center"
+                        Text="{x:Static resx:Resources.ClosingPleaseWait}"
+                        TextAlignment="Center" />
+
+                    <TextBlock
+                        x:Name="FailedSaveTextBlock"
+                        Grid.Row="2"
+                        HorizontalAlignment="Center"
+                        Text="{x:Static resx:Resources.SaveFailed}"
+                        TextAlignment="Center"
+                        Visibility="Collapsed" />
+                </Grid>
+
+                <Controls:LoadingStatusBar x:Name="StatusBar" Grid.Row="1" />
             </Grid>
-
-            <Controls:LoadingStatusBar x:Name="StatusBar" Grid.Row="1" />
-        </Grid>
+        </MaterialDesign:DialogHost>
     </MaterialDesign:DialogHost>
 </Windows:LoadingWindowBase>

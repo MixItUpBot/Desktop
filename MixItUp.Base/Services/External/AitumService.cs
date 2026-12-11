@@ -136,6 +136,10 @@ namespace MixItUp.Base.Services.External
                 request["sceneItemEnabled"] = (bool)data["sceneItemEnabled"];
                 return await this.OBS.SendRequest("SetSceneItemEnabled", request);
             }
+            if (action == AitumActionTypeEnum.AitumSourceFilterVisibility)
+            {
+                return await this.SetVerticalFilter(data);
+            }
             if (action == AitumActionTypeEnum.AitumGetOutputStatus)
             {
                 return await this.GetOutputStatus((string)data["name"]);
@@ -147,12 +151,46 @@ namespace MixItUp.Base.Services.External
             return await this.CallVendor(vertical ? VerticalVendor : MultistreamVendor, AitumActionModel.RequestNames[action], data);
         }
 
-        public sealed record Layer(string Name, string Group, int ID, JObject Owner)
+        internal const int SceneFilterOwnerID = -1;
+
+        public sealed record Layer(string Name, string Group, int ID, JObject Owner, string SourceUUID = null)
         {
-            public string Label => (this.Group == null ? "" : this.Group + " / ") + this.Name + " (#" + this.ID + ")";
+            public string Label => this.ID == SceneFilterOwnerID ? $"{Resources.SceneName}: {this.Name}"
+                : (this.Group == null ? "" : this.Group + " / ") + this.Name + " (#" + this.ID + ")";
         }
 
-        public async Task<Result<List<Layer>>> GetLayers(string scene)
+        private async Task<Result<JObject>> SetVerticalFilter(JObject data)
+        {
+            string filter = (string)data["filterName"];
+            if (string.IsNullOrWhiteSpace(filter) || data["filterEnabled"]?.Type != JTokenType.Boolean)
+            {
+                return new Result<JObject>(Resources.FilterName + " - " + Resources.ValidValueMustBeSpecified);
+            }
+
+            var layers = await this.GetLayers((string)data["scene"], includeScene: true);
+            if (!layers.Success) { return new Result<JObject>(layers.Message); }
+            var layer = layers.Value.FirstOrDefault(item => item.ID == (int?)data["sceneItemId"] &&
+                item.Name == (string)data["sourceName"] && item.Group == (string)data["groupName"]);
+            if (layer == null) { return new Result<JObject>(Resources.SourceName + " - " + Resources.ValidValueMustBeSpecified); }
+
+            var request = new JObject { ["filterName"] = filter, ["filterEnabled"] = data["filterEnabled"] };
+            if (this.UsesLegacyVerticalScenes)
+            {
+                request["sourceName"] = layer.Name;
+            }
+            else if (!string.IsNullOrWhiteSpace(layer.SourceUUID))
+            {
+                request["sourceUuid"] = layer.SourceUUID;
+            }
+            else
+            {
+                // A name alone can resolve to a different source on the main canvas.
+                return new Result<JObject>(Resources.AitumInvalidResponse);
+            }
+            return await this.OBS.SendRequest("SetSourceFilterEnabled", request);
+        }
+
+        public async Task<Result<List<Layer>>> GetLayers(string scene, bool includeScene = false)
         {
             var inventory = await this.Perform(AitumPluginTypeEnum.AitumVertical, AitumActionTypeEnum.AitumGetScenes, new JObject());
             if (!inventory.Success) { return new Result<List<Layer>>(inventory.Message); }
@@ -169,10 +207,14 @@ namespace MixItUp.Base.Services.External
                 return new Result<List<Layer>>(items.Message ?? Resources.AitumInvalidResponse);
             }
             var layers = new List<Layer>();
+            if (includeScene)
+            {
+                layers.Add(new Layer(scene, null, SceneFilterOwnerID, owner.Value, (string)owner.Value["sceneUuid"]));
+            }
             foreach (var row in rows)
             {
                 string name = (string)row["sourceName"];
-                layers.Add(new Layer(name, null, (int)row["sceneItemId"], owner.Value));
+                layers.Add(new Layer(name, null, (int)row["sceneItemId"], owner.Value, (string)row["sourceUuid"]));
                 if ((bool?)row["isGroup"] != true) { continue; }
 
                 var group = (JObject)owner.Value.DeepClone();
@@ -190,16 +232,18 @@ namespace MixItUp.Base.Services.External
                 }
                 foreach (var child in groupRows)
                 {
-                    layers.Add(new Layer((string)child["sourceName"], name, (int)child["sceneItemId"], group));
+                    layers.Add(new Layer((string)child["sourceName"], name, (int)child["sceneItemId"], group, (string)child["sourceUuid"]));
                 }
             }
             return new Result<List<Layer>>(layers);
         }
 
+        private bool UsesLegacyVerticalScenes => Version.TryParse(this.VerticalVersion, out var version) && version < new Version(1, 6);
+
         private async Task<Result<JObject>> ResolveVerticalScene(string scene)
         {
             // Older Vertical releases use globally named scenes. Newer releases use a separate OBS canvas.
-            if (Version.TryParse(this.VerticalVersion, out var version) && version < new Version(1, 6))
+            if (this.UsesLegacyVerticalScenes)
             {
                 return new Result<JObject>(new JObject { ["sceneName"] = scene });
             }

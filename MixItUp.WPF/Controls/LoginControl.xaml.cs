@@ -32,11 +32,14 @@ namespace MixItUp.WPF.Controls
         {
             this.window = window;
             InitializeComponent();
+#if DEBUG
+            this.UpdateIndicator.PreviewReady = Environment.GetCommandLineArgs().Contains("--preview-update-ready", StringComparer.Ordinal);
+#endif
         }
 
         private void LoginLayout_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            this.BrandLogo.MaxHeight = this.ActualHeight * 0.5;
+            this.BrandLogo.MaxHeight = this.ActualHeight * 0.55;
             this.BrandLogo.MaxWidth = e.NewSize.Width * 0.5;
         }
 
@@ -89,6 +92,7 @@ namespace MixItUp.WPF.Controls
             if (isBackupOnlyMode)
             {
                 this.StreamerLoginButton.Content = MixItUp.Base.Resources.BackupSettings;
+                System.Windows.Automation.AutomationProperties.SetName(this.StreamerLoginButton, MixItUp.Base.Resources.BackupSettings);
                 this.NewStreamerLoginButton.IsEnabled = false;
                 this.NewStreamerLoginButton.Visibility = Visibility.Collapsed;
                 this.RestoreBackupButton.IsEnabled = false;

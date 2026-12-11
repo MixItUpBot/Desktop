@@ -13752,4 +13752,55 @@ sendParentMessage({ 型別: "ScriptComplete", ID: "{ID}", 結果: 結果 });</va
   <data name="StreamfogOwnedOnly" xml:space="preserve"><value>僅使用我的鏡頭效果</value></data>
   <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog 已將指令加入佇列。攝影機離線。</value></data>
   <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
+  <data name="AlertRaidWithoutViewerCount" xml:space="preserve">
+    <value>{0} 突襲了此頻道！</value>
+  </data>
+  <data name="ShowUpdateHighlights" xml:space="preserve">
+    <value>顯示更新亮點</value>
+  </data>
+  <data name="ShowUpdateHighlightsTooltip" xml:space="preserve">
+    <value>如果新版本包含更新亮點，登入後就會顯示。</value>
+  </data>
+  <data name="UpdateHighlights" xml:space="preserve">
+    <value>更新亮點</value>
+  </data>
+  <data name="UpdateHighlightsDontShowAgain" xml:space="preserve">
+    <value>不要再顯示</value>
+  </data>
+  <data name="UpdateHighlightsFinish" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="UpdateHighlightsFullChangelogBody" xml:space="preserve">
+    <value>這裡放不下所有內容！&#10;查看每項變更、新功能和修正，了解我們如何持續改善 Mix It Up。</value>
+  </data>
+  <data name="UpdateHighlightsPatreonCredit" xml:space="preserve">
+    <value>感謝 Patreon 會員讓這次更新成為可能。特別感謝</value>
+  </data>
+  <data name="UpdateHighlightsPosition" xml:space="preserve">
+    <value>第 {0} 頁，共 {1} 頁</value>
+  </data>
+  <data name="UpdateHighlightsSupportBody" xml:space="preserve">
+    <value>Mix It Up 全靠 Patreon 會員的支持才能持續營運。如果 Mix It Up 對你的實況有幫助，歡迎成為會員，最低只需 1 美元。</value>
+  </data>
+  <data name="UpdateHighlightsSupportOnPatreon" xml:space="preserve">
+    <value>在 Patreon 支持 Mix It Up</value>
+  </data>
+  <data name="UpdateHighlightsSupportTitle" xml:space="preserve">
+    <value>支持 Mix It Up</value>
+  </data>
+  <data name="UpdateHighlightsVersion" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="UpdateHighlightsViewFullChangelog" xml:space="preserve">
+    <value>查看完整更新紀錄</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>更新已就緒</value>
+  </data>
+  <data name="VelumAvatars" xml:space="preserve">
+    <value>Velum Avatars</value>
+  </data>
+  <data name="VelumAvatarsInfo" xml:space="preserve">
+    <value>Velum Avatars 會連線到 Velum Studio 的 WebSocket 伺服器。請從 Studio 的圖庫安裝 Velum Avatars，並新增虛擬角色圖層，即可在指令中使用。</value>
+  </data>
 </root>

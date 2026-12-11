@@ -25,34 +25,8 @@ namespace MixItUp.Base.Services.External
             {
                 if (this.IsConnected) { return new Result(); }
                 if (this.client != null) { await this.client.DisposeAsync(); this.client = null; }
-                Uri endpoint = null;
-                byte[] certificatePin = null;
-                string token = ChannelSession.Settings.VelumStudioToken?.Trim();
-                string address = ChannelSession.Settings.VelumStudioWebSocketAddress?.Trim();
-                if (!string.IsNullOrEmpty(address))
-                {
-                    if (!Uri.TryCreate(address, UriKind.Absolute, out endpoint)
-                        || (endpoint.Scheme != "ws" && endpoint.Scheme != "wss")
-                        || !string.IsNullOrEmpty(endpoint.UserInfo) || !string.IsNullOrEmpty(endpoint.Query)
-                        || !string.IsNullOrEmpty(endpoint.Fragment))
-                    {
-                        return new Result(Resources.VelumStudioInvalidConnection);
-                    }
-                    string fingerprint = ChannelSession.Settings.VelumStudioCertificateFingerprint?.Replace(":", string.Empty).Replace(" ", string.Empty).Trim();
-                    if (!string.IsNullOrEmpty(fingerprint))
-                    {
-                        if (endpoint.Scheme != "wss" || fingerprint.Length != 64 || !fingerprint.All(Uri.IsHexDigit))
-                        {
-                            return new Result(Resources.VelumStudioInvalidConnection);
-                        }
-                        certificatePin = Convert.FromHexString(fingerprint);
-                    }
-                    if (!endpoint.IsLoopback && string.IsNullOrWhiteSpace(token))
-                    {
-                        return new Result(Resources.VelumStudioInfo);
-                    }
-                }
-                this.client = await VelumStudioClient.ConnectAsync(endpoint, token, certificatePin, () => VelumStudioDiscovery.FindRunning(), cancellationToken);
+                this.client = await OpenClient(ChannelSession.Settings.VelumStudioWebSocketAddress, ChannelSession.Settings.VelumStudioToken,
+                    ChannelSession.Settings.VelumStudioCertificateFingerprint, cancellationToken);
                 return new Result();
             }
             catch (Exception ex)
@@ -80,6 +54,49 @@ namespace MixItUp.Base.Services.External
             await this.Disconnect();
         }
 
+        internal static async Task<VelumStudioClient> OpenClient(string address, string token, string certificateFingerprint, CancellationToken cancellationToken)
+        {
+            Uri endpoint = null;
+            byte[] certificatePin = null;
+            token = token?.Trim();
+            address = address?.Trim();
+            if (!string.IsNullOrEmpty(address))
+            {
+                if (!Uri.TryCreate(address, UriKind.Absolute, out endpoint)
+                    || (endpoint.Scheme != "ws" && endpoint.Scheme != "wss")
+                    || !string.IsNullOrEmpty(endpoint.UserInfo) || !string.IsNullOrEmpty(endpoint.Query)
+                    || !string.IsNullOrEmpty(endpoint.Fragment))
+                {
+                    throw new InvalidOperationException(Resources.VelumStudioInvalidConnection);
+                }
+                string fingerprint = certificateFingerprint?.Replace(":", string.Empty).Replace(" ", string.Empty).Trim();
+                if (!string.IsNullOrEmpty(fingerprint))
+                {
+                    if (endpoint.Scheme != "wss" || fingerprint.Length != 64 || !fingerprint.All(Uri.IsHexDigit))
+                    {
+                        throw new InvalidOperationException(Resources.VelumStudioInvalidConnection);
+                    }
+                    certificatePin = Convert.FromHexString(fingerprint);
+                }
+                if (!endpoint.IsLoopback && string.IsNullOrWhiteSpace(token))
+                {
+                    throw new InvalidOperationException(Resources.VelumStudioInfo);
+                }
+            }
+            return await VelumStudioClient.ConnectAsync(endpoint, token, certificatePin, () => VelumStudioDiscovery.FindRunning(), cancellationToken);
+        }
+
+        private async Task<VelumStudioClient> GetConnectedClient()
+        {
+            if (!this.IsEnabled) { throw new InvalidOperationException(Resources.ServiceConnectFailed); }
+            if (!this.IsConnected)
+            {
+                Result result = await this.AutomaticConnect();
+                if (!result.Success) { throw new InvalidOperationException(result.Message); }
+            }
+            return this.client ?? throw new InvalidOperationException(Resources.ServiceConnectFailed);
+        }
+
         public static bool SupportsAction(StreamingSoftwareActionTypeEnum type)
         {
             return type == StreamingSoftwareActionTypeEnum.Scene || type == StreamingSoftwareActionTypeEnum.SourceVisibility
@@ -92,14 +109,11 @@ namespace MixItUp.Base.Services.External
 
         public async Task PerformAction(StreamingSoftwareActionTypeEnum type, string name, string parent, bool visible, string text)
         {
-            if (!SupportsAction(type)) { throw new NotSupportedException(Resources.NotSupportedStreamingSoftware); }
-            if (!this.IsEnabled) { throw new InvalidOperationException(Resources.ServiceConnectFailed); }
-            if (!this.IsConnected)
+            if (!SupportsAction(type))
             {
-                Result result = await this.AutomaticConnect();
-                if (!result.Success) { throw new InvalidOperationException(result.Message); }
+                throw new NotSupportedException(Resources.NotSupportedStreamingSoftware);
             }
-            VelumStudioClient connection = this.client ?? throw new InvalidOperationException(Resources.ServiceConnectFailed);
+            VelumStudioClient connection = await this.GetConnectedClient();
             string method;
             JsonObject args = new JsonObject();
             switch (type)

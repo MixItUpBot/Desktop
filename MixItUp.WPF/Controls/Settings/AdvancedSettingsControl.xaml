@@ -31,6 +31,7 @@
             <Separator Margin="10" />
 
             <GenericSettingsControls:GenericToggleSettingsOptionControl DataContext="{Binding PreviewProgram}" />
+            <GenericSettingsControls:GenericToggleSettingsOptionControl DataContext="{Binding ShowUpdateHighlights}" />
 
             <Separator Margin="10" />
 
@@ -51,6 +52,7 @@
             <GenericSettingsControls:GenericToggleSettingsOptionControl DataContext="{Binding DisableHardwareAcceleration}" />
             <GenericSettingsControls:GenericButtonSettingsOptionControl DataContext="{Binding RunNewUserWizard}" />
             <GenericSettingsControls:GenericButtonSettingsOptionControl DataContext="{Binding DeleteSettings}" />
+            <TextBlock Text="{Binding ProfileUserID}" Margin="20,10" AutomationProperties.AutomationId="AdvancedSettings.ProfileUserID" />
         </StackPanel>
     </Grid>
 </local:SettingsControlBase>

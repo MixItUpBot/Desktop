@@ -1,5 +1,29 @@
 # Mix It Up Desktop Changelog
 
+## 1.8.270 (PREVIEW)
+
+Release Date: 2026-12-10
+
+### FEATURES
+
+- Add Avatars plugin support in Velum Studio. Trigger facial expressions, switch between close-up and full-body framing, or change your avatar’s idle animation.
+- Add support for enabling and disabling source filters in Aitum Vertical.
+- Added post-update highlights after login to showcase new features and fixes. Can disable in the dialog or in Settings -> Advanced
+
+### FIXES
+
+- AltStream stickers now render inline in Desktop chat and the default Chat overlay
+- AltStream chatters' avatars shown in the default Chat overlay.
+- Fixed transparent Chat overlay borders from reappearing when a message arrives (Hex colors with or without a leading "#" now work)
+- Preserve Ko-fi donor names and amounts when editing and saving Overlay Labels.
+- Run incoming Razo raid commands even when no viewer count is provided.
+
+### PERFORMANCE & GENERAL IMPROVEMENTS
+
+- Updated the "Update Ready" button location/aesthetic for easier identification
+- Refresh login layout UI
+- Added active profile's User ID at the bottom of Settings -> Advanced for easier identification/troubleshooting
+
 ## 1.8.260 (PREVIEW)
 
 Release Date: 2026-12-04

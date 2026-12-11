@@ -13722,4 +13722,55 @@ Dit kun je doen door op Kanaalpuntbeloning maken te klikken op de Kanaalpuntenpa
   <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Alleen mijn lenzen</value></data>
   <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog heeft de opdracht in de wachtrij gezet. De camera is offline.</value></data>
   <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
+  <data name="AlertRaidWithoutViewerCount" xml:space="preserve">
+    <value>{0} heeft het kanaal geraid!</value>
+  </data>
+  <data name="ShowUpdateHighlights" xml:space="preserve">
+    <value>Hoogtepunten van updates tonen</value>
+  </data>
+  <data name="ShowUpdateHighlightsTooltip" xml:space="preserve">
+    <value>Toon na het inloggen de hoogtepunten als een nieuwe versie die bevat.</value>
+  </data>
+  <data name="UpdateHighlights" xml:space="preserve">
+    <value>Hoogtepunten van de update</value>
+  </data>
+  <data name="UpdateHighlightsDontShowAgain" xml:space="preserve">
+    <value>Niet meer tonen</value>
+  </data>
+  <data name="UpdateHighlightsFinish" xml:space="preserve">
+    <value>Voltooien</value>
+  </data>
+  <data name="UpdateHighlightsFullChangelogBody" xml:space="preserve">
+    <value>We kunnen hier niet ALLES kwijt!&#10;Bekijk elke wijziging, functie en oplossing waarmee we Mix It Up steeds beter maken.</value>
+  </data>
+  <data name="UpdateHighlightsPatreonCredit" xml:space="preserve">
+    <value>Deze update is mogelijk gemaakt door onze Patreon-leden. Met speciale dank aan</value>
+  </data>
+  <data name="UpdateHighlightsPosition" xml:space="preserve">
+    <value>{0} van {1}</value>
+  </data>
+  <data name="UpdateHighlightsSupportBody" xml:space="preserve">
+    <value>Mix It Up bestaat alleen dankzij onze Patreon-leden. Heeft Mix It Up een verschil gemaakt voor je stream? Overweeg dan om lid te worden vanaf 1 USD.</value>
+  </data>
+  <data name="UpdateHighlightsSupportOnPatreon" xml:space="preserve">
+    <value>Steun Mix It Up op Patreon</value>
+  </data>
+  <data name="UpdateHighlightsSupportTitle" xml:space="preserve">
+    <value>Steun Mix It Up</value>
+  </data>
+  <data name="UpdateHighlightsVersion" xml:space="preserve">
+    <value>Versie {0}</value>
+  </data>
+  <data name="UpdateHighlightsViewFullChangelog" xml:space="preserve">
+    <value>Bekijk het volledige wijzigingsoverzicht</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Update gereed</value>
+  </data>
+  <data name="VelumAvatars" xml:space="preserve">
+    <value>Velum Avatars</value>
+  </data>
+  <data name="VelumAvatarsInfo" xml:space="preserve">
+    <value>Velum Avatars maakt verbinding met de WebSocket-server in Velum Studio. Installeer Velum Avatars via de Studio-galerij en voeg een avatarlaag toe om deze in een opdracht te gebruiken.</value>
+  </data>
 </root>

@@ -1,0 +1,22 @@
+# Mix It Up Desktop: optional release highlights, separate from CHANGELOG.md.
+# Match VERSION to the release build. Omit the file or leave every card blank for a quiet release.
+# Fill any of slots 1–4. Each needs TITLE, DESCRIPTION and IMAGE; incomplete cards are skipped.
+# Use one line per value. IMAGE is a PNG/JPG/JPEG filename in MixItUp.WPF/Assets/UpdateHighlights.
+# The app adds the final community and full-changelog page automatically when at least one card is valid.
+VERSION=1.8.270
+
+CARD_1_TITLE=Velum Avatars
+CARD_1_DESCRIPTION=Connect Velum Avatars from Services and control your avatar with its own command action
+CARD_1_IMAGE=velum-avatars.png
+
+CARD_2_TITLE=Expanded AltStream Chat Widget Support
+CARD_2_DESCRIPTION=The default Chat overlay now shows AltStream chatters’ avatars and inline stickers.
+CARD_2_IMAGE=altstream.png
+
+CARD_3_TITLE=Aitum Vertical Filters
+CARD_3_DESCRIPTION=Enable or disable source filters in Aitum Vertical from a Mix It Up command.
+CARD_3_IMAGE=aitum.png
+
+CARD_4_TITLE=
+CARD_4_DESCRIPTION=
+CARD_4_IMAGE=

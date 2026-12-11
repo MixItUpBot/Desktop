@@ -20,7 +20,11 @@ namespace MixItUp.Base.ViewModel.Chat
             string text = (frame["message"] as JObject)?.Value<string>("text");
             foreach (var word in (text ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries))
             {
-                if (emotes != null && emotes.TryGetValue(word, out var emote)) this.MessageParts.Add(emote);
+                if (emotes != null && (emotes.TryGetValue(word, out var emote) ||
+                    (word.Length > 2 && word[0] == ':' && word[^1] == ':' && emotes.TryGetValue(word[1..^1], out emote))))
+                {
+                    this.MessageParts.Add(emote);
+                }
                 else this.MessageParts.Add(word);
             }
             this.PlainTextMessage = text ?? string.Empty;

@@ -31,6 +31,8 @@ namespace MixItUp.Base.Services
                     (settings.AlertGiftedSubColor, string.Format(Resources.AlertSubscriptionGifted, name, parameters.TargetUser?.FullDisplayName)),
                 EventTypeEnum.JoystickChannelMassSubscriptionsGifted or EventTypeEnum.RazoChannelMassSubscriptionsGifted =>
                     (settings.AlertMassGiftedSubColor, string.Format(Resources.AlertMassSubscriptionsGifted, name, values.GetValueOrDefault("subsgiftedamount"))),
+                EventTypeEnum.RazoChannelRaided when string.IsNullOrEmpty(values.GetValueOrDefault("raidviewercount")) =>
+                    (settings.AlertRaidColor, string.Format(Resources.ResourceManager.GetString("AlertRaidWithoutViewerCount"), name)),
                 EventTypeEnum.AltStreamChannelRaided or EventTypeEnum.RazoChannelRaided =>
                     (settings.AlertRaidColor, string.Format(Resources.AlertRaid, name, values.GetValueOrDefault("raidviewercount"))),
                 EventTypeEnum.AltStreamChannelPointsRedeemed =>

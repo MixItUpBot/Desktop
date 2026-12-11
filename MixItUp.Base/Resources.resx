@@ -13266,6 +13266,9 @@ This can be done by clicking on Create Channel Point Reward on the Kick Channel 
   <data name="RedemptionIdentifier" xml:space="preserve">
     <value>Redemption ID</value>
   </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Update Ready</value>
+  </data>
   <data name="RestartToUpdate" xml:space="preserve">
     <value>Restart to apply the update</value>
   </data>
@@ -13789,4 +13792,50 @@ This can be done by clicking on Create Channel Point Reward on the Kick Channel 
   <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Only my lenses</value></data>
   <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog queued the command. The camera is offline.</value></data>
   <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
+  <data name="VelumAvatars" xml:space="preserve">
+    <value>Velum Avatars</value>
+  </data>
+  <data name="AlertRaidWithoutViewerCount" xml:space="preserve">
+    <value>{0} raided the channel!</value>
+  </data>
+  <data name="VelumAvatarsInfo" xml:space="preserve">
+    <value>Velum Avatars connects to the WebSocket server in Velum Studio. Install Velum Avatars from the Studio Gallery and add an Avatar layer to use it in a command.</value>
+  </data>
+  <data name="ShowUpdateHighlights" xml:space="preserve">
+    <value>Show Update Highlights</value>
+  </data>
+  <data name="ShowUpdateHighlightsTooltip" xml:space="preserve">
+    <value>Show highlights after login when a new version includes them.</value>
+  </data>
+  <data name="UpdateHighlights" xml:space="preserve">
+    <value>Update Highlights</value>
+  </data>
+  <data name="UpdateHighlightsDontShowAgain" xml:space="preserve">
+    <value>Don’t show this again</value>
+  </data>
+  <data name="UpdateHighlightsFinish" xml:space="preserve"><value>Finish</value></data>
+  <data name="UpdateHighlightsPosition" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="UpdateHighlightsVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="UpdateHighlightsPatreonCredit" xml:space="preserve">
+    <value>This update was made possible by our Patreon members. Special thanks to</value>
+  </data>
+  <data name="UpdateHighlightsSupportTitle" xml:space="preserve">
+    <value>Support Mix It Up</value>
+  </data>
+  <data name="UpdateHighlightsSupportBody" xml:space="preserve">
+    <value>Mix It Up exists solely because of our Patreon members. If Mix It Up has made a difference in your stream, please consider becoming a member for as little as $1</value>
+  </data>
+  <data name="UpdateHighlightsSupportOnPatreon" xml:space="preserve">
+    <value>Support Mix It Up on Patreon</value>
+  </data>
+  <data name="UpdateHighlightsFullChangelogBody" xml:space="preserve">
+    <value>We can’t fit it ALL here!&#10;Click to view every change, every feature, every fix, every thing we&apos;ve done that keeps making Mix It Up even better.</value>
+  </data>
+  <data name="UpdateHighlightsViewFullChangelog" xml:space="preserve">
+    <value>View the full changelog</value>
+  </data>
 </root>

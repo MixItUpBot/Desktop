@@ -83,6 +83,11 @@ namespace MixItUp.Base.Model.Settings
         public string TelemetryUserID { get; set; }
 
         [DataMember]
+        public bool DontShowUpdateHighlights { get; set; }
+        [DataMember]
+        public string LastUpdateHighlightsVersion { get; set; }
+
+        [DataMember]
         public string SettingsBackupLocation { get; set; }
         [DataMember]
         public SettingsBackupRateEnum SettingsBackupRate { get; set; }
@@ -755,6 +760,15 @@ namespace MixItUp.Base.Model.Settings
         public string VelumStudioToken { get; set; }
         [DataMember]
         public string VelumStudioCertificateFingerprint { get; set; }
+
+        [DataMember]
+        public bool VelumAvatarsEnabled { get; set; }
+        [DataMember]
+        public string VelumAvatarsWebSocketAddress { get; set; }
+        [DataMember]
+        public string VelumAvatarsToken { get; set; }
+        [DataMember]
+        public string VelumAvatarsCertificateFingerprint { get; set; }
 
         [DataMember]
         public string GoogleCloudTTSCustomKey { get; set; }

@@ -360,7 +360,9 @@ namespace MixItUp.Base.ViewModel.Overlay
                     Format = display.Format,
 
                     UserID = display.Model?.UserID ?? Guid.Empty,
+                    UserFallback = display.Model?.UserFallback,
                     Amount = display.Model?.Amount ?? 0,
+                    AmountText = display.Model?.AmountText,
 
                     CounterName = display.SelectedCounter?.Name ?? null,
 

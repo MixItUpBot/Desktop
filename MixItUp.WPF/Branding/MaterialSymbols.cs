@@ -171,6 +171,8 @@ namespace MixItUp.WPF.Branding
             { "groups", "\uF233" },
             { "help", "\uE8FD" },
             { "input", "\uE890" },
+            { "person_add", "\uE7FE" },
+            { "settings_backup_restore", "\uE8BA" },
             { "keep", "\uF027" },
             { "keep_off", "\uE6F9" },
             { "key", "\uE73C" },

@@ -22,7 +22,14 @@ function add(data)
     let messageSpan = message.querySelector(".message");
     
     let avatar = avatarTemplate.content.cloneNode(true);
-    avatar.firstElementChild.src = data.User.AvatarLink;
+    let avatarImage = avatar.firstElementChild;
+    avatarImage.alt = "";
+    avatarImage.hidden = true;
+    if (typeof data.User.AvatarLink === "string" && data.User.AvatarLink.trim().length > 0)
+    {
+        avatarImage.addEventListener("load", () => { avatarImage.hidden = false; }, { once: true });
+        avatarImage.src = data.User.AvatarLink;
+    }
     messageSpan.appendChild(avatar);
 
     addBadge(messageSpan, data.User.PlatformBadgeFullLink, {ShowPlatformBadge});

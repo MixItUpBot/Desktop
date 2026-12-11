@@ -46,6 +46,7 @@ namespace MixItUp.Base.Model.Actions
         MuteAudioSource,
         UnmuteAudioSource,
         ToggleAudioMute,
+        VelumAvatarControl, // Compatibility with saved actions from the development build.
     }
 
     [DataContract]
@@ -245,6 +246,16 @@ namespace MixItUp.Base.Model.Actions
 
         protected override async Task PerformInternal(CommandParametersModel parameters)
         {
+            if (this.ActionType == StreamingSoftwareActionTypeEnum.VelumAvatarControl)
+            {
+                if (this.SelectedStreamingSoftware != StreamingSoftwareTypeEnum.VelumStudio)
+                {
+                    throw new NotSupportedException(Resources.NotSupportedStreamingSoftware);
+                }
+                await ServiceManager.Get<VelumAvatarsService>().PerformAvatarAction(this.ItemName, this.ParentName, this.SourceText);
+                return;
+            }
+
             if (this.SelectedStreamingSoftware == StreamingSoftwareTypeEnum.VelumStudio)
             {
                 await ServiceManager.Get<VelumStudioService>().PerformAction(this.ActionType,

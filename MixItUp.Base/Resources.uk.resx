@@ -13752,4 +13752,55 @@ print(run())</value>
   <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Лише мої лінзи</value></data>
   <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog додав команду до черги. Камера поза мережею.</value></data>
   <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
+  <data name="AlertRaidWithoutViewerCount" xml:space="preserve">
+    <value>{0} здійснює рейд на канал!</value>
+  </data>
+  <data name="ShowUpdateHighlights" xml:space="preserve">
+    <value>Показувати головне про оновлення</value>
+  </data>
+  <data name="ShowUpdateHighlightsTooltip" xml:space="preserve">
+    <value>Показує головне після входу, якщо для нової версії є огляд змін.</value>
+  </data>
+  <data name="UpdateHighlights" xml:space="preserve">
+    <value>Головне про оновлення</value>
+  </data>
+  <data name="UpdateHighlightsDontShowAgain" xml:space="preserve">
+    <value>Більше не показувати</value>
+  </data>
+  <data name="UpdateHighlightsFinish" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="UpdateHighlightsFullChangelogBody" xml:space="preserve">
+    <value>Тут не поміститься ВСЕ!&#10;Перегляньте всі зміни, нові функції та виправлення, які роблять Mix It Up ще кращим.</value>
+  </data>
+  <data name="UpdateHighlightsPatreonCredit" xml:space="preserve">
+    <value>Це оновлення стало можливим завдяки нашим підписникам на Patreon. Особлива подяка:</value>
+  </data>
+  <data name="UpdateHighlightsPosition" xml:space="preserve">
+    <value>{0} з {1}</value>
+  </data>
+  <data name="UpdateHighlightsSupportBody" xml:space="preserve">
+    <value>Mix It Up існує лише завдяки нашим підписникам на Patreon. Якщо Mix It Up допоміг вам покращити трансляції, розгляньте можливість підтримати нас підпискою від 1 долара США.</value>
+  </data>
+  <data name="UpdateHighlightsSupportOnPatreon" xml:space="preserve">
+    <value>Підтримати Mix It Up на Patreon</value>
+  </data>
+  <data name="UpdateHighlightsSupportTitle" xml:space="preserve">
+    <value>Підтримати Mix It Up</value>
+  </data>
+  <data name="UpdateHighlightsVersion" xml:space="preserve">
+    <value>Версія {0}</value>
+  </data>
+  <data name="UpdateHighlightsViewFullChangelog" xml:space="preserve">
+    <value>Переглянути повний список змін</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Оновлення готове</value>
+  </data>
+  <data name="VelumAvatars" xml:space="preserve">
+    <value>Velum Avatars</value>
+  </data>
+  <data name="VelumAvatarsInfo" xml:space="preserve">
+    <value>Velum Avatars під’єднується до сервера WebSocket у Velum Studio. Установіть Velum Avatars із галереї Studio й додайте шар аватара, щоб використовувати його в команді.</value>
+  </data>
 </root>

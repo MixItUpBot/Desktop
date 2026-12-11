@@ -332,6 +332,14 @@ namespace MixItUp.Base.Services.Razo
             await this.HandleAlert(type, data);
         }
 
+        internal static int? ReadRaidViewerCount(JObject data)
+        {
+            var value = data["viewers"];
+            return value is JValue { Type: JTokenType.Integer or JTokenType.String } &&
+                int.TryParse(value.ToString(), System.Globalization.NumberStyles.Integer,
+                    System.Globalization.CultureInfo.InvariantCulture, out int count) && count >= 0 ? count : null;
+        }
+
         private async Task HandleAlert(string type, JObject data)
         {
             string display = data.Value<string>("user");
@@ -367,10 +375,12 @@ namespace MixItUp.Base.Services.Razo
                     }
                     break;
                 case "raid.incoming":
-                    if (data.Value<int?>("viewers") is int viewers && viewers >= 0)
+                    int? viewers = ReadRaidViewerCount(data);
+                    parameters.SpecialIdentifiers["raidviewercount"] = parameters.SpecialIdentifiers["hostviewercount"] = viewers?.ToString() ?? string.Empty;
+                    // Razo does not always supply a count. Dispatch the command and chat alert without inventing one.
+                    if (await events.PerformEvent(EventTypeEnum.RazoChannelRaided, parameters) && viewers.HasValue)
                     {
-                        parameters.SpecialIdentifiers["raidviewercount"] = parameters.SpecialIdentifiers["hostviewercount"] = viewers.ToString();
-                        if (await events.PerformEvent(EventTypeEnum.RazoChannelRaided, parameters)) EventService.RaidOccurred(actor, viewers);
+                        EventService.RaidOccurred(actor, viewers.Value);
                     }
                     break;
                 case "razos.gift":

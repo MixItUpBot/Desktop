@@ -93,6 +93,7 @@ namespace MixItUp.Base.ViewModel.Actions
                         case ActionTypeEnum.UserLookup: editorViewModel = new UserLookupActionEditorControlViewModel(); break;
                         case ActionTypeEnum.VConnect: editorViewModel = new VConnectActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Aitum: editorViewModel = new AitumActionEditorControlViewModel(); break;
+                        case ActionTypeEnum.VelumAvatars: editorViewModel = new VelumAvatarsActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Streamfog: editorViewModel = new StreamfogActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Warudo: editorViewModel = new WarudoActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Veadotube: editorViewModel = new VeadotubeActionEditorControlViewModel(); break;
@@ -312,7 +313,18 @@ namespace MixItUp.Base.ViewModel.Actions
                 case ActionTypeEnum.Serial: return new SerialActionEditorControlViewModel((SerialActionModel)action);
                 case ActionTypeEnum.Sound: return new SoundActionEditorControlViewModel((SoundActionModel)action);
                 case ActionTypeEnum.SpecialIdentifier: return new SpecialIdentifierActionEditorControlViewModel((SpecialIdentifierActionModel)action);
-                case ActionTypeEnum.StreamingSoftware: return new StreamingSoftwareActionEditorControlViewModel((StreamingSoftwareActionModel)action);
+                case ActionTypeEnum.StreamingSoftware:
+                    var streaming = (StreamingSoftwareActionModel)action;
+                    if (streaming.ActionType == StreamingSoftwareActionTypeEnum.VelumAvatarControl
+                        && streaming.StreamingSoftwareType == StreamingSoftwareTypeEnum.VelumStudio)
+                    {
+                        return new VelumAvatarsActionEditorControlViewModel(new VelumAvatarsActionModel(streaming.ItemName, streaming.ParentName, streaming.SourceText)
+                        {
+                            ID = streaming.ID, Name = streaming.Name, Enabled = streaming.Enabled,
+                        });
+                    }
+                    return new StreamingSoftwareActionEditorControlViewModel(streaming);
+                case ActionTypeEnum.VelumAvatars: return new VelumAvatarsActionEditorControlViewModel((VelumAvatarsActionModel)action);
                 case ActionTypeEnum.Streamlabs: return new StreamlabsActionEditorControlViewModel((StreamlabsActionModel)action);
                 case ActionTypeEnum.TextToSpeech: return new TextToSpeechActionEditorControlViewModel((TextToSpeechActionModel)action);
                 case ActionTypeEnum.TITS: return new TITSActionEditorControlViewModel((TITSActionModel)action);

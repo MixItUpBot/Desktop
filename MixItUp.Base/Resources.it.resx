@@ -13721,4 +13721,55 @@ Questo può essere fatto facendo clic su Crea ricompensa punti canale nella pagi
   <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Solo le mie lenti</value></data>
   <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog ha messo in coda il comando. La videocamera è offline.</value></data>
   <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
+  <data name="AlertRaidWithoutViewerCount" xml:space="preserve">
+    <value>{0} ha fatto un raid sul canale!</value>
+  </data>
+  <data name="ShowUpdateHighlights" xml:space="preserve">
+    <value>Mostra le novità dell’aggiornamento</value>
+  </data>
+  <data name="ShowUpdateHighlightsTooltip" xml:space="preserve">
+    <value>Mostra le novità dopo l’accesso quando una nuova versione le include.</value>
+  </data>
+  <data name="UpdateHighlights" xml:space="preserve">
+    <value>Novità dell’aggiornamento</value>
+  </data>
+  <data name="UpdateHighlightsDontShowAgain" xml:space="preserve">
+    <value>Non mostrare più</value>
+  </data>
+  <data name="UpdateHighlightsFinish" xml:space="preserve">
+    <value>Fine</value>
+  </data>
+  <data name="UpdateHighlightsFullChangelogBody" xml:space="preserve">
+    <value>Qui non ci sta TUTTO!&#10;Scopri tutte le modifiche, le funzionalità e le correzioni che continuano a migliorare Mix It Up.</value>
+  </data>
+  <data name="UpdateHighlightsPatreonCredit" xml:space="preserve">
+    <value>Questo aggiornamento è stato reso possibile dai nostri membri su Patreon. Un ringraziamento speciale a</value>
+  </data>
+  <data name="UpdateHighlightsPosition" xml:space="preserve">
+    <value>{0} di {1}</value>
+  </data>
+  <data name="UpdateHighlightsSupportBody" xml:space="preserve">
+    <value>Mix It Up esiste solo grazie ai nostri membri su Patreon. Se Mix It Up ha fatto la differenza nelle tue dirette, considera di iscriverti a partire da 1 USD.</value>
+  </data>
+  <data name="UpdateHighlightsSupportOnPatreon" xml:space="preserve">
+    <value>Sostieni Mix It Up su Patreon</value>
+  </data>
+  <data name="UpdateHighlightsSupportTitle" xml:space="preserve">
+    <value>Sostieni Mix It Up</value>
+  </data>
+  <data name="UpdateHighlightsVersion" xml:space="preserve">
+    <value>Versione {0}</value>
+  </data>
+  <data name="UpdateHighlightsViewFullChangelog" xml:space="preserve">
+    <value>Mostra il registro completo delle modifiche</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Aggiornamento pronto</value>
+  </data>
+  <data name="VelumAvatars" xml:space="preserve">
+    <value>Velum Avatars</value>
+  </data>
+  <data name="VelumAvatarsInfo" xml:space="preserve">
+    <value>Velum Avatars si connette al server WebSocket di Velum Studio. Installa Velum Avatars dalla galleria di Studio e aggiungi un livello Avatar per usarlo in un comando.</value>
+  </data>
 </root>

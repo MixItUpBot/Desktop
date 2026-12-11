@@ -28,7 +28,7 @@ namespace MixItUp.Base.Services
             ActionTypeEnum.Overlay, ActionTypeEnum.PolyPop, ActionTypeEnum.Sound, ActionTypeEnum.StreamingSoftware, ActionTypeEnum.TextToSpeech,
             ActionTypeEnum.MusicPlayer, ActionTypeEnum.TITS, ActionTypeEnum.Voicemod, ActionTypeEnum.VTubeStudio, ActionTypeEnum.VTSPog, ActionTypeEnum.LumiaStream,
             ActionTypeEnum.MtionStudio, ActionTypeEnum.Veadotube, ActionTypeEnum.VConnect, ActionTypeEnum.RahiTuber,
-            ActionTypeEnum.Aitum, /* ActionTypeEnum.Streamfog, */ ActionTypeEnum.Warudo, ActionTypeEnum.RearSilver,
+            ActionTypeEnum.Aitum, /* ActionTypeEnum.Streamfog, */ ActionTypeEnum.Warudo, ActionTypeEnum.RearSilver, ActionTypeEnum.VelumAvatars,
         };
 
         public static HashSet<ActionTypeEnum> GetActionTypesForActions(IEnumerable<ActionModelBase> actions, HashSet<Guid> commandIDs = null)

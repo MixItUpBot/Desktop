@@ -79,6 +79,7 @@ namespace MixItUp.Base.Model.Actions
         Streamfog = 54,
         Warudo = 55,
         RearSilver = 56,
+        VelumAvatars = 57,
         // Values are persisted numerically in saved command data. Always append new
         // actions with the next value, never insert into the order above.
     }

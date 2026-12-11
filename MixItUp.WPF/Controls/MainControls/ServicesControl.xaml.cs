@@ -39,7 +39,6 @@ namespace MixItUp.WPF.Controls.MainControls
             services.Add(new ServiceContainerControl(this.Window, new LumiaStreamServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new MCPServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new MeldStudioServiceControl()));
-            services.Add(new ServiceContainerControl(this.Window, new VelumStudioServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new MtionStudioServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new OBSStudioServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new OverlayServiceControl()));
@@ -76,6 +75,8 @@ namespace MixItUp.WPF.Controls.MainControls
             services.Add(new ServiceContainerControl(this.Window, new TreatStreamServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new VConnectServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new VeadotubeServiceControl()));
+            services.Add(new ServiceContainerControl(this.Window, new VelumAvatarsServiceControl()));
+            services.Add(new ServiceContainerControl(this.Window, new VelumStudioServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new VoicemodServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new VTSPogServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new VTubeStudioServiceControl()));

@@ -164,12 +164,22 @@ namespace MixItUp.Base.Model.Overlay
             this.RemoveEventHandlers();
         }
 
+        internal static string NormalizeBoxColor(string color)
+        {
+            string value = color?.Trim();
+            if (value != null && (value.Length == 6 || value.Length == 8) && value.All(Uri.IsHexDigit))
+            {
+                return "#" + value;
+            }
+            return value;
+        }
+
         public override Dictionary<string, object> GetGenerationProperties()
         {
             Dictionary<string, object> properties = base.GetGenerationProperties();
 
-            properties[nameof(this.BackgroundColor)] = this.BackgroundColor;
-            properties[nameof(this.BorderColor)] = this.BorderColor;
+            properties[nameof(this.BackgroundColor)] = NormalizeBoxColor(this.BackgroundColor);
+            properties[nameof(this.BorderColor)] = NormalizeBoxColor(this.BorderColor);
 
             properties[nameof(this.MessageDelayTime)] = this.MessageDelayTime.ToString();
             properties[nameof(this.MessageRemovalTime)] = this.MessageRemovalTime.ToString();

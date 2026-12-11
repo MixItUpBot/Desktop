@@ -13721,4 +13721,55 @@ sendParentMessage({ タイプ: "ScriptComplete"、ID: "{ID}"、結果: 結果 })
   <data name="StreamfogOwnedOnly" xml:space="preserve"><value>自分のレンズのみ</value></data>
   <data name="StreamfogCameraOffline" xml:space="preserve"><value>カメラがオフラインのため、Streamfog はコマンドをキューに追加しました。</value></data>
   <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
+  <data name="AlertRaidWithoutViewerCount" xml:space="preserve">
+    <value>{0} がチャンネルをレイドしました！</value>
+  </data>
+  <data name="ShowUpdateHighlights" xml:space="preserve">
+    <value>アップデートのハイライトを表示</value>
+  </data>
+  <data name="ShowUpdateHighlightsTooltip" xml:space="preserve">
+    <value>新しいバージョンにハイライトがある場合、ログイン後に表示します。</value>
+  </data>
+  <data name="UpdateHighlights" xml:space="preserve">
+    <value>アップデートのハイライト</value>
+  </data>
+  <data name="UpdateHighlightsDontShowAgain" xml:space="preserve">
+    <value>今後表示しない</value>
+  </data>
+  <data name="UpdateHighlightsFinish" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="UpdateHighlightsFullChangelogBody" xml:space="preserve">
+    <value>ここにはすべて書ききれません！&#10;Mix It Up をさらに使いやすくするための変更点、新機能、修正のすべてをご覧いただけます。</value>
+  </data>
+  <data name="UpdateHighlightsPatreonCredit" xml:space="preserve">
+    <value>このアップデートは Patreon メンバーの皆さんの支援で実現しました。特に感謝を伝えたいのは</value>
+  </data>
+  <data name="UpdateHighlightsPosition" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="UpdateHighlightsSupportBody" xml:space="preserve">
+    <value>Mix It Up は Patreon メンバーの皆さんの支援で成り立っています。Mix It Up が配信のお役に立っているなら、1 米ドルからメンバーになれますので、ぜひご検討ください。</value>
+  </data>
+  <data name="UpdateHighlightsSupportOnPatreon" xml:space="preserve">
+    <value>Patreon で Mix It Up を支援</value>
+  </data>
+  <data name="UpdateHighlightsSupportTitle" xml:space="preserve">
+    <value>Mix It Up を支援</value>
+  </data>
+  <data name="UpdateHighlightsVersion" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="UpdateHighlightsViewFullChangelog" xml:space="preserve">
+    <value>変更履歴をすべて表示</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>アップデートの準備完了</value>
+  </data>
+  <data name="VelumAvatars" xml:space="preserve">
+    <value>Velum Avatars</value>
+  </data>
+  <data name="VelumAvatarsInfo" xml:space="preserve">
+    <value>Velum Avatars は Velum Studio の WebSocket サーバーに接続します。Studio のギャラリーから Velum Avatars をインストールし、アバターレイヤーを追加すると、コマンドで使用できます。</value>
+  </data>
 </root>
