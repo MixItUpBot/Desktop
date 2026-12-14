@@ -5,7 +5,10 @@ using MixItUp.Base.Web;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
+using System.Net;
 using System.Net.Http;
+using System.Net.Sockets;
+using System.Net.WebSockets;
 using System.Threading.Tasks;
 
 namespace MixItUp.Base.Services.External
@@ -86,7 +89,7 @@ namespace MixItUp.Base.Services.External
                     payload["code"] = authorizationCode;
                     payload["redirect_uri"] = OAuthExternalServiceBase.DEFAULT_OAUTH_LOCALHOST_URL;
 
-                    this.token = await this.PostAsync<OAuthTokenModel>("token", AdvancedHttpClient.CreateContentFromObject(payload), autoRefreshToken: false);
+                    this.token = await this.RequestToken<OAuthTokenModel>("token", payload);
                     if (this.token != null)
                     {
                         return await this.InitializeInternal();
@@ -143,18 +146,44 @@ namespace MixItUp.Base.Services.External
                 payload["refresh_token"] = this.token.refreshToken;
                 payload["redirect_uri"] = OAuthExternalServiceBase.DEFAULT_OAUTH_LOCALHOST_URL;
 
-                this.token = await this.PostAsync<OAuthTokenModel>("token", AdvancedHttpClient.CreateContentFromObject(payload), autoRefreshToken: false);
+                this.token = await this.RequestToken<OAuthTokenModel>("token", payload);
+            }
+        }
+
+        private async Task<T> RequestToken<T>(string path, JObject payload = null)
+        {
+            // Both the request and response carry credentials. Avoid the normal HTTP body and URL logging.
+            using var client = await this.GetHttpClient(autoRefreshToken: payload == null);
+            using var request = new HttpRequestMessage(payload == null ? HttpMethod.Get : HttpMethod.Post, path);
+            if (payload != null)
+            {
+                request.Content = AdvancedHttpClient.CreateContentFromObject(payload);
+            }
+
+            using var response = await client.SendAsync(request);
+            if (!response.IsSuccessStatusCode)
+            {
+                throw new HttpRequestException($"Streamlabs token request returned HTTP {(int)response.StatusCode}.", null, response.StatusCode);
+            }
+
+            try
+            {
+                return JsonConvert.DeserializeObject<T>(await response.Content.ReadAsStringAsync());
+            }
+            catch (JsonException)
+            {
+                throw new JsonSerializationException("Streamlabs returned an invalid token response.");
             }
         }
 
         protected override async Task<Result> InitializeInternal()
         {
-            if (await this.ConnectSocket())
+            Result result = await this.ConnectSocket();
+            if (result.Success)
             {
                 this.TrackServiceTelemetry("Streamlabs");
-                return new Result();
             }
-            return new Result(Resources.StreamlabsWebSocketTokenFailed);
+            return result;
         }
 
         private async void Socket_OnDisconnected(object sender, EventArgs e)
@@ -165,23 +194,27 @@ namespace MixItUp.Base.Services.External
             {
                 await Task.Delay(5000);
             }
-            while (!await this.ConnectSocket());
+            while (!(await this.ConnectSocket()).Success);
 
             ChannelSession.ReconnectionOccurred(MixItUp.Base.Resources.Streamlabs);
         }
 
-        private async Task<bool> ConnectSocket()
+        private async Task<Result> ConnectSocket()
         {
+            string socketToken = null;
             try
             {
                 this.socket.OnDisconnected -= Socket_OnDisconnected;
                 await this.socket.Disconnect();
 
-                JObject jobj = await this.GetJObjectAsync("socket/token?access_token=" + this.token.accessToken);
-                if (jobj != null && jobj.ContainsKey("socket_token"))
+                JObject jobj = await this.RequestToken<JObject>("socket/token?access_token=" + this.token.accessToken);
+                if (jobj?["socket_token"]?.Type == JTokenType.String)
                 {
-                    string socketToken = jobj["socket_token"].ToString();
+                    socketToken = (string)jobj["socket_token"];
+                }
 
+                if (!string.IsNullOrWhiteSpace(socketToken))
+                {
                     this.socket.Listen("event", async (data) =>
                     {
                         try
@@ -215,14 +248,31 @@ namespace MixItUp.Base.Services.External
                     this.socket.OnDisconnected += Socket_OnDisconnected;
                     await this.socket.Connect($"https://sockets.streamlabs.com?token={socketToken}");
 
-                    return true;
+                    return new Result();
                 }
             }
             catch (Exception ex)
             {
-                Logger.Log(ex);
+                // Socket exceptions may include the full URL and token. Log only the stage and error code.
+                Exception cause = ex.GetBaseException();
+                HttpStatusCode? status = (cause as HttpRequestException)?.StatusCode;
+                // Socket.IO wraps failed upgrades. ClientWebSocket exposes the rejected status only in this error's message.
+                if (cause is WebSocketException { WebSocketErrorCode: WebSocketError.NotAWebSocket })
+                {
+                    if (cause.Message.Contains("'401'")) { status = HttpStatusCode.Unauthorized; }
+                    else if (cause.Message.Contains("'403'")) { status = HttpStatusCode.Forbidden; }
+                }
+
+                string reason = cause is SocketException socketError ? socketError.SocketErrorCode.ToString() :
+                    status.HasValue ? $"HTTP {(int)status.Value}" : cause.GetType().Name;
+                if (!string.IsNullOrWhiteSpace(socketToken) && status != HttpStatusCode.Unauthorized && status != HttpStatusCode.Forbidden)
+                {
+                    Logger.Log(LogLevel.Error, $"Streamlabs event server connection failed ({reason}).");
+                    return new Result(Resources.StreamlabsEventServerConnectionFailed);
+                }
+                Logger.Log(LogLevel.Error, $"Streamlabs socket token failed ({reason}).");
             }
-            return false;
+            return new Result(Resources.StreamlabsWebSocketTokenFailed);
         }
     }
 }

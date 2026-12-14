@@ -1,5 +1,18 @@
 # Mix It Up Desktop Changelog
 
+## 1.8.271 (PREVIEW)
+
+### Fixes
+
+- File actions now create missing folders when saving or appending to a file
+- Hangman and Word Scramble fixed to accept custom word lists with either LF or CRLF line endings
+- Updated Streamlabs error handling to reflect rejected connection versus event server communication
+- VTube Studio connection retries and failures no longer flood the log
+
+### Internal cleanup
+
+- Consolidated shared logic for chat purges and DonorDrive incentive matching
+
 ## 1.8.270 (PREVIEW)
 
 Release Date: 2026-12-10

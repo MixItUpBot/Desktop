@@ -6437,6 +6437,9 @@
   <data name="StreamlabsOBSFailed" xml:space="preserve">
     <value>Streamlabs OBS にアクセスできませんでした</value>
   </data>
+  <data name="StreamlabsEventServerConnectionFailed" xml:space="preserve">
+    <value>Streamlabs のイベントサーバー (sockets.streamlabs.com) に接続できませんでした。ネットワーク接続を確認して、もう一度お試しください。</value>
+  </data>
   <data name="StreamlabsWebSocketTokenFailed" xml:space="preserve">
     <value>Webソケットトークンの取得に失敗しました</value>
   </data>

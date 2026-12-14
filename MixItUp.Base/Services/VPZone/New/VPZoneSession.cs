@@ -656,7 +656,7 @@ namespace MixItUp.Base.Services.VPZone.New
 
         public override async Task TimeoutUser(UserV2ViewModel user, int durationInSeconds, string reason = null)
         {
-            IReadOnlyList<ChatMessageViewModel> messagesToPurge = this.GetUserMessagesToPurge(user);
+            IReadOnlyList<ChatMessageViewModel> messagesToPurge = ServiceManager.Get<ChatService>().GetUserMessagesToPurge(this.Platform, user);
 
             VPZoneModerationResult result = await this.StreamerService.BanUser(this.ChannelSlug, user?.Username, reason, Math.Max(durationInSeconds, 1));
             if (result == null || !result.Success)
@@ -670,7 +670,7 @@ namespace MixItUp.Base.Services.VPZone.New
 
         public override async Task BanUser(UserV2ViewModel user, string reason = null)
         {
-            IReadOnlyList<ChatMessageViewModel> messagesToPurge = this.GetUserMessagesToPurge(user);
+            IReadOnlyList<ChatMessageViewModel> messagesToPurge = ServiceManager.Get<ChatService>().GetUserMessagesToPurge(this.Platform, user);
 
             // Omitting the duration is what makes a ban permanent, which is how VPZone distinguishes
             // it from a timeout on the same endpoint.
@@ -727,20 +727,7 @@ namespace MixItUp.Base.Services.VPZone.New
         /// </summary>
         public async Task PurgeUser(UserV2ViewModel user)
         {
-            await this.PurgeUserMessages(user, this.GetUserMessagesToPurge(user), reason: null);
-        }
-
-        /// <summary>
-        /// The candidate list is snapshotted before the ban is issued: VPZone echoes the action back
-        /// over the gateway while the delete loop is still running, and that echo marks the member's
-        /// messages deleted locally, so filtering on IsDeleted mid-loop would skip everything after
-        /// the first delete.
-        /// </summary>
-        private IReadOnlyList<ChatMessageViewModel> GetUserMessagesToPurge(UserV2ViewModel user)
-        {
-            return ServiceManager.Get<ChatService>().Messages.ToList().Where(message =>
-                message.Platform == StreamingPlatformTypeEnum.VPZone && message.User != null && message.User.ID == user.ID &&
-                !message.IsDeleted && !string.IsNullOrEmpty(message.ID)).ToList();
+            await this.PurgeUserMessages(user, ServiceManager.Get<ChatService>().GetUserMessagesToPurge(this.Platform, user), reason: null);
         }
 
         private async Task PurgeUserMessages(UserV2ViewModel user, IReadOnlyList<ChatMessageViewModel> messagesToPurge, string reason)

@@ -348,10 +348,10 @@ namespace MixItUp.Base.Model.Commands.Games
                 string fileData = await ServiceManager.Get<IFileService>().ReadFile(customWordsFilePath);
                 if (!string.IsNullOrEmpty(fileData))
                 {
-                    wordsToUse = new HashSet<string>();
-                    foreach (string split in fileData.Split(new string[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries))
+                    string[] words = fileData.Split(new string[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+                    if (words.Length > 0)
                     {
-                        wordsToUse.Add(split);
+                        wordsToUse = new HashSet<string>(words);
                     }
                 }
             }

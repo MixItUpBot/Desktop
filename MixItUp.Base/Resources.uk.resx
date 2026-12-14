@@ -6437,6 +6437,9 @@
   <data name="StreamlabsOBSFailed" xml:space="preserve">
     <value>Streamlabs OBS не вдалося отримати доступ</value>
   </data>
+  <data name="StreamlabsEventServerConnectionFailed" xml:space="preserve">
+    <value>Не вдалося підключитися до сервера подій Streamlabs (sockets.streamlabs.com). Перевірте підключення до мережі й повторіть спробу.</value>
+  </data>
   <data name="StreamlabsWebSocketTokenFailed" xml:space="preserve">
     <value>Не вдалося отримати маркер веб-сокета</value>
   </data>

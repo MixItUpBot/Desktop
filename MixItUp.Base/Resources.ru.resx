@@ -6440,6 +6440,9 @@ Fuzzy</comment>
   <data name="StreamlabsOBSFailed" xml:space="preserve">
     <value>Не удалось связаться со Streamlabs OBS.</value>
   </data>
+  <data name="StreamlabsEventServerConnectionFailed" xml:space="preserve">
+    <value>Не удалось подключиться к серверу событий Streamlabs (sockets.streamlabs.com). Проверьте подключение к сети и повторите попытку.</value>
+  </data>
   <data name="StreamlabsWebSocketTokenFailed" xml:space="preserve">
     <value>Не удалось получить токен веб-сокета.</value>
   </data>

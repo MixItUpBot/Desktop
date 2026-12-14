@@ -6438,6 +6438,9 @@ Zie de Wiki-pagina op OBS Studio voor verdere stappen voor probleemoplossing doo
   <data name="StreamlabsOBSFailed" xml:space="preserve">
     <value>Streamlabs OBS kon niet worden bereikt</value>
   </data>
+  <data name="StreamlabsEventServerConnectionFailed" xml:space="preserve">
+    <value>Kan geen verbinding maken met de gebeurtenisserver van Streamlabs (sockets.streamlabs.com). Controleer je netwerkverbinding en probeer het opnieuw.</value>
+  </data>
   <data name="StreamlabsWebSocketTokenFailed" xml:space="preserve">
     <value>Kan websocket-token niet ophalen</value>
   </data>

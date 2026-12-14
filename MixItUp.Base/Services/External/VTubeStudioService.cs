@@ -5,6 +5,7 @@ using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Threading.Tasks;
 
 namespace MixItUp.Base.Services.External
@@ -420,7 +421,9 @@ namespace MixItUp.Base.Services.External
             this.modelHotKeyCacheExpiration = DateTimeOffset.MinValue;
         }
 
-        protected override async Task<Result> InitializeInternal()
+        protected override Task<Result> InitializeInternal() => this.InitializeWebSocket(ex => Logger.Log(ex));
+
+        private async Task<Result> InitializeWebSocket(Action<Exception> logFailure)
         {
             try
             {
@@ -450,7 +453,7 @@ namespace MixItUp.Base.Services.External
             }
             catch (Exception ex)
             {
-                Logger.Log(ex);
+                logFailure(ex);
             }
             return new Result(MixItUp.Base.Resources.VTubeStudioConnectionFailed);
         }
@@ -476,6 +479,31 @@ namespace MixItUp.Base.Services.External
         {
             ChannelSession.DisconnectionOccurred(MixItUp.Base.Resources.VTubeStudio);
 
+            // Only coalesce identical errors within this automatic reconnect loop.
+            (Type, string, Type, int, string) lastFailure = default;
+            Stopwatch sinceLastLog = new Stopwatch();
+            int repeatedFailures = 0;
+            void LogReconnectFailure(Exception ex)
+            {
+                Exception cause = ex.GetBaseException();
+                var failure = (ex.GetType(), ex.Message, cause.GetType(), cause.HResult, cause.Message);
+                if (failure != lastFailure)
+                {
+                    Logger.Log(ex);
+                    lastFailure = failure;
+                }
+                else
+                {
+                    repeatedFailures++;
+                    if (sinceLastLog.Elapsed < TimeSpan.FromMinutes(1)) { return; }
+
+                    Logger.Log(LogLevel.Warning, $"VTube Studio is still disconnected. {repeatedFailures} more reconnect attempts failed in {sinceLastLog.Elapsed.TotalSeconds:F0} seconds ({cause.GetType().Name}).");
+                }
+
+                repeatedFailures = 0;
+                sinceLastLog.Restart();
+            }
+
             Result result = new Result();
             do
             {
@@ -490,7 +518,7 @@ namespace MixItUp.Base.Services.External
                     return;
                 }
 
-                result = await this.InitializeInternal();
+                result = await this.InitializeWebSocket(LogReconnectFailure);
             }
             while (!result.Success);
 

@@ -3,6 +3,7 @@ using MixItUp.Base.Services;
 using MixItUp.Base.Util;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
@@ -249,6 +250,24 @@ namespace MixItUp.Base.Model.Actions
                 this.ActionType == FileActionTypeEnum.InsertInFileAtSpecificLine || this.ActionType == FileActionTypeEnum.InsertInFileAtRandomLine)
             {
                 textToWrite = string.Join(Environment.NewLine, lines);
+            }
+
+            if (this.ActionType == FileActionTypeEnum.SaveToFile || this.ActionType == FileActionTypeEnum.AppendToFile)
+            {
+                try
+                {
+                    string destination = ServiceManager.Get<IFileService>().ExpandEnvironmentVariablesInFilePath(filePath);
+                    string parent = Path.GetDirectoryName(destination);
+                    if (!string.IsNullOrEmpty(parent))
+                    {
+                        Directory.CreateDirectory(parent);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.Log(ex);
+                    return;
+                }
             }
 
             if (this.ActionType == FileActionTypeEnum.SaveToFile ||

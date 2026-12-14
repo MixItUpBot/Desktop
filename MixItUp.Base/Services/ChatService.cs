@@ -298,6 +298,15 @@ namespace MixItUp.Base.Services
             }
         }
 
+        // Snapshot the visible messages and finish selecting before issuing a ban or timeout.
+        // The platform echo can mark messages deleted locally while the provider is still deleting them.
+        internal IReadOnlyList<ChatMessageViewModel> GetUserMessagesToPurge(StreamingPlatformTypeEnum platform, UserV2ViewModel user)
+        {
+            return this.Messages.ToList().Where(message =>
+                message.Platform == platform && message.User != null && message.User.ID == user.ID &&
+                !message.IsDeleted && !string.IsNullOrEmpty(message.ID)).ToList();
+        }
+
         // Returns the number of messages newly marked; already-deleted messages are skipped so a purge that
         // fires both locally and from the platform's ban/timeout echo does not re-process the same messages.
         public async Task<int> MarkUserMessagesAsDeleted(UserV2ViewModel user, UserV2ViewModel moderator = null, string reason = null)

@@ -6437,6 +6437,9 @@ Consulta la pagina Wiki su OBS Studio per ulteriori passaggi di risoluzione dei 
   <data name="StreamlabsOBSFailed" xml:space="preserve">
     <value>Impossibile raggiungere Streamlabs OBS</value>
   </data>
+  <data name="StreamlabsEventServerConnectionFailed" xml:space="preserve">
+    <value>Impossibile connettersi al server degli eventi di Streamlabs (sockets.streamlabs.com). Controlla la connessione di rete e riprova.</value>
+  </data>
   <data name="StreamlabsWebSocketTokenFailed" xml:space="preserve">
     <value>Impossibile ottenere il token del socket Web</value>
   </data>

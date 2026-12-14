@@ -5289,6 +5289,9 @@ Siehe die Wiki-Seite zu OBS Studio für weitere Schritte zur Fehlerbehebung, ind
   <data name="StreamlabsOBSFailed" xml:space="preserve">
     <value>Streamlabs OBS war nicht erreichbar</value>
   </data>
+  <data name="StreamlabsEventServerConnectionFailed" xml:space="preserve">
+    <value>Verbindung zum Streamlabs-Ereignisserver (sockets.streamlabs.com) fehlgeschlagen. Prüfe deine Netzwerkverbindung und versuche es erneut.</value>
+  </data>
   <data name="StreamlabsWebSocketTokenFailed" xml:space="preserve">
     <value>Web-Socket-Token wurde nicht erhalten</value>
   </data>

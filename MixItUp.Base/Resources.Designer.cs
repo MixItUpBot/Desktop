@@ -27952,6 +27952,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Could not connect to the Streamlabs event server (sockets.streamlabs.com). Check your network connection and try again..
+        /// </summary>
+        public static string StreamlabsEventServerConnectionFailed {
+            get {
+                return ResourceManager.GetString("StreamlabsEventServerConnectionFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Streamlabs service connectivity allows you to perform actions when a donation is received. When you log in, an authentication webpage will open asking you to log in to Streamlabs and approve Mix It Up to access your information..
         /// </summary>
         public static string StreamlabsInfo1 {

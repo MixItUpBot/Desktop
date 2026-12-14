@@ -612,7 +612,7 @@ namespace MixItUp.Base.Services.Velora.New
 
         public override async Task TimeoutUser(UserV2ViewModel user, int durationInSeconds, string reason = null)
         {
-            IReadOnlyList<ChatMessageViewModel> messagesToPurge = this.GetUserMessagesToPurge(user);
+            IReadOnlyList<ChatMessageViewModel> messagesToPurge = ServiceManager.Get<ChatService>().GetUserMessagesToPurge(this.Platform, user);
 
             int duration = Math.Max(durationInSeconds, 1);
             if (!this.restUserModerationUnavailable)
@@ -641,7 +641,7 @@ namespace MixItUp.Base.Services.Velora.New
 
         public override async Task BanUser(UserV2ViewModel user, string reason = null)
         {
-            IReadOnlyList<ChatMessageViewModel> messagesToPurge = this.GetUserMessagesToPurge(user);
+            IReadOnlyList<ChatMessageViewModel> messagesToPurge = ServiceManager.Get<ChatService>().GetUserMessagesToPurge(this.Platform, user);
 
             if (!this.restUserModerationUnavailable)
             {
@@ -670,18 +670,6 @@ namespace MixItUp.Base.Services.Velora.New
         // chat clients to purge their own views), and its API has no bulk purge (the OAuth moderate endpoint
         // is exactly timeout/ban/delete-one-message). A Twitch-style purge therefore deletes each of the
         // user's visible messages individually, then marks the local copies deleted.
-        //
-        // The candidate list MUST be snapshotted before the timeout/ban is issued: Velora echoes the action
-        // back over the chat socket (userTimedOut/userBanned) while the delete loop is still running, and
-        // that echo marks all of the user's messages deleted locally - filtering on IsDeleted mid-loop then
-        // skips everything after the first delete.
-        private IReadOnlyList<ChatMessageViewModel> GetUserMessagesToPurge(UserV2ViewModel user)
-        {
-            return ServiceManager.Get<ChatService>().Messages.ToList().Where(message =>
-                message.Platform == StreamingPlatformTypeEnum.Velora && message.User != null && message.User.ID == user.ID &&
-                !message.IsDeleted && !string.IsNullOrEmpty(message.ID)).ToList();
-        }
-
         private async Task PurgeUserMessages(UserV2ViewModel user, IReadOnlyList<ChatMessageViewModel> messagesToPurge, string reason)
         {
             foreach (ChatMessageViewModel message in messagesToPurge)
@@ -698,7 +686,7 @@ namespace MixItUp.Base.Services.Velora.New
         // the user's visible messages.
         public async Task PurgeUser(UserV2ViewModel user)
         {
-            await this.PurgeUserMessages(user, this.GetUserMessagesToPurge(user), reason: null);
+            await this.PurgeUserMessages(user, ServiceManager.Get<ChatService>().GetUserMessagesToPurge(this.Platform, user), reason: null);
         }
 
         // Only a 4xx means Velora rejected the request shape; a transient failure must not permanently downgrade

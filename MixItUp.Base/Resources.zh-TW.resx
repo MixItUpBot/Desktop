@@ -6437,6 +6437,9 @@
   <data name="StreamlabsOBSFailed" xml:space="preserve">
     <value>無法存取 Streamlabs OBS</value>
   </data>
+  <data name="StreamlabsEventServerConnectionFailed" xml:space="preserve">
+    <value>無法連線至 Streamlabs 事件伺服器 (sockets.streamlabs.com)。請檢查網路連線後再試一次。</value>
+  </data>
   <data name="StreamlabsWebSocketTokenFailed" xml:space="preserve">
     <value>無法取得網路套接字令牌</value>
   </data>
