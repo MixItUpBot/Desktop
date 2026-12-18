@@ -128,6 +128,31 @@ namespace MixItUp.Base.Services.Twitch.New
             return validation;
         }
 
+        // The legacy client is only used during migration. Never refresh a grant with the other client's credentials.
+        internal async Task<JObject> ValidateOrRefreshMigrationToken(OAuthTokenModel token, IEnumerable<string> scopes, string owner)
+        {
+            var validation = await ValidateMigrationToken(token, scopes, owner);
+            if (validation != null || token?.clientID != ClientID || string.IsNullOrWhiteSpace(token.refreshToken))
+            {
+                return validation;
+            }
+
+            OAuthToken = JSONSerializerHelper.Clone<OAuthTokenModel>(token);
+            try
+            {
+                await RefreshOAuthToken();
+            }
+            catch (System.Net.Http.HttpRequestException ex) when (ex.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+            {
+                return null;
+            }
+            catch (InvalidOperationException ex) when (ex.Message == Resources.AuthenticationTokenExchangeFailed)
+            {
+                return null;
+            }
+            return await ValidateMigrationToken(GetOAuthTokenCopy(), scopes, owner);
+        }
+
         internal virtual async Task<JObject> GetTokenValidation(string accessToken)
         {
             using (HttpClient client = HttpConnectionFactory.CreateClient())
@@ -176,23 +201,36 @@ namespace MixItUp.Base.Services.Twitch.New
             }
         }
 
-        internal async Task DeleteMigrationReward(string broadcasterID, Guid rewardID)
+        internal virtual async Task RenameMigrationReward(string broadcasterID, Guid rewardID, string title)
+        {
+            var fields = new JObject { ["title"] = title };
+            await this.HttpClient.PatchAsync<JObject>($"channel_points/custom_rewards?broadcaster_id={broadcasterID}&id={rewardID}",
+                AdvancedHttpClient.CreateContentFromObject(fields));
+        }
+
+        internal virtual async Task<bool> HasPendingMigrationRedemptions(string broadcasterID, Guid rewardID)
+        {
+            var response = await this.HttpClient.GetJObjectAsync($"channel_points/custom_rewards/redemptions?broadcaster_id={broadcasterID}&reward_id={rewardID}&status=UNFULFILLED&first=1");
+            return response?["data"] is not JArray { Count: 0 };
+        }
+
+        internal virtual async Task DeleteMigrationReward(string broadcasterID, Guid rewardID)
         {
             if (!await this.HttpClient.DeleteAsync($"channel_points/custom_rewards?broadcaster_id={broadcasterID}&id={rewardID}"))
             {
-                throw new InvalidOperationException("Twitch reward deletion failed");
+                throw new HttpRestRequestException("Twitch reward deletion failed");
             }
         }
 
-        internal async Task<CustomChannelPointRewardModel> CreateMigrationReward(string broadcasterID, JObject fields)
+        internal virtual async Task<CustomChannelPointRewardModel> CreateMigrationReward(string broadcasterID, JObject fields)
         {
+            CustomChannelPointRewardModelBase.ValidateCost(fields["cost"]);
             JObject result = await this.HttpClient.PostAsync<JObject>($"channel_points/custom_rewards?broadcaster_id={broadcasterID}", AdvancedHttpClient.CreateContentFromObject(fields));
             CustomChannelPointRewardModel reward = result?["data"]?.FirstOrDefault()?.ToObject<CustomChannelPointRewardModel>();
-            if (reward == null || reward.id == Guid.Empty) { throw new InvalidOperationException("Missing Twitch reward creation result"); }
             return reward;
         }
 
-        internal async Task RestoreMigrationReward(string broadcasterID, Guid rewardID, bool enabled, bool paused)
+        internal virtual async Task RestoreMigrationReward(string broadcasterID, Guid rewardID, bool enabled, bool paused)
         {
             JObject fields = new JObject { ["is_enabled"] = enabled, ["is_paused"] = paused };
             await this.HttpClient.PatchAsync<JObject>($"channel_points/custom_rewards?broadcaster_id={broadcasterID}&id={rewardID}", AdvancedHttpClient.CreateContentFromObject(fields));
@@ -803,6 +841,10 @@ namespace MixItUp.Base.Services.Twitch.New
 
         public async Task<Result<CustomChannelPointRewardModel>> CreateCustomChannelPointRewards(UserModel broadcaster, UpdatableCustomChannelPointRewardModel reward)
         {
+            if (!CustomChannelPointRewardModelBase.IsValidCost(reward.cost))
+            {
+                return new Result<CustomChannelPointRewardModel>(CustomChannelPointRewardModelBase.CostRange);
+            }
             return await AsyncRunner.RunAsync(async () =>
             {
                 try
@@ -834,6 +876,7 @@ namespace MixItUp.Base.Services.Twitch.New
 
         public async Task<CustomChannelPointRewardModel> UpdateCustomChannelPointReward(UserModel broadcaster, Guid rewardID, JObject updatableFields)
         {
+            CustomChannelPointRewardModelBase.ValidateCost(updatableFields["cost"]);
             return await AsyncRunner.RunAsync(async () =>
             {
                 NewTwitchAPIDataRestResult<CustomChannelPointRewardModel> result = await this.HttpClient.PatchAsync<NewTwitchAPIDataRestResult<CustomChannelPointRewardModel>>($"channel_points/custom_rewards?broadcaster_id={broadcaster.id}&id={rewardID}",

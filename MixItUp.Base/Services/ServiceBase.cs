@@ -334,10 +334,13 @@ namespace MixItUp.Base.Services
         public DateTimeOffset StreamStart { get; protected set; }
         public int StreamViewerCount { get; protected set; }
 
+        internal string ConnectionBlockReason { get; set; }
+
         public bool IsEnabled
         {
             get
             {
+                if (this.ConnectionBlockReason != null) { return false; }
                 StreamingPlatformAuthenticationSettingsModel authenticationSettings = this.GetAuthenticationSettings();
                 return authenticationSettings?.IsEnabled ?? false;
             }
@@ -347,7 +350,7 @@ namespace MixItUp.Base.Services
             get
             {
                 StreamingPlatformAuthenticationSettingsModel authenticationSettings = this.GetAuthenticationSettings();
-                return authenticationSettings?.IsBotEnabled ?? false;
+                return this.ConnectionBlockReason == null && (authenticationSettings?.IsBotEnabled ?? false);
             }
         }
 
@@ -359,6 +362,7 @@ namespace MixItUp.Base.Services
 
         public async Task<Result> AutomaticConnectStreamer()
         {
+            if (this.ConnectionBlockReason != null) { return new Result(this.ConnectionBlockReason); }
             this.IsConnected = false;
             try
             {
@@ -378,6 +382,7 @@ namespace MixItUp.Base.Services
 
         public async Task<Result> ManualConnectStreamer(CancellationToken cancellationToken)
         {
+            if (this.ConnectionBlockReason != null) { return new Result(this.ConnectionBlockReason); }
             this.IsConnected = false;
             try
             {
@@ -397,6 +402,7 @@ namespace MixItUp.Base.Services
 
         public async Task<Result> ManualConnectStreamerWithTimeout()
         {
+            if (this.ConnectionBlockReason != null) { return new Result(this.ConnectionBlockReason); }
             this.IsConnected = false;
             try
             {
@@ -447,6 +453,7 @@ namespace MixItUp.Base.Services
 
         public async Task DisableStreamer()
         {
+            if (this.ConnectionBlockReason != null) { return; }
             await this.DisconnectStreamer();
 
             await this.StreamerOAuthService.Disable();
@@ -478,6 +485,7 @@ namespace MixItUp.Base.Services
 
         public async Task<Result> AutomaticConnectBot()
         {
+            if (this.ConnectionBlockReason != null) { return new Result(this.ConnectionBlockReason); }
             this.IsBotConnected = false;
             try
             {
@@ -497,6 +505,7 @@ namespace MixItUp.Base.Services
 
         public async Task<Result> ManualConnectBot(CancellationToken cancellationToken)
         {
+            if (this.ConnectionBlockReason != null) { return new Result(this.ConnectionBlockReason); }
             this.IsBotConnected = false;
             try
             {
@@ -542,6 +551,7 @@ namespace MixItUp.Base.Services
 
         public async Task DisableBot()
         {
+            if (this.ConnectionBlockReason != null) { return; }
             await this.DisconnectBot();
 
             await this.BotOAuthService.Disable();
@@ -611,6 +621,7 @@ namespace MixItUp.Base.Services
 
         public virtual void SaveAuthenticationSettings()
         {
+            if (this.ConnectionBlockReason != null) { return; }
             if (ChannelSession.Settings == null) { return; }
             var authentication = this.GetAuthenticationSettings() ?? new StreamingPlatformAuthenticationSettingsModel(this.Platform);
             if (this.IsConnected && !string.IsNullOrEmpty(this.StreamerID) && !string.IsNullOrEmpty(this.ChannelID) &&

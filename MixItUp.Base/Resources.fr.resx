@@ -13776,4 +13776,22 @@ Cela peut être fait en cliquant sur Créer une récompense de points de chaîne
   <data name="VelumAvatarsInfo" xml:space="preserve">
     <value>Velum Avatars se connecte au serveur WebSocket de Velum Studio. Installez Velum Avatars depuis la galerie de Studio et ajoutez un calque Avatar pour l’utiliser dans une commande.</value>
   </data>
+  <data name="TwitchMigrationOffline" xml:space="preserve">
+    <value>Twitch est déconnecté. Réessayez dans Comptes.</value>
+  </data>
+  <data name="TwitchMigrationRetry" xml:space="preserve">
+    <value>Connexion Twitch réussie. Redémarrer Mix It Up pour terminer la mise à jour ?</value>
+  </data>
+  <data name="TwitchRewardRetry" xml:space="preserve">
+    <value>Réessayer les récompenses ignorées</value>
+  </data>
+  <data name="TwitchRewardRetryPrompt" xml:space="preserve">
+    <value>Redémarrer et se connecter à Twitch pour réessayer ? À 50 récompenses, une récompense sans demande en attente peut être supprimée puis recréée en dernier. Les récompenses désactivées sont prioritaires. Les images personnalisées devront être renvoyées.</value>
+  </data>
+  <data name="TwitchRewardUnavailable" xml:space="preserve">
+    <value>Migration en attente. Réessayez dans Points de chaîne Twitch.</value>
+  </data>
+  <data name="TwitchMigrationDatabaseError" xml:space="preserve">
+    <value>Impossible de vérifier la base de données du profil. Sauvegardez le dossier Settings avant la récupération.</value>
+  </data>
 </root>

@@ -16,7 +16,12 @@ namespace MixItUp.Base.Services.Twitch.New
 {
     public static class TwitchAuthenticationMigrationService
     {
-        public static Task<Result> Migrate(SettingsV3Model settings)
+        internal sealed class AuthorizationUnavailable : Result
+        {
+            internal AuthorizationUnavailable(string message) : base(message) { }
+        }
+
+        public static Task<Result> Migrate(SettingsV3Model settings, bool authorizeOnly = false, CancellationToken cancellationToken = default)
         {
             if (!settings.StreamingPlatformAuthentications.TryGetValue(StreamingPlatformTypeEnum.Twitch, out var authentication) ||
                 authentication.UserOAuthToken == null)
@@ -25,14 +30,50 @@ namespace MixItUp.Base.Services.Twitch.New
             }
             return SettingsUpdateService.WithStrictDatabaseErrors(() => MigrateInternal(settings, authentication,
                 new TwitchService(TwitchSession.StreamerScopes, useLegacyApplication: true), new TwitchService(TwitchSession.StreamerScopes),
-                new TwitchService(TwitchSession.BotScopes, isBotService: true)));
+                new TwitchService(TwitchSession.BotScopes, isBotService: true), authorizeOnly, cancellationToken));
+        }
+
+        // Keep this one-shot request outside restorable backups.
+        internal static async Task RequestRewardRetry(SettingsV3Model settings)
+        {
+            if (!TwitchRewardMigration.CanRetry(settings.TwitchAuthenticationMigration)) { return; }
+            string path = TwitchRewardMigrationRecovery.GetPath(settings) + ".retry";
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            await File.WriteAllTextAsync(path, settings.TwitchAuthenticationMigration.UserID);
+        }
+
+        private static async Task RetryCapacityRewards(SettingsV3Model settings, StreamingPlatformAuthenticationSettingsModel auth,
+            TwitchService legacy, TwitchService current)
+        {
+            var state = settings.TwitchAuthenticationMigration;
+            string path = TwitchRewardMigrationRecovery.GetPath(settings) + ".retry";
+            if (!File.Exists(path)) { return; }
+            string requestedOwner = await File.ReadAllTextAsync(path);
+            File.Delete(path);
+            if (!TwitchRewardMigration.CanRetry(state) || requestedOwner != state.UserID || auth.UserID != state.UserID) { return; }
+
+            foreach (string json in (await ReadCommands(settings)).Values) { JObject.Parse(json); }
+            try
+            {
+                await Authorize(current, auth.UserOAuthToken, TwitchSession.StreamerScopes, state.UserID);
+                auth.UserOAuthToken = current.GetOAuthTokenCopy();
+                await SaveProgress(settings);
+                await Authorize(legacy, null, TwitchSession.StreamerScopes, state.UserID);
+                await TwitchRewardMigration.Run(state, legacy, current, () => SaveProgress(settings), retryCapacity: true);
+            }
+            catch (Exception ex) when (ex is HttpRestRequestException or System.Net.Http.HttpRequestException or
+                TimeoutException or OperationCanceledException || ex.Message == Resources.TwitchMigrationFailed ||
+                ex.Message == Resources.TwitchMigrationAccountMismatch)
+            {
+                Logger.Log(LogLevel.Warning, $"Twitch reward recovery paused ({ex.GetType().Name}).");
+                if (ex.Message == Resources.TwitchMigrationAccountMismatch) { await DialogHelper.ShowMessage(ex.Message); }
+            }
         }
 
         internal static async Task<Result> MigrateInternal(SettingsV3Model settings, StreamingPlatformAuthenticationSettingsModel authentication,
-            TwitchService oldService, TwitchService newService, TwitchService botService)
+            TwitchService oldService, TwitchService newService, TwitchService botService, bool authorizeOnly = false, CancellationToken cancellationToken = default)
         {
             string phase = "authorization";
-            TwitchRewardMigrationModel activeReward = null;
             try
             {
                 if (string.IsNullOrWhiteSpace(newService.ClientID) || string.IsNullOrWhiteSpace(newService.ClientSecret))
@@ -45,11 +86,12 @@ namespace MixItUp.Base.Services.Twitch.New
                     string recordOwner = await TwitchRewardMigrationRecovery.GetRecordOwner(settings);
                     var owners = new[] { authentication.UserID, authentication.ChannelID, settings.TwitchAuthenticationMigration?.UserID, recordOwner }
                         .Where(owner => !string.IsNullOrEmpty(owner)).Distinct().ToList();
-                    if (owners.Count == 0) { throw TwitchRewardMigrationRecovery.InvalidRecord("missing saved identity"); }
-                    if (owners.Count != 1) { throw TwitchRewardMigrationRecovery.InvalidRecord("owner mismatch"); }
+                    if (owners.Count > 1) { throw TwitchRewardMigrationRecovery.InvalidRecord("owner mismatch"); }
                     var service = IsLegacy(authentication.UserOAuthToken) ? oldService : newService;
-                    var validation = await Authorize(service, authentication.UserOAuthToken, TwitchSession.StreamerScopes, owners[0]);
-                    string owner = (string)validation["user_id"];
+                    // Reauthorize the original client first. The new client must match the verified streamer.
+                    string owner = owners.Count == 0
+                        ? await VerifySavedOwner(service, authentication, cancellationToken)
+                        : (string)(await Authorize(service, authentication.UserOAuthToken, TwitchSession.StreamerScopes, owners[0], cancellationToken, allowAccountSelection: true))["user_id"];
                     await TwitchRewardMigrationRecovery.Restore(settings, owner);
                     var previousToken = authentication.UserOAuthToken;
                     string previousUser = authentication.UserID;
@@ -79,12 +121,24 @@ namespace MixItUp.Base.Services.Twitch.New
                     {
                         var service = IsLegacy(authentication.UserOAuthToken) ? oldService : newService;
                         var validation = await Authorize(service, authentication.UserOAuthToken, TwitchSession.StreamerScopes,
-                            authentication.UserID, allowAccountSelection: true);
+                            authentication.UserID, cancellationToken, allowAccountSelection: true);
                         authentication.UserOAuthToken = service.GetOAuthTokenCopy();
                         return (string)validation["user_id"];
                     });
                 }
                 var state = settings.TwitchAuthenticationMigration;
+                if (state != null)
+                {
+                    TwitchRewardMigrationRecovery.ValidateInventory(state.Rewards, state.ExistingNewRewardIDs, state.Completed);
+                }
+                if (!authorizeOnly && (state != null || IsLegacy(authentication.UserOAuthToken)) &&
+                    (state?.CredentialsCleared != true || state.CredentialCleanupVersion < 1) && File.Exists(settings.DatabaseFilePath) &&
+                    ServiceManager.Get<IDatabaseService>() is ISettingsHistoryRecovery recovery)
+                {
+                    phase = "database verification";
+                    await recovery.EnsureReadableHistory(settings.DatabaseFilePath);
+                    phase = "authorization";
+                }
                 bool migrateStreamer = IsLegacy(authentication.UserOAuthToken);
                 bool migrateBot = authentication.BotOAuthToken != null && IsLegacy(authentication.BotOAuthToken);
                 bool rewardsAlreadyMigrated = state?.Completed == true;
@@ -94,13 +148,20 @@ namespace MixItUp.Base.Services.Twitch.New
                     {
                         throw new InvalidOperationException(Resources.TwitchMigrationAccountMismatch);
                     }
-                    if (state.VerifyRewardLinks && !recoveredOwner)
+                    if ((authorizeOnly || state.VerifyRewardLinks) && !recoveredOwner)
                     {
-                        await Authorize(newService, authentication.UserOAuthToken, TwitchSession.StreamerScopes, state.UserID, allowAccountSelection: true);
+                        await Authorize(newService, authentication.UserOAuthToken, TwitchSession.StreamerScopes, state.UserID, cancellationToken, allowAccountSelection: true);
                         authentication.UserOAuthToken = newService.GetOAuthTokenCopy();
                     }
+                    if (authorizeOnly)
+                    {
+                        await SaveProgress(settings);
+                        return new Result();
+                    }
+                    phase = "reward recovery";
+                    await RetryCapacityRewards(settings, authentication, oldService, newService);
                     phase = "command mapping";
-                    await RemapCommands(settings, state.Rewards.ToDictionary(r => r.Original.id, r => r.NewRewardID));
+                    await RemapCommands(settings, TwitchRewardMigration.Mappings(state));
                     if (state.VerifyRewardLinks)
                     {
                         phase = "reward verification";
@@ -135,19 +196,19 @@ namespace MixItUp.Base.Services.Twitch.New
                 string streamerName = null;
                 if (migrateStreamer && !rewardsAlreadyMigrated)
                 {
-                    JObject validation = await Authorize(oldService, authentication.UserOAuthToken, TwitchSession.StreamerScopes, state.UserID);
+                    JObject validation = await Authorize(oldService, authentication.UserOAuthToken, TwitchSession.StreamerScopes, state.UserID, cancellationToken, allowAccountSelection: true);
                     streamerName = (string)validation["login"];
                     authentication.UserOAuthToken = oldService.GetOAuthTokenCopy();
                     await SaveProgress(settings);
                 }
-                JObject userValidation = await newService.ValidateMigrationToken(state.NewUserToken ?? (migrateStreamer ? null : authentication.UserOAuthToken),
+                JObject userValidation = await newService.ValidateOrRefreshMigrationToken(state.NewUserToken ?? (migrateStreamer ? null : authentication.UserOAuthToken),
                     TwitchSession.StreamerScopes, state.UserID);
                 JObject botValidation = null;
                 bool hasBot = authentication.BotOAuthToken != null;
                 if (hasBot)
                 {
                     if (string.IsNullOrEmpty(authentication.BotID)) { throw new InvalidOperationException(Resources.TwitchMigrationAccountMismatch); }
-                    botValidation = await botService.ValidateMigrationToken(state.NewBotToken ?? (migrateBot ? null : authentication.BotOAuthToken),
+                    botValidation = await botService.ValidateOrRefreshMigrationToken(state.NewBotToken ?? (migrateBot ? null : authentication.BotOAuthToken),
                         TwitchSession.BotScopes, authentication.BotID);
                 }
 
@@ -177,11 +238,11 @@ namespace MixItUp.Base.Services.Twitch.New
                     state.NewBotToken = botService.GetOAuthTokenCopy();
                     await SaveProgress(settings);
                 });
-                if (!state.AuthenticationConfirmed || !prompt.StreamerAuthenticated || (state.NewBotToken != null && !prompt.BotAuthenticated))
+                if (!state.AuthenticationConfirmed || !prompt.StreamerAuthenticated || (hasBot && !prompt.BotAuthenticated))
                 {
                     if (!await DialogHelper.ShowTwitchAuthenticationMigration(prompt) || !prompt.CanContinue)
                     {
-                        return new Result(Resources.TwitchMigrationFailed);
+                        return new AuthorizationUnavailable(Resources.TwitchMigrationOffline);
                     }
                 }
                 if (!prompt.BotAuthenticated) { state.NewBotToken = null; }
@@ -189,6 +250,8 @@ namespace MixItUp.Base.Services.Twitch.New
                 state.CredentialsCleared = false;
                 await SaveProgress(settings);
 
+                // Accounts can complete both authorizations while commands are loaded. Only profile open may remap them.
+                if (authorizeOnly) { return new Result(); }
                 if (!rewardsAlreadyMigrated)
                 {
                     // Read all command JSON before any remote deletion. Unknown command fields are preserved.
@@ -199,97 +262,23 @@ namespace MixItUp.Base.Services.Twitch.New
                         List<CustomChannelPointRewardModel> originals = migrateStreamer
                             ? await oldService.GetMigrationRewards(state.UserID) : new List<CustomChannelPointRewardModel>();
                         List<CustomChannelPointRewardModel> replacements = await newService.GetMigrationRewards(state.UserID);
-                        if (originals.Any(o => replacements.Any(n => string.Equals(n.title, o.title, StringComparison.OrdinalIgnoreCase))))
-                        {
-                            throw new InvalidOperationException("A replacement reward title is already in use");
-                        }
                         state.ExistingNewRewardIDs = replacements.Select(r => r.id).ToList();
                         state.Rewards = originals.Select(r => new TwitchRewardMigrationModel { Original = r }).ToList();
                         state.InventorySaved = true;
                         await SaveProgress(settings);
                     }
 
-                    foreach (TwitchRewardMigrationModel reward in state.Rewards)
-                    {
-                        activeReward = reward;
-                        phase = "reward recreation";
-                        List<CustomChannelPointRewardModel> oldRewards = migrateStreamer
-                            ? await oldService.GetMigrationRewards(state.UserID) : new List<CustomChannelPointRewardModel>();
-                        CustomChannelPointRewardModel original = oldRewards.FirstOrDefault(r => r.id == reward.Original.id);
-                        if (original != null)
-                        {
-                            if (reward.NewRewardID != Guid.Empty || !SameDefinition(original, reward.Original) ||
-                                original.is_enabled != reward.Original.is_enabled || original.is_paused != reward.Original.is_paused)
-                            {
-                                throw new InvalidOperationException("The original reward changed during migration");
-                            }
-                            reward.DeleteStarted = true;
-                            await SaveProgress(settings);
-                            await oldService.DeleteMigrationReward(state.UserID, original.id);
-                        }
-                        else if (!reward.DeleteStarted)
-                        {
-                            throw new InvalidOperationException("The original reward is missing");
-                        }
-
-                        List<CustomChannelPointRewardModel> newRewards = await newService.GetMigrationRewards(state.UserID);
-                        if (reward.NewRewardID == Guid.Empty)
-                        {
-                            CustomChannelPointRewardModel replacement = newRewards.SingleOrDefault(r => string.Equals(r.title, reward.Original.title, StringComparison.OrdinalIgnoreCase));
-                            if (replacement != null)
-                            {
-                                // A timed-out create can have succeeded on Twitch. Adopt only a matching result from this run.
-                                if (!reward.CreateStarted || state.ExistingNewRewardIDs.Contains(replacement.id) || !SameDefinition(replacement, TwitchRewardMigrationRecovery.ReplacementDefinition(reward)))
-                                {
-                                    throw new InvalidOperationException("An unrelated replacement reward already exists");
-                                }
-                            }
-                            else
-                            {
-                                reward.CreateStarted = true;
-                                await SaveProgress(settings);
-                                replacement = await TwitchRewardMigrationRecovery.CreateReplacement(reward,
-                                    fields => newService.CreateMigrationReward(state.UserID, fields),
-                                    prompt => DialogHelper.ShowTextEntry(Resources.Description, prompt,
-                                        string.Format(Resources.TwitchMigrationRewardPromptRejected, reward.Original.title)),
-                                    () => SaveProgress(settings));
-                            }
-                            reward.NewRewardID = replacement.id;
-                            await SaveProgress(settings);
-                        }
-                        else if (!newRewards.Any(r => r.id == reward.NewRewardID && SameDefinition(r, TwitchRewardMigrationRecovery.ReplacementDefinition(reward))))
-                        {
-                            throw new InvalidOperationException("The replacement reward changed during migration");
-                        }
-                        phase = "command mapping";
-                        await RemapCommands(settings, new Dictionary<Guid, Guid> { [reward.Original.id] = reward.NewRewardID });
-                    }
-                    activeReward = null;
-
-                    Dictionary<Guid, Guid> mapping = state.Rewards.ToDictionary(r => r.Original.id, r => r.NewRewardID);
+                    phase = "reward recreation";
+                    await TwitchRewardMigration.Run(state, migrateStreamer ? oldService : null, newService, () => SaveProgress(settings));
                     phase = "command mapping";
-                    await RemapCommands(settings, mapping);
-                    phase = "reward verification";
-                    foreach (TwitchRewardMigrationModel reward in state.Rewards)
-                    {
-                        await newService.RestoreMigrationReward(state.UserID, reward.NewRewardID, reward.Original.is_enabled, reward.Original.is_paused);
-                    }
-                    if (state.Rewards.Count > 0)
-                    {
-                        List<CustomChannelPointRewardModel> verified = await newService.GetMigrationRewards(state.UserID);
-                        if (state.Rewards.Any(r => !verified.Any(n => n.id == r.NewRewardID && SameDefinition(n, TwitchRewardMigrationRecovery.ReplacementDefinition(r)) &&
-                            n.is_enabled == r.Original.is_enabled && n.is_paused == r.Original.is_paused)))
-                        {
-                            throw new InvalidOperationException("Replacement reward verification failed");
-                        }
-                    }
+                    await RemapCommands(settings, TwitchRewardMigration.Mappings(state));
                 }
 
                 // Completed remote migration can outlive a restored command database or legacy credentials.
                 if (rewardsAlreadyMigrated)
                 {
                     phase = "command mapping";
-                    await RemapCommands(settings, state.Rewards.ToDictionary(r => r.Original.id, r => r.NewRewardID));
+                    await RemapCommands(settings, TwitchRewardMigration.Mappings(state));
                 }
                 if (state.VerifyRewardLinks)
                 {
@@ -307,7 +296,7 @@ namespace MixItUp.Base.Services.Twitch.New
                 phase = "credential cleanup";
                 await SaveProgress(settings);
                 await ClearStoredCredentials(settings);
-                Logger.Log(LogLevel.Information, $"Twitch application migration completed for {state.Rewards.Count} rewards.");
+                Logger.Log(LogLevel.Information, $"Twitch application migration completed. {TwitchRewardMigration.Mappings(state).Count} mapped, {state.Rewards.Count(r => r.SkipReason != TwitchRewardSkipReason.None)} skipped.");
                 return new Result();
             }
             catch (Exception ex)
@@ -315,12 +304,29 @@ namespace MixItUp.Base.Services.Twitch.New
                 // Keep credentials, request bodies and token responses out of migration diagnostics.
                 Logger.Log(LogLevel.Error, "Twitch application migration stopped during " + phase + ": " + ex.GetType().Name +
                     (ex.Data["RecoveryReason"] is string reason ? " (" + reason + ")" : ex.Message == Resources.TwitchMigrationAccountMismatch ? " (owner mismatch)" : string.Empty));
-                if (activeReward != null)
+                if (phase == "database verification" || phase == "credential cleanup" && ex is System.Data.Common.DbException)
                 {
-                    return new Result(string.Format(ex is TwitchRewardMigrationPausedException
-                        ? Resources.TwitchMigrationRewardPaused : Resources.TwitchMigrationRewardFailed, activeReward.Original.title));
+                    return new Result(Resources.TwitchMigrationDatabaseError);
                 }
-                return new Result(ex.Message == Resources.TwitchMigrationAccountMismatch ? ex.Message : Resources.TwitchMigrationFailed);
+                if (phase == "authorization" && ex is TimeoutException)
+                {
+                    return new AuthorizationUnavailable(Resources.AuthenticationTimedOut);
+                }
+                if (ex.Message == Resources.TwitchMigrationAccountMismatch)
+                {
+                    return new AuthorizationUnavailable(Resources.TwitchMigrationAccountMismatch);
+                }
+                if (ex.Data["RecoveryReason"] is "missing saved identity" or "owner mismatch")
+                {
+                    return new AuthorizationUnavailable(Resources.TwitchMigrationAccountMismatch);
+                }
+                if ((phase == "authorization" && (ex is System.Net.Http.HttpRequestException or OperationCanceledException ||
+                        ex.Message == Resources.TwitchMigrationFailed)) ||
+                    ex is HttpRestRequestException { Response.StatusCode: System.Net.HttpStatusCode.Unauthorized or System.Net.HttpStatusCode.Forbidden })
+                {
+                    return new AuthorizationUnavailable(Resources.TwitchMigrationOffline);
+                }
+                return new Result(Resources.TwitchMigrationFailed);
             }
             finally
             {
@@ -328,6 +334,23 @@ namespace MixItUp.Base.Services.Twitch.New
                 await newService.Disable();
                 await botService.Disable();
             }
+        }
+
+        internal static async Task<string> VerifySavedOwner(TwitchService service, StreamingPlatformAuthenticationSettingsModel authentication, CancellationToken cancellationToken = default)
+        {
+            var token = authentication.UserOAuthToken;
+            if (token == null || (!string.IsNullOrEmpty(token.clientID) && token.clientID != service.ClientID))
+            {
+                throw TwitchRewardMigrationRecovery.InvalidRecord("missing saved identity");
+            }
+            var validation = await Authorize(service, token, TwitchSession.StreamerScopes, userID: null, cancellationToken: cancellationToken);
+            string owner = (string)validation?["user_id"];
+            if (string.IsNullOrEmpty(owner) || owner.Any(c => c < '0' || c > '9') || owner == authentication.BotID ||
+                service.GetOAuthTokenCopy().accessToken == authentication.BotOAuthToken?.accessToken)
+            {
+                throw TwitchRewardMigrationRecovery.InvalidRecord("missing saved identity");
+            }
+            return owner;
         }
 
         private static bool IsLegacy(OAuthTokenModel token)
@@ -339,15 +362,24 @@ namespace MixItUp.Base.Services.Twitch.New
             CancellationToken cancellationToken = default, bool allowAccountSelection = false)
         {
             JObject validation = null;
-            try { validation = await service.ValidateMigrationToken(token, scopes, userID); }
+            try { validation = await service.ValidateOrRefreshMigrationToken(token, scopes, userID); }
             catch (InvalidOperationException ex) when (allowAccountSelection && ex.Message == Resources.TwitchMigrationAccountMismatch)
             {
                 // A restored profile may still hold the other streamer's grant. Prompt once for the expected account.
             }
             if (validation == null)
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 Result result = await service.ManualConnect(cancellationToken);
-                if (!result.Success) { throw new InvalidOperationException(Resources.TwitchMigrationFailed); }
+                if (!result.Success)
+                {
+                    string reason = cancellationToken.IsCancellationRequested ? "cancelled" :
+                        result.Message == Resources.AuthenticationTimedOut ? "timed out" : "failed";
+                    Logger.Log(LogLevel.Warning, $"Twitch migration browser authorization {reason}.");
+                    if (reason == "timed out") { throw new TimeoutException(); }
+                    cancellationToken.ThrowIfCancellationRequested();
+                    throw new InvalidOperationException(Resources.TwitchMigrationFailed);
+                }
                 validation = await service.ValidateMigrationToken(service.GetOAuthTokenCopy(), scopes, userID);
                 if (validation == null) { throw new InvalidOperationException(Resources.TwitchMigrationAccountMismatch); }
             }
@@ -366,6 +398,7 @@ namespace MixItUp.Base.Services.Twitch.New
             }
             catch (Exception ex)
             {
+                if (ex is TimeoutException) { return new Result(Resources.AuthenticationTimedOut); }
                 return new Result(ex.Message == Resources.TwitchMigrationAccountMismatch ? ex.Message : Resources.TwitchMigrationFailed);
             }
         }
@@ -390,7 +423,7 @@ namespace MixItUp.Base.Services.Twitch.New
             return result;
         }
 
-        private static bool SameDefinition(CustomChannelPointRewardModel first, CustomChannelPointRewardModel second)
+        internal static bool SameDefinition(CustomChannelPointRewardModel first, CustomChannelPointRewardModel second)
         {
             JObject Normalize(CustomChannelPointRewardModel reward)
             {
@@ -409,8 +442,8 @@ namespace MixItUp.Base.Services.Twitch.New
             return SettingsService.WithFileSnapshot(async () =>
             {
                 // Sessions are not initialized yet, so CopyLatestValues would erase their saved tokens.
-                await FileSerializerHelper.SerializeSettingsToFile(settings.SettingsFilePath, settings);
                 await TwitchRewardMigrationRecovery.Save(settings);
+                await FileSerializerHelper.SerializeSettingsToFile(settings.SettingsFilePath, settings);
                 File.Copy(settings.SettingsFilePath, settings.SettingsLocalBackupFilePath, overwrite: true);
             });
         }
@@ -461,7 +494,7 @@ namespace MixItUp.Base.Services.Twitch.New
             bool changed = false;
             foreach (var link in RewardLinks(command))
             {
-                if (mapping.TryGetValue(link.ID, out Guid newID))
+                if (mapping.TryGetValue(link.ID, out Guid newID) && newID != Guid.Empty)
                 {
                     link.Property.Value = newID.ToString();
                     changed = true;

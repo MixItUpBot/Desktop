@@ -13776,4 +13776,22 @@ Dit kun je doen door op Kanaalpuntbeloning maken te klikken op de Kanaalpuntenpa
   <data name="VelumAvatarsInfo" xml:space="preserve">
     <value>Velum Avatars maakt verbinding met de WebSocket-server in Velum Studio. Installeer Velum Avatars via de Studio-galerij en voeg een avatarlaag toe om deze in een opdracht te gebruiken.</value>
   </data>
+  <data name="TwitchMigrationOffline" xml:space="preserve">
+    <value>Twitch is niet verbonden. Meld je opnieuw aan via Accounts.</value>
+  </data>
+  <data name="TwitchMigrationRetry" xml:space="preserve">
+    <value>Aangemeld bij Twitch. Mix It Up opnieuw starten om de update af te ronden?</value>
+  </data>
+  <data name="TwitchRewardRetry" xml:space="preserve">
+    <value>Overgeslagen beloningen opnieuw proberen</value>
+  </data>
+  <data name="TwitchRewardRetryPrompt" xml:space="preserve">
+    <value>Opnieuw starten en aanmelden bij Twitch om het opnieuw te proberen? Bij 50 beloningen kan er één zonder openstaande inwisselingen worden verwijderd en als laatste opnieuw aangemaakt. Uitgeschakelde beloningen gaan voor. Upload aangepaste afbeeldingen opnieuw.</value>
+  </data>
+  <data name="TwitchRewardUnavailable" xml:space="preserve">
+    <value>Migratie in afwachting. Probeer het opnieuw via Twitch-kanaalpunten.</value>
+  </data>
+  <data name="TwitchMigrationDatabaseError" xml:space="preserve">
+    <value>De profieldatabase kon niet worden geverifieerd. Bewaar de map Settings vóór herstel.</value>
+  </data>
 </root>

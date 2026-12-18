@@ -28,7 +28,8 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" HorizontalAlignment="Center">
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center">
+        <Grid HorizontalAlignment="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="10" />
@@ -48,6 +49,11 @@
                 AutomationProperties.AutomationId="TwitchChannelPoints.NameFilterTextBox"
                 AutomationProperties.Name="{x:Static resx:Resources.FilterByName}" />
         </Grid>
+        <Button Margin="0,8,0,0" HorizontalAlignment="Center"
+                Visibility="{Binding CanRetryRewards, Converter={StaticResource BooleanToVisibilityConverter}}"
+                Command="{Binding RetryRewardsCommand}" Content="{x:Static resx:Resources.TwitchRewardRetry}"
+                AutomationProperties.AutomationId="TwitchChannelPoints.RetryRewards" />
+        </StackPanel>
 
         <ScrollViewer
             Grid.Row="2"

@@ -9,6 +9,19 @@ namespace MixItUp.Base.Model.Twitch.ChannelPoints
     /// </summary>
     public class CustomChannelPointRewardModelBase
     {
+        public const int MaximumCost = 1_000_000_000;
+        public static bool IsValidCost(long cost) => cost is >= 1 and <= MaximumCost;
+        public static string CostRange => $"{Resources.Cost} (1 - {MaximumCost:N0})";
+
+        internal static void ValidateCost(Newtonsoft.Json.Linq.JToken cost)
+        {
+            if (cost != null && (cost.Type != Newtonsoft.Json.Linq.JTokenType.Integer ||
+                !long.TryParse(cost.ToString(), out long value) || !IsValidCost(value)))
+            {
+                throw new System.ArgumentOutOfRangeException(nameof(cost), CostRange);
+            }
+        }
+
         /// <summary>
         /// The title of the reward.
         /// </summary>

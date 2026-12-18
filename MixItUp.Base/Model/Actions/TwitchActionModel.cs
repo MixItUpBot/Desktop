@@ -593,6 +593,11 @@ namespace MixItUp.Base.Model.Actions
                 }
                 else if (this.ActionType == TwitchActionType.UpdateChannelPointReward)
                 {
+                    if (TwitchRewardMigration.IsAwaitingRecovery(ChannelSession.Settings?.TwitchAuthenticationMigration, this.ChannelPointRewardID))
+                    {
+                        Logger.Log(LogLevel.Warning, $"Twitch reward {this.ChannelPointRewardID} awaits recovery on the Channel Points page.");
+                        return;
+                    }
                     JObject jobj = new JObject()
                     {
                         { "is_enabled", this.ChannelPointRewardState },
@@ -629,8 +634,16 @@ namespace MixItUp.Base.Model.Actions
                         jobj["background_color"] = await ReplaceStringWithSpecialModifiers(this.ChannelPointRewardBackgroundColor, parameters);
                     }
 
-                    int.TryParse(await ReplaceStringWithSpecialModifiers(this.ChannelPointRewardCostString, parameters), out int cost);
-                    if (cost > 0) { jobj["cost"] = cost; }
+                    string costText = await ReplaceStringWithSpecialModifiers(this.ChannelPointRewardCostString, parameters);
+                    if (!string.IsNullOrWhiteSpace(costText))
+                    {
+                        if (!int.TryParse(costText, out int cost) || !CustomChannelPointRewardModelBase.IsValidCost(cost))
+                        {
+                            Logger.Log(LogLevel.Warning, CustomChannelPointRewardModelBase.CostRange);
+                            return;
+                        }
+                        jobj["cost"] = cost;
+                    }
 
                     if (this.ChannelPointRewardUpdateCooldownsAndLimits)
                     {

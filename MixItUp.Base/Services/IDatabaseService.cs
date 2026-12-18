@@ -5,6 +5,11 @@ using System.Threading.Tasks;
 
 namespace MixItUp.Base.Services
 {
+    public interface ISettingsHistoryRecovery
+    {
+        Task EnsureReadableHistory(string databaseFilePath);
+    }
+
     public interface IDatabaseService
     {
         Task Read(string databaseFilePath, string commandString, Action<Dictionary<string, object>> processRow);

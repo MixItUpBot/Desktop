@@ -1,6 +1,7 @@
 ﻿using MixItUp.Base.Model;
 using MixItUp.Base.Services;
 using MixItUp.Base.Services.Velora.New;
+using MixItUp.Base.Services.Twitch.New;
 using MixItUp.Base.Services.VPZone.New;
 using MixItUp.Base.Util;
 using MixItUp.Base.ViewModels;
@@ -199,6 +200,47 @@ namespace MixItUp.Base.ViewModel.Accounts
 
         private StreamingPlatformSessionBase session;
 
+        private static readonly SemaphoreSlim twitchRetry = new SemaphoreSlim(1, 1);
+
+        private async Task<bool> RetryBlockedTwitchLogin(bool bot)
+        {
+            if (this.Platform != StreamingPlatformTypeEnum.Twitch || this.session.ConnectionBlockReason == null) { return false; }
+            if (!await twitchRetry.WaitAsync(0)) { return true; }
+            var attempt = new CancellationTokenSource();
+            if (bot)
+            {
+                this.botConnectCancellationTokenSource = attempt;
+                this.isBotConnecting = true;
+            }
+            else
+            {
+                this.streamerConnectCancellationTokenSource = attempt;
+                this.isStreamerConnecting = true;
+            }
+            try
+            {
+                this.NotifyAllProperties();
+                Result result = await TwitchAuthenticationMigrationService.Migrate(ChannelSession.Settings, authorizeOnly: true, cancellationToken: attempt.Token);
+                if (attempt.IsCancellationRequested) { return true; }
+                if (!result.Success)
+                {
+                    await DialogHelper.ShowMessage(result.Message);
+                }
+                else if (await DialogHelper.ShowConfirmation(Resources.TwitchMigrationRetry))
+                {
+                    ChannelSession.RestartRequested();
+                }
+            }
+            finally
+            {
+                if (bot) { this.isBotConnecting = false; }
+                else { this.isStreamerConnecting = false; }
+                twitchRetry.Release();
+                this.NotifyAllProperties();
+            }
+            return true;
+        }
+
         // The connecting flags drive the log in / cancel button swap. They are set on the UI thread before the
         // background attempt starts, so a fast-failing attempt cannot leave the cancel spinner running forever
         // the way a task field assigned after the fact could.
@@ -239,8 +281,9 @@ namespace MixItUp.Base.ViewModel.Accounts
                 }
             }
 
-            this.StreamerAccountLogInCommand = this.CreateCommand(() =>
+            this.StreamerAccountLogInCommand = this.CreateCommand(async () =>
             {
+                if (await this.RetryBlockedTwitchLogin(bot: false)) { return; }
                 try
                 {
                     this.streamerConnectCancellationTokenSource.Cancel();
@@ -354,8 +397,9 @@ namespace MixItUp.Base.ViewModel.Accounts
             });
 
 
-            this.BotAccountLogInCommand = this.CreateCommand(() =>
+            this.BotAccountLogInCommand = this.CreateCommand(async () =>
             {
+                if (await this.RetryBlockedTwitchLogin(bot: true)) { return; }
                 try
                 {
                     this.botConnectCancellationTokenSource.Cancel();

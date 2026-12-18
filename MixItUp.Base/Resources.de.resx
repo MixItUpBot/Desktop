@@ -13781,4 +13781,22 @@ Dies kann durch Klicken auf „Channel Point Reward erstellen“ auf der Channel
   <data name="VelumAvatarsInfo" xml:space="preserve">
     <value>Velum Avatars verbindet sich mit dem WebSocket-Server in Velum Studio. Installiere Velum Avatars aus der Studio-Galerie und füge eine Avatar-Ebene hinzu, um sie in einem Befehl zu verwenden.</value>
   </data>
+  <data name="TwitchMigrationOffline" xml:space="preserve">
+    <value>Twitch ist getrennt. Unter Konten erneut anmelden.</value>
+  </data>
+  <data name="TwitchMigrationRetry" xml:space="preserve">
+    <value>Twitch-Anmeldung erfolgreich. Mix It Up neu starten, um das Update abzuschließen?</value>
+  </data>
+  <data name="TwitchRewardRetry" xml:space="preserve">
+    <value>Übersprungene Belohnungen erneut versuchen</value>
+  </data>
+  <data name="TwitchRewardRetryPrompt" xml:space="preserve">
+    <value>Neu starten und bei Twitch anmelden, um übersprungene Belohnungen erneut zu übertragen? Bei 50 Belohnungen kann eine ohne offene Einlösungen entfernt und zuletzt neu erstellt werden. Deaktivierte haben Vorrang. Eigene Bilder erneut hochladen.</value>
+  </data>
+  <data name="TwitchRewardUnavailable" xml:space="preserve">
+    <value>Übertragung ausstehend. Unter Twitch-Kanalpunkte erneut versuchen.</value>
+  </data>
+  <data name="TwitchMigrationDatabaseError" xml:space="preserve">
+    <value>Profildatenbank konnte nicht überprüft werden. Vor der Wiederherstellung den Ordner Settings sichern.</value>
+  </data>
 </root>

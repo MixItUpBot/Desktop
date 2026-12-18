@@ -1,10 +1,1 @@
-VERSION=1.9.000
-CARD_1_TITLE=Three new platforms
-CARD_1_DESCRIPTION=Connect AltStream, Joystick.tv, or Razo in Accounts. Run commands on the events each platform supports.
-CARD_1_IMAGE=highlight-1.png
-CARD_2_TITLE=Velum Studio and Aitum
-CARD_2_DESCRIPTION=Switch scenes or toggle layers in Velum Studio. In OBS, switch Aitum Vertical scenes and start or stop Multistream outputs.
-CARD_2_IMAGE=highlight-2.png
-CARD_3_TITLE=New avatar and camera controls
-CARD_3_DESCRIPTION=Use Mix It Up commands to trigger expressions in Warudo or Velum Avatars, switch presets in RearSilver, or change lenses in Streamfog.
-CARD_3_IMAGE=highlight-3.png
+VERSION=1.9.4

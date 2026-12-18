@@ -13811,4 +13811,22 @@ sendParentMessage({ Тип: "ScriptComplete", ID: "{ID}", Результат: р
   <data name="VelumAvatarsInfo" xml:space="preserve">
     <value>Velum Avatars подключается к серверу WebSocket в Velum Studio. Установите Velum Avatars из галереи Studio и добавьте слой аватара, чтобы использовать его в команде.</value>
   </data>
+  <data name="TwitchMigrationOffline" xml:space="preserve">
+    <value>Twitch отключён. Повторите вход в разделе «Аккаунты».</value>
+  </data>
+  <data name="TwitchMigrationRetry" xml:space="preserve">
+    <value>Вход в Twitch выполнен. Перезапустить Mix It Up для завершения обновления?</value>
+  </data>
+  <data name="TwitchRewardRetry" xml:space="preserve">
+    <value>Повторить перенос пропущенных наград</value>
+  </data>
+  <data name="TwitchRewardRetryPrompt" xml:space="preserve">
+    <value>Перезапустить приложение и войти в Twitch для повтора? При 50 наградах одна без ожидающих запросов может быть удалена и создана заново последней. Сначала выбираются отключённые награды. Свои изображения нужно загрузить снова.</value>
+  </data>
+  <data name="TwitchRewardUnavailable" xml:space="preserve">
+    <value>Перенос ожидает завершения. Повторите попытку в разделе баллов канала Twitch.</value>
+  </data>
+  <data name="TwitchMigrationDatabaseError" xml:space="preserve">
+    <value>Не удалось проверить базу данных профиля. Сохраните папку Settings перед восстановлением.</value>
+  </data>
 </root>

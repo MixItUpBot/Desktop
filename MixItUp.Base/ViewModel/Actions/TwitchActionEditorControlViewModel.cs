@@ -211,6 +211,8 @@ namespace MixItUp.Base.ViewModel.Actions
             {
                 this.channelPointReward = value;
                 this.NotifyPropertyChanged();
+                this.NotifyPropertyChanged(nameof(RewardAvailabilityMessage));
+                if (value == null) { return; }
 
                 if (this.existingChannelPointRewardID == Guid.Empty)
                 {
@@ -348,6 +350,9 @@ namespace MixItUp.Base.ViewModel.Actions
         private string channelPointRewardGlobalCooldown;
 
         private Guid existingChannelPointRewardID;
+        private Guid pendingRewardID;
+        public string RewardAvailabilityMessage => pendingRewardID != Guid.Empty && ChannelPointReward == null
+            ? Resources.TwitchRewardUnavailable : Resources.TwitchActionChannelPointRewardMustBeCreatedInMixItUp;
 
         public bool ShowPollGrid { get { return this.SelectedActionType == TwitchActionType.CreatePoll; } }
 
@@ -844,6 +849,10 @@ namespace MixItUp.Base.ViewModel.Actions
 #pragma warning restore CS0612 // Type or member is obsolete
 
                 this.existingChannelPointRewardID = action.ChannelPointRewardID;
+                if (TwitchRewardMigration.IsAwaitingRecovery(ChannelSession.Settings?.TwitchAuthenticationMigration, action.ChannelPointRewardID))
+                {
+                    pendingRewardID = action.ChannelPointRewardID;
+                }
                 this.ChannelPointRewardState = action.ChannelPointRewardState;
                 this.ChannelPointRewardPaused = action.ChannelPointRewardPaused;
                 this.ChannelPointRewardName = action.ChannelPointRewardName;
@@ -996,9 +1005,13 @@ namespace MixItUp.Base.ViewModel.Actions
             }
             else if (this.ShowUpdateChannelPointRewardGrid)
             {
-                if (this.ChannelPointReward == null)
+                if (this.ChannelPointReward == null && pendingRewardID == Guid.Empty)
                 {
                     return new Result(MixItUp.Base.Resources.TwitchActionChannelPointRewardMissing);
+                }
+                if (long.TryParse(this.ChannelPointRewardCost, out long cost) && !CustomChannelPointRewardModelBase.IsValidCost(cost))
+                {
+                    return new Result(CustomChannelPointRewardModelBase.CostRange);
                 }
             }
             else if (this.ShowPollGrid)
@@ -1209,7 +1222,7 @@ namespace MixItUp.Base.ViewModel.Actions
             }
             else if (this.ShowUpdateChannelPointRewardGrid)
             {
-                return TwitchActionModel.CreateUpdateChannelPointReward(this.ChannelPointReward.id, this.ChannelPointRewardName, this.ChannelPointRewardDescription, this.ChannelPointRewardState, this.ChannelPointRewardPaused,
+                return TwitchActionModel.CreateUpdateChannelPointReward(this.ChannelPointReward?.id ?? pendingRewardID, this.ChannelPointRewardName, this.ChannelPointRewardDescription, this.ChannelPointRewardState, this.ChannelPointRewardPaused,
                     this.ChannelPointRewardBackgroundColor, this.ChannelPointRewardCost, this.ChannelPointRewardUpdateCooldownsAndLimits, this.ChannelPointRewardMaxPerStream, this.ChannelPointRewardMaxPerUser, this.ChannelPointRewardGlobalCooldown);
             }
             else if (this.ShowPollGrid)

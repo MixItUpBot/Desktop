@@ -13775,4 +13775,22 @@ Questo può essere fatto facendo clic su Crea ricompensa punti canale nella pagi
   <data name="VelumAvatarsInfo" xml:space="preserve">
     <value>Velum Avatars si connette al server WebSocket di Velum Studio. Installa Velum Avatars dalla galleria di Studio e aggiungi un livello Avatar per usarlo in un comando.</value>
   </data>
+  <data name="TwitchMigrationOffline" xml:space="preserve">
+    <value>Twitch è disconnesso. Riprova da Account.</value>
+  </data>
+  <data name="TwitchMigrationRetry" xml:space="preserve">
+    <value>Accesso a Twitch riuscito. Riavviare Mix It Up per completare l’aggiornamento?</value>
+  </data>
+  <data name="TwitchRewardRetry" xml:space="preserve">
+    <value>Riprova le ricompense saltate</value>
+  </data>
+  <data name="TwitchRewardRetryPrompt" xml:space="preserve">
+    <value>Riavviare e accedere a Twitch per riprovare? Con 50 ricompense, una senza riscatti in sospeso può essere rimossa e ricreata per ultima. Le ricompense disattivate hanno la precedenza. Ricaricare le immagini personalizzate.</value>
+  </data>
+  <data name="TwitchRewardUnavailable" xml:space="preserve">
+    <value>Migrazione in sospeso. Riprova in Punti canale Twitch.</value>
+  </data>
+  <data name="TwitchMigrationDatabaseError" xml:space="preserve">
+    <value>Impossibile verificare il database del profilo. Salva la cartella Settings prima del ripristino.</value>
+  </data>
 </root>

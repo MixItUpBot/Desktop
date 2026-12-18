@@ -31678,6 +31678,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The profile database could not be verified. Preserve the Settings folder before attempting recovery..
+        /// </summary>
+        public static string TwitchMigrationDatabaseError {
+            get {
+                return ResourceManager.GetString("TwitchMigrationDatabaseError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The Twitch connection update did not finish. Try again to resume. If it fails again, contact support with your application log..
         /// </summary>
         public static string TwitchMigrationFailed {
@@ -31687,11 +31696,29 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Twitch is disconnected. Retry sign-in in Accounts..
+        /// </summary>
+        public static string TwitchMigrationOffline {
+            get {
+                return ResourceManager.GetString("TwitchMigrationOffline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sign in with the same Twitch streamer account to update your connection. Mix It Up will move its channel point rewards and update linked commands. Any custom reward images must be uploaded again in Twitch..
         /// </summary>
         public static string TwitchMigrationPrompt {
             get {
                 return ResourceManager.GetString("TwitchMigrationPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Twitch sign-in succeeded. Restart Mix It Up to finish the update?.
+        /// </summary>
+        public static string TwitchMigrationRetry {
+            get {
+                return ResourceManager.GetString("TwitchMigrationRetry", resourceCulture);
             }
         }
         
@@ -31809,6 +31836,33 @@ namespace MixItUp.Base {
         public static string TwitchReplyToCommandChatMessages {
             get {
                 return ResourceManager.GetString("TwitchReplyToCommandChatMessages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retry skipped rewards.
+        /// </summary>
+        public static string TwitchRewardRetry {
+            get {
+                return ResourceManager.GetString("TwitchRewardRetry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart and sign in to Twitch to retry skipped rewards? At 50 rewards, one reward without pending redemptions may be removed and recreated last. Disabled rewards are tried first. Custom images must be uploaded again..
+        /// </summary>
+        public static string TwitchRewardRetryPrompt {
+            get {
+                return ResourceManager.GetString("TwitchRewardRetryPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reward migration pending. Retry on the Twitch Channel Points page..
+        /// </summary>
+        public static string TwitchRewardUnavailable {
+            get {
+                return ResourceManager.GetString("TwitchRewardUnavailable", resourceCulture);
             }
         }
         

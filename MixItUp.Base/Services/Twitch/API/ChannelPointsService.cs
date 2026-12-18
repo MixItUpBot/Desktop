@@ -38,6 +38,7 @@ namespace MixItUp.Base.Services.Twitch.API
             Validator.ValidateVariable(broadcaster, "broadcaster");
             Validator.ValidateVariable(reward, "reward");
 
+            CustomChannelPointRewardModelBase.ValidateCost(reward.cost);
             NewTwitchAPIDataRestResult<CustomChannelPointRewardModel> result = await this.PostAsync<NewTwitchAPIDataRestResult<CustomChannelPointRewardModel>>("channel_points/custom_rewards?broadcaster_id=" + broadcaster.id, AdvancedHttpClient.CreateContentFromObject(reward));
             if (result != null && result.data != null)
             {
@@ -119,6 +120,7 @@ namespace MixItUp.Base.Services.Twitch.API
             Validator.ValidateGuid(rewardID, "rewardID");
             Validator.ValidateVariable(updatableFields, "updatableFields");
 
+            CustomChannelPointRewardModelBase.ValidateCost(updatableFields["cost"]);
             NewTwitchAPIDataRestResult<CustomChannelPointRewardModel> result = await this.PatchAsync<NewTwitchAPIDataRestResult<CustomChannelPointRewardModel>>($"channel_points/custom_rewards?broadcaster_id={broadcaster.id}&id={rewardID}", AdvancedHttpClient.CreateContentFromObject(updatableFields));
             if (result != null && result.data != null)
             {

@@ -13775,4 +13775,22 @@ Można to zrobić, klikając opcję Utwórz nagrodę za punkty kanału na stroni
   <data name="VelumAvatarsInfo" xml:space="preserve">
     <value>Velum Avatars łączy się z serwerem WebSocket w Velum Studio. Zainstaluj Velum Avatars z galerii Studio i dodaj warstwę awatara, aby użyć jej w poleceniu.</value>
   </data>
+  <data name="TwitchMigrationOffline" xml:space="preserve">
+    <value>Twitch rozłączony. Spróbuj ponownie w sekcji Konta.</value>
+  </data>
+  <data name="TwitchMigrationRetry" xml:space="preserve">
+    <value>Zalogowano do Twitcha. Uruchomić Mix It Up ponownie, aby zakończyć aktualizację?</value>
+  </data>
+  <data name="TwitchRewardRetry" xml:space="preserve">
+    <value>Ponów migrację pominiętych nagród</value>
+  </data>
+  <data name="TwitchRewardRetryPrompt" xml:space="preserve">
+    <value>Uruchomić ponownie i zalogować się do Twitcha, aby ponowić migrację? Przy 50 nagrodach jedna bez oczekujących odbiorów może zostać usunięta i odtworzona na końcu. Wyłączone nagrody mają pierwszeństwo. Własne obrazy trzeba przesłać ponownie.</value>
+  </data>
+  <data name="TwitchRewardUnavailable" xml:space="preserve">
+    <value>Migracja w toku. Spróbuj ponownie w punktach kanału Twitch.</value>
+  </data>
+  <data name="TwitchMigrationDatabaseError" xml:space="preserve">
+    <value>Nie udało się zweryfikować bazy danych profilu. Zachowaj folder Settings przed odzyskiwaniem.</value>
+  </data>
 </root>

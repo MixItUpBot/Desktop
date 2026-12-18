@@ -1,10 +1,40 @@
 # Mix It Up Desktop Changelog
 
-## 1.9.000
+## 1.9.4
 
-Release Date: 2026-12-16
+Release Date: 2026-12-17
 
 **Breaking change: Twitch Channel Point reward images. After updating to Mix It Up 1.9.000, re-upload the images for any Twitch Channel Point rewards managed by Mix It Up. Rewards created directly on Twitch or through another app are unaffected.**
+
+### FIXES
+
+- Fixed an issue that caused repeated restarts when reconnecting Twitch after a login expired
+- Added an option on the Twitch Channel Points page to retry rewards skipped during migration due to the reward limit
+- Fixed an issue with damaged settings backup history preventing existing profiles from loading after Twitch migration
+
+## 1.9.3
+
+Release Date: 2026-12-17
+
+### FIXES
+
+- Fixed an issue where an expired Twitch sign-in prevented some profiles from reconnecting during migration
+
+## 1.9.2
+
+Release Date: 2026-12-17
+
+### FIXES
+
+- Fixed an issue with missing Twitch Channel Point rewards preventing a profile from loading
+- Fixed channel point rewards exceed Twitch redemption limitation of 1,000,000,000
+- Fixed duplicate rewards and lost command bindings when resuming an interrupted Twitch migration
+- Fixed an issue where a missing account ID could prevent Twitch sign-in even after successful account verification
+- Fixed bug preventing update checks on launch
+
+## 1.9.0
+
+Release Date: 2026-12-16
 
 ### FEATURES
 

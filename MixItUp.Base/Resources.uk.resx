@@ -13806,4 +13806,22 @@ print(run())</value>
   <data name="VelumAvatarsInfo" xml:space="preserve">
     <value>Velum Avatars під’єднується до сервера WebSocket у Velum Studio. Установіть Velum Avatars із галереї Studio й додайте шар аватара, щоб використовувати його в команді.</value>
   </data>
+  <data name="TwitchMigrationOffline" xml:space="preserve">
+    <value>Twitch відключено. Повторіть вхід у розділі «Облікові записи».</value>
+  </data>
+  <data name="TwitchMigrationRetry" xml:space="preserve">
+    <value>Вхід до Twitch виконано. Перезапустити Mix It Up для завершення оновлення?</value>
+  </data>
+  <data name="TwitchRewardRetry" xml:space="preserve">
+    <value>Повторити перенесення пропущених нагород</value>
+  </data>
+  <data name="TwitchRewardRetryPrompt" xml:space="preserve">
+    <value>Перезапустити програму й увійти до Twitch для повторної спроби? Якщо нагород 50, одну без запитів в очікуванні можна видалити й створити знову останньою. Спочатку вибираються вимкнені нагороди. Власні зображення потрібно завантажити знову.</value>
+  </data>
+  <data name="TwitchRewardUnavailable" xml:space="preserve">
+    <value>Перенесення очікує завершення. Повторіть спробу на сторінці балів каналу Twitch.</value>
+  </data>
+  <data name="TwitchMigrationDatabaseError" xml:space="preserve">
+    <value>Не вдалося перевірити базу даних профілю. Збережіть папку Settings перед відновленням.</value>
+  </data>
 </root>

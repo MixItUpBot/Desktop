@@ -13777,4 +13777,22 @@ Isto pode ser feito clicando em Criar recompensa de pontos de canal na página P
   <data name="VelumAvatarsInfo" xml:space="preserve">
     <value>O Velum Avatars liga-se ao servidor WebSocket do Velum Studio. Instala o Velum Avatars a partir da galeria do Studio e adiciona uma camada de avatar para a utilizares num comando.</value>
   </data>
+  <data name="TwitchMigrationOffline" xml:space="preserve">
+    <value>Twitch desconectado. Tente entrar novamente em Contas.</value>
+  </data>
+  <data name="TwitchMigrationRetry" xml:space="preserve">
+    <value>Sessão iniciada no Twitch. Reiniciar o Mix It Up para concluir a atualização?</value>
+  </data>
+  <data name="TwitchRewardRetry" xml:space="preserve">
+    <value>Tentar novamente as recompensas ignoradas</value>
+  </data>
+  <data name="TwitchRewardRetryPrompt" xml:space="preserve">
+    <value>Reiniciar e entrar no Twitch para tentar novamente? Com 50 recompensas, uma sem resgates pendentes pode ser removida e recriada por último. As desativadas têm prioridade. É necessário reenviar as imagens personalizadas.</value>
+  </data>
+  <data name="TwitchRewardUnavailable" xml:space="preserve">
+    <value>Migração pendente. Tente novamente em Pontos do Canal do Twitch.</value>
+  </data>
+  <data name="TwitchMigrationDatabaseError" xml:space="preserve">
+    <value>Não foi possível verificar a base de dados do perfil. Guarde a pasta Settings antes da recuperação.</value>
+  </data>
 </root>

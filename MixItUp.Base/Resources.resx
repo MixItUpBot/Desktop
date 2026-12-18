@@ -13841,4 +13841,22 @@ This can be done by clicking on Create Channel Point Reward on the Kick Channel 
   <data name="UpdateHighlightsViewFullChangelog" xml:space="preserve">
     <value>View the full changelog</value>
   </data>
+  <data name="TwitchMigrationOffline" xml:space="preserve">
+    <value>Twitch is disconnected. Retry sign-in in Accounts.</value>
+  </data>
+  <data name="TwitchMigrationRetry" xml:space="preserve">
+    <value>Twitch sign-in succeeded. Restart Mix It Up to finish the update?</value>
+  </data>
+  <data name="TwitchRewardRetry" xml:space="preserve">
+    <value>Retry skipped rewards</value>
+  </data>
+  <data name="TwitchRewardRetryPrompt" xml:space="preserve">
+    <value>Restart and sign in to Twitch to retry skipped rewards? At 50 rewards, one reward without pending redemptions may be removed and recreated last. Disabled rewards are tried first. Custom images must be uploaded again.</value>
+  </data>
+  <data name="TwitchRewardUnavailable" xml:space="preserve">
+    <value>Reward migration pending. Retry on the Twitch Channel Points page.</value>
+  </data>
+  <data name="TwitchMigrationDatabaseError" xml:space="preserve">
+    <value>The profile database could not be verified. Preserve the Settings folder before attempting recovery.</value>
+  </data>
 </root>

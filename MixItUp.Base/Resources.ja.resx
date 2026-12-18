@@ -13775,4 +13775,22 @@ sendParentMessage({ タイプ: "ScriptComplete"、ID: "{ID}"、結果: 結果 })
   <data name="VelumAvatarsInfo" xml:space="preserve">
     <value>Velum Avatars は Velum Studio の WebSocket サーバーに接続します。Studio のギャラリーから Velum Avatars をインストールし、アバターレイヤーを追加すると、コマンドで使用できます。</value>
   </data>
+  <data name="TwitchMigrationOffline" xml:space="preserve">
+    <value>Twitch は未接続です。アカウントから再度ログインしてください。</value>
+  </data>
+  <data name="TwitchMigrationRetry" xml:space="preserve">
+    <value>Twitch にログインしました。Mix It Up を再起動して更新を完了しますか？</value>
+  </data>
+  <data name="TwitchRewardRetry" xml:space="preserve">
+    <value>スキップした報酬を再試行</value>
+  </data>
+  <data name="TwitchRewardRetryPrompt" xml:space="preserve">
+    <value>再起動して Twitch にログインし、移行を再試行しますか？ 報酬が50件の場合、未処理の引き換えがない報酬を1件削除し、最後に再作成することがあります。無効な報酬を優先します。カスタム画像の再アップロードが必要です。</value>
+  </data>
+  <data name="TwitchRewardUnavailable" xml:space="preserve">
+    <value>報酬の移行待ちです。Twitch チャンネルポイントで再試行してください。</value>
+  </data>
+  <data name="TwitchMigrationDatabaseError" xml:space="preserve">
+    <value>プロフィールのデータベースを検証できません。復旧の前に Settings フォルダーを保存してください。</value>
+  </data>
 </root>

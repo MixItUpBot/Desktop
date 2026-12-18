@@ -13806,4 +13806,22 @@ sendParentMessage({ 型別: "ScriptComplete", ID: "{ID}", 結果: 結果 });</va
   <data name="VelumAvatarsInfo" xml:space="preserve">
     <value>Velum Avatars 會連線到 Velum Studio 的 WebSocket 伺服器。請從 Studio 的圖庫安裝 Velum Avatars，並新增虛擬角色圖層，即可在指令中使用。</value>
   </data>
+  <data name="TwitchMigrationOffline" xml:space="preserve">
+    <value>Twitch 已中斷連線。請在帳號頁面重新登入。</value>
+  </data>
+  <data name="TwitchMigrationRetry" xml:space="preserve">
+    <value>Twitch 登入成功。要重新啟動 Mix It Up 以完成更新嗎？</value>
+  </data>
+  <data name="TwitchRewardRetry" xml:space="preserve">
+    <value>重試已略過的獎勵</value>
+  </data>
+  <data name="TwitchRewardRetryPrompt" xml:space="preserve">
+    <value>要重新啟動並登入 Twitch 以重試嗎？達到 50 個獎勵時，可能會移除一個沒有待處理兌換的獎勵，最後再重新建立。優先選擇已停用的獎勵。自訂圖片須重新上傳。</value>
+  </data>
+  <data name="TwitchRewardUnavailable" xml:space="preserve">
+    <value>獎勵尚未移轉。請前往 Twitch 頻道點數頁面重試。</value>
+  </data>
+  <data name="TwitchMigrationDatabaseError" xml:space="preserve">
+    <value>無法驗證設定檔資料庫。復原前請保留 Settings 資料夾。</value>
+  </data>
 </root>

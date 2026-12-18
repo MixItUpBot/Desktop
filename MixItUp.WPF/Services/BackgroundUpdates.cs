@@ -71,12 +71,14 @@ namespace MixItUp.WPF.Services
         {
             var token = Lifetime.Token;
             RefreshReady();
+            bool isStartup = true;
             while (!token.IsCancellationRequested)
             {
                 TimeSpan delay = PollInterval;
-                try { delay = await CheckAsync(token).ConfigureAwait(false); }
+                try { delay = await CheckAsync(token, isStartup).ConfigureAwait(false); }
                 catch (OperationCanceledException) when (token.IsCancellationRequested) { return; }
                 catch (Exception ex) { Logger.Log(ex); }
+                isStartup = false;
                 RefreshReady();
                 try { delay = await CheckSavedDeadline(Channel, delay).ConfigureAwait(false); }
                 catch (Exception ex) { Logger.Log(ex); }
@@ -85,13 +87,13 @@ namespace MixItUp.WPF.Services
             }
         }
 
-        private static async Task<TimeSpan> CheckAsync(CancellationToken token)
+        private static async Task<TimeSpan> CheckAsync(CancellationToken token, bool isStartup)
         {
             string channel = Channel;
             Directory.CreateDirectory(Cache);
             if ((File.GetAttributes(Cache) & FileAttributes.ReparsePoint) != 0) { throw new IOException("Linked update directory."); }
             using var updateLock = File.Open(Path.Combine(Cache, "apply.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
-            TimeSpan delay = UpdateCheckSchedule.Reserve(Cache, DateTimeOffset.UtcNow);
+            TimeSpan delay = UpdateCheckSchedule.Reserve(Cache, DateTimeOffset.UtcNow, isStartup);
             if (delay > TimeSpan.Zero) { return delay; }
             var service = ServiceManager.Get<MixItUpService>();
             var check = await service.FetchVersionCheckAsync(channel).ConfigureAwait(false);

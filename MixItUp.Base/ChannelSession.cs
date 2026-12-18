@@ -242,9 +242,21 @@ namespace MixItUp.Base
             ChannelSession.Settings = settings;
 
             Result twitchMigration = await TwitchAuthenticationMigrationService.Migrate(settings);
-            if (!twitchMigration.Success)
+            if (!twitchMigration.Success && twitchMigration is not TwitchAuthenticationMigrationService.AuthorizationUnavailable)
             {
                 return twitchMigration;
+            }
+
+            // Keep this restriction in the live session only. Saving the profile must retain the original grant.
+            var twitch = StreamingPlatforms.GetPlatformSession(StreamingPlatformTypeEnum.Twitch);
+            if (twitch != null)
+            {
+                twitch.ConnectionBlockReason = twitchMigration.Success ? null : twitchMigration.Message;
+                if (!twitchMigration.Success)
+                {
+                    if (twitch.IsBotConnected) { await twitch.DisconnectBot(); }
+                    if (twitch.IsConnected) { await twitch.DisconnectStreamer(); }
+                }
             }
 
             Dictionary<StreamingPlatformTypeEnum, Task<Result>> streamerTasks = new Dictionary<StreamingPlatformTypeEnum, Task<Result>>();
@@ -293,10 +305,14 @@ namespace MixItUp.Base
                 }
             }
 
-            if (streamingPlatformsToBeManuallyReconnected.Count > 0)
+            if (!twitchMigration.Success || streamingPlatformsToBeManuallyReconnected.Count > 0)
             {
                 StringBuilder stringBuilder = new StringBuilder();
-                stringBuilder.AppendLine(Resources.TheFollowingStreamingServicesMustBeManuallyReconnected);
+                if (!twitchMigration.Success) { stringBuilder.AppendLine(twitchMigration.Message); }
+                if (streamingPlatformsToBeManuallyReconnected.Count > 0)
+                {
+                    stringBuilder.AppendLine(Resources.TheFollowingStreamingServicesMustBeManuallyReconnected);
+                }
                 stringBuilder.AppendLine();
                 foreach (string service in streamingPlatformsToBeManuallyReconnected)
                 {

@@ -19,11 +19,29 @@ namespace MixItUp.Base.ViewModel.MainControls
         public ICommand CreateChannelPointRewardCommand { get; set; }
 
         public ICommand ChannelPointsEditorCommand { get; set; }
+        public ICommand RetryRewardsCommand { get; }
+        public bool CanRetryRewards => TwitchRewardMigration.CanRetry(ChannelSession.Settings?.TwitchAuthenticationMigration);
 
         public TwitchChannelPointsMainControlViewModel(MainWindowViewModel windowViewModel)
             : base(windowViewModel)
         {
             GroupedCommandsMainControlViewModelBase.OnCommandAddedEdited += GroupedCommandsMainControlViewModelBase_OnCommandAddedEdited;
+
+            this.RetryRewardsCommand = this.CreateCommand(async () =>
+            {
+                if (!CanRetryRewards) { return; }
+                var session = ServiceManager.Get<TwitchSession>();
+                if (!session.IsConnected || session.StreamerID != ChannelSession.Settings.TwitchAuthenticationMigration.UserID)
+                {
+                    await DialogHelper.ShowMessage(Resources.TwitchAccountMustBeConnectedToUseThisFeature);
+                    return;
+                }
+                if (await DialogHelper.ShowConfirmation(Resources.TwitchRewardRetryPrompt))
+                {
+                    await TwitchAuthenticationMigrationService.RequestRewardRetry(ChannelSession.Settings);
+                    ChannelSession.RestartRequested();
+                }
+            });
 
             this.CreateChannelPointRewardCommand = this.CreateCommand(async () =>
             {

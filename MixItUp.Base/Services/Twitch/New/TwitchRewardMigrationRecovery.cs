@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Net;
 using System.Threading.Tasks;
 
 namespace MixItUp.Base.Services.Twitch.New
@@ -38,6 +37,7 @@ namespace MixItUp.Base.Services.Twitch.New
             if (state?.InventorySaved != true) { return; }
             string path = GetPath(settings);
             if (onlyIfMissing && File.Exists(path)) { return; }
+            ValidateInventory(state.Rewards, state.ExistingNewRewardIDs, state.Completed);
             var record = new RecoveryRecord
             {
                 ProfileID = settings.ID,
@@ -106,6 +106,33 @@ namespace MixItUp.Base.Services.Twitch.New
             }
             if (record == null) { return foreignRecord || foreignState; }
             state ??= new TwitchAuthenticationMigrationModel { UserID = userID };
+            // 1.9.0 wrote settings first. A crash between writes can leave a newer intent or
+            // replacement ID in the profile. Never replay that operation from a stale record.
+            if (!record.Completed && state.InventorySaved)
+            {
+                ValidateInventory(state.Rewards, state.ExistingNewRewardIDs, state.Completed);
+                var local = state.Rewards.ToDictionary(r => r.Original.id);
+                foreach (var saved in record.Rewards)
+                {
+                    if (!local.TryGetValue(saved.Original.id, out var entry)) { continue; }
+                    if (entry.NewRewardID != Guid.Empty && saved.NewRewardID != Guid.Empty && entry.NewRewardID != saved.NewRewardID)
+                    {
+                        throw InvalidRecord("conflicting replacement ID");
+                    }
+                    if (saved.TemporaryTitle != null && entry.TemporaryTitle != null && saved.TemporaryTitle != entry.TemporaryTitle)
+                    {
+                        throw InvalidRecord("conflicting temporary title");
+                    }
+                    saved.TemporaryTitle ??= entry.TemporaryTitle;
+                    saved.DeferredForCapacity |= entry.DeferredForCapacity;
+                    saved.DeleteStarted |= entry.DeleteStarted;
+                    saved.CreateStarted |= entry.CreateStarted;
+                    if (saved.NewRewardID == Guid.Empty) { saved.NewRewardID = entry.NewRewardID; }
+                    if (saved.SkipReason == TwitchRewardSkipReason.None) { saved.SkipReason = entry.SkipReason; }
+                    saved.ReplacementPrompt ??= entry.ReplacementPrompt;
+                }
+                ValidateInventory(record.Rewards, record.ExistingNewRewardIDs, false);
+            }
             state.VerifyRewardLinks |= record.VerifyRewardLinks;
             state.InventorySaved = record.InventorySaved;
             state.ExistingNewRewardIDs = record.ExistingNewRewardIDs;
@@ -155,52 +182,45 @@ namespace MixItUp.Base.Services.Twitch.New
             catch (JsonException) { throw InvalidRecord("invalid reward inventory"); }
             if (record == null || record.Version != 1 || record.ProfileID != settings.ID) { throw InvalidRecord("profile or version mismatch"); }
             if (string.IsNullOrEmpty(record.UserID)) { throw InvalidRecord("missing record owner"); }
-            if (!record.InventorySaved || record.Rewards == null || record.ExistingNewRewardIDs == null ||
-                record.Rewards.Any(r => r?.Original == null || r.Original.id == Guid.Empty) ||
-                record.Rewards.Select(r => r.Original.id).Distinct().Count() != record.Rewards.Count)
+            if (!record.InventorySaved) { throw InvalidRecord("invalid reward inventory"); }
+            ValidateInventory(record.Rewards, record.ExistingNewRewardIDs, record.Completed);
+            return record;
+        }
+
+        internal static void ValidateInventory(List<TwitchRewardMigrationModel> rewards, List<Guid> existing, bool completed)
+        {
+            if (rewards == null || existing == null ||
+                rewards.Any(r => r?.Original == null || r.Original.id == Guid.Empty || !Enum.IsDefined(r.SkipReason)) ||
+                rewards.Select(r => r.Original.id).Distinct().Count() != rewards.Count)
             {
                 throw InvalidRecord("invalid reward inventory");
             }
-            if (record.Completed && record.Rewards.Any(r => r.NewRewardID == Guid.Empty)) { throw InvalidRecord("missing replacement ID"); }
-            return record;
+            if (rewards.Count(r => r.DeferredForCapacity) > 1 ||
+                rewards.Any(r => r.DeferredForCapacity && (!r.DeleteStarted || r.TemporaryTitle != null)) ||
+                rewards.Any(r => r.TemporaryTitle != null && r.TemporaryTitle != TwitchRewardMigration.OldTitle(r.Original.title)))
+            {
+                throw InvalidRecord("invalid reward checkpoint");
+            }
+            var used = new HashSet<Guid>(existing.Concat(rewards.Select(r => r.Original.id)));
+            foreach (var reward in rewards)
+            {
+                if (reward.NewRewardID != Guid.Empty)
+                {
+                    if (!used.Add(reward.NewRewardID)) { throw InvalidRecord("conflicting replacement ID"); }
+                }
+                else if (completed && reward.SkipReason == TwitchRewardSkipReason.None)
+                {
+                    throw InvalidRecord("missing replacement ID");
+                }
+            }
         }
 
         internal static CustomChannelPointRewardModel ReplacementDefinition(TwitchRewardMigrationModel reward)
         {
             var definition = JObject.FromObject(reward.Original).ToObject<CustomChannelPointRewardModel>();
+            definition.cost = Math.Min(definition.cost, CustomChannelPointRewardModelBase.MaximumCost);
             if (reward.ReplacementPrompt != null) { definition.prompt = reward.ReplacementPrompt; }
             return definition;
         }
-
-        internal static async Task<CustomChannelPointRewardModel> CreateReplacement(
-            TwitchRewardMigrationModel reward, Func<JObject, Task<CustomChannelPointRewardModel>> create,
-            Func<string, Task<string>> editPrompt, Func<Task> save)
-        {
-            while (true)
-            {
-                JObject fields = TwitchAuthenticationMigrationService.RewardFields(ReplacementDefinition(reward));
-                fields["is_enabled"] = false;
-                try { return await create(fields); }
-                catch (HttpRestRequestException ex) when (ex.Response?.StatusCode == HttpStatusCode.BadRequest)
-                {
-                    JObject error = null;
-                    try { error = JObject.Parse(await ex.Response.Content.ReadAsStringAsync()); }
-                    catch (JsonException) { }
-                    if ((string)error?["message"] != "CREATE_CUSTOM_REWARD_PROMPT_AUTOMOD_FAILED") { throw; }
-                    string prompt;
-                    do
-                    {
-                        prompt = await editPrompt(reward.ReplacementPrompt ?? reward.Original.prompt ?? string.Empty);
-                        if (prompt == null) { throw new TwitchRewardMigrationPausedException(); }
-                    }
-                    while (prompt.Length > 200 || prompt == (reward.ReplacementPrompt ?? reward.Original.prompt ?? string.Empty));
-                    reward.ReplacementPrompt = prompt;
-                    // Persist the correction before trying Twitch again so restart/adoption use the same definition.
-                    await save();
-                }
-            }
-        }
     }
-
-    internal sealed class TwitchRewardMigrationPausedException : Exception { }
 }

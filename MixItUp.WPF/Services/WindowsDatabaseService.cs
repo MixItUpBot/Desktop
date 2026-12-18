@@ -9,7 +9,7 @@ using Microsoft.Data.Sqlite;
 
 namespace MixItUp.WPF.Services
 {
-    public class WindowsDatabaseService : IDatabaseService
+    public partial class WindowsDatabaseService : IDatabaseService, ISettingsHistoryRecovery
     {
         private const int MaxBulkInsertRows = 10000;
         private readonly System.Threading.SemaphoreSlim databaseAccess = new System.Threading.SemaphoreSlim(1, 1);
