@@ -31678,6 +31678,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copy sign-in link.
+        /// </summary>
+        public static string TwitchMigrationCopySignInLink {
+            get {
+                return ResourceManager.GetString("TwitchMigrationCopySignInLink", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to The profile database could not be verified. Preserve the Settings folder before attempting recovery..
         /// </summary>
         public static string TwitchMigrationDatabaseError {

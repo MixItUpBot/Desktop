@@ -42,7 +42,7 @@ namespace MixItUp.Base.Services.Twitch.New
             await File.WriteAllTextAsync(path, settings.TwitchAuthenticationMigration.UserID);
         }
 
-        private static async Task RetryCapacityRewards(SettingsV3Model settings, StreamingPlatformAuthenticationSettingsModel auth,
+        private static async Task RetrySkippedRewards(SettingsV3Model settings, StreamingPlatformAuthenticationSettingsModel auth,
             TwitchService legacy, TwitchService current)
         {
             var state = settings.TwitchAuthenticationMigration;
@@ -59,7 +59,7 @@ namespace MixItUp.Base.Services.Twitch.New
                 auth.UserOAuthToken = current.GetOAuthTokenCopy();
                 await SaveProgress(settings);
                 await Authorize(legacy, null, TwitchSession.StreamerScopes, state.UserID);
-                await TwitchRewardMigration.Run(state, legacy, current, () => SaveProgress(settings), retryCapacity: true);
+                await TwitchRewardMigration.Run(state, legacy, current, () => SaveProgress(settings), retrySkipped: true);
             }
             catch (Exception ex) when (ex is HttpRestRequestException or System.Net.Http.HttpRequestException or
                 TimeoutException or OperationCanceledException || ex.Message == Resources.TwitchMigrationFailed ||
@@ -159,7 +159,7 @@ namespace MixItUp.Base.Services.Twitch.New
                         return new Result();
                     }
                     phase = "reward recovery";
-                    await RetryCapacityRewards(settings, authentication, oldService, newService);
+                    await RetrySkippedRewards(settings, authentication, oldService, newService);
                     phase = "command mapping";
                     await RemapCommands(settings, TwitchRewardMigration.Mappings(state));
                     if (state.VerifyRewardLinks)
@@ -228,12 +228,12 @@ namespace MixItUp.Base.Services.Twitch.New
                 };
                 if (userValidation != null) { state.NewUserToken = newService.GetOAuthTokenCopy(); }
                 if (botValidation != null) { state.NewBotToken = botService.GetOAuthTokenCopy(); }
-                prompt.LoginStreamer = token => LoginFromDialog(newService, state.UserID, TwitchSession.StreamerScopes, token, async () =>
+                prompt.LoginStreamer = token => LoginFromDialog(newService, state.UserID, TwitchSession.StreamerScopes, token, prompt.SetSignInLink, async () =>
                 {
                     state.NewUserToken = newService.GetOAuthTokenCopy();
                     await SaveProgress(settings);
                 });
-                prompt.LoginBot = token => LoginFromDialog(botService, authentication.BotID, TwitchSession.BotScopes, token, async () =>
+                prompt.LoginBot = token => LoginFromDialog(botService, authentication.BotID, TwitchSession.BotScopes, token, prompt.SetSignInLink, async () =>
                 {
                     state.NewBotToken = botService.GetOAuthTokenCopy();
                     await SaveProgress(settings);
@@ -388,8 +388,9 @@ namespace MixItUp.Base.Services.Twitch.New
         }
 
         private static async Task<Result> LoginFromDialog(TwitchService service, string userID, IEnumerable<string> scopes,
-            CancellationToken cancellationToken, Func<Task> save)
+            CancellationToken cancellationToken, Action<string> setSignInLink, Func<Task> save)
         {
+            service.PendingAuthorizationLinkChanged += setSignInLink;
             try
             {
                 await Authorize(service, null, scopes, userID, cancellationToken);
@@ -400,6 +401,10 @@ namespace MixItUp.Base.Services.Twitch.New
             {
                 if (ex is TimeoutException) { return new Result(Resources.AuthenticationTimedOut); }
                 return new Result(ex.Message == Resources.TwitchMigrationAccountMismatch ? ex.Message : Resources.TwitchMigrationFailed);
+            }
+            finally
+            {
+                service.PendingAuthorizationLinkChanged -= setSignInLink;
             }
         }
 

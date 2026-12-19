@@ -13041,6 +13041,9 @@ Cela peut être fait en cliquant sur Créer une récompense de points de chaîne
   <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
     <value>Cette connexion Twitch ne correspond pas au compte ou à l’application attendu. Connectez-vous avec le même compte Twitch et réessayez.</value>
   </data>
+  <data name="TwitchMigrationCopySignInLink" xml:space="preserve">
+    <value>Copier le lien de connexion</value>
+  </data>
   <data name="TwitchMigrationTitle" xml:space="preserve">
     <value>Se reconnecter à Twitch</value>
   </data>

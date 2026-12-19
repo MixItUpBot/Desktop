@@ -51,6 +51,8 @@ namespace MixItUp.Base.Services
 
     public abstract class OAuthServiceBase : ServiceBase
     {
+        internal event Action<string> PendingAuthorizationLinkChanged;
+
         public const string HTTPS_OAUTH_REDIRECT_URL = "https://mixitup.bot/oauthredirect/";
 
         private const int MaxRefreshAttempts = 10;
@@ -203,7 +205,7 @@ namespace MixItUp.Base.Services
         protected async Task<Result<string>> GetAuthorizationCode(IEnumerable<string> scopes, string state, CancellationToken cancellationToken, bool forceApprovalPrompt = false)
         {
             LocalOAuthKestrelServer oauthServer = new LocalOAuthKestrelServer();
-            return await oauthServer.GetAuthorizationCode(await this.GetAuthorizationCodeURL(scopes, state, forceApprovalPrompt), cancellationToken);
+            return await oauthServer.GetAuthorizationCode(await this.GetAuthorizationCodeURL(scopes, state, forceApprovalPrompt), cancellationToken, this.PendingAuthorizationLinkChanged);
         }
 
         protected async Task<OAuthTokenModel> RequestWWWFormUrlEncodedOAuthToken(string endpoint, List<KeyValuePair<string, string>> bodyContent)

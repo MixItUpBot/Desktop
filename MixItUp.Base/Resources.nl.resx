@@ -13041,6 +13041,9 @@ Dit kun je doen door op Kanaalpuntbeloning maken te klikken op de Kanaalpuntenpa
   <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
     <value>Deze Twitch-aanmelding komt niet overeen met het verwachte account of de verwachte applicatie. Log in met hetzelfde Twitch-account en probeer het opnieuw.</value>
   </data>
+  <data name="TwitchMigrationCopySignInLink" xml:space="preserve">
+    <value>Aanmeldlink kopiëren</value>
+  </data>
   <data name="TwitchMigrationTitle" xml:space="preserve">
     <value>Opnieuw verbinden met Twitch</value>
   </data>

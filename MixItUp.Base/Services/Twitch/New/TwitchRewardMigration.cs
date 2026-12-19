@@ -23,11 +23,14 @@ namespace MixItUp.Base.Services.Twitch.New
             state.Rewards.Where(r => r.SkipReason == Reason.None && r.NewRewardID != Guid.Empty)
                 .ToDictionary(r => r.Original.id, r => r.NewRewardID);
 
+        private static bool IsRetryable(TwitchRewardMigrationModel reward) =>
+            reward.SkipReason is Reason.Capacity or Reason.PendingRedemptions;
+
         internal static bool CanRetry(TwitchAuthenticationMigrationModel state) =>
-            state is { Completed: true, InventorySaved: true } && state.Rewards.Any(r => r.SkipReason == Reason.Capacity);
+            state is { Completed: true, InventorySaved: true } && state.Rewards.Any(IsRetryable);
 
         internal static bool IsAwaitingRecovery(TwitchAuthenticationMigrationModel state, Guid id) =>
-            state?.Completed == true && state.Rewards.Any(r => r.Original.id == id && r.SkipReason == Reason.Capacity);
+            state?.Completed == true && state.Rewards.Any(r => r.Original.id == id && IsRetryable(r));
 
         internal static string OldTitle(string title)
         {
@@ -59,13 +62,13 @@ namespace MixItUp.Base.Services.Twitch.New
         }
 
         internal static async Task Run(TwitchAuthenticationMigrationModel state, TwitchService legacy,
-            TwitchService current, Func<Task> save, bool retryCapacity = false)
+            TwitchService current, Func<Task> save, bool retrySkipped = false)
         {
             TwitchRewardMigrationRecovery.ValidateInventory(state.Rewards, state.ExistingNewRewardIDs, state.Completed);
-            if (retryCapacity && (!CanRetry(state) || legacy == null)) { return; }
-            // Keep Capacity on the durable record until the replacement is verified and the original is settled.
-            Reason selectedReason = retryCapacity ? Reason.Capacity : Reason.None;
-            var batch = state.Rewards.Where(r => r.SkipReason == selectedReason).ToList();
+            if (retrySkipped && (!CanRetry(state) || legacy == null)) { return; }
+            // Keep the skip reason until the replacement is verified and the original is settled.
+            bool InBatch(TwitchRewardMigrationModel reward) => retrySkipped ? IsRetryable(reward) : reward.SkipReason == Reason.None;
+            var batch = state.Rewards.Where(InBatch).ToList();
             foreach (var entry in batch.Where(r => r.NewRewardID == Guid.Empty))
             {
                 if (entry.Original.cost < 1) { await Skip(entry, Reason.Cost, save); }
@@ -76,12 +79,12 @@ namespace MixItUp.Base.Services.Twitch.New
             }
 
             // Never sacrifice a second original to recover an interrupted create or a capacity error.
-            batch.RemoveAll(r => r.SkipReason != selectedReason);
-            bool full = !retryCapacity && state.Rewards.Any(r => r.SkipReason == Reason.Capacity);
+            batch.RemoveAll(r => !InBatch(r));
+            bool full = !retrySkipped && state.Rewards.Any(r => r.SkipReason == Reason.Capacity);
             if (legacy != null && !full && batch.Any(Untouched) &&
                 !state.Rewards.Any(r => r.DeferredForCapacity || (r.NewRewardID == Guid.Empty && (r.TemporaryTitle != null || r.CreateStarted))))
             {
-                try { await OpenSlotIfFull(state, batch, legacy, current, save, retryCapacity); }
+                try { await OpenSlotIfFull(state, batch, legacy, current, save, retrySkipped); }
                 catch (Exception ex) when (RewardRequestFailed(ex))
                 {
                     Logger.Log(LogLevel.Warning, "Could not confirm a free Twitch reward slot. No other original will be selected.");
@@ -104,7 +107,7 @@ namespace MixItUp.Base.Services.Twitch.New
                 }
                 if (reason == Reason.None)
                 {
-                    if (retryCapacity)
+                    if (retrySkipped)
                     {
                         entry.SkipReason = Reason.None;
                         await save();
@@ -116,7 +119,7 @@ namespace MixItUp.Base.Services.Twitch.New
                     await RestoreOriginalTitle(entry, state.UserID, legacy, current);
                 }
                 full |= reason == Reason.Capacity;
-                if (retryCapacity && reason is Reason.PendingRedemptions or Reason.RequestFailed or Reason.UnconfirmedCreate)
+                if (retrySkipped && reason is Reason.PendingRedemptions or Reason.RequestFailed or Reason.UnconfirmedCreate)
                 {
                     Logger.Log(LogLevel.Warning, $"Twitch recovery deferred for {entry.Original.id}: {reason}.");
                     continue;
@@ -130,7 +133,7 @@ namespace MixItUp.Base.Services.Twitch.New
             entry.TemporaryTitle == null && entry.NewRewardID == Guid.Empty;
 
         private static async Task OpenSlotIfFull(TwitchAuthenticationMigrationModel state, List<TwitchRewardMigrationModel> batch,
-            TwitchService legacy, TwitchService current, Func<Task> save, bool retryCapacity)
+            TwitchService legacy, TwitchService current, Func<Task> save, bool retrySkipped)
         {
             string owner = state.UserID;
             var channel = await current.GetMigrationRewards(owner, manageableOnly: false);
@@ -138,10 +141,10 @@ namespace MixItUp.Base.Services.Twitch.New
                 channel.Select(r => r.id).Distinct().Count() != ChannelLimit) { return; }
 
             bool allEnabled = channel.All(r => r.is_enabled);
-            if (!retryCapacity && !allEnabled && batch.Count(Untouched) < 2) { return; }
+            if (!retrySkipped && !allEnabled && batch.Count(Untouched) < 2) { return; }
             var managed = await legacy.GetMigrationRewards(owner);
             // An explicit recovery can fall back to an eligible enabled reward on a mixed channel.
-            var eligible = batch.Where(r => Untouched(r) && (retryCapacity || r.Original.is_enabled == allEnabled) &&
+            var eligible = batch.Where(r => Untouched(r) && (retrySkipped || r.Original.is_enabled == allEnabled) &&
                 OriginalMatches(managed.FirstOrDefault(m => m.id == r.Original.id), r, owner) &&
                 OriginalMatches(channel.FirstOrDefault(m => m.id == r.Original.id), r, owner))
                 .OrderBy(r => r.Original.is_enabled).ThenBy(r => r.Original.cost);
@@ -167,7 +170,7 @@ namespace MixItUp.Base.Services.Twitch.New
                 selected.DeferredForCapacity = selected.DeleteStarted = true;
                 await save();
                 // Viewers can still redeem an enabled reward while we save the checkpoint.
-                if ((selected.Original.is_enabled || retryCapacity) && await legacy.HasPendingMigrationRedemptions(owner, selected.Original.id))
+                if ((selected.Original.is_enabled || retrySkipped) && await legacy.HasPendingMigrationRedemptions(owner, selected.Original.id))
                 {
                     selected.DeferredForCapacity = selected.DeleteStarted = false;
                     await save();

@@ -13040,6 +13040,9 @@ Questo può essere fatto facendo clic su Crea ricompensa punti canale nella pagi
   <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
     <value>Questo accesso a Twitch non corrisponde all’account o all’applicazione previsti. Accedi con lo stesso account Twitch e riprova.</value>
   </data>
+  <data name="TwitchMigrationCopySignInLink" xml:space="preserve">
+    <value>Copia il link di accesso</value>
+  </data>
   <data name="TwitchMigrationTitle" xml:space="preserve">
     <value>Ricollega Twitch</value>
   </data>

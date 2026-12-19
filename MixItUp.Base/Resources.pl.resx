@@ -13040,6 +13040,9 @@ Można to zrobić, klikając opcję Utwórz nagrodę za punkty kanału na stroni
   <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
     <value>To logowanie Twitch nie odpowiada oczekiwanemu kontu lub aplikacji. Zaloguj się na to samo konto Twitch i spróbuj ponownie.</value>
   </data>
+  <data name="TwitchMigrationCopySignInLink" xml:space="preserve">
+    <value>Kopiuj link do logowania</value>
+  </data>
   <data name="TwitchMigrationTitle" xml:space="preserve">
     <value>Połącz ponownie z Twitch</value>
   </data>

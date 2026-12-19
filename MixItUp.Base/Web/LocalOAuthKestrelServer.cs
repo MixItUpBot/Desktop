@@ -97,7 +97,11 @@ namespace MixItUp.Base.Web
             return this.authorizationCode;
         }
 
-        public async Task<Result<string>> GetAuthorizationCode(string authorizationURL, CancellationToken cancellationToken)
+        public Task<Result<string>> GetAuthorizationCode(string authorizationURL, CancellationToken cancellationToken)
+            => this.GetAuthorizationCode(authorizationURL, cancellationToken, null);
+
+        internal async Task<Result<string>> GetAuthorizationCode(string authorizationURL, CancellationToken cancellationToken,
+            Action<string> setPendingLink)
         {
             this.expectedState = System.Web.HttpUtility.ParseQueryString(new Uri(authorizationURL).Query)["state"];
             Result portAvailability = CheckRedirectPortAvailability();
@@ -117,39 +121,54 @@ namespace MixItUp.Base.Web
                 return new Result<string>(success: false, message: Resources.UnableToStartAuthenticationSession + Environment.NewLine + Environment.NewLine + ex.Message);
             }
 
+            try
+            {
+                return await this.WaitForBrowserAuthorization(authorizationURL, cancellationToken, setPendingLink, TimeSpan.FromMinutes(AuthorizationTimeoutMinutes));
+            }
+            finally
+            {
+                await this.Stop();
+            }
+        }
+
+        internal async Task<Result<string>> WaitForBrowserAuthorization(string authorizationURL, CancellationToken cancellationToken,
+            Action<string> setPendingLink, TimeSpan authorizationTimeout)
+        {
             bool timedOut = false;
             bool manualPromptShown = false;
             try
             {
+                cancellationToken.ThrowIfCancellationRequested();
+                setPendingLink?.Invoke(authorizationURL);
                 if (!ServiceManager.Get<IProcessService>().TryLaunchLink(authorizationURL))
                 {
-                    // The listener is up and can still take the redirect, so keep waiting and give the user
-                    // the address to open themselves rather than failing the whole attempt here.
-                    Logger.Log(LogLevel.Error, $"Failed to launch browser for authorization URL: {authorizationURL}");
-                    manualPromptShown = this.ShowManualAuthorizationPrompt(authorizationURL);
+                    Logger.Log(LogLevel.Error, "Failed to launch browser for authorization.");
+                    if (setPendingLink == null)
+                    {
+                        manualPromptShown = this.ShowManualAuthorizationPrompt(authorizationURL);
+                    }
                 }
 
-                DateTimeOffset timeout = DateTimeOffset.Now.AddMinutes(AuthorizationTimeoutMinutes);
+                DateTimeOffset timeout = DateTimeOffset.UtcNow + authorizationTimeout;
                 while (!cancellationToken.IsCancellationRequested && string.IsNullOrWhiteSpace(this.authorizationCode))
                 {
-                    if (DateTimeOffset.Now >= timeout)
+                    if (DateTimeOffset.UtcNow >= timeout)
                     {
                         timedOut = true;
                         break;
                     }
-                    await Task.Delay(1000);
+                    await Task.Delay(1000, cancellationToken);
                 }
             }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { }
             catch (Exception ex)
             {
                 Logger.Log(ex);
             }
-
-            await this.Stop();
-
-            if (manualPromptShown)
+            finally
             {
-                this.CloseManualAuthorizationPrompt();
+                setPendingLink?.Invoke(null);
+                if (manualPromptShown) { this.CloseManualAuthorizationPrompt(); }
             }
 
             if (!string.IsNullOrWhiteSpace(this.authorizationCode))

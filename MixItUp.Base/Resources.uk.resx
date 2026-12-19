@@ -13071,6 +13071,9 @@ print(run())</value>
   <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
     <value>Цей вхід у Twitch не відповідає очікуваному обліковому запису або застосунку. Увійдіть у той самий обліковий запис Twitch і спробуйте ще раз.</value>
   </data>
+  <data name="TwitchMigrationCopySignInLink" xml:space="preserve">
+    <value>Скопіювати посилання для входу</value>
+  </data>
   <data name="TwitchMigrationTitle" xml:space="preserve">
     <value>Повторне підключення до Twitch</value>
   </data>

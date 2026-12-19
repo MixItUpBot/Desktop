@@ -2,6 +2,7 @@ using MaterialDesignThemes.Wpf;
 using UIResources = MixItUp.Base.Resources;
 using MixItUp.Base.Model.Settings;
 using MixItUp.Base.Util;
+using MixItUp.WPF.Util;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -21,6 +22,7 @@ namespace MixItUp.WPF.Controls.Dialogs
         {
             this.model = model;
             InitializeComponent();
+            this.CopySignInLinkButton.DataContext = model;
             this.StreamerNameTextBlock.Text = model.StreamerName;
             this.BotNameTextBlock.Text = model.BotName;
             this.BotAccountPanel.Visibility = model.HasBot ? Visibility.Visible : Visibility.Collapsed;
@@ -30,6 +32,15 @@ namespace MixItUp.WPF.Controls.Dialogs
 
         private async void StreamerLoginButton_Click(object sender, RoutedEventArgs e) { await this.Login(false); }
         private async void BotLoginButton_Click(object sender, RoutedEventArgs e) { await this.Login(true); }
+
+        private async void CopySignInLinkButton_Click(object sender, RoutedEventArgs e)
+        {
+            string link = this.model.SignInLink;
+            if (!this.cancellation.IsCancellationRequested && !string.IsNullOrEmpty(link))
+            {
+                await UIHelpers.CopyToClipboard(link);
+            }
+        }
 
         private async Task Login(bool bot)
         {

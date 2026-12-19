@@ -13041,6 +13041,9 @@ Isto pode ser feito clicando em Criar recompensa de pontos de canal na página P
   <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
     <value>Este login na Twitch não corresponde à conta ou ao aplicativo esperado. Entre com a mesma conta da Twitch e tente novamente.</value>
   </data>
+  <data name="TwitchMigrationCopySignInLink" xml:space="preserve">
+    <value>Copiar link de login</value>
+  </data>
   <data name="TwitchMigrationTitle" xml:space="preserve">
     <value>Reconectar à Twitch</value>
   </data>

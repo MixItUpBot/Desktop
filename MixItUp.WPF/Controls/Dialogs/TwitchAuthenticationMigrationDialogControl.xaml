@@ -35,6 +35,10 @@
             <TextBlock Text="{x:Static resx:Resources.TwitchMigrationBotOptional}" TextWrapping="Wrap" Margin="0,12,0,0" />
         </StackPanel>
         <ProgressBar x:Name="LoginProgressBar" IsIndeterminate="True" Height="4" Margin="0,0,0,12" Visibility="Collapsed" />
+        <Button x:Name="CopySignInLinkButton" Content="{x:Static resx:Resources.TwitchMigrationCopySignInLink}"
+                Click="CopySignInLinkButton_Click" HorizontalAlignment="Left" Margin="0,0,0,12"
+                Visibility="{Binding CanCopySignInLink, Converter={StaticResource BooleanToVisibilityConverter}}"
+                AutomationProperties.AutomationId="TwitchMigration.CopySignInLinkButton" />
         <TextBlock x:Name="ErrorTextBlock" TextWrapping="Wrap" Margin="0,0,0,12" Visibility="Collapsed" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Content="{x:Static resx:Resources.Cancel}" Click="CancelButton_Click" Margin="0,0,12,0"

@@ -13046,6 +13046,9 @@ Dies kann durch Klicken auf „Channel Point Reward erstellen“ auf der Channel
   <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
     <value>Diese Twitch-Anmeldung entspricht nicht dem erwarteten Konto oder der erwarteten Anwendung. Melde dich mit demselben Twitch-Konto an und versuche es erneut.</value>
   </data>
+  <data name="TwitchMigrationCopySignInLink" xml:space="preserve">
+    <value>Anmeldelink kopieren</value>
+  </data>
   <data name="TwitchMigrationTitle" xml:space="preserve">
     <value>Erneut mit Twitch verbinden</value>
   </data>

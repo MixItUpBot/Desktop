@@ -13040,6 +13040,9 @@ sendParentMessage({ タイプ: "ScriptComplete"、ID: "{ID}"、結果: 結果 })
   <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
     <value>この Twitch ログインは、想定されたアカウントまたはアプリケーションと一致しません。同じ Twitch アカウントでログインし、もう一度お試しください。</value>
   </data>
+  <data name="TwitchMigrationCopySignInLink" xml:space="preserve">
+    <value>ログインリンクをコピー</value>
+  </data>
   <data name="TwitchMigrationTitle" xml:space="preserve">
     <value>Twitch に再接続</value>
   </data>

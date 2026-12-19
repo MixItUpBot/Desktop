@@ -13076,6 +13076,9 @@ sendParentMessage({ Тип: "ScriptComplete", ID: "{ID}", Результат: р
   <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
     <value>Этот вход в Twitch не соответствует ожидаемой учётной записи или приложению. Войдите в ту же учётную запись Twitch и повторите попытку.</value>
   </data>
+  <data name="TwitchMigrationCopySignInLink" xml:space="preserve">
+    <value>Скопировать ссылку для входа</value>
+  </data>
   <data name="TwitchMigrationTitle" xml:space="preserve">
     <value>Повторное подключение к Twitch</value>
   </data>

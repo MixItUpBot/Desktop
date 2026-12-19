@@ -1,10 +1,19 @@
 # Mix It Up Desktop Changelog
 
+## 1.9.5
+
+Release Date: 2026-12-18
+
+**Breaking change: Twitch Channel Point reward images. After updating to Mix It Up 1.9.000, re-upload the images for any Twitch Channel Point rewards managed by Mix It Up. Rewards created directly on Twitch or through another app are unaffected.**
+
+### FIXES
+
+- Added Retry button on the Twitch Channel Points page to recover failed channel power reward migrations and their associated command.
+- Login diaglog now exposes a copy URL button to sign in if the browser closes (or never opens)
+
 ## 1.9.4
 
 Release Date: 2026-12-17
-
-**Breaking change: Twitch Channel Point reward images. After updating to Mix It Up 1.9.000, re-upload the images for any Twitch Channel Point rewards managed by Mix It Up. Rewards created directly on Twitch or through another app are unaffected.**
 
 ### FIXES
 

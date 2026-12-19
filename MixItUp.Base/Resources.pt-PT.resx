@@ -13042,6 +13042,9 @@ Isto pode ser feito clicando em Criar recompensa de pontos de canal na página P
   <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
     <value>Este início de sessão na Twitch não corresponde à conta ou aplicação esperada. Inicie sessão com a mesma conta Twitch e tente novamente.</value>
   </data>
+  <data name="TwitchMigrationCopySignInLink" xml:space="preserve">
+    <value>Copiar ligação de início de sessão</value>
+  </data>
   <data name="TwitchMigrationTitle" xml:space="preserve">
     <value>Voltar a ligar à Twitch</value>
   </data>

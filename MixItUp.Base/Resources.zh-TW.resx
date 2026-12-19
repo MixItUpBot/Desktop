@@ -13071,6 +13071,9 @@ sendParentMessage({ 型別: "ScriptComplete", ID: "{ID}", 結果: 結果 });</va
   <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
     <value>此 Twitch 登入與預期的帳戶或應用程式不符。請使用相同的 Twitch 帳戶登入後再試一次。</value>
   </data>
+  <data name="TwitchMigrationCopySignInLink" xml:space="preserve">
+    <value>複製登入連結</value>
+  </data>
   <data name="TwitchMigrationTitle" xml:space="preserve">
     <value>重新連線至 Twitch</value>
   </data>
