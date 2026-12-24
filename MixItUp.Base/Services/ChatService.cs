@@ -8,9 +8,13 @@ using MixItUp.Base.Services.Kick.New;
 using MixItUp.Base.Services.Twitch.New;
 using MixItUp.Base.Services.Velora.New;
 using MixItUp.Base.Services.VPZone.New;
+using MixItUp.Base.Services.Joystick;
+using MixItUp.Base.Services.AltStream;
+using MixItUp.Base.Services.Razo;
 using MixItUp.Base.Services.YouTube.New;
 using MixItUp.Base.Util;
 using MixItUp.Base.ViewModel.Chat;
+using MixItUp.Base.ViewModel.Chat.Twitch;
 using MixItUp.Base.ViewModel.Chat.YouTube;
 using MixItUp.Base.ViewModel.User;
 using System;
@@ -36,6 +40,15 @@ namespace MixItUp.Base.Services
 
         public static event EventHandler<string> OnChatMessageDeleted = delegate { };
         public static void ChatMessageDeleted(string messageID) { OnChatMessageDeleted(null, messageID); }
+
+        public static event EventHandler<string> OnChannelChatCleared = delegate { };
+
+        public async Task ClearChannelMessages(StreamingPlatformTypeEnum platform, string prefix)
+        {
+            foreach (var row in this.Messages.ToList().Where(m => m.Platform == platform && m.ID.StartsWith(prefix, StringComparison.Ordinal)))
+                await this.DeleteMessage(row.ID);
+            OnChannelChatCleared(null, prefix);
+        }
 
         public static event EventHandler<UserV2ViewModel> OnChatUserTimedOut = delegate { };
         public static void ChatUserTimedOut(UserV2ViewModel user) { OnChatUserTimedOut(null, user); }
@@ -71,6 +84,8 @@ namespace MixItUp.Base.Services
 
         public ThreadSafeObservableCollection<ChatMessageViewModel> Messages { get; private set; } = new ThreadSafeObservableCollection<ChatMessageViewModel>();
         private LockedDictionary<string, ChatMessageViewModel> messagesLookup = new LockedDictionary<string, ChatMessageViewModel>();
+        // Hidden messages still participate in replies and moderation, separately from visible scrollback.
+        private readonly Queue<ChatMessageViewModel> hiddenMessages = new Queue<ChatMessageViewModel>();
 
         public event EventHandler ChatCommandsReprocessed = delegate { };
         public IEnumerable<CommandModelBase> ChatMenuCommands { get { return this.chatMenuCommands.ToList(); } }
@@ -107,29 +122,9 @@ namespace MixItUp.Base.Services
 
         public int GetViewerCount()
         {
-            int viewerCount = 0;
-            if (ServiceManager.Get<TwitchSession>().IsConnected && ServiceManager.Get<TwitchSession>().IsLive)
-            {
-                viewerCount += ServiceManager.Get<TwitchSession>().StreamViewerCount;
-            }
-            if (ServiceManager.Get<YouTubeSession>().IsConnected && ServiceManager.Get<YouTubeSession>().IsLive)
-            {
-                viewerCount += ServiceManager.Get<YouTubeSession>().StreamViewerCount;
-            }
-            if (ServiceManager.Get<KickSession>().IsConnected && ServiceManager.Get<KickSession>().IsLive)
-            {
-                viewerCount += ServiceManager.Get<KickSession>().StreamViewerCount;
-            }
-            if (ServiceManager.Get<VeloraSession>().IsConnected && ServiceManager.Get<VeloraSession>().IsLive)
-            {
-                viewerCount += ServiceManager.Get<VeloraSession>().StreamViewerCount;
-            }
-
-            if (ServiceManager.Get<VPZoneSession>().IsConnected && ServiceManager.Get<VPZoneSession>().IsLive)
-            {
-                viewerCount += ServiceManager.Get<VPZoneSession>().StreamViewerCount;
-            }
-            return viewerCount;
+            return StreamingPlatforms.GetConnectedPlatformSessions()
+                .Where(session => session.IsLive)
+                .Sum(session => session.StreamViewerCount);
         }
 
         public async Task SendMessage(string message, bool sendAsStreamer = false, string replyMessageID = null)
@@ -185,6 +180,18 @@ namespace MixItUp.Base.Services
                     {
                         await ServiceManager.Get<VPZoneSession>().SendMessage(message, sendAsStreamer);
                     }
+                    else if (platform == StreamingPlatformTypeEnum.Joystick && ServiceManager.Get<JoystickSession>().IsConnected)
+                    {
+                        await AsyncRunner.RunAsync(ServiceManager.Get<JoystickSession>().SendMessage(message, sendAsStreamer));
+                    }
+                    else if (platform == StreamingPlatformTypeEnum.AltStream && ServiceManager.Get<AltStreamSession>().IsConnected)
+                    {
+                        await AsyncRunner.RunAsync(ServiceManager.Get<AltStreamSession>().SendChatMessage(message, replyMessageID));
+                    }
+                    else if (platform == StreamingPlatformTypeEnum.Razo && ServiceManager.Get<RazoSession>().IsConnected)
+                    {
+                        await AsyncRunner.RunAsync(ServiceManager.Get<RazoSession>().SendMessage(message, sendAsStreamer));
+                    }
                     else if (platform == StreamingPlatformTypeEnum.Mock)
                     {
                         await ServiceManager.Get<MockSession>().SendMessage(message, sendAsStreamer);
@@ -200,6 +207,10 @@ namespace MixItUp.Base.Services
                 if (user.Platform == StreamingPlatformTypeEnum.Twitch && ServiceManager.Get<TwitchSession>().IsConnected)
                 {
                     await ServiceManager.Get<TwitchSession>().SendWhisper(user, message, sendAsStreamer);
+                }
+                else if (user.Platform == StreamingPlatformTypeEnum.Joystick && ServiceManager.Get<JoystickSession>().IsConnected)
+                {
+                    await AsyncRunner.RunAsync(ServiceManager.Get<JoystickSession>().Whisper(user.Username, message));
                 }
             }
         }
@@ -224,6 +235,7 @@ namespace MixItUp.Base.Services
             {
                 await this.DeleteMessage(message, externalDeletion: true);
             }
+            else { ChatMessageDeleted(messageID); }
         }
 
         public async Task DeleteMessage(ChatMessageViewModel message, bool externalDeletion = false)
@@ -232,7 +244,6 @@ namespace MixItUp.Base.Services
             {
                 return;
             }
-
             if (externalDeletion && this.messagesLookup.TryGetValue(message.ID, out ChatMessageViewModel existingMessage) && existingMessage != null)
             {
                 message = existingMessage;
@@ -260,6 +271,14 @@ namespace MixItUp.Base.Services
                 {
                     await ServiceManager.Get<VPZoneSession>().DeleteMessage(message);
                 }
+                else if (message.Platform == StreamingPlatformTypeEnum.Joystick && ServiceManager.Get<JoystickSession>().IsConnected)
+                {
+                    await AsyncRunner.RunAsync(ServiceManager.Get<JoystickSession>().DeleteMessage(message));
+                }
+                else if (message.Platform == StreamingPlatformTypeEnum.Razo && ServiceManager.Get<RazoSession>().CanDelete)
+                {
+                    await ServiceManager.Get<RazoSession>().DeleteMessage(message);
+                }
                 else if (message.Platform == StreamingPlatformTypeEnum.Mock)
                 {
                     await ServiceManager.Get<MockSession>().DeleteMessage(message);
@@ -279,6 +298,15 @@ namespace MixItUp.Base.Services
             }
         }
 
+        // Snapshot the visible messages and finish selecting before issuing a ban or timeout.
+        // The platform echo can mark messages deleted locally while the provider is still deleting them.
+        internal IReadOnlyList<ChatMessageViewModel> GetUserMessagesToPurge(StreamingPlatformTypeEnum platform, UserV2ViewModel user)
+        {
+            return this.Messages.ToList().Where(message =>
+                message.Platform == platform && message.User != null && message.User.ID == user.ID &&
+                !message.IsDeleted && !string.IsNullOrEmpty(message.ID)).ToList();
+        }
+
         // Returns the number of messages newly marked; already-deleted messages are skipped so a purge that
         // fires both locally and from the platform's ban/timeout echo does not re-process the same messages.
         public async Task<int> MarkUserMessagesAsDeleted(UserV2ViewModel user, UserV2ViewModel moderator = null, string reason = null)
@@ -286,7 +314,8 @@ namespace MixItUp.Base.Services
             int deleted = 0;
             foreach (ChatMessageViewModel message in this.Messages.ToList())
             {
-                if (message.User != null && message.User.ID == user.ID && !message.IsDeleted)
+                if (message.User != null && message.User.ID == user.ID && !message.IsDeleted &&
+                    (!StreamingPlatforms.IsValidPlatform(user.Platform) || message.Platform == user.Platform))
                 {
                     await message.Delete(moderator, reason, triggerEventCommand: false);
 
@@ -319,8 +348,12 @@ namespace MixItUp.Base.Services
                 await this.ClearPlatformMessages(platform);
             }
 
-            this.messagesLookup.Clear();
-            this.Messages.Clear();
+            DispatcherHelper.Dispatcher.Invoke(() =>
+            {
+                this.messagesLookup.Clear();
+                this.hiddenMessages.Clear();
+                this.Messages.Clear();
+            });
 
             ChatService.ChatCleared();
         }
@@ -365,6 +398,8 @@ namespace MixItUp.Base.Services
 
         public async Task TimeoutUser(UserV2ViewModel user, int durationInSeconds, string reason = null)
         {
+            if (user.Platform is StreamingPlatformTypeEnum.Joystick or StreamingPlatformTypeEnum.Razo or StreamingPlatformTypeEnum.AltStream) { return; }
+
             if (user.Platform == StreamingPlatformTypeEnum.Twitch && ServiceManager.Get<TwitchSession>().IsConnected)
             {
                 await ServiceManager.Get<TwitchSession>().TimeoutUser(user, durationInSeconds, reason);
@@ -445,8 +480,17 @@ namespace MixItUp.Base.Services
 
         }
 
-        public async Task BanUser(UserV2ViewModel user, string reason = null)
+        public async Task BanUser(UserV2ViewModel user, string reason = null, string triggeringMessageID = null)
         {
+            if (user.Platform == StreamingPlatformTypeEnum.Joystick)
+            {
+                if (!string.IsNullOrEmpty(triggeringMessageID) && this.messagesLookup.TryGetValue(triggeringMessageID, out var message) &&
+                    message is JoystickChatMessage row && row.User?.ID == user.ID)
+                    await ServiceManager.Get<JoystickSession>().ModerateMessageAuthor(row, true);
+                return;
+            }
+            if (user.Platform is StreamingPlatformTypeEnum.Razo or StreamingPlatformTypeEnum.AltStream) { return; }
+
             if (user.Platform == StreamingPlatformTypeEnum.Twitch && ServiceManager.Get<TwitchSession>().IsConnected)
             {
                 await ServiceManager.Get<TwitchSession>().BanUser(user, reason);
@@ -497,6 +541,10 @@ namespace MixItUp.Base.Services
             {
                 await ServiceManager.Get<VPZoneSession>().UnbanUser(user);
             }
+            if (user.Platform == StreamingPlatformTypeEnum.Joystick && ServiceManager.Get<JoystickSession>().IsConnected)
+            {
+                await AsyncRunner.RunAsync(ServiceManager.Get<JoystickSession>().UnbanUser(user));
+            }
 
         }
 
@@ -538,12 +586,71 @@ namespace MixItUp.Base.Services
             this.ChatCommandsReprocessed(this, new EventArgs());
         }
 
+        public void DisplayMessage(ChatMessageViewModel message, bool showMessage = true)
+        {
+            if (!(message is AlertChatMessageViewModel) || !ChannelSession.Settings.OnlyShowAlertsInDashboard)
+            {
+                DispatcherHelper.Dispatcher.Invoke(() =>
+                {
+                    this.messagesLookup[message.ID] = message;
+                    if (showMessage)
+                    {
+                        if (ChannelSession.Settings.LatestChatAtTop)
+                        {
+                            this.Messages.Insert(0, message);
+                        }
+                        else
+                        {
+                            this.Messages.Add(message);
+                        }
+                    }
+                    else
+                    {
+                        this.hiddenMessages.Enqueue(message);
+                    }
+                    this.TrimScrollback();
+                });
+            }
+        }
+
+        internal void TrimScrollback()
+        {
+            int limit = ChannelSession.Settings.ChatScrollbackLimit;
+            while (this.Messages.Count > limit)
+            {
+                int index = ChannelSession.Settings.LatestChatAtTop ? this.Messages.Count - 1 : 0;
+                this.RemoveFromLookup(this.Messages[index]);
+                this.Messages.RemoveAt(index);
+            }
+            while (this.hiddenMessages.Count > limit)
+            {
+                this.RemoveFromLookup(this.hiddenMessages.Dequeue());
+            }
+        }
+
+        internal void ClearDisplayedMessages()
+        {
+            DispatcherHelper.Dispatcher.Invoke(() =>
+            {
+                foreach (ChatMessageViewModel message in this.Messages) { this.RemoveFromLookup(message); }
+                this.Messages.Clear();
+            });
+        }
+
+        private void RemoveFromLookup(ChatMessageViewModel message)
+        {
+            if (this.messagesLookup.TryGetValue(message.ID, out var indexed) && ReferenceEquals(indexed, message))
+            {
+                this.messagesLookup.Remove(message.ID);
+            }
+        }
+
         public async Task AddMessage(ChatMessageViewModel message)
         {
             try
             {
                 message.ProcessingStartTime = DateTimeOffset.Now;
-                Logger.Log(LogLevel.Debug, string.Format("Message Received - {0} - {1} - {2}", message.ID.ToString(), message.ProcessingStartTime, message));
+                Logger.Log(LogLevel.Debug, $"Message Received - {message.Platform} - {message.ID} - {message.ProcessingStartTime} - {message.LogDescription}");
 
                 // Pre message processing
 
@@ -583,14 +690,14 @@ namespace MixItUp.Base.Services
 
                 if (message.ProcessingTime > 1000)
                 {
-                    Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER USER ADD/UPDATE): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message));
+                    Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER USER ADD/UPDATE): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message.LogDescription));
                 }
 
                 // Add message to chat list
                 bool showMessage = true;
                 if (message.User != null && message.Platform != StreamingPlatformTypeEnum.None)
                 {
-                    if (ChannelSession.Settings.HideBotMessages && StreamingPlatforms.GetPlatformSession(message.Platform).IsBotConnected && string.Equals(message.User?.PlatformID, StreamingPlatforms.GetPlatformSession(message.Platform)?.BotID))
+                    if (ChannelSession.Settings.HideBotMessages && StreamingPlatforms.GetPlatformSession(message.Platform).IsBotUser(message.User))
                     {
                         showMessage = false;
                     }
@@ -604,32 +711,11 @@ namespace MixItUp.Base.Services
                     }
                 }
 
-                if (!(message is AlertChatMessageViewModel) || !ChannelSession.Settings.OnlyShowAlertsInDashboard)
-                {
-                    this.messagesLookup[message.ID] = message;
-                    if (showMessage)
-                    {
-                        if (ChannelSession.Settings.LatestChatAtTop)
-                        {
-                            this.Messages.Insert(0, message);
-                        }
-                        else
-                        {
-                            this.Messages.Add(message);
-                        }
-                    }
-
-                    if (this.Messages.Count > ChannelSession.Settings.MaxMessagesInChat)
-                    {
-                        ChatMessageViewModel removedMessage = (ChannelSession.Settings.LatestChatAtTop) ? this.Messages.Last() : this.Messages.First();
-                        this.messagesLookup.Remove(removedMessage.ID);
-                        this.Messages.Remove(removedMessage);
-                    }
-                }
+                this.DisplayMessage(message, showMessage);
 
                 if (message.ProcessingTime > 1000)
                 {
-                    Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER ALERTS): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message));
+                    Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER ALERTS): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message.LogDescription));
                 }
 
                 // Post message processing
@@ -640,7 +726,7 @@ namespace MixItUp.Base.Services
 
                     if (message.ProcessingTime > 1000)
                     {
-                        Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER USER REFRESH): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message));
+                        Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER USER REFRESH): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message.LogDescription));
                     }
 
                     if (message.IsWhisper)
@@ -670,7 +756,7 @@ namespace MixItUp.Base.Services
 
                         if (this.DisableChat)
                         {
-                            Logger.Log(LogLevel.Debug, string.Format("Deleting Message As Chat Disabled - {0} - {1}", message.ID, message));
+                            Logger.Log(LogLevel.Debug, string.Format("Deleting Message As Chat Disabled - {0} - {1}", message.ID, message.LogDescription));
                             await this.DeleteMessage(message);
                             return;
                         }
@@ -692,7 +778,7 @@ namespace MixItUp.Base.Services
 
                         if (message.ProcessingTime > 1000)
                         {
-                            Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER MODERATION/NOTIFICATIONS): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message));
+                            Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER MODERATION/NOTIFICATIONS): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message.LogDescription));
                         }
 
                         if (message.User.TotalChatMessageSent == 1)
@@ -737,7 +823,7 @@ namespace MixItUp.Base.Services
 
                         if (message.ProcessingTime > 1000)
                         {
-                            Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER EVENT COMMANDS): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message));
+                            Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER EVENT COMMANDS): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message.LogDescription));
                         }
                     }
 
@@ -747,7 +833,7 @@ namespace MixItUp.Base.Services
 
                     if (message.ProcessingTime > 1000)
                     {
-                        Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER CHAT MESSAGE GLOBAL EVENT): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message));
+                        Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER CHAT MESSAGE GLOBAL EVENT): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message.LogDescription));
                     }
 
                     IEnumerable<string> arguments = null;
@@ -760,15 +846,20 @@ namespace MixItUp.Base.Services
                             return;
                         }
 
+                        if (ChannelSession.Settings.TwitchIgnoreRewardInputCommands && message is TwitchChatMessageViewModel { IsCustomRewardInput: true })
+                        {
+                            return;
+                        }
+
                         if (ChannelSession.Settings.IgnoreBotAccountCommands && message.Platform != StreamingPlatformTypeEnum.None)
                         {
-                            if (StreamingPlatforms.GetPlatformSession(message.Platform).IsBotConnected && string.Equals(message.User?.PlatformID, StreamingPlatforms.GetPlatformSession(message.Platform)?.BotID))
+                            if (StreamingPlatforms.GetPlatformSession(message.Platform).IsBotUser(message.User))
                             {
                                 return;
                             }
                         }
 
-                        Logger.Log(LogLevel.Debug, string.Format("Checking Message For Command - {0} - {1}", message.ID, message));
+                        Logger.Log(LogLevel.Debug, string.Format("Checking Message For Command - {0} - {1}", message.ID, message.LogDescription));
 
                         bool commandTriggered = false;
                         if (message.User.CustomCommandIDs.Count > 0)
@@ -833,7 +924,7 @@ namespace MixItUp.Base.Services
 
                         if (message.ProcessingTime > 1000)
                         {
-                            Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER CHAT COMMAND PROCESSING): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message));
+                            Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message (AFTER CHAT COMMAND PROCESSING): {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message.LogDescription));
                         }
                     }
 
@@ -865,7 +956,7 @@ namespace MixItUp.Base.Services
                 Logger.Log(LogLevel.Debug, string.Format("Message Processing Complete: {0} - {1} ms", message.ID, message.ProcessingTime));
                 if (message.ProcessingTime > 1000)
                 {
-                    Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message: {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message));
+                    Logger.Log(LogLevel.Error, string.Format("Long processing time detected for the following message: {0} - {1} ms - {2}", message.ID.ToString(), message.ProcessingTime, message.LogDescription));
                 }
             }
             catch (Exception ex)
@@ -876,16 +967,26 @@ namespace MixItUp.Base.Services
 
         public async Task RemoveMessage(string messageID)
         {
-            if (!string.IsNullOrEmpty(messageID) && this.messagesLookup.ContainsKey(messageID))
+            if (!string.IsNullOrEmpty(messageID) && this.messagesLookup.TryGetValue(messageID, out var message))
             {
-                await this.RemoveMessage(this.messagesLookup[messageID]);
+                await this.RemoveMessage(message);
             }
         }
 
         public Task RemoveMessage(ChatMessageViewModel message)
         {
-            this.messagesLookup.Remove(message.ID);
-            this.Messages.Remove(message);
+            DispatcherHelper.Dispatcher.Invoke(() =>
+            {
+                this.RemoveFromLookup(message);
+                for (int i = 0; i < this.Messages.Count; i++)
+                {
+                    if (ReferenceEquals(this.Messages[i], message))
+                    {
+                        this.Messages.RemoveAt(i);
+                        break;
+                    }
+                }
+            });
             return Task.CompletedTask;
         }
 
@@ -893,12 +994,15 @@ namespace MixItUp.Base.Services
         {
             if (message.IsDeleted)
             {
-                int index = this.Messages.IndexOf(message);
-                if (index >= 0)
+                DispatcherHelper.Dispatcher.Invoke(() =>
                 {
-                    this.Messages.Remove(message);
-                    this.Messages.Insert(index, message);
-                }
+                    int index = this.Messages.IndexOf(message);
+                    if (index >= 0)
+                    {
+                        this.Messages.RemoveAt(index);
+                        this.Messages.Insert(index, message);
+                    }
+                });
             }
         }
 
@@ -908,8 +1012,8 @@ namespace MixItUp.Base.Services
             {
                 try
                 {
-                    prepend = prepend ?? string.Empty;
-                    await ServiceManager.Get<IFileService>().AppendFile(this.currentChatEventLogFilePath, string.Format($"{prepend}{message} ({DateTime.Now.ToString("HH:mm", CultureInfo.InvariantCulture)})" + Environment.NewLine));
+                    string timestamp = DateTime.Now.ToString("HH:mm", CultureInfo.InvariantCulture);
+                    await ServiceManager.Get<IFileService>().AppendFile(this.currentChatEventLogFilePath, $"{prepend}{message.LogDescription} ({timestamp}){Environment.NewLine}");
                 }
                 catch (Exception) { }
             }
@@ -937,7 +1041,7 @@ namespace MixItUp.Base.Services
 
         private async Task RunChatCommand(ChatMessageViewModel message, CommandModelBase command, IEnumerable<string> arguments)
         {
-            Logger.Log(LogLevel.Debug, string.Format("Command Found For Message - {0} - {1} - {2}", message.ID, message, command));
+            Logger.Log(LogLevel.Debug, string.Format("Command Found For Message - {0} - {1} - {2}", message.ID, message.LogDescription, command));
 
             CommandParametersModel parameters = new CommandParametersModel(message, arguments); // Overwrite arguments to account for variable argument length for commands
             await ServiceManager.Get<CommandService>().Queue(command, parameters);

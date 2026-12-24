@@ -1,4 +1,4 @@
-﻿using MixItUp.Base.Model;
+using MixItUp.Base.Model;
 using MixItUp.Base.Model.Commands;
 using MixItUp.Base.Services;
 using MixItUp.Base.ViewModel.User;
@@ -43,6 +43,9 @@ namespace MixItUp.Base.ViewModel.Chat
             }
         }
         private bool isDeleted;
+
+        internal bool CanRunChatEvents => this.passedModeration && !this.IsDeleted;
+        private bool passedModeration;
 
         public string DeletedBy
         {
@@ -123,7 +126,7 @@ namespace MixItUp.Base.ViewModel.Chat
                     {
                         return true;
                     }
-                    else if (StreamingPlatforms.GetPlatformSession(this.Platform).IsBotConnected && string.Equals(this.User?.PlatformID, StreamingPlatforms.GetPlatformSession(this.Platform)?.BotID))
+                    else if (StreamingPlatforms.GetPlatformSession(this.Platform).IsBotUser(this.User))
                     {
                         return true;
                     }
@@ -181,11 +184,12 @@ namespace MixItUp.Base.ViewModel.Chat
 
         public async Task<bool> CheckForModeration()
         {
+            this.passedModeration = false;
             if (this.User != null && !this.IsWhisper)
             {
                 if (!ServiceManager.Get<ModerationService>().DoesUserMeetChatInteractiveParticipationRequirement(this.User, this))
                 {
-                    Logger.Log(LogLevel.Debug, string.Format("Deleting Message As User does not meet requirement - {0} - {1}", ChannelSession.Settings.ModerationChatInteractiveParticipation, this.PlainTextMessage));
+                    Logger.Log(LogLevel.Debug, string.Format("Deleting Message As User does not meet requirement - {0} - {1}", ChannelSession.Settings.ModerationChatInteractiveParticipation, this.LogDescription));
                     await this.Delete(reason: MixItUp.Base.Resources.ModerationChatParticipation);
                     await ServiceManager.Get<ModerationService>().SendChatInteractiveParticipationWhisper(this.User, isChat: true);
                     return true;
@@ -194,11 +198,12 @@ namespace MixItUp.Base.ViewModel.Chat
                 string moderationReason = await ServiceManager.Get<ModerationService>().ShouldTextBeModerated(this.User, this.PlainTextMessage, this.ContainsLink);
                 if (!string.IsNullOrEmpty(moderationReason))
                 {
-                    Logger.Log(LogLevel.Debug, string.Format("Moderation Being Performed - {0}", this.ToString()));
+                    Logger.Log(LogLevel.Debug, string.Format("Moderation Being Performed - {0}", this.LogDescription));
                     await this.Delete(reason: moderationReason);
                     return true;
                 }
             }
+            this.passedModeration = true;
             return false;
         }
 
@@ -217,7 +222,7 @@ namespace MixItUp.Base.ViewModel.Chat
 
                     ServiceManager.Get<ChatService>().HandleDeletion(this);
 
-                    if (this.User != null && !string.IsNullOrEmpty(this.PlainTextMessage))
+                    if (triggerEventCommand && this.User != null && !string.IsNullOrEmpty(this.PlainTextMessage))
                     {
                         CommandParametersModel parameters = new CommandParametersModel(moderator ?? this.User);
                         parameters.Arguments.Add(this.User.Username);
@@ -263,6 +268,8 @@ namespace MixItUp.Base.ViewModel.Chat
         public bool Equals(ChatMessageViewModel other) { return this.ID.Equals(other.ID); }
 
         public override int GetHashCode() { return this.ID.GetHashCode(); }
+
+        internal virtual string LogDescription => this.ToString();
 
         public override string ToString()
         {

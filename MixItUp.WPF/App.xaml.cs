@@ -35,13 +35,17 @@ namespace MixItUp.WPF
             // Disabled for now. Not needed anymore?
             //ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
 
-            ToolTipService.ShowDurationProperty.OverrideMetadata(typeof(DependencyObject), new FrameworkPropertyMetadata(Int32.MaxValue));
-
             try
             {
+                ServiceManager.Add<IFileService>(new WindowsFileService());
+                FileLoggerHandler.Initialize();
+                Logger.AlwaysLogFullStackTraceWithExceptions = true;
+                Logger.ForceLog(LogLevel.Information, "Application startup: registering services");
+
+                ToolTipService.ShowDurationProperty.OverrideMetadata(typeof(DependencyObject), new FrameworkPropertyMetadata(Int32.MaxValue));
+
                 // We need to load the language setting VERY early, so this is the minimal code necessary to get this value
                 ServiceManager.Add<IDatabaseService>(new WindowsDatabaseService());
-                ServiceManager.Add<IFileService>(new WindowsFileService());
                 ServiceManager.Add<IInputService>(new WindowsInputService());
                 ServiceManager.Add<IImageService>(new WindowsImageService());
                 ServiceManager.Add<IAudioService>(new WindowsAudioService());
@@ -62,7 +66,9 @@ namespace MixItUp.WPF
                 ServiceManager.Add(new WindowsAmazonPollyService());
                 ServiceManager.Add<IThemeService>(new WindowsThemeService());
 
+                Logger.ForceLog(LogLevel.Information, "Application startup: initializing ChannelSession");
                 ChannelSession.Initialize().Wait();
+                Logger.ForceLog(LogLevel.Information, "Application startup: ChannelSession initialized");
 
                 System.Threading.Thread.CurrentThread.CurrentUICulture = Languages.GetLanguageLocaleCultureInfo();
 
@@ -72,19 +78,33 @@ namespace MixItUp.WPF
                     System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Logger.ForceLog(LogLevel.Fatal, "Application startup failed");
+                Logger.Log(LogLevel.Fatal, ex, includeStackTrace: true);
+                FileLoggerHandler.Flush();
+                // Do not pump the dispatcher or allow the queued login startup to run.
+                throw;
+            }
         }
 
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            if (BackgroundUpdates.TryApplyAtStartup(e.Args) || !MixItUp.WPF.Windows.LicenseAgreementWindow.AcceptInstalledAgreement())
+            {
+                Shutdown();
+                return;
+            }
+            MainWindow = null;
+            StartupUri = new Uri("MainWindow.xaml", UriKind.Relative);
+            ShutdownMode = ShutdownMode.OnMainWindowClose;
             ActivationProtocolHandler.Initialize();
 
             RegistryHelpers.RegisterFileAssociation();
             RegistryHelpers.RegisterURIActivationProtocol();
             //RegistryHelpers.RegisterUninstaller(); // Disabled for now
-
-            FileLoggerHandler.Initialize();
 
             DispatcherHelper.RegisterDispatcher(new WindowsDispatcher(this.Dispatcher));
 
@@ -105,7 +125,6 @@ namespace MixItUp.WPF
             }
 
             Logger.ForceLog(LogLevel.Information, "Application Version: " + ServiceManager.Get<IFileService>().GetApplicationVersion() + " [" + VersionHelper.GetFullVersionString() + BuildChannelHelper.BUILD_CHANNEL_SUFFIX + "]");
-            Logger.AlwaysLogFullStackTraceWithExceptions = true;
             if (ChannelSession.IsDebug() || (ChannelSession.AppSettings != null && ChannelSession.AppSettings.DiagnosticLogging))
             {
                 Logger.SetLogLevel(LogLevel.Debug);
@@ -124,8 +143,7 @@ namespace MixItUp.WPF
                     ChannelSession.AppSettings.FullThemeName
                 );
 
-                // The login window is pinned to the packaged font at 100%. The user's own font and
-                // scale are applied once they are past login, in LoadingWindowBase.ShowMainWindow.
+                // Keep login readable until MainWindow opens the profile and applies its font and scale.
                 ServiceManager.Get<IThemeService>().ApplyFont(ApplicationSettingsV2Model.DefaultUIFontFamily);
                 ServiceManager.Get<IThemeService>().ApplyFontScale(ApplicationSettingsV2Model.DefaultUIScale / 100.0);
             }
@@ -138,10 +156,12 @@ namespace MixItUp.WPF
             }
 
             base.OnStartup(e);
+            BackgroundUpdates.Start();
         }
 
         protected override void OnExit(ExitEventArgs e)
         {
+            BackgroundUpdates.Stop();
             ActivationProtocolHandler.Close();
 
             base.OnExit(e);

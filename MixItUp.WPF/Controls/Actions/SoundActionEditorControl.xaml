@@ -35,6 +35,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="20" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0">
@@ -62,6 +63,10 @@
                 <TextBlock Grid.Column="2" Text="{Binding Source={x:Static resx:Resources.Volume}, StringFormat={x:Static resx:Resources.ColumnHeaderFormat}}" VerticalAlignment="Center" />
                 <Slider Grid.Column="4" Value="{Binding Volume}" VerticalAlignment="Center" Width="200" Minimum="0" Maximum="100" Style="{StaticResource MaterialDesign3.MaterialDesignDiscreteSlider}" AutomationProperties.AutomationId="SoundActionEditor.VolumeSlider" AutomationProperties.Name="{x:Static resx:Resources.Volume}" />
             </Grid>
+            <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0">
+                <TextBlock Text="{Binding Source={x:Static resx:Resources.WaitForFinish}, StringFormat={x:Static resx:Resources.ColumnHeaderFormat}}" VerticalAlignment="Center" />
+                <ToggleButton Margin="5,0,0,0" IsChecked="{Binding WaitForFinish}" AutomationProperties.AutomationId="SoundActionEditor.WaitForFinishToggle" AutomationProperties.Name="{x:Static resx:Resources.WaitForFinish}" />
+            </StackPanel>
         </Grid>
     </Grid>
 </local:ActionEditorControlBase>

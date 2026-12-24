@@ -25,6 +25,8 @@ namespace MixItUp.Base.Model.Actions
         public int VolumeScale { get; set; }
         [DataMember]
         public string OutputDevice { get; set; }
+        [DataMember]
+        public bool WaitForFinish { get; set; }
 
         public SoundActionModel(string filePath, int volumeScale, string outputDevice = null)
             : this(SoundActionTypeEnum.PlaySound)
@@ -53,9 +55,19 @@ namespace MixItUp.Base.Model.Actions
                 if (!ServiceManager.Get<IFileService>().IsURLPath(audioFilePath) && !ServiceManager.Get<IFileService>().FileExists(audioFilePath))
                 {
                     Logger.Log(LogLevel.Error, $"Command: {parameters.InitialCommandID} - Sound Action - File does not exist: {audioFilePath}");
+                    if (this.WaitForFinish) { return; }
                 }
 
-                await ServiceManager.Get<IAudioService>().Play(audioFilePath, this.VolumeScale, this.OutputDevice);
+                Task playback = ServiceManager.Get<IAudioService>().Play(audioFilePath, this.VolumeScale, this.OutputDevice, this.WaitForFinish);
+                if (this.WaitForFinish)
+                {
+                    while (!playback.IsCompleted)
+                    {
+                        if (parameters.ExitCommand) { return; }
+                        await Task.WhenAny(playback, Task.Delay(250));
+                    }
+                }
+                await playback;
             }
             else
             {

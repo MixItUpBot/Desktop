@@ -1,5 +1,4 @@
 ﻿using MixItUp.Base.ViewModel.Wizard;
-using System.ComponentModel;
 using System.Threading.Tasks;
 
 namespace MixItUp.WPF.Windows.Wizard
@@ -37,18 +36,9 @@ namespace MixItUp.WPF.Windows.Wizard
             await base.OnLoaded();
         }
 
-        protected override void OnClosing(CancelEventArgs e)
-        {
-            if (this.viewModel.WizardComplete)
-            {
-                this.ShowMainWindow(new MainWindow());
-            }
-            base.OnClosing(e);
-        }
-
         private void ViewModel_WizardCompleteEvent(object sender, System.EventArgs e)
         {
-            this.Close();
+            this.DialogResult = true;
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using MixItUp.Base.Model.User;
+using MixItUp.Base.Model.User;
 using MixItUp.Base.Services;
 using MixItUp.Base.Util;
 using System;
@@ -16,6 +16,19 @@ namespace MixItUp.Base.Model.Commands
 
         private static SemaphoreSlim followEventsInQueueSemaphore = new SemaphoreSlim(1);
         public static int FollowEventsInQueue = 0;
+
+        public static StreamingPlatformTypeEnum GetEventPlatform(EventTypeEnum eventType) => (int)eventType switch
+        {
+            >= 200 and < 300 => StreamingPlatformTypeEnum.Twitch,
+            >= 300 and < 400 => StreamingPlatformTypeEnum.YouTube,
+            >= 600 and < 700 => StreamingPlatformTypeEnum.Kick,
+            >= 700 and < 800 => StreamingPlatformTypeEnum.Velora,
+            >= 800 and < 900 => StreamingPlatformTypeEnum.VPZone,
+            >= 900 and < 1000 => StreamingPlatformTypeEnum.Joystick,
+            >= 12000 and < 12100 => StreamingPlatformTypeEnum.AltStream,
+            >= 12100 and < 12200 => StreamingPlatformTypeEnum.Razo,
+            _ => StreamingPlatformTypeEnum.All,
+        };
 
         public static Dictionary<string, string> GetEventTestSpecialIdentifiers(EventTypeEnum eventType)
         {
@@ -52,6 +65,8 @@ namespace MixItUp.Base.Model.Commands
                     break;
 
                 // Twitch
+                case EventTypeEnum.RazoChannelRaided:
+                case EventTypeEnum.AltStreamChannelRaided:
                 case EventTypeEnum.TwitchChannelRaided:
                 case EventTypeEnum.TwitchChannelOutgoingRaidCompleted:
                     specialIdentifiers["hostviewercount"] = "123";
@@ -142,27 +157,49 @@ namespace MixItUp.Base.Model.Commands
                     specialIdentifiers["adisautomatic"] = "true";
                     break;
                 case EventTypeEnum.TwitchChannelHypeTrainBegin:
+                    specialIdentifiers["hypetraintype"] = "regular";
+                    specialIdentifiers["hypetrainisgoldenkappa"] = "false";
+                    specialIdentifiers["hypetrainistreasure"] = "false";
+                    specialIdentifiers["hypetrainisshared"] = "false";
                     specialIdentifiers["hypetraintotalpoints"] = "1";
                     specialIdentifiers["hypetrainlevelpoints"] = "123";
                     specialIdentifiers["hypetrainlevelgoal"] = "500";
                     break;
                 case EventTypeEnum.TwitchChannelHypeTrainProgress:
+                    specialIdentifiers["hypetraintype"] = "regular";
+                    specialIdentifiers["hypetrainisgoldenkappa"] = "false";
+                    specialIdentifiers["hypetrainistreasure"] = "false";
+                    specialIdentifiers["hypetrainisshared"] = "false";
                     specialIdentifiers["hypetraintotalpoints"] = "1";
                     specialIdentifiers["hypetrainlevelpoints"] = "123";
                     specialIdentifiers["hypetrainlevelgoal"] = "500";
                     specialIdentifiers["hypetrainlevel"] = "2";
                     break;
                 case EventTypeEnum.TwitchChannelHypeTrainLevelUp:
+                    specialIdentifiers["hypetraintype"] = "regular";
+                    specialIdentifiers["hypetrainisgoldenkappa"] = "false";
+                    specialIdentifiers["hypetrainistreasure"] = "false";
+                    specialIdentifiers["hypetrainisshared"] = "false";
                     specialIdentifiers["hypetraintotalpoints"] = "1";
                     specialIdentifiers["hypetrainlevelpoints"] = "123";
                     specialIdentifiers["hypetrainlevelgoal"] = "500";
                     specialIdentifiers["hypetrainlevel"] = "2";
                     break;
                 case EventTypeEnum.TwitchChannelHypeTrainEnd:
+                    specialIdentifiers["hypetraintype"] = "regular";
+                    specialIdentifiers["hypetrainisgoldenkappa"] = "false";
+                    specialIdentifiers["hypetrainistreasure"] = "false";
+                    specialIdentifiers["hypetrainisshared"] = "false";
                     specialIdentifiers["hypetraintotallevel"] = "5";
                     specialIdentifiers["hypetraintotalpoints"] = "1234";
                     break;
 
+                case EventTypeEnum.TwitchChannelSharedChatStarted:
+                case EventTypeEnum.TwitchChannelSharedChatEnded:
+                    specialIdentifiers["sharedchatsessionid"] = Guid.NewGuid().ToString();
+                    specialIdentifiers["sharedchathostid"] = "12345";
+                    specialIdentifiers["sharedchathost"] = "examplehost";
+                    break;
                 case EventTypeEnum.TwitchChannelUserWarned:
                     specialIdentifiers["warnreason"] = "Be nice in chat";
                     break;
@@ -324,6 +361,60 @@ namespace MixItUp.Base.Model.Commands
                     specialIdentifiers["message"] = "Test Message";
                     break;
 
+                case EventTypeEnum.AltStreamChannelPointsRedeemed:
+                    specialIdentifiers["rewardid"] = "5";
+                    specialIdentifiers["redemptionid"] = "42";
+                    specialIdentifiers["rewardcost"] = "100";
+                    specialIdentifiers["rewardname"] = "Test Reward";
+                    specialIdentifiers["message"] = "Test Message";
+                    break;
+                case EventTypeEnum.AltStreamMessagePinned:
+                case EventTypeEnum.AltStreamMessageUnpinned:
+                case EventTypeEnum.AltStreamOutgoingRaidStarted:
+                case EventTypeEnum.AltStreamOutgoingRaidCancelled:
+                case EventTypeEnum.AltStreamShoutout:
+                case EventTypeEnum.AltStreamSystemMessage:
+                    specialIdentifiers["altstreamtargetchannel"] = "testchannel";
+                    specialIdentifiers["message"] = "Test Message";
+                    specialIdentifiers["messageid"] = "42";
+                    specialIdentifiers["raidviewercount"] = "12";
+                    break;
+                case EventTypeEnum.JoystickChannelTipped:
+                    specialIdentifiers["cheeramount"] = specialIdentifiers["joysticktokens"] = "100";
+                    specialIdentifiers["message"] = "Test Message";
+                    break;
+                case EventTypeEnum.JoystickChannelSubscribed:
+                case EventTypeEnum.JoystickChannelResubscribed:
+                    specialIdentifiers["usersubmonths"] = "1";
+                    break;
+                case EventTypeEnum.JoystickChannelMassSubscriptionsGifted:
+                    specialIdentifiers["subsgiftedlifetimeamount"] = "100";
+                    specialIdentifiers["subsgiftedamount"] = "5";
+                    break;
+                case EventTypeEnum.RazoChannelSubscribed:
+                case EventTypeEnum.RazoChannelResubscribed:
+                    specialIdentifiers["usersubmonths"] = "5";
+                    break;
+                case EventTypeEnum.RazoChannelGift:
+                    specialIdentifiers["cheeramount"] = specialIdentifiers["razosamount"] = "100";
+                    specialIdentifiers["razogift"] = "Test Gift";
+                    break;
+                case EventTypeEnum.RazoChannelBoost:
+                    specialIdentifiers["razoboostminutes"] = "5";
+                    break;
+                case EventTypeEnum.RazoChannelClipCreated:
+                case EventTypeEnum.RazoChannelClipFeatured:
+                    specialIdentifiers["clipid"] = "test-clip";
+                    specialIdentifiers["cliptitle"] = "Test Clip";
+                    specialIdentifiers["clipurl"] = "https://example.com/clip";
+                    specialIdentifiers["clipthumbnail"] = "https://example.com/thumbnail.png";
+                    specialIdentifiers["clipduration"] = "30";
+                    specialIdentifiers["clipfeaturedrank"] = eventType == EventTypeEnum.RazoChannelClipFeatured ? "1" : string.Empty;
+                    break;
+                case EventTypeEnum.RazoChannelMassSubscriptionsGifted:
+                    specialIdentifiers["subsgiftedamount"] = "5";
+                    break;
+
                 // VPZone
                 case EventTypeEnum.VPZoneChannelSubscribed:
                     specialIdentifiers["usersubmonths"] = "1";
@@ -376,6 +467,9 @@ namespace MixItUp.Base.Model.Commands
                     break;
 
                 // Chat
+                case EventTypeEnum.ChatUserBan:
+                    specialIdentifiers["banreason"] = "Be nice in chat";
+                    break;
                 case EventTypeEnum.ChatUserTimeout:
                     specialIdentifiers["timeoutlength"] = "300";
                     break;
@@ -564,6 +658,9 @@ namespace MixItUp.Base.Model.Commands
                 case EventTypeEnum.StreamlootsPackCommunityGifted:
                     specialIdentifiers["streamlootspurchasequantity"] = "1";
                     break;
+                case EventTypeEnum.StreamlootsSubscription:
+                    specialIdentifiers["streamlootsmessage"] = "Test Message";
+                    break;
                 case EventTypeEnum.CrowdControlEffectRedeemed:
                     foreach (var kvp in CrowdControlEffectCommandModel.GetEffectTestSpecialIdentifiers())
                     {
@@ -581,6 +678,26 @@ namespace MixItUp.Base.Model.Commands
                     break;
                 case EventTypeEnum.VeadotubePushToTalkChanged:
                     specialIdentifiers["veadotubepushtotalk"] = "True";
+                    break;
+
+                // Aitum
+                case >= EventTypeEnum.AitumVerticalSceneChanged and <= EventTypeEnum.AitumVerticalVirtualCameraStopped:
+                    specialIdentifiers["aitumwidth"] = "1080";
+                    specialIdentifiers["aitumheight"] = "1920";
+                    if (eventType == EventTypeEnum.AitumVerticalSceneChanged)
+                    {
+                        specialIdentifiers["aitumscene"] = "Gameplay";
+                        specialIdentifiers["aitumpreviousscene"] = "Intro";
+                    }
+                    else if (eventType == EventTypeEnum.AitumVerticalStreamingStopped || eventType == EventTypeEnum.AitumVerticalRecordingStopped)
+                    {
+                        specialIdentifiers["aitumcode"] = "0";
+                        specialIdentifiers["aitumlasterror"] = string.Empty;
+                    }
+                    break;
+                case EventTypeEnum.AitumMultistreamOutputStarted:
+                case EventTypeEnum.AitumMultistreamOutputStopped:
+                    specialIdentifiers["aitumoutputname"] = "aitum_multi_output_YouTube";
                     break;
 
                 // VConnect
@@ -653,31 +770,14 @@ namespace MixItUp.Base.Model.Commands
                     break;
             }
 
-            int eventNumber = (int)eventType;
-            if (eventNumber >= 200 && eventNumber < 300)
+            if (eventType is EventTypeEnum.RazoChannelSubscribed or EventTypeEnum.RazoChannelResubscribed or EventTypeEnum.RazoChannelMassSubscriptionsGifted
+                or EventTypeEnum.RazoChannelRaided or EventTypeEnum.RazoChannelGift or EventTypeEnum.RazoChannelClipCreated or EventTypeEnum.RazoChannelClipFeatured
+                or EventTypeEnum.RazoChannelBoost or EventTypeEnum.RazoChannelJumpscare)
             {
-                specialIdentifiers[SpecialIdentifierStringBuilder.StreamingPlatformSpecialIdentifier] = StreamingPlatformTypeEnum.Twitch.ToString();
+                specialIdentifiers["razoeventid"] = "test-event";
+                specialIdentifiers["razotest"] = "true";
             }
-            else if (eventNumber >= 300 && eventNumber < 400)
-            {
-                specialIdentifiers[SpecialIdentifierStringBuilder.StreamingPlatformSpecialIdentifier] = StreamingPlatformTypeEnum.YouTube.ToString();
-            }
-            else if (eventNumber >= 600 && eventNumber < 700)
-            {
-                specialIdentifiers[SpecialIdentifierStringBuilder.StreamingPlatformSpecialIdentifier] = StreamingPlatformTypeEnum.Kick.ToString();
-            }
-            else if (eventNumber >= 700 && eventNumber < 800)
-            {
-                specialIdentifiers[SpecialIdentifierStringBuilder.StreamingPlatformSpecialIdentifier] = StreamingPlatformTypeEnum.Velora.ToString();
-            }
-            else if (eventNumber >= 800 && eventNumber < 900)
-            {
-                specialIdentifiers[SpecialIdentifierStringBuilder.StreamingPlatformSpecialIdentifier] = StreamingPlatformTypeEnum.VPZone.ToString();
-            }
-            else
-            {
-                specialIdentifiers[SpecialIdentifierStringBuilder.StreamingPlatformSpecialIdentifier] = ChannelSession.Settings.DefaultStreamingPlatform.ToString();
-            }
+            specialIdentifiers[SpecialIdentifierStringBuilder.StreamingPlatformSpecialIdentifier] = GetEventPlatform(eventType).ToString();
 
             return specialIdentifiers;
         }
@@ -742,7 +842,7 @@ namespace MixItUp.Base.Model.Commands
                 {
                     return true;
                 }
-                else if (this.EventType == EventTypeEnum.VPZoneChannelFollowed)
+                else if (this.EventType == EventTypeEnum.VPZoneChannelFollowed || this.EventType == EventTypeEnum.JoystickChannelFollowed || this.EventType == EventTypeEnum.AltStreamChannelFollowed || this.EventType == EventTypeEnum.RazoChannelFollowed)
                 {
                     return true;
                 }

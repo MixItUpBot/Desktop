@@ -63,7 +63,12 @@ namespace MixItUp.WPF.Services
         public async Task<Result> Connect()
         {
             Interlocked.Exchange(ref this.manualDisconnectRequested, 0);
-            return await this.ConnectInternal();
+            Result result = await this.ConnectInternal();
+            if (!result.Success && this.IsEnabled)
+            {
+                this.TryStartReconnectLoop();
+            }
+            return result;
         }
 
         public async Task Disconnect()
@@ -73,6 +78,13 @@ namespace MixItUp.WPF.Services
         }
 
         public Task<bool> TestConnection() { return Task.FromResult(true); }
+
+        public Task<Result<JObject>> SendRequest(string requestType, JObject requestData)
+        {
+            return this.ExecuteOBSCommand(() => this.OBSWebsocketV5.SendRequest(requestType, requestData),
+                timeout: ConnectTimeoutInMilliseconds + 1000,
+                defaultValue: new Result<JObject>(MixItUp.Base.Resources.OBSWebSocketFailed));
+        }
 
         public async Task ShowScene(string sceneName)
         {
@@ -104,6 +116,24 @@ namespace MixItUp.WPF.Services
                     sceneName = await this.OBSWebsocketV5.GetCurrentSceneName();
                 }
                 await this.OBSWebsocketV5.SetSourceRender(sourceName, visibility, sceneName);
+                return true;
+            });
+        }
+
+        public Task<bool> SetInputMute(string inputName, bool? muted)
+        {
+            return this.ExecuteOBSCommand(() => this.OBSWebsocketV5.SetInputMute(inputName, muted));
+        }
+
+        public async Task ToggleSourceVisibility(string sceneName, string sourceName)
+        {
+            await this.ExecuteOBSCommand(async () =>
+            {
+                if (string.IsNullOrEmpty(sceneName))
+                {
+                    sceneName = await this.OBSWebsocketV5.GetCurrentSceneName();
+                }
+                await this.OBSWebsocketV5.ToggleSourceVisibility(sceneName, sourceName);
                 return true;
             });
         }
@@ -320,7 +350,10 @@ namespace MixItUp.WPF.Services
             {
                 if (attemptedConnect)
                 {
-                    await this.StartReplayBuffer();
+                    if (!ChannelSession.Settings.OBSStudioDisableAutomaticReplayBuffer)
+                    {
+                        await this.StartReplayBuffer();
+                    }
                     // Seed the scene baseline so the first scene change reports what it came from
                     this.lastKnownSceneName = await this.GetCurrentScene();
                     this.Connected(this, new EventArgs());
@@ -329,6 +362,11 @@ namespace MixItUp.WPF.Services
                         ChannelSession.ReconnectionOccurred(MixItUp.Base.Resources.OBSStudio);
                     }
                     ServiceManager.Get<ITelemetryService>().TrackService("OBS Studio");
+                }
+                AitumService aitum = ServiceManager.Get<AitumService>();
+                if (aitum != null && ChannelSession.Settings.AitumEnabled && (attemptedConnect || !aitum.IsConnected))
+                {
+                    await aitum.Connect();
                 }
                 return new Result();
             }
@@ -339,6 +377,7 @@ namespace MixItUp.WPF.Services
         private async Task DisconnectInternal(bool notifyDisconnected)
         {
             bool wasConnected = this.IsConnected || this.OBSWebsocketV5.IsConnected;
+            ServiceManager.Get<AitumService>()?.ClearConnection();
 
             await this.operationSemaphore.WaitAsync();
             try
@@ -373,7 +412,12 @@ namespace MixItUp.WPF.Services
                 {
                     return;
                 }
-
+                if (e.EventType == "VendorEvent")
+                {
+                    AitumService aitum = ServiceManager.Get<AitumService>();
+                    if (aitum != null) { await aitum.HandleVendorEvent(e.Data); }
+                    return;
+                }
                 CommandParametersModel parameters = new CommandParametersModel();
 
                 // Outputs also report STARTING and STOPPING, which we deliberately ignore
@@ -506,6 +550,10 @@ namespace MixItUp.WPF.Services
                     while (Interlocked.CompareExchange(ref this.manualDisconnectRequested, 0, 0) == 0)
                     {
                         await Task.Delay(5000, cancellationToken);
+                        if (Interlocked.CompareExchange(ref this.manualDisconnectRequested, 0, 0) != 0)
+                        {
+                            break;
+                        }
 
                         Result result = await this.ConnectInternal();
                         if (result.Success)
@@ -532,6 +580,7 @@ namespace MixItUp.WPF.Services
 
         private void NotifyDisconnected()
         {
+            ServiceManager.Get<AitumService>()?.ClearConnection();
             if (Interlocked.Exchange(ref this.disconnectionNotified, 1) == 1)
             {
                 return;
@@ -704,6 +753,30 @@ namespace MixItUp.WPF.Services
             await Send(new OBSMessageSetCurrentProgramSceneRequest(sceneName));
         }
 
+        public async Task<Result<JObject>> SendRequest(string requestType, JObject requestData)
+        {
+            OBSMessageRequest<JObject> request = new OBSMessageRequest<JObject>();
+            request.Data.RequestType = requestType;
+            request.Data.Data = requestData;
+
+            string packet = await this.SendAndWait(request);
+            if (packet == null)
+            {
+                return new Result<JObject>(MixItUp.Base.Resources.AitumNoResponse);
+            }
+
+            var response = JSONSerializerHelper.DeserializeFromString<OBSMessageResponse<JObject>>(packet)?.Data;
+            if (response?.Status == null)
+            {
+                return new Result<JObject>(MixItUp.Base.Resources.AitumInvalidResponse);
+            }
+            if (!response.Status.Result)
+            {
+                return new Result<JObject>($"OBS {response.Status.Code} {response.Status.Comment}".TrimEnd());
+            }
+            return new Result<JObject>(response.Data ?? new JObject());
+        }
+
         public async Task SetCurrentSceneCollection(string sceneCollectionName)
         {
             await Send(new OBSMessageSetCurrentSceneCollectionRequest(sceneCollectionName));
@@ -817,6 +890,43 @@ namespace MixItUp.WPF.Services
         public async Task SetSourceFilterVisibility(string sourceName, string filterName, bool visibility)
         {
             await Send(new OBSMessageSetSourceFilterEnabledRequest(sourceName, filterName, visibility));
+        }
+
+        public async Task ToggleSourceVisibility(string sceneName, string sourceName)
+        {
+            SceneItem item = await this.SearchForSceneItem(sourceName, sceneName);
+            if (item == null)
+            {
+                throw new InvalidOperationException("OBS source was not found");
+            }
+            var request = new OBSMessageRequest<JObject>();
+            request.Data.RequestType = "GetSceneItemEnabled";
+            request.Data.Data = new JObject { ["sceneName"] = item.GroupName ?? sceneName, ["sceneItemId"] = item.SceneItemId };
+            string packet = await this.SendAndWait(request);
+            var response = JSONSerializerHelper.DeserializeFromString<OBSMessageResponse<JObject>>(packet);
+            if (response?.Data?.Status?.Result != true || response.Data.Data?["sceneItemEnabled"]?.Type != JTokenType.Boolean)
+            {
+                throw new InvalidOperationException("OBS source visibility could not be read");
+            }
+            await this.SetSourceRender(sourceName, !response.Data.Data.Value<bool>("sceneItemEnabled"), sceneName);
+        }
+
+        public async Task<bool> SetInputMute(string inputName, bool? muted)
+        {
+            if (string.IsNullOrWhiteSpace(inputName)) { throw new ArgumentException(nameof(inputName)); }
+            var request = new OBSMessageRequest<JObject>();
+            request.Data.RequestType = muted.HasValue ? "SetInputMute" : "ToggleInputMute";
+            request.Data.Data = new JObject { ["inputName"] = inputName };
+            if (muted.HasValue) { request.Data.Data["inputMuted"] = muted.Value; }
+            string packet = await this.SendAndWait(request);
+            if (string.IsNullOrEmpty(packet)) { throw new TimeoutException("OBS audio mute request timed out"); }
+            OBSMessageResponse response = JSONSerializerHelper.DeserializeFromString<OBSMessageResponse>(packet);
+            if (response?.Data?.Status?.Result != true)
+            {
+                Logger.Log(LogLevel.Error, "OBS audio mute request failed: " + (response?.Data?.Status?.Code.ToString() ?? "invalid response"));
+                return false;
+            }
+            return true;
         }
 
         public async Task SetSourceRender(string sourceName, bool visibility, string sceneName)
@@ -1185,7 +1295,7 @@ namespace MixItUp.WPF.Services
                 Data = new IdentifyData
                 {
                     RPCVersion = 1,
-                    EventSubscriptions = (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5) | (1 << 6) | (1 << 7),   // Scene, Input, Transition, Filter, Output, Scene Items events
+                    EventSubscriptions = (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5) | (1 << 6) | (1 << 7) | (1 << 9),   // Scenes, inputs, transitions, filters, outputs, scene items and vendors
                 };
             }
         }
@@ -1555,6 +1665,8 @@ namespace MixItUp.WPF.Services
 
         private class OBSMessageRequest<T> : OBSMessageRequest
         {
+            // The inherited property already serializes this value under the OBS wire name "d".
+            [JsonIgnore]
             public new RequestData<T> Data
             {
                 get => (RequestData<T>)base.Data;

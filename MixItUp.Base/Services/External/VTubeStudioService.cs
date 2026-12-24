@@ -1,10 +1,11 @@
-﻿using MixItUp.Base.Model.Web;
+using MixItUp.Base.Model.Web;
 using MixItUp.Base.Util;
 using MixItUp.Base.Web;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Threading.Tasks;
 
 namespace MixItUp.Base.Services.External
@@ -420,10 +421,13 @@ namespace MixItUp.Base.Services.External
             this.modelHotKeyCacheExpiration = DateTimeOffset.MinValue;
         }
 
-        protected override async Task<Result> InitializeInternal()
+        protected override Task<Result> InitializeInternal() => this.InitializeWebSocket(ex => Logger.Log(ex));
+
+        private async Task<Result> InitializeWebSocket(Action<Exception> logFailure)
         {
             try
             {
+                if (this.token == null) { return new Result(MixItUp.Base.Resources.VTubeStudioConnectionFailed); }
                 if (!this.websocket.IsOpen())
                 {
                     if (!await this.ConnectWebSocket())
@@ -438,7 +442,7 @@ namespace MixItUp.Base.Services.External
                 data["authenticationToken"] = this.token?.accessToken;
 
                 VTubeStudioWebSocketResponsePacket response = await this.websocket.SendAndReceive(new VTubeStudioWebSocketRequestPacket("AuthenticationRequest", data));
-                if (response != null && response.data != null && response.data.TryGetValue("authenticated", out JToken authenticated) && authenticated.Value<bool>() == true)
+                if (this.token != null && response != null && response.data != null && response.data.TryGetValue("authenticated", out JToken authenticated) && authenticated.Value<bool>() == true)
                 {
                     this.WebSocketConnected = true;
                     this.websocket.OnDisconnectOccurred += Websocket_OnDisconnectOccurred;
@@ -449,7 +453,7 @@ namespace MixItUp.Base.Services.External
             }
             catch (Exception ex)
             {
-                Logger.Log(ex);
+                logFailure(ex);
             }
             return new Result(MixItUp.Base.Resources.VTubeStudioConnectionFailed);
         }
@@ -475,14 +479,46 @@ namespace MixItUp.Base.Services.External
         {
             ChannelSession.DisconnectionOccurred(MixItUp.Base.Resources.VTubeStudio);
 
+            // Only coalesce identical errors within this automatic reconnect loop.
+            (Type, string, Type, int, string) lastFailure = default;
+            Stopwatch sinceLastLog = new Stopwatch();
+            int repeatedFailures = 0;
+            void LogReconnectFailure(Exception ex)
+            {
+                Exception cause = ex.GetBaseException();
+                var failure = (ex.GetType(), ex.Message, cause.GetType(), cause.HResult, cause.Message);
+                if (failure != lastFailure)
+                {
+                    Logger.Log(ex);
+                    lastFailure = failure;
+                }
+                else
+                {
+                    repeatedFailures++;
+                    if (sinceLastLog.Elapsed < TimeSpan.FromMinutes(1)) { return; }
+
+                    Logger.Log(LogLevel.Warning, $"VTube Studio is still disconnected. {repeatedFailures} more reconnect attempts failed in {sinceLastLog.Elapsed.TotalSeconds:F0} seconds ({cause.GetType().Name}).");
+                }
+
+                repeatedFailures = 0;
+                sinceLastLog.Restart();
+            }
+
             Result result = new Result();
             do
             {
-                await this.Disconnect();
+                this.ClearCaches();
+                this.WebSocketConnected = false;
+                this.websocket.OnDisconnectOccurred -= Websocket_OnDisconnectOccurred;
+                await this.websocket.Disconnect();
 
                 await Task.Delay(5000);
+                if (this.token == null)
+                {
+                    return;
+                }
 
-                result = await this.InitializeInternal();
+                result = await this.InitializeWebSocket(LogReconnectFailure);
             }
             while (!result.Success);
 

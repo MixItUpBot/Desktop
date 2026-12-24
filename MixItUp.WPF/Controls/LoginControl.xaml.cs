@@ -1,54 +1,54 @@
-﻿using MixItUp.Base;
+using MixItUp.Base;
 using MixItUp.Base.Model.API;
-using MixItUp.Base.Model.API.Files.V2;
 using MixItUp.Base.Model.Settings;
 using MixItUp.Base.Services;
 using MixItUp.Base.Util;
 using MixItUp.WPF.Util;
-using MixItUp.WPF.Windows;
-using MixItUp.WPF.Windows.Wizard;
 using System;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Navigation;
 using System.Windows.Media;
+using System.Windows.Navigation;
 
-namespace MixItUp.WPF
+namespace MixItUp.WPF.Controls
 {
     /// <summary>
-    /// Interaction logic for LoginWindow.xaml
+    /// Interaction logic for LoginControl.xaml
     /// </summary>
-    public partial class LoginWindow : LoadingWindowBase
+    public partial class LoginControl : UserControl
     {
-        private bool updateFound = false;
+        private readonly MainWindow window;
         private OutageModel currentOutage;
         private string _patreonMemberSocialLink;
 
         private ThreadSafeObservableCollection<SettingsV3Model> streamerSettings = new ThreadSafeObservableCollection<SettingsV3Model>();
         private bool isBackupOnlyMode = false;
 
-        public LoginWindow()
+        internal LoginControl(MainWindow window)
         {
+            this.window = window;
             InitializeComponent();
-
-            this.Initialize(this.StatusBar);
+#if DEBUG
+            this.UpdateIndicator.PreviewReady = Environment.GetCommandLineArgs().Contains("--preview-update-ready", StringComparer.Ordinal);
+#endif
         }
 
-        protected override async Task OnLoaded()
+        private void LoginLayout_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            this.BrandLogo.MaxHeight = this.ActualHeight * 0.55;
+            this.BrandLogo.MaxWidth = e.NewSize.Width * 0.5;
+        }
+
+        internal async Task Open()
         {
             _ = this.TryLoadPatreonMemberShoutout();
 
-            ChannelSession.OnRestartRequested += ChannelSession_OnRestartRequested;
-
             string versionString = "v" + VersionHelper.GetFullVersionString();
             versionString += BuildChannelHelper.BUILD_CHANNEL_SUFFIX;
-
-            this.Title += " - " + versionString;
 
             this.VersionTextBlock.Text = versionString;
 
@@ -56,15 +56,14 @@ namespace MixItUp.WPF
             {
                 if (!await DialogHelper.ShowConfirmation(MixItUp.Base.Resources.MixItUpIsAlreadyRunning))
                 {
-                    this.Close();
+                    this.window.Close();
+                    return;
                 }
             }
 
             this.ExistingStreamerComboBox.ItemsSource = streamerSettings;
 
             await CheckForOutages();
-
-            await this.CheckForUpdates();
 
             bool isBuildExpired = await Util.BuildExpirationHelper.CheckBuildExpiration();
             if (isBuildExpired)
@@ -93,42 +92,27 @@ namespace MixItUp.WPF
             if (isBackupOnlyMode)
             {
                 this.StreamerLoginButton.Content = MixItUp.Base.Resources.BackupSettings;
+                System.Windows.Automation.AutomationProperties.SetName(this.StreamerLoginButton, MixItUp.Base.Resources.BackupSettings);
                 this.NewStreamerLoginButton.IsEnabled = false;
                 this.NewStreamerLoginButton.Visibility = Visibility.Collapsed;
                 this.RestoreBackupButton.IsEnabled = false;
             }
 
-            if (ChannelSession.AppSettings.AutoLogInID != Guid.Empty)
+            Guid autoLoginProfileID = StartupOptions.GetAutoLoginProfileID(Environment.GetCommandLineArgs(), ChannelSession.AppSettings.AutoLogInID);
+            if (!isBackupOnlyMode && autoLoginProfileID != Guid.Empty)
             {
                 var allSettings = this.streamerSettings.ToList();
-                SettingsV3Model autoLogInSettings = allSettings.FirstOrDefault(s => s.ID == ChannelSession.AppSettings.AutoLogInID);
+                SettingsV3Model autoLogInSettings = allSettings.FirstOrDefault(s => s.ID == autoLoginProfileID);
                 if (autoLogInSettings != null)
                 {
                     await Task.Delay(5000);
 
-                    if (!updateFound)
+                    if (this.IsLoaded)
                     {
-                        if (await this.ExistingSettingLogin(autoLogInSettings))
-                        {
-                            LoadingWindowBase newWindow = null;
-                            if (ChannelSession.Settings.ReRunWizard)
-                            {
-                                newWindow = new NewUserWizardWindow();
-                            }
-                            else
-                            {
-                                newWindow = new MainWindow();
-                            }
-                            ShowMainWindow(newWindow);
-                            this.Hide();
-                            this.Close();
-                            return;
-                        }
+                        await this.LoginToProfile(autoLogInSettings);
                     }
                 }
             }
-
-            await base.OnLoaded();
         }
 
         private async Task TryLoadPatreonMemberShoutout()
@@ -205,7 +189,7 @@ namespace MixItUp.WPF
 
         private async void StreamerLoginButton_Click(object sender, RoutedEventArgs e)
         {
-            await this.RunAsyncOperation(async () =>
+            await this.window.RunAsyncOperation(async () =>
             {
                 if (this.ExistingStreamerComboBox.SelectedIndex >= 0)
                 {
@@ -218,25 +202,7 @@ namespace MixItUp.WPF
                         }
                         else
                         {
-                            if (await this.ExistingSettingLogin(setting))
-                            {
-                                LoadingWindowBase newWindow = null;
-                                if (ChannelSession.Settings.ReRunWizard)
-                                {
-                                    newWindow = new NewUserWizardWindow();
-                                }
-                                else
-                                {
-                                    newWindow = new MainWindow();
-                                }
-
-                                ChannelSession.OnRestartRequested -= ChannelSession_OnRestartRequested;
-
-                                ShowMainWindow(newWindow);
-                                this.Hide();
-                                this.Close();
-                                return;
-                            }
+                            await this.LoginToProfile(setting);
                         }
                     }
                 }
@@ -245,24 +211,6 @@ namespace MixItUp.WPF
                     await DialogHelper.ShowMessage(MixItUp.Base.Resources.LoginErrorNoStreamerAccount);
                 }
             });
-        }
-
-        private async Task CheckForUpdates()
-        {
-            MixItUpService mixItUpService = ServiceManager.Get<MixItUpService>();
-            if (mixItUpService == null) { return; }
-
-            var result = await mixItUpService.GetLatestUpdate();
-            if (result == null) { return; }
-
-            var (check, manifest) = result.Value;
-            Version currentVersion = VersionHelper.GetCurrentVersion();
-            bool isMandatory = currentVersion < check.GetNormalizedMinimumVersion();
-
-            updateFound = true;
-            UpdateWindow window = new UpdateWindow(manifest, check.channel, isMandatory, check.minimumVersion);
-            window.Owner = this;
-            window.ShowDialog();
         }
 
         private async Task CheckForOutages()
@@ -301,7 +249,7 @@ namespace MixItUp.WPF
             }
         }
 
-        private async Task<bool> ExistingSettingLogin(SettingsV3Model setting)
+        private async Task LoginToProfile(SettingsV3Model setting)
         {
             Result result = await ChannelSession.Connect(setting);
             if (result.Success)
@@ -309,11 +257,11 @@ namespace MixItUp.WPF
                 result = await ChannelSession.InitializeSession();
                 if (result.Success)
                 {
-                    return true;
+                    await this.window.OpenSession(ChannelSession.Settings.ReRunWizard);
+                    return;
                 }
             }
             await DialogHelper.ShowMessage(result.Message);
-            return false;
         }
 
         private async Task BackupProfileSettings(SettingsV3Model setting)
@@ -330,28 +278,14 @@ namespace MixItUp.WPF
             }
         }
 
-
-        private void NewStreamerLoginButton_Click(object sender, RoutedEventArgs e)
+        private async void NewStreamerLoginButton_Click(object sender, RoutedEventArgs e)
         {
-            ChannelSession.OnRestartRequested -= ChannelSession_OnRestartRequested;
-
-            ShowMainWindow(new NewUserWizardWindow());
-            this.Hide();
-            this.Close();
+            await this.window.RunAsyncOperation(() => this.window.OpenSession(runWizard: true));
         }
 
         private async void RestoreBackupButton_Click(object sender, RoutedEventArgs e)
         {
             await SettingsV3Model.RestoreSettingsBackup();
-        }
-
-        private async void ChannelSession_OnRestartRequested(object sender, EventArgs e)
-        {
-            await ChannelSession.AppSettings.Save();
-
-            this.Close();
-
-            ServiceManager.Get<IProcessService>().LaunchProgram(Environment.ProcessPath);
         }
 
         public void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
@@ -393,15 +327,6 @@ namespace MixItUp.WPF
             await DialogHelper.ShowMessage(MixItUp.Base.Resources.ResetWindowPositionDialog);
         }
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-        }
-        protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
-        {
-            base.OnMouseLeftButtonDown(e);
-            this.DragMove();
-        }
         private void CloseOutageBannerButton_Click(object sender, RoutedEventArgs e)
         {
             OutageBanner.Visibility = Visibility.Collapsed;

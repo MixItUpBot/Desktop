@@ -22,7 +22,14 @@ function add(data)
     let messageSpan = message.querySelector(".message");
     
     let avatar = avatarTemplate.content.cloneNode(true);
-    avatar.firstElementChild.src = data.User.AvatarLink;
+    let avatarImage = avatar.firstElementChild;
+    avatarImage.alt = "";
+    avatarImage.hidden = true;
+    if (typeof data.User.AvatarLink === "string" && data.User.AvatarLink.trim().length > 0)
+    {
+        avatarImage.addEventListener("load", () => { avatarImage.hidden = false; }, { once: true });
+        avatarImage.src = data.User.AvatarLink;
+    }
     messageSpan.appendChild(avatar);
 
     addBadge(messageSpan, data.User.PlatformBadgeFullLink, {ShowPlatformBadge});
@@ -34,13 +41,13 @@ function add(data)
     {
         let pronouns = pronounsTemplate.content.cloneNode(true);
         pronouns.firstElementChild.style.color = data.User.Color;
-        pronouns.firstElementChild.innerHTML = `[${data.User.AlejoPronoun}]`;
+        pronouns.firstElementChild.textContent = `[${data.User.AlejoPronoun}]`;
         messageSpan.appendChild(pronouns);
     }
     
     let username = usernameTemplate.content.cloneNode(true);
     username.firstElementChild.style.color = data.User.Color;
-    username.firstElementChild.innerHTML = data.User.DisplayName + ":";
+    username.firstElementChild.textContent = data.User.DisplayName + ":";
     messageSpan.appendChild(username);
     
     data.Message.forEach(messagePart =>
@@ -48,6 +55,9 @@ function add(data)
         if (messagePart.Type === "Text")
         {
             let text = textTemplate.content.cloneNode(true);
+            // Preserve the sender's hard breaks inside this inline span. Template
+            // indentation outside the span still collapses to normal word spacing.
+            text.firstElementChild.style.whiteSpace = "pre-line";
             text.firstElementChild.textContent = messagePart.Content;
             messageSpan.appendChild(text);
         }
@@ -61,6 +71,7 @@ function add(data)
 
     let container = document.createElement("div");
     container.id = data.MessageID;
+    container.dataset.platform = data.Platform;
     container.setAttribute('username', data.User.Username);
     container.appendChild(message);
     
@@ -83,12 +94,14 @@ function remove(data)
     {
         if (pendingMessage[i].id == data.MessageID)
         {
-            pendingMessage.removeChild(pendingMessage[i]);
+            pendingMessage.splice(i, 1);
             return;
         }
-        else if (pendingMessage[i].getAttribute("username") == data.Username)
+        else if ((data.MessageIDPrefix && pendingMessage[i].id.startsWith(data.MessageIDPrefix)) ||
+                 (data.Username && pendingMessage[i].getAttribute("username") == data.Username &&
+                  (!data.Platform || pendingMessage[i].dataset.platform === data.Platform)))
         {
-            pendingMessage.removeChild(pendingMessage[i]);
+            pendingMessage.splice(i, 1);
             i--;
         }
     }
@@ -100,7 +113,9 @@ function remove(data)
             list.removeChild(list.children[i]);
             return;
         }
-        else if (list.children[i].getAttribute("username") == data.Username)
+        else if ((data.MessageIDPrefix && list.children[i].id.startsWith(data.MessageIDPrefix)) ||
+                 (data.Username && list.children[i].getAttribute("username") == data.Username &&
+                  (!data.Platform || list.children[i].dataset.platform === data.Platform)))
         {
             list.removeChild(list.children[i]);
             i--;
@@ -110,6 +125,7 @@ function remove(data)
 
 function clear(data)
 {
+    pendingMessage.length = 0;
     while (list.childElementCount > 0)
     {
         list.removeChild(list.lastElementChild);
@@ -128,11 +144,12 @@ function addBadge(messageSpan, url, include)
 
 function addInternal(message)
 {
-    if (!pendingMessage.includes(message))
+    const index = pendingMessage.indexOf(message);
+    if (index === -1)
     {
-        return
+        return;
     }
-    pendingMessage.splice(message, 1);
+    pendingMessage.splice(index, 1);
     
     if (addMessagesToTop)
     {
@@ -172,6 +189,6 @@ function removeInternal(message)
 {
     performAnimation("{MessageRemovedAnimationFramework}", "{MessageRemovedAnimationName}", message).then((result) =>
     {
-        list.removeChild(message);
+        if (message.parentNode === list) list.removeChild(message);
     });
 }

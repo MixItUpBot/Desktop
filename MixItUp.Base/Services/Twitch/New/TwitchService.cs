@@ -22,6 +22,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
+using System.Net;
 using System.Threading.Tasks;
 using System.Web;
 
@@ -29,9 +30,59 @@ namespace MixItUp.Base.Services.Twitch.New
 {
     public class TwitchService : StreamingPlatformServiceBaseNew
     {
+        internal const string GuestStarScope = "channel:read:guest_star";
+
+        internal async Task<bool> HasGuestStarScope()
+        {
+            using var client = HttpConnectionFactory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("OAuth", this.OAuthToken.accessToken);
+            using var response = await client.GetAsync("https://id.twitch.tv/oauth2/validate");
+            response.EnsureSuccessStatusCode();
+            var validation = JObject.Parse(await response.Content.ReadAsStringAsync());
+            return validation["scopes"]?.Values<string>().Contains(GuestStarScope) == true;
+        }
+
+        internal async Task<string> GetSharedChatSessionID(string broadcasterID)
+        {
+            var result = await this.HttpClient.GetJObjectAsync($"shared_chat/session?broadcaster_id={broadcasterID}");
+            if (!(result?["data"] is JArray sessions)) { throw new InvalidOperationException("Missing Twitch Shared Chat session data"); }
+            return (string)sessions.FirstOrDefault()?["session_id"];
+        }
+
+        internal async Task<List<UserModel>> GetGuestStarParticipants(string host)
+        {
+            var result = await this.HttpClient.GetJObjectAsync($"guest_star/session?broadcaster_id={host}&moderator_id={host}");
+            var participants = new List<UserModel>();
+            foreach (var guest in GetGuestSlots(result, host))
+            {
+                string id = (string)guest["user_id"];
+                var user = await ServiceManager.Get<UserService>().GetUserByPlatform(StreamingPlatformTypeEnum.Twitch, platformID: id, performPlatformSearch: true);
+                var twitch = user?.GetPlatformData<MixItUp.Base.Model.User.Platform.TwitchUserPlatformV2Model>(StreamingPlatformTypeEnum.Twitch);
+                participants.Add(new UserModel
+                {
+                    id = id,
+                    login = (string)guest["user_login"] ?? twitch?.Username,
+                    display_name = (string)guest["user_display_name"] ?? twitch?.DisplayName,
+                    profile_image_url = twitch?.AvatarLink,
+                });
+            }
+            return participants;
+        }
+
+        internal static IEnumerable<JToken> GetGuestSlots(JObject response, string host)
+        {
+            var guests = response?["data"]?.SelectMany(session => session["guests"] as JArray ?? new JArray()) ?? Enumerable.Empty<JToken>();
+            var ids = new HashSet<string> { host };
+            return guests.Where(g => int.TryParse((string)g["slot_id"], out int slot) && slot >= 0 && !string.IsNullOrWhiteSpace((string)g["user_id"]))
+                .OrderBy(g => (int)g["slot_id"]).Where(g => ids.Add((string)g["user_id"])).ToArray();
+        }
+
         private const string OAuthBaseAddress = "https://id.twitch.tv/oauth2/authorize";
 
         private const string BaseAddressFormat = "https://api.twitch.tv/helix/";
+
+        internal const string LegacyClientID = "50ipfqzuqbv61wujxcm80zyzqwoqp1";
+        private readonly bool useLegacyApplication;
 
         public static DateTimeOffset GetTwitchDateTime(string dateTime)
         {
@@ -40,17 +91,111 @@ namespace MixItUp.Base.Services.Twitch.New
 
         public override string Name { get { return Resources.Twitch; } }
 
-        public override string ClientID { get { return "50ipfqzuqbv61wujxcm80zyzqwoqp1"; } }
-        public override string ClientSecret { get { return ServiceManager.Get<SecretsService>().GetSecret("TwitchSecret"); } }
+        public override string ClientID { get { return this.useLegacyApplication ? LegacyClientID : ServiceManager.Get<SecretsService>().GetSecret("TwitchClientIDV2"); } }
+        public override string ClientSecret { get { return ServiceManager.Get<SecretsService>().GetSecret(this.useLegacyApplication ? "TwitchSecret" : "TwitchSecretV2"); } }
 
         public override StreamingPlatformTypeEnum Platform { get { return StreamingPlatformTypeEnum.Twitch; } }
 
         public override bool IsConnected { get; protected set; }
 
-        public TwitchService(IEnumerable<string> scopes, bool isBotService = false)
+        protected override OAuthTokenModel OAuthToken
+        {
+            get { return base.OAuthToken; }
+            set
+            {
+                // Secrets are loaded after the platform sessions are constructed.
+                this.HttpClient.DefaultRequestHeaders.Remove("Client-Id");
+                this.HttpClient.AddHeader("Client-Id", this.ClientID);
+                base.OAuthToken = value;
+            }
+        }
+
+        public TwitchService(IEnumerable<string> scopes, bool isBotService = false, bool useLegacyApplication = false)
             : base(BaseAddressFormat, scopes, isBotService)
         {
-            this.HttpClient.AddHeader("Client-Id", this.ClientID);
+            this.useLegacyApplication = useLegacyApplication;
+        }
+
+        internal async Task<JObject> ValidateMigrationToken(OAuthTokenModel token, IEnumerable<string> scopes, string expectedUserID)
+        {
+            this.IsConnected = false;
+            if (string.IsNullOrWhiteSpace(token?.accessToken)) { return null; }
+            JObject validation = await GetTokenValidation(token.accessToken);
+            if (validation == null || !this.IsMigrationTokenUsable(validation, scopes, expectedUserID)) { return null; }
+            this.OAuthToken = JSONSerializerHelper.Clone<OAuthTokenModel>(token);
+            this.OAuthToken.clientID = this.ClientID;
+            this.OAuthToken.ScopeList = OAuthTokenModel.GenerateScopeList(scopes);
+            return validation;
+        }
+
+        internal virtual async Task<JObject> GetTokenValidation(string accessToken)
+        {
+            using (HttpClient client = HttpConnectionFactory.CreateClient())
+            {
+                client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("OAuth", accessToken);
+                using (HttpResponseMessage response = await client.GetAsync("https://id.twitch.tv/oauth2/validate"))
+                {
+                    if (response.StatusCode == HttpStatusCode.Unauthorized) { return null; }
+                    response.EnsureSuccessStatusCode();
+                    return JObject.Parse(await response.Content.ReadAsStringAsync());
+                }
+            }
+        }
+
+        private bool IsMigrationTokenUsable(JObject validation, IEnumerable<string> scopes, string expectedUserID)
+        {
+            if ((string)validation?["client_id"] != this.ClientID ||
+                string.IsNullOrEmpty((string)validation?["user_id"]) ||
+                (!string.IsNullOrEmpty(expectedUserID) && (string)validation["user_id"] != expectedUserID))
+            {
+                throw new InvalidOperationException(Resources.TwitchMigrationAccountMismatch);
+            }
+            HashSet<string> granted = new HashSet<string>(validation["scopes"]?.Values<string>() ?? Enumerable.Empty<string>());
+            return granted.IsSupersetOf(scopes) && validation["expires_in"]?.Type == JTokenType.Integer && (long)validation["expires_in"] >= 60;
+        }
+
+        internal virtual async Task<List<CustomChannelPointRewardModel>> GetMigrationRewards(string broadcasterID, bool manageableOnly = true)
+        {
+            try
+            {
+                string filter = manageableOnly ? "&only_manageable_rewards=true" : string.Empty;
+                JObject result = await this.HttpClient.GetJObjectAsync($"channel_points/custom_rewards?broadcaster_id={broadcasterID}{filter}");
+                if (!(result?["data"] is JArray rewards)) { throw new InvalidOperationException("Missing Twitch reward inventory"); }
+                return rewards.ToObject<List<CustomChannelPointRewardModel>>();
+            }
+            catch (HttpRestRequestException ex) when (ex.Response?.StatusCode == HttpStatusCode.Forbidden)
+            {
+                string message = await ex.Response.Content.ReadAsStringAsync();
+                JObject users = await this.HttpClient.GetJObjectAsync("users");
+                string broadcasterType = (string)users?["data"]?.FirstOrDefault()?["broadcaster_type"];
+                if (broadcasterType == string.Empty && message.Contains("affiliate", StringComparison.OrdinalIgnoreCase))
+                {
+                    return new List<CustomChannelPointRewardModel>();
+                }
+                throw;
+            }
+        }
+
+        internal async Task DeleteMigrationReward(string broadcasterID, Guid rewardID)
+        {
+            if (!await this.HttpClient.DeleteAsync($"channel_points/custom_rewards?broadcaster_id={broadcasterID}&id={rewardID}"))
+            {
+                throw new InvalidOperationException("Twitch reward deletion failed");
+            }
+        }
+
+        internal async Task<CustomChannelPointRewardModel> CreateMigrationReward(string broadcasterID, JObject fields)
+        {
+            JObject result = await this.HttpClient.PostAsync<JObject>($"channel_points/custom_rewards?broadcaster_id={broadcasterID}", AdvancedHttpClient.CreateContentFromObject(fields));
+            CustomChannelPointRewardModel reward = result?["data"]?.FirstOrDefault()?.ToObject<CustomChannelPointRewardModel>();
+            if (reward == null || reward.id == Guid.Empty) { throw new InvalidOperationException("Missing Twitch reward creation result"); }
+            return reward;
+        }
+
+        internal async Task RestoreMigrationReward(string broadcasterID, Guid rewardID, bool enabled, bool paused)
+        {
+            JObject fields = new JObject { ["is_enabled"] = enabled, ["is_paused"] = paused };
+            await this.HttpClient.PatchAsync<JObject>($"channel_points/custom_rewards?broadcaster_id={broadcasterID}&id={rewardID}", AdvancedHttpClient.CreateContentFromObject(fields));
         }
 
         public async Task<UserModel> GetNewAPICurrentUser()
@@ -301,19 +446,19 @@ namespace MixItUp.Base.Services.Twitch.New
             });
         }
 
-        public async Task VIPUser(UserModel channel, string user_id)
+        public Task<bool> SetVIPStatus(UserModel channel, string userID, bool vip)
         {
-            await AsyncRunner.RunAsync(async () =>
+            return AsyncRunner.RunAsync(async () =>
             {
-                await this.HttpClient.PostAsync("channels/vips?broadcaster_id=" + channel.id + "&user_id=" + user_id);
-            });
-        }
+                string path = $"channels/vips?broadcaster_id={channel.id}&user_id={userID}";
+                using var response = vip ? await this.HttpClient.PostAsync(path, AdvancedHttpClient.CreateEmptyContent())
+                    : await this.HttpClient.DeleteAsyncWithResponse(path);
+                if (response.StatusCode == HttpStatusCode.NoContent) { return true; }
+                if (response.StatusCode != HttpStatusCode.UnprocessableEntity) { return false; }
 
-        public async Task UnVIPUser(UserModel channel, string user_id)
-        {
-            await AsyncRunner.RunAsync(async () =>
-            {
-                await this.HttpClient.DeleteAsync("channels/vips?broadcaster_id=" + channel.id + "&user_id=" + user_id);
+                // A repeated grant and an ineligible moderator both return 422.
+                var status = await this.HttpClient.GetJObjectAsync(path);
+                return status?["data"] is JArray users && users.Any(u => (string)u["user_id"] == userID) == vip;
             });
         }
 
@@ -948,9 +1093,10 @@ namespace MixItUp.Base.Services.Twitch.New
             Dictionary<string, string> parameters = new Dictionary<string, string>()
             {
                 { "client_id", this.ClientID },
-                { "scope", ConvertClientScopesToString(scopes) },
+                { "scope", ConvertClientScopesToString(!this.useLegacyApplication && scopes.Contains("channel:manage:broadcast") ? scopes.Append(GuestStarScope) : scopes) },
                 { "response_type", "code" },
                 { "redirect_uri", LocalOAuthKestrelServer.REDIRECT_URL },
+                { "state", state },
             };
 
             if (forceApprovalPrompt)
@@ -975,7 +1121,7 @@ namespace MixItUp.Base.Services.Twitch.New
             };
             FormUrlEncodedContent content = new FormUrlEncodedContent(parameters.AsEnumerable());
 
-            OAuthTokenModel token = await this.HttpClient.PostAsync<OAuthTokenModel>("https://id.twitch.tv/oauth2/token?" + await content.ReadAsStringAsync());
+            OAuthTokenModel token = await RequestToken(content);
             if (token != null)
             {
                 token.clientID = ClientID;
@@ -996,12 +1142,28 @@ namespace MixItUp.Base.Services.Twitch.New
             };
             FormUrlEncodedContent content = new FormUrlEncodedContent(parameters.AsEnumerable());
 
-            OAuthTokenModel newToken = await this.HttpClient.PostAsync<OAuthTokenModel>("https://id.twitch.tv/oauth2/token?" + await content.ReadAsStringAsync());
+            if (this.OAuthToken.clientID != this.ClientID)
+            {
+                throw new InvalidOperationException(Resources.TwitchMigrationAccountMismatch);
+            }
+            OAuthTokenModel newToken = await RequestToken(content);
             if (newToken != null)
             {
                 newToken.clientID = OAuthToken.clientID;
                 newToken.ScopeList = OAuthToken.ScopeList;
                 OAuthToken = newToken;
+            }
+            else { throw new InvalidOperationException(Resources.AuthenticationTokenExchangeFailed); }
+        }
+
+        private static async Task<OAuthTokenModel> RequestToken(FormUrlEncodedContent content)
+        {
+            // OAuth credentials and token responses must not go through REST body logging.
+            using (HttpClient client = HttpConnectionFactory.CreateClient())
+            using (HttpResponseMessage response = await client.PostAsync("https://id.twitch.tv/oauth2/token", content))
+            {
+                response.EnsureSuccessStatusCode();
+                return JSONSerializerHelper.DeserializeFromString<OAuthTokenModel>(await response.Content.ReadAsStringAsync());
             }
         }
 

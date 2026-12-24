@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -158,7 +158,7 @@
     <comment>Manual</comment>
   </data>
   <data name="AccountsDetails" xml:space="preserve">
-    <value>Аккаунт стримера - ваш личный, использующийся для стриминга. Аккаунт бота - отдельный, он будет использоваться для отправки сообщений на вашем канале. Аккаунт бота создаётся вами вручную, также нужно войти в него, прежде чем подключать в Mix It Up.</value>
+    <value>Для AltStream или Razo достаточно подключить аккаунт бота. На других платформах войдите в аккаунт стримера. Если у вас есть отдельный аккаунт бота, войдите в него при подключении бота.</value>
     <comment>Manual</comment>
   </data>
   <data name="AccountsWizardInstructions" xml:space="preserve">
@@ -4169,7 +4169,7 @@ Fuzzy</comment>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandCoinPusherLoseExample" xml:space="preserve">
-    <value>@$username бросает свои монеты в автомат... и ничего не происходит. Все $gametotalmount {0} смотрят на вас.</value>
+    <value>@$username бросает свои монеты в автомат... и ничего не происходит. Все $gametotalamount {0} смотрят на вас.</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandCoinPusherMinimumPayoutMustBePostive" xml:space="preserve">
@@ -4277,7 +4277,7 @@ Fuzzy</comment>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandLockBoxStatusExample" xml:space="preserve">
-    <value>Немного встряхнув коробку, вы догадались, что внутри нее около $gametotalmount {0}.</value>
+    <value>Немного встряхнув коробку, вы догадались, что внутри нее около $gametotalamount {0}.</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandLockBoxSuccessfulExample" xml:space="preserve">
@@ -4356,11 +4356,11 @@ Fuzzy</comment>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandHangmanGameLostExample" xml:space="preserve">
-    <value>Игра проиграна из-за слишком большого количества неудачных догадок; правильный ответ был «$gamehangmanответ». Идет $gametotalamount {0}!</value>
+    <value>Игра проиграна из-за слишком большого количества неудачных догадок; правильный ответ был «$gamehangmananswer». Идет $gametotalamount {0}!</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandHangmanGameWonExample" xml:space="preserve">
-    <value>@$username получил секретное слово "$gamehangmanответ" и выиграл весь банк $gamepayout {0}!</value>
+    <value>@$username получил секретное слово "$gamehangmananswer" и выиграл весь банк $gamepayout {0}!</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandHangmanMaxFailures" xml:space="preserve">
@@ -4372,7 +4372,7 @@ Fuzzy</comment>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandHangmanStatusExample" xml:space="preserve">
-    <value>До сих пор вы правильно поняли $gamehangmancurrent и предположили, что $gamehangmanfailedguesses ошибочны. Заглянув в банк, вы видите внутри него $gametotalmount {0}.</value>
+    <value>До сих пор вы правильно поняли $gamehangmancurrent и предположили, что $gamehangmanfailedguesses ошибочны. Заглянув в банк, вы видите внутри него $gametotalamount {0}.</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandHangmanSuccessfulGuess" xml:space="preserve">
@@ -4459,7 +4459,7 @@ Fuzzy</comment>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandWordScrambleUserSuccessExample" xml:space="preserve">
-    <value>@$username правильно угадал слово "$gamewordscrambleответ" и получил награду в размере $gamepayout {0}!</value>
+    <value>@$username правильно угадал слово "$gamewordscrambleanswer" и получил награду в размере $gamepayout {0}!</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandWordScrambleWordScrambleBegin" xml:space="preserve">
@@ -4709,7 +4709,7 @@ Fuzzy</comment>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandVolcanoStage1StatusExample" xml:space="preserve">
-    <value>Заглянув внутрь, почти ничего не увидишь. Общая сумма: $gametotalmount</value>
+    <value>Заглянув внутрь, почти ничего не увидишь. Общая сумма: $gametotalamount</value>
   </data>
   <data name="GameCommandVolcanoStage2" xml:space="preserve">
     <value>Этап 2</value>
@@ -4719,7 +4719,7 @@ Fuzzy</comment>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandVolcanoStage2StatusExample" xml:space="preserve">
-    <value>Заглянув внутрь, вы видите, что отверстие заполнено более чем наполовину внутри вулкана. Общая сумма: $gametotalmount</value>
+    <value>Заглянув внутрь, вы видите, что отверстие заполнено более чем наполовину внутри вулкана. Общая сумма: $gametotalamount</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandVolcanoStage3" xml:space="preserve">
@@ -4730,7 +4730,7 @@ Fuzzy</comment>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandVolcanoStage3StatusExample" xml:space="preserve">
-    <value>Вещи начинают переливаться с вершины Вулкана. Общая сумма: $gametotalmount</value>
+    <value>Вещи начинают переливаться с вершины Вулкана. Общая сумма: $gametotalamount</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandVolcanoStageMinimumAmountsMustBePositiveNumbers" xml:space="preserve">
@@ -5198,7 +5198,7 @@ Fuzzy</comment>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandWordScrambleUserFailureExample" xml:space="preserve">
-    <value>Никто правильно не угадал слово «$gamewordscrambleответ».</value>
+    <value>Никто правильно не угадал слово «$gamewordscrambleanswer».</value>
     <comment>Manual</comment>
   </data>
   <data name="CommandGroupTimerIntervalMustBePositive" xml:space="preserve">
@@ -5668,7 +5668,7 @@ Fuzzy</comment>
     <value>Служба OBS Studio позволяет вам напрямую взаимодействовать с вашим экземпляром OBS Studio для внесения изменений в сцены и источники.</value>
   </data>
   <data name="OBSStudioInfo2" xml:space="preserve">
-    <value>Подключение OBS Studio можно включить, перейдя в Инструменты -&gt; obs-websocket в OBS Studio и нажав «Включить сервер WebSocket». Убедитесь, что флажок «Включить аутентификацию» снят или вы установили пароль как в OBS Studio, так и в Mix It Up.</value>
+    <value>Подключение OBS Studio можно включить, перейдя в Инструменты -&gt; obs-websocket в OBS Studio и нажав «Включить сервер WebSocket». Убедитесь, что флажок «Включить аутентификацию» снят или вы установили пароль как в OBS Studio, так и в Mix It Up. На этом компьютере используйте ws://127.0.0.1:4455. Для другого компьютера после ws:// укажите имя узла и настроенный порт.</value>
   </data>
   <data name="OBSStudioSuccess" xml:space="preserve">
     <value>Проверка подключения OBS Studio прошла успешно!</value>
@@ -6439,6 +6439,9 @@ Fuzzy</comment>
   </data>
   <data name="StreamlabsOBSFailed" xml:space="preserve">
     <value>Не удалось связаться со Streamlabs OBS.</value>
+  </data>
+  <data name="StreamlabsEventServerConnectionFailed" xml:space="preserve">
+    <value>Не удалось подключиться к серверу событий Streamlabs (sockets.streamlabs.com). Проверьте подключение к сети и повторите попытку.</value>
   </data>
   <data name="StreamlabsWebSocketTokenFailed" xml:space="preserve">
     <value>Не удалось получить токен веб-сокета.</value>
@@ -8658,7 +8661,7 @@ Fuzzy</comment>
     <value>@$username обменял $itemtotal $itemname на @$targetusername за $targetitemtotal $targetitemname</value>
   </data>
   <data name="NewUserWizardAtLeastOneAccountMustBeSignedIn" xml:space="preserve">
-    <value>Необходимо войти как минимум в 1 аккаунт стримера.</value>
+    <value>Чтобы продолжить, подключите аккаунт стримера или бота AltStream либо Razo.</value>
   </data>
   <data name="SettingsAlreadyExistForAccount" xml:space="preserve">
     <value>Уже существуют настройки с той же учетной записью для {0}. Пожалуйста, войдите в систему под другой учетной записью или перезапустите Mix It Up, чтобы выбрать эти настройки из раскрывающегося списка.</value>
@@ -8881,7 +8884,7 @@ Fuzzy</comment>
     <value>Команда «Смешать»|*.miucommand|Все файлы (*.*)|*.*</value>
   </data>
   <data name="SoundFileFormatFilter" xml:space="preserve">
-    <value>Звуковые файлы|*.mp3;*.wav;*.flac;*.mp4;*.m4a;*.aac;*.wma|Все файлы (*.*)|*.*</value>
+    <value>Звуковые файлы|*.mp3;*.wav;*.flac;*.mp4;*.m4a;*.aac;*.wma;*.ogg|Все файлы (*.*)|*.*</value>
   </data>
   <data name="TextFileFormatFilter" xml:space="preserve">
     <value>Текстовые файлы|*.txt|Все файлы (*.*)|*.*</value>
@@ -10667,16 +10670,16 @@ sendParentMessage({ Тип: "ScriptComplete", ID: "{ID}", Результат: р
     <value>Использование Amazon Polly для преобразования текста в речь — это платная услуга AWS, которую непосредственно покрывает Mix It Up, но существуют ограничения на то, сколько мы можем финансово покрыть за использование этой услуги всеми пользователями. Чтобы сбалансировать это, мы ограничиваем использование текста в речь Amazon Polly одним запросом каждые 5 минут. Пользователи могут подключить свои собственные учетные записи AWS, чтобы снять это ограничение, но тогда все расходы за использование Amazon Polly будут выставляться на собственную учетную запись AWS пользователя. Для получения информации о настройке перейдите по ссылке ниже:</value>
   </data>
   <data name="MicrosoftAzureSpeechInfo1" xml:space="preserve">
-    <value>Возможность подключения службы речи Microsoft Azure позволяет вам подключить собственную учетную запись Microsoft Azure, чтобы обойти ограничение скорости использования речи Microsoft Azure по умолчанию с помощью действия преобразования текста в речь.</value>
+    <value>Для Microsoft Azure Speech нужны собственный ресурс Azure Speech, ключ подписки и регион.</value>
   </data>
   <data name="MicrosoftAzureSpeechInfo2" xml:space="preserve">
-    <value>Использование Microsoft Azure Speech для преобразования текста в речь — это платная услуга Microsoft Azure, которую непосредственно покрывает Mix It Up, но существуют ограничения на то, сколько мы можем финансово покрыть за использование службы всеми пользователями. Чтобы сбалансировать это, мы ограничиваем использование преобразования текста в речь Microsoft Azure одним запросом каждые 5 минут. Пользователи могут подключить свои собственные учетные записи Microsoft Azure, чтобы снять это ограничение, но тогда все расходы на использование речи Microsoft Azure будут выставляться на собственную учетную запись Microsoft Azure пользователя. Для получения информации о настройке перейдите по ссылке ниже:</value>
+    <value>Mix It Up не предоставляет общий доступ к Azure Speech. Использование оплачивается через ваш аккаунт Azure по тарифам Microsoft. Подключите ресурс по инструкции ниже.</value>
   </data>
   <data name="NoCustomAmazonPollyAccount" xml:space="preserve">
     <value>Никакая учетная запись Amazon Polly не подключена, поэтому использование будет ограничено 1 действием каждые 5 минут. Чтобы снять это ограничение скорости, посетите раздел Amazon Polly на странице «Услуги» и подключите свою собственную учетную запись Amazon Polly.</value>
   </data>
   <data name="NoCustomMicrosoftAzureSpeechAccount" xml:space="preserve">
-    <value>Ни одна учетная запись Microsoft Azure Speech не подключена, поэтому использование будет ограничено одним действием каждые 5 минут. Чтобы снять это ограничение скорости, посетите раздел «Речь Microsoft Azure» на странице «Службы» и подключите собственную учетную запись Microsoft Azure «Речь».</value>
+    <value>Перед использованием голоса подключите свой ресурс в разделе Сервисы &gt; Microsoft Azure Speech.</value>
   </data>
   <data name="TextToSpeechActionResponsiveVoicePitch" xml:space="preserve">
     <value>Шаг (0–200 %)</value>
@@ -11352,11 +11355,7 @@ sendParentMessage({ Тип: "ScriptComplete", ID: "{ID}", Результат: р
     <value>Цитата Добавлено</value>
   </data>
   <data name="NoStreamerAccountsConnected" xml:space="preserve">
-    <value>В настоящее время не подключено ни одной учетной записи стримера.
-
-Чтобы использовать Mix It Up, необходимо подключить хотя бы одну учетную запись стриминговой платформы.
-
-Пожалуйста, перейдите на страницу "Аккаунты" в главном меню, чтобы подключить аккаунт стриминговой платформы, а затем перезапустите Mix It Up.</value>
+    <value>Нет подключённых аккаунтов. Откройте раздел аккаунтов и подключите аккаунт стримера или бота AltStream либо Razo.</value>
   </data>
   <data name="DisableHardwareAcceleration" xml:space="preserve">
     <value>Отключить аппаратное ускорение</value>
@@ -11486,6 +11485,9 @@ sendParentMessage({ Тип: "ScriptComplete", ID: "{ID}", Результат: р
   </data>
   <data name="KickKicks" xml:space="preserve">
     <value>Kick Kicks</value>
+  </data>
+  <data name="KickKicksGifted" xml:space="preserve">
+    <value>Подаренные Kicks на Kick</value>
   </data>
   <data name="KickKicksCommandsAlreadyExistsDuplicateAmount" xml:space="preserve">
     <value>Уже существует другая команда Kick Kicks с таким же количеством/диапазоном, что и эта команда.</value>
@@ -12132,6 +12134,430 @@ sendParentMessage({ Тип: "ScriptComplete", ID: "{ID}", Результат: р
     <value>Цветовая схема, фон, передний план, полная тема, шрифт интерфейса, общий размер шрифта и размер шрифта окна чата будут сброшены к значениям по умолчанию. Вы уверены?</value>
     <comment>Confirmation prompt shown before resetting the Theme settings page</comment>
   </data>
+  <data name="ChatUserList" xml:space="preserve">
+    <value>Список пользователей чата</value>
+    <comment>Screen reader label for the user list beside the chat window</comment>
+  </data>
+  <data name="ResizeChatUserList" xml:space="preserve">
+    <value>Изменить размер списка пользователей чата</value>
+    <comment>Screen reader label for the splitter between the chat window and the user list</comment>
+  </data>
+  <data name="ShowHideChatActionButtons" xml:space="preserve">
+    <value>Показать или скрыть кнопки действий в чате</value>
+    <comment>Screen reader label for the small toggle that collapses the row of buttons above chat</comment>
+  </data>
+  <data name="UsernameSuggestions" xml:space="preserve">
+    <value>Подсказки имён пользователей</value>
+    <comment>Screen reader label for the username suggestion list that opens while typing in chat</comment>
+  </data>
+  <data name="EmoteSuggestions" xml:space="preserve">
+    <value>Подсказки смайликов</value>
+    <comment>Screen reader label for the emote suggestion list that opens while typing in chat</comment>
+  </data>
+  <data name="NavigationMenu" xml:space="preserve">
+    <value>Меню навигации</value>
+    <comment>Screen reader label for the main navigation menu and the button that opens it</comment>
+  </data>
+  <data name="CloseNavigationMenu" xml:space="preserve">
+    <value>Закрыть меню навигации</value>
+    <comment>Screen reader label for the button that closes the navigation drawer</comment>
+  </data>
+  <data name="EditNavigationMenu" xml:space="preserve">
+    <value>Изменить меню навигации</value>
+    <comment>Screen reader label for the toggle that switches the navigation menu into reorder and hide mode</comment>
+  </data>
+  <data name="ShowMenuItemFormat" xml:space="preserve">
+    <value>Показать {0}</value>
+    <comment>Format for the screen reader label on each navigation menu visibility checkbox, filled with the menu entry name</comment>
+  </data>
+  <data name="ConnectionLost" xml:space="preserve">
+    <value>Соединение потеряно</value>
+    <comment>Screen reader label for the alert button shown when a platform connection drops</comment>
+  </data>
+  <data name="SourceCode" xml:space="preserve">
+    <value>Исходный код</value>
+    <comment>Screen reader label for links and buttons that open the project's source repository</comment>
+  </data>
+  <data name="Wiki" xml:space="preserve">
+    <value>Вики</value>
+    <comment>Screen reader label for the button that opens the help wiki</comment>
+  </data>
+  <data name="EnableDisableFormat" xml:space="preserve">
+    <value>Включить или отключить {0}</value>
+    <comment>Format for the screen reader label on a per-item enable switch, filled with the item name</comment>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Выбрать всё</value>
+    <comment>Screen reader label for the checkbox in a table header that selects every row</comment>
+  </data>
+  <data name="OpenStream" xml:space="preserve">
+    <value>Открыть трансляцию</value>
+    <comment>Screen reader label for the button that opens a broadcast in the browser</comment>
+  </data>
+  <data name="GiveawayRequireClaim" xml:space="preserve">
+    <value>Требовать от победителя подтверждения получения приза</value>
+    <comment>Screen reader label for the giveaway option that makes winners claim their prize in chat</comment>
+  </data>
+  <data name="GiveawayAllowPastWinners" xml:space="preserve">
+    <value>Разрешить участие прошлым победителям</value>
+    <comment>Screen reader label for the giveaway option that lets previous winners enter again</comment>
+  </data>
+  <data name="UseCommunityBannedWordsList" xml:space="preserve">
+    <value>Использовать список запрещённых слов сообщества</value>
+    <comment>Screen reader label for the moderation toggle that adopts the shared community banned word list</comment>
+  </data>
+  <data name="FilteredWords" xml:space="preserve">
+    <value>Фильтруемые слова</value>
+    <comment>Screen reader label for the moderation box listing words to filter, one per line</comment>
+  </data>
+  <data name="MaxCapsType" xml:space="preserve">
+    <value>Способ подсчёта ограничения на заглавные буквы</value>
+    <comment>Screen reader label for the selector that chooses how the max caps limit is counted</comment>
+  </data>
+  <data name="MaxPunctuationSymbolsEmotes" xml:space="preserve">
+    <value>Ограничение на знаки препинания, символы и смайлики</value>
+    <comment>Screen reader label for the moderation limit on punctuation, symbols and emotes</comment>
+  </data>
+  <data name="MaxPunctuationSymbolsEmotesType" xml:space="preserve">
+    <value>Способ подсчёта ограничения на знаки препинания, символы и смайлики</value>
+    <comment>Screen reader label for the selector that chooses how the punctuation, symbols and emotes limit is counted</comment>
+  </data>
+  <data name="BlockLinks" xml:space="preserve">
+    <value>Блокировать ссылки</value>
+    <comment>Screen reader label for the moderation toggle that blocks links in chat</comment>
+  </data>
+  <data name="MusicPlayerTrackPosition" xml:space="preserve">
+    <value>Позиция в треке</value>
+    <comment>Screen reader label for the music player scrubber</comment>
+  </data>
+  <data name="MusicPlayerPreviousTrack" xml:space="preserve">
+    <value>Предыдущий трек</value>
+    <comment>Screen reader label for the music player previous track button</comment>
+  </data>
+  <data name="MusicPlayerPlayPause" xml:space="preserve">
+    <value>Воспроизведение/пауза</value>
+    <comment>Screen reader label for the music player play and pause button</comment>
+  </data>
+  <data name="MusicPlayerNextTrack" xml:space="preserve">
+    <value>Следующий трек</value>
+    <comment>Screen reader label for the music player next track button</comment>
+  </data>
+  <data name="EnableQuotes" xml:space="preserve">
+    <value>Включить цитаты</value>
+    <comment>Screen reader label for the toggle that turns the quote system on</comment>
+  </data>
+  <data name="QuotesLatestAtTop" xml:space="preserve">
+    <value>Сначала показывать новые цитаты</value>
+    <comment>Screen reader label for the button that flips the quote list sort order</comment>
+  </data>
+  <data name="EnableRedemptionStore" xml:space="preserve">
+    <value>Включить магазин наград</value>
+    <comment>Screen reader label for the toggle that turns the redemption store on</comment>
+  </data>
+  <data name="TimersRandomize" xml:space="preserve">
+    <value>Перемешать порядок таймеров</value>
+    <comment>Screen reader label for the toggle that randomises timer order</comment>
+  </data>
+  <data name="TimersDisableAll" xml:space="preserve">
+    <value>Отключить все таймеры</value>
+    <comment>Screen reader label for the toggle that disables every timer</comment>
+  </data>
+  <data name="CommunityCommandsSeeMore" xml:space="preserve">
+    <value>Показать больше команд в этой категории</value>
+    <comment>Screen reader label for the arrow that opens a full community command category</comment>
+  </data>
+  <data name="SearchResults" xml:space="preserve">
+    <value>Результаты поиска</value>
+    <comment>Screen reader label for a list of search results</comment>
+  </data>
+  <data name="CommunityCommandsRatingsAndReviews" xml:space="preserve">
+    <value>Оценки и отзывы</value>
+    <comment>Screen reader label for the review list on a community command's detail page</comment>
+  </data>
+  <data name="ConditionalClauses" xml:space="preserve">
+    <value>Условия</value>
+    <comment>Screen reader label for the list of clauses in a conditional action</comment>
+  </data>
+  <data name="OverlayHtml" xml:space="preserve">
+    <value>HTML оверлея</value>
+    <comment>Screen reader label for the HTML editor on a custom overlay item</comment>
+  </data>
+  <data name="OverlayCss" xml:space="preserve">
+    <value>CSS оверлея</value>
+    <comment>Screen reader label for the CSS editor on a custom overlay item</comment>
+  </data>
+  <data name="OverlayJavascript" xml:space="preserve">
+    <value>JavaScript оверлея</value>
+    <comment>Screen reader label for the Javascript editor on a custom overlay item</comment>
+  </data>
+  <data name="Parameters" xml:space="preserve">
+    <value>Параметры</value>
+    <comment>Screen reader label for a list of parameters</comment>
+  </data>
+  <data name="Variables" xml:space="preserve">
+    <value>Переменные</value>
+    <comment>Screen reader label for a list of variables</comment>
+  </data>
+  <data name="RequestHeaders" xml:space="preserve">
+    <value>Заголовки запроса</value>
+    <comment>Screen reader label for the header list on a web request action</comment>
+  </data>
+  <data name="JSONValues" xml:space="preserve">
+    <value>Значения JSON</value>
+    <comment>Screen reader label for the list mapping JSON values to special identifiers</comment>
+  </data>
+  <data name="Bold" xml:space="preserve">
+    <value>Полужирный</value>
+    <comment>Screen reader label for the bold text style toggle</comment>
+  </data>
+  <data name="Italics" xml:space="preserve">
+    <value>Курсив</value>
+    <comment>Screen reader label for the italic text style toggle</comment>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>Подчёркивание</value>
+    <comment>Screen reader label for the underline text style toggle</comment>
+  </data>
+  <data name="LeftAlignment" xml:space="preserve">
+    <value>Выровнять по левому краю</value>
+    <comment>Screen reader label for the left text alignment toggle</comment>
+  </data>
+  <data name="CenterAlignment" xml:space="preserve">
+    <value>Выровнять по центру</value>
+    <comment>Screen reader label for the center text alignment toggle</comment>
+  </data>
+  <data name="RightAlignment" xml:space="preserve">
+    <value>Выровнять по правому краю</value>
+    <comment>Screen reader label for the right text alignment toggle</comment>
+  </data>
+  <data name="JustifyAlignment" xml:space="preserve">
+    <value>Выровнять по ширине</value>
+    <comment>Screen reader label for the justified text alignment toggle</comment>
+  </data>
+  <data name="FontStyle" xml:space="preserve">
+    <value>Начертание шрифта</value>
+    <comment>Screen reader label for the group of bold, italic and underline toggles</comment>
+  </data>
+  <data name="TextAlignment" xml:space="preserve">
+    <value>Выравнивание текста</value>
+    <comment>Screen reader label for the group of text alignment toggles</comment>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>Оценка</value>
+    <comment>Screen reader label for a star rating control</comment>
+  </data>
+  <data name="ResizePanels" xml:space="preserve">
+    <value>Изменить размер панелей</value>
+    <comment>Screen reader label for the splitter between two resizable panels</comment>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>Теги</value>
+    <comment>Screen reader label for a list of channel tags</comment>
+  </data>
+  <data name="Answers" xml:space="preserve">
+    <value>Ответы</value>
+    <comment>Screen reader label for the list of answers on a trivia game</comment>
+  </data>
+  <data name="WordWrap" xml:space="preserve">
+    <value>Перенос по словам</value>
+    <comment>Screen reader label for the word wrap toggle in a code editor</comment>
+  </data>
+  <data name="ShowWhitespace" xml:space="preserve">
+    <value>Показать пробельные символы</value>
+    <comment>Screen reader label for the whitespace toggle in a code editor</comment>
+  </data>
+  <data name="Metrics" xml:space="preserve">
+    <value>Показатели</value>
+    <comment>Screen reader label for a list of user metrics</comment>
+  </data>
+  <data name="ColorHexValue" xml:space="preserve">
+    <value>Шестнадцатеричное значение</value>
+    <comment>Screen reader label for the hex entry in the color picker</comment>
+  </data>
+  <data name="ScanForMissingFiles" xml:space="preserve">
+    <value>Найти отсутствующие файлы</value>
+    <comment>Screen reader label for the button that starts the missing file scan</comment>
+  </data>
+  <data name="MissingFiles" xml:space="preserve">
+    <value>Отсутствующие файлы</value>
+    <comment>Screen reader label for the table of missing files</comment>
+  </data>
+  <data name="Ranks" xml:space="preserve">
+    <value>Ранги</value>
+    <comment>Screen reader label for the list of ranks on a currency</comment>
+  </data>
+  <data name="InventoryItems" xml:space="preserve">
+    <value>Предметы инвентаря</value>
+    <comment>Screen reader label for the list of items in an inventory</comment>
+  </data>
+  <data name="Prizes" xml:space="preserve">
+    <value>Призы</value>
+    <comment>Screen reader label for the list of prizes on a wheel</comment>
+  </data>
+  <data name="ContentClassificationLabels" xml:space="preserve">
+    <value>Метки классификации контента</value>
+    <comment>Screen reader label for the list of Twitch content classification labels</comment>
+  </data>
+  <data name="ColorSpectrum" xml:space="preserve">
+    <value>Цветовой спектр</value>
+    <comment>Screen reader label for the two-dimensional color picker</comment>
+  </data>
+  <data name="PickColor" xml:space="preserve">
+    <value>Выбрать цвет</value>
+    <comment>Screen reader label for the button that opens the color picker</comment>
+  </data>
+  <data name="ChatCommandTriggers" xml:space="preserve">
+    <value>Триггеры команд</value>
+    <comment>Screen reader label for the box listing a chat command's triggers</comment>
+  </data>
+  <data name="GoalSegments" xml:space="preserve">
+    <value>Сегменты цели</value>
+    <comment>Screen reader label for the list of segments on a goal widget</comment>
+  </data>
+  <data name="EndCreditsSections" xml:space="preserve">
+    <value>Разделы финальных титров</value>
+    <comment>Screen reader label for the list of sections in the end credits widget</comment>
+  </data>
+  <data name="EventTypes" xml:space="preserve">
+    <value>Типы событий</value>
+    <comment>Screen reader label for the list of event types a widget reacts to</comment>
+  </data>
+  <data name="SimplePosition" xml:space="preserve">
+    <value>Простое позиционирование</value>
+    <comment>Screen reader label for the grid of nine preset position buttons</comment>
+  </data>
+  <data name="TestParameterValue" xml:space="preserve">
+    <value>Тестовое значение параметра</value>
+    <comment>Screen reader label for a value entered when testing a command</comment>
+  </data>
+  <data name="ModifierShift" xml:space="preserve">
+    <value>Shift</value>
+    <comment>Screen reader label for the Shift modifier checkbox in the hotkey editor</comment>
+  </data>
+  <data name="ModifierControl" xml:space="preserve">
+    <value>Ctrl</value>
+    <comment>Screen reader label for the Ctrl modifier checkbox in the hotkey editor</comment>
+  </data>
+  <data name="ModifierAlt" xml:space="preserve">
+    <value>Alt</value>
+    <comment>Screen reader label for the Alt modifier checkbox in the hotkey editor</comment>
+  </data>
+  <data name="CommandGroups" xml:space="preserve">
+    <value>Группы команд</value>
+    <comment>Screen reader label for the list of command groups on a commands screen</comment>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Категории</value>
+    <comment>Screen reader label for a list of categories</comment>
+  </data>
+  <data name="Icons" xml:space="preserve">
+    <value>Значки</value>
+    <comment>Screen reader label for the icon list on the icon map screen</comment>
+  </data>
+  <data name="IconAlternates" xml:space="preserve">
+    <value>Другие названия значков</value>
+    <comment>Screen reader label for the alternate icon names shown beside an icon</comment>
+  </data>
+  <data name="CurrenciesRanksAndInventories" xml:space="preserve">
+    <value>Валюты, ранги и инвентари</value>
+    <comment>Screen reader label for the table listing every currency, rank and inventory</comment>
+  </data>
+  <data name="TestCommandFormat" xml:space="preserve">
+    <value>Проверить {0}</value>
+    <comment>Format for the screen reader label on a row's test button, filled with the command name</comment>
+  </data>
+  <data name="StopCommandFormat" xml:space="preserve">
+    <value>Остановить {0}</value>
+    <comment>Format for the screen reader label on a row's stop button, filled with the command name</comment>
+  </data>
+  <data name="EditCommandFormat" xml:space="preserve">
+    <value>Изменить {0}</value>
+    <comment>Format for the screen reader label on a row's edit button, filled with the item name</comment>
+  </data>
+  <data name="DeleteCommandFormat" xml:space="preserve">
+    <value>Удалить {0}</value>
+    <comment>Format for the screen reader label on a row's delete button, filled with the item name</comment>
+  </data>
+  <data name="EnableDisableCommandFormat" xml:space="preserve">
+    <value>Включить или отключить {0}</value>
+    <comment>Format for the screen reader label on a row's enable switch, filled with the command name</comment>
+  </data>
+  <data name="CopyFormat" xml:space="preserve">
+    <value>Копировать {0}</value>
+    <comment>Format for the screen reader label on a row's copy button, filled with the item name</comment>
+  </data>
+  <data name="MoveUpFormat" xml:space="preserve">
+    <value>Переместить {0} вверх</value>
+    <comment>Format for the screen reader label on a row's move up button, filled with the item name</comment>
+  </data>
+  <data name="MoveDownFormat" xml:space="preserve">
+    <value>Переместить {0} вниз</value>
+    <comment>Format for the screen reader label on a row's move down button, filled with the item name</comment>
+  </data>
+  <data name="RemoveFormat" xml:space="preserve">
+    <value>Убрать {0}</value>
+    <comment>Format for the screen reader label on a row's remove button, filled with the item name</comment>
+  </data>
+  <data name="OpenFormat" xml:space="preserve">
+    <value>Открыть {0}</value>
+    <comment>Format for the screen reader label on a row's open button, filled with the item name</comment>
+  </data>
+  <data name="RaidFormat" xml:space="preserve">
+    <value>Начать рейд на канал {0}</value>
+    <comment>Format for the screen reader label on a row's raid button, filled with the channel name</comment>
+  </data>
+  <data name="CancelFormat" xml:space="preserve">
+    <value>Отменить {0}</value>
+    <comment>Format for the screen reader label on a row's cancel button, filled with the command name</comment>
+  </data>
+  <data name="ReplayFormat" xml:space="preserve">
+    <value>Воспроизвести {0} ещё раз</value>
+    <comment>Format for the screen reader label on a row's replay button, filled with the command name</comment>
+  </data>
+  <data name="SelectFormat" xml:space="preserve">
+    <value>Выбрать {0}</value>
+    <comment>Format for the screen reader label on a row's selection checkbox, filled with the item name</comment>
+  </data>
+  <data name="RefundFormat" xml:space="preserve">
+    <value>Вернуть средства за {0}</value>
+    <comment>Format for the screen reader label on a row's refund button, filled with the product name</comment>
+  </data>
+  <data name="ManualRedeemFormat" xml:space="preserve">
+    <value>Обменять баллы на {0} вручную</value>
+    <comment>Format for the screen reader label on a row's manual redeem button, filled with the product name</comment>
+  </data>
+  <data name="ResetFormat" xml:space="preserve">
+    <value>Сбросить {0}</value>
+    <comment>Format for the screen reader label on a row's reset button, filled with the widget name</comment>
+  </data>
+  <data name="CopyLinkFormat" xml:space="preserve">
+    <value>Скопировать ссылку на {0}</value>
+    <comment>Format for the screen reader label on a row's copy link button, filled with the widget name</comment>
+  </data>
+  <data name="SeeMoreCategoryFormat" xml:space="preserve">
+    <value>Показать больше команд из категории {0}</value>
+    <comment>Format for the screen reader label on a category's see more arrow, filled with the category name</comment>
+  </data>
+  <data name="LaunchFormat" xml:space="preserve">
+    <value>Запустить {0}</value>
+    <comment>Format for the screen reader label on a row's launch button, filled with the endpoint name</comment>
+  </data>
+  <data name="EditDateFormat" xml:space="preserve">
+    <value>Изменить дату для {0}</value>
+    <comment>Format for the screen reader label on a row's date button, filled with the quote text</comment>
+  </data>
+  <data name="EditTimeFormat" xml:space="preserve">
+    <value>Изменить время для {0}</value>
+    <comment>Format for the screen reader label on a row's time button, filled with the quote text</comment>
+  </data>
+  <data name="OptionalArgumentFormat" xml:space="preserve">
+    <value>{0} — необязательный параметр</value>
+    <comment>Format for the screen reader label on an argument row's optional checkbox, filled with the argument name</comment>
+  </data>
+  <data name="AnyOrderFormat" xml:space="preserve">
+    <value>Любой порядок для {0}</value>
+    <comment>Format for the screen reader label on a slot outcome's any order toggle, filled with the first symbol</comment>
+  </data>
   <data name="Veadotube" xml:space="preserve">
     <value>veadotube</value>
   </data>
@@ -12550,5 +12976,839 @@ sendParentMessage({ Тип: "ScriptComplete", ID: "{ID}", Результат: р
   </data>
   <data name="VPZoneChannelPointsGrantFailed" xml:space="preserve">
     <value>Не удалось начислить очки канала VPZone. Требуется привязанный к каналу API-ключ с областью начисления.</value>
+  </data>
+  <data name="NotYetRated" xml:space="preserve">
+    <value>Пока нет оценок</value>
+  </data>
+  <data name="OBSStudioAutoStartReplayBuffer" xml:space="preserve">
+    <value>Автоматически запускать буфер повтора</value>
+  </data>
+  <data name="ToggleSourceVisibility" xml:space="preserve">
+    <value>Переключить видимость источника</value>
+  </data>
+  <data name="SearchFirstOccurrenceInFile" xml:space="preserve">
+    <value>Найти первое совпадение в файле</value>
+  </data>
+  <data name="SearchAndLoopInFile" xml:space="preserve">
+    <value>Найти и перебрать совпадения в файле</value>
+  </data>
+  <data name="FileSearchLineNumberHint" xml:space="preserve">
+    <value>Результат содержит найденную строку. Добавьте linenumber к имени специального идентификатора, чтобы получить номер строки (0, если совпадений нет).</value>
+  </data>
+  <data name="ChangeChannelName" xml:space="preserve">
+    <value>Изменить название канала</value>
+  </data>
+  <data name="DiscordChannelNameInvalid" xml:space="preserve">
+    <value>Название канала должно содержать от 1 до 100 символов.</value>
+  </data>
+  <data name="DiscordManageChannelsRequired" xml:space="preserve">
+    <value>Боту Discord нужно разрешение «Управлять каналами». Подключите Discord заново или выдайте это разрешение его роли и каналу.</value>
+  </data>
+  <data name="DiscardUnsavedCommandChanges" xml:space="preserve">
+    <value>В команде есть несохранённые изменения. Отменить их и закрыть?</value>
+  </data>
+  <data name="HidePlatformActionsAndEvents" xml:space="preserve">
+    <value>Скрыть действия и события платформ</value>
+  </data>
+  <data name="EndPoll" xml:space="preserve">
+    <value>Завершить опрос</value>
+  </data>
+  <data name="GetActivePoll" xml:space="preserve">
+    <value>Получить активный опрос</value>
+  </data>
+  <data name="PollIdentifier" xml:space="preserve">
+    <value>ID опроса</value>
+  </data>
+  <data name="AllowMultipleSelections" xml:space="preserve">
+    <value>Разрешить несколько вариантов</value>
+  </data>
+  <data name="VeloraPollSettingsHint" xml:space="preserve">
+    <value>Введите 2–6 вариантов, по одному в строке, и длительность 15–3600 секунд. Результаты: $velorapoll и $velorapollid.</value>
+  </data>
+  <data name="CollectDiagnostics" xml:space="preserve">
+    <value>Собрать и отправить диагностику</value>
+  </data>
+  <data name="DiagnosticsAccessCode" xml:space="preserve">
+    <value>Введите шестизначный код поддержки.</value>
+  </data>
+  <data name="DiagnosticsSuccess" xml:space="preserve">
+    <value>Диагностика добавлена к вашему запросу в поддержку.</value>
+  </data>
+  <data name="DiagnosticsFailure" xml:space="preserve">
+    <value>Диагностика отправлена не полностью. Повторите отправку тех же подготовленных файлов или обратитесь в поддержку.</value>
+  </data>
+  <data name="DiagnosticsPartialConsent" xml:space="preserve">
+    <value>Для некоторых проверок Windows нужны права администратора. Отправить доступную диагностику?</value>
+  </data>
+  <data name="DiagnosticsConsent" xml:space="preserve">
+    <value>Отправить команде Mix It Up для этого запроса оригиналы сохранённых настроек, базу данных, семь журналов, сведения об установке, Windows, сети и проверках интеграций? Данные в файлах не скрываются и могут содержать учётные данные и личную информацию.</value>
+  </data>
+  <data name="IUnderstand" xml:space="preserve">
+    <value>Я понимаю и даю согласие</value>
+  </data>
+  <data name="TwitchChannelSharedChatStarted" xml:space="preserve">
+    <value>Общий чат Twitch начат</value>
+  </data>
+  <data name="TwitchChannelSharedChatEnded" xml:space="preserve">
+    <value>Общий чат Twitch завершён</value>
+  </data>
+  <data name="ReconnectServices" xml:space="preserve">
+    <value>Переподключить сервисы</value>
+  </data>
+  <data name="RepeatCurrentSong" xml:space="preserve">
+    <value>Повторять текущую песню</value>
+  </data>
+  <data name="LaunchAtLogin" xml:space="preserve">
+    <value>Запускать Mix It Up при входе в Windows</value>
+  </data>
+  <data name="TwitchMigrationFailed" xml:space="preserve">
+    <value>Обновление подключения к Twitch не завершено. Повторите попытку, чтобы продолжить. Если ошибка повторится, обратитесь в службу поддержки и приложите журнал приложения.</value>
+  </data>
+  <data name="TwitchMigrationRewardPromptRejected" xml:space="preserve">
+    <value>Twitch отклонил описание награды за баллы канала «{0}». Измените или удалите описание ниже, чтобы продолжить (не более 200 символов). Можно отменить действие и продолжить позже.</value>
+  </data>
+  <data name="TwitchMigrationRewardPaused" xml:space="preserve">
+    <value>Обновление подключения к Twitch остановлено, поскольку Twitch отклонил описание «{0}». Повторите попытку, чтобы изменить описание и продолжить. Восстановление старой резервной копии не вернёт удалённые награды Twitch.</value>
+  </data>
+  <data name="TwitchMigrationRewardFailed" xml:space="preserve">
+    <value>Обновление подключения к Twitch остановлено при обновлении награды за баллы канала «{0}». Повторите попытку, чтобы продолжить. Если ошибка повторится, обратитесь в службу поддержки и приложите журнал приложения перед восстановлением резервной копии.</value>
+  </data>
+  <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
+    <value>Этот вход в Twitch не соответствует ожидаемой учётной записи или приложению. Войдите в ту же учётную запись Twitch и повторите попытку.</value>
+  </data>
+  <data name="TwitchMigrationTitle" xml:space="preserve">
+    <value>Повторное подключение к Twitch</value>
+  </data>
+  <data name="TwitchMigrationPrompt" xml:space="preserve">
+    <value>Войдите в ту же учётную запись стримера Twitch, чтобы обновить подключение. Mix It Up перенесёт свои награды за баллы канала и обновит связанные команды. Пользовательские изображения наград нужно будет загрузить в Twitch заново.</value>
+  </data>
+  <data name="TwitchMigrationBotOptional" xml:space="preserve">
+    <value>Вход в учётную запись бота необязателен. Если пропустить этот шаг, бот будет отключён до повторного входа.</value>
+  </data>
+  <data name="TwitchMigrationSignedIn" xml:space="preserve">
+    <value>Вход выполнен</value>
+  </data>
+  <data name="MuteAudioSource" xml:space="preserve">
+    <value>Отключить звук источника</value>
+  </data>
+  <data name="UnmuteAudioSource" xml:space="preserve">
+    <value>Включить звук источника</value>
+  </data>
+  <data name="ToggleAudioMute" xml:space="preserve">
+    <value>Переключить отключение звука</value>
+  </data>
+  <data name="VelumStudio" xml:space="preserve"><value>Velum Studio</value></data>
+  <data name="VelumStudioInfo" xml:space="preserve"><value>Для удалённых подключений нужен токен аутентификации. Локальные подключения находят токен автоматически. Оставьте адрес пустым для поиска локального экземпляра.</value></data>
+  <data name="VelumStudioToken" xml:space="preserve"><value>Токен аутентификации (только удалённо)</value></data>
+  <data name="VelumStudioFingerprint" xml:space="preserve"><value>Отпечаток сертификата (необязательно)</value></data>
+  <data name="VelumStudioInvalidConnection" xml:space="preserve"><value>Используйте адрес ws:// или wss://. Если указан отпечаток сертификата, он должен содержать 64 шестнадцатеричных символа.</value></data>
+  <data name="RunHotKeyByName" xml:space="preserve">
+    <value>Запустить горячую клавишу по имени</value>
+  </data>
+  <data name="HotKeyPress" xml:space="preserve">
+    <value>Нажатие клавиши</value>
+  </data>
+  <data name="HotKeyDown" xml:space="preserve">
+    <value>При нажатии</value>
+  </data>
+  <data name="HotKeyUp" xml:space="preserve">
+    <value>При отпускании</value>
+  </data>
+  <data name="HotKeyTriggerMode" xml:space="preserve">
+    <value>Режим срабатывания</value>
+  </data>
+  <data name="HotKeyUnavailable" xml:space="preserve">
+    <value>Это сочетание клавиш недоступно.</value>
+  </data>
+  <data name="Joystick" xml:space="preserve">
+    <value>Joystick.tv</value>
+  </data>
+  <data name="LogInWithJoystick" xml:space="preserve">
+    <value>Войдите в систему с помощью Joystick.tv</value>
+  </data>
+  <data name="LogOutOfJoystick" xml:space="preserve">
+    <value>Выход из системы Joystick.tv</value>
+  </data>
+  <data name="JoystickChannelStreamStart" xml:space="preserve">
+    <value>Начало потока канала Joystick.tv</value>
+  </data>
+  <data name="JoystickChannelStreamStop" xml:space="preserve">
+    <value>Joystick.tv Channel Остановка потока</value>
+  </data>
+  <data name="JoystickChannelFollowed" xml:space="preserve">
+    <value>Joystick.tv Channel Отслеживается</value>
+  </data>
+  <data name="JoystickChannelSubscribed" xml:space="preserve">
+    <value>Подпишись на канал Joystick.tv</value>
+  </data>
+  <data name="JoystickChannelResubscribed" xml:space="preserve">
+    <value>Joystick.tv Channel Повторная подписка</value>
+  </data>
+  <data name="JoystickChannelSubscriptionGifted" xml:space="preserve">
+    <value>Joystick.tv Channel Подаренная подписка</value>
+  </data>
+  <data name="JoystickChannelMassSubscriptionsGifted" xml:space="preserve">
+    <value>Массовая подписка на канал Joystick.tv Channel в подарок</value>
+  </data>
+  <data name="JoystickChannelTipped" xml:space="preserve">
+    <value>Чаевые в токенах на Joystick.tv</value>
+  </data>
+  <data name="JoystickTipped" xml:space="preserve">
+    <value>Чаевые в токенах на Joystick.tv</value>
+  </data>
+  <data name="LatestJoystickTipped" xml:space="preserve">
+    <value>Последние чаевые в токенах на Joystick.tv</value>
+  </data>
+  <data name="AltStreamChannelStreamStart" xml:space="preserve">
+    <value>Начало потока канала AltStream</value>
+  </data>
+  <data name="AltStreamChannelStreamStop" xml:space="preserve">
+    <value>AltStream Channel Остановка потока</value>
+  </data>
+  <data name="AltStreamChannelRaided" xml:space="preserve">
+    <value>Канал AltStream подвергся нападению</value>
+  </data>
+  <data name="AltStreamChannelPointsRedeemed" xml:space="preserve">
+    <value>Использованные баллы канала AltStream</value>
+  </data>
+  <data name="AltStreamChannelPoints" xml:space="preserve">
+    <value>Очки канала AltStream</value>
+  </data>
+  <data name="RazoChannelStreamStart" xml:space="preserve">
+    <value>Начало потока канала Razo</value>
+  </data>
+  <data name="RazoChannelStreamStop" xml:space="preserve">
+    <value>Razo Channel Остановка потока</value>
+  </data>
+  <data name="RazoChannelFollowed" xml:space="preserve">
+    <value>Razo Channel Отслеживается</value>
+  </data>
+  <data name="RazoChannelSubscribed" xml:space="preserve">
+    <value>Подпишись на канал Razo</value>
+  </data>
+  <data name="RazoChannelResubscribed" xml:space="preserve">
+    <value>Razo Channel Повторная подписка</value>
+  </data>
+  <data name="RazoChannelMassSubscriptionsGifted" xml:space="preserve">
+    <value>Массовая подписка на канал Razo Channel в подарок</value>
+  </data>
+  <data name="RazoChannelRaided" xml:space="preserve">
+    <value>Канал Razo подвергся нападению</value>
+  </data>
+  <data name="RazoChannelClipCreated" xml:space="preserve">
+    <value>Создан клип канала Razo</value>
+  </data>
+  <data name="Razo" xml:space="preserve">
+    <value>Razo</value>
+  </data>
+  <data name="AltStream" xml:space="preserve">
+    <value>AltStream</value>
+  </data>
+  <data name="RazoChannelGift" xml:space="preserve">
+    <value>Подарок в Razos</value>
+  </data>
+  <data name="RazoGift" xml:space="preserve">
+    <value>Подарок в Razos</value>
+  </data>
+  <data name="LatestRazoGift" xml:space="preserve">
+    <value>Последний подарок в Razos</value>
+  </data>
+  <data name="RazoChannelClipFeatured" xml:space="preserve">
+    <value>Razo · Рекомендованный клип</value>
+  </data>
+  <data name="RazoChannelBoost" xml:space="preserve">
+    <value>Razo · Продвижение канала</value>
+  </data>
+  <data name="RazoChannelJumpscare" xml:space="preserve">
+    <value>Razo · Скример</value>
+  </data>
+  <data name="RazoPrivateCode" xml:space="preserve">
+    <value>Приватный код</value>
+  </data>
+  <data name="RazoGiftedSubscriptions" xml:space="preserve">
+    <value>Razo · Подаренные подписки</value>
+  </data>
+  <data name="FulfillRedemption" xml:space="preserve">
+    <value>Выполнить запрос награды</value>
+  </data>
+  <data name="RefundRedemption" xml:space="preserve">
+    <value>Вернуть баллы за награду</value>
+  </data>
+  <data name="RedemptionIdentifier" xml:space="preserve">
+    <value>Идентификатор запроса награды</value>
+  </data>
+  <data name="RestartToUpdate" xml:space="preserve">
+    <value>Перезапустить для применения обновления</value>
+  </data>
+  <data name="ShowAltStreamChannelPoints" xml:space="preserve">
+    <value>Показать очки канала AltStream</value>
+  </data>
+  <data name="AlertAltStreamChannelPointRedeemed" xml:space="preserve">
+    <value>{0} использовал(а) {1}</value>
+    <comment>{0} is the name of the user, {1} is the name of the reward</comment>
+  </data>
+  <data name="AltStreamChannelFollowed" xml:space="preserve">
+    <value>Новый подписчик канала AltStream</value>
+  </data>
+  <data name="AltStreamMessagePinned" xml:space="preserve">
+    <value>Сообщение закреплено в AltStream</value>
+  </data>
+  <data name="AltStreamMessageUnpinned" xml:space="preserve">
+    <value>Сообщение откреплено в AltStream</value>
+  </data>
+  <data name="AltStreamOutgoingRaidStarted" xml:space="preserve">
+    <value>Исходящий рейд AltStream начат</value>
+  </data>
+  <data name="AltStreamOutgoingRaidCancelled" xml:space="preserve">
+    <value>Исходящий рейд AltStream отменён</value>
+  </data>
+  <data name="AltStreamShoutout" xml:space="preserve">
+    <value>Рекомендация канала AltStream</value>
+  </data>
+  <data name="AltStreamSystemMessage" xml:space="preserve">
+    <value>Системное сообщение AltStream</value>
+  </data>
+  <data name="GetChannelInfo" xml:space="preserve">
+    <value>Получить сведения о канале</value>
+  </data>
+  <data name="GetChannelPanels" xml:space="preserve">
+    <value>Получить панели канала</value>
+  </data>
+  <data name="GetChannelRewards" xml:space="preserve">
+    <value>Получить награды канала</value>
+  </data>
+  <data name="GetChannelEmotes" xml:space="preserve">
+    <value>Получить смайлы канала</value>
+  </data>
+  <data name="GetChannelTags" xml:space="preserve">
+    <value>Получить теги канала</value>
+  </data>
+  <data name="GetUserProfile" xml:space="preserve">
+    <value>Получить профиль пользователя</value>
+  </data>
+  <data name="GetUserSettings" xml:space="preserve">
+    <value>Получить публичные настройки пользователя</value>
+  </data>
+  <data name="GetUserAchievements" xml:space="preserve">
+    <value>Получить достижения пользователя</value>
+  </data>
+  <data name="GetStickers" xml:space="preserve">
+    <value>Получить стикеры</value>
+  </data>
+  <data name="GetModerators" xml:space="preserve">
+    <value>Получить список модераторов</value>
+  </data>
+  <data name="GetRedemptions" xml:space="preserve">
+    <value>Получить список активаций наград</value>
+  </data>
+  <data name="JoystickChatSendUnconfirmed" xml:space="preserve">
+    <value>Joystick.tv не подтвердил доставку сообщения в чат.</value>
+  </data>
+  <data name="TwitchIgnoreRewardInputCommands" xml:space="preserve">
+    <value>Игнорировать команды чата в тексте заявки на награду за баллы канала Twitch</value>
+  </data>
+  <data name="PasteAction" xml:space="preserve">
+    <value>Вставить действие</value>
+  </data>
+  <data name="OverlayChatTestMessage" xml:space="preserve">
+    <value>Привет, мир! Это тестовое сообщение от {0}.</value>
+  </data>
+  <data name="CopyActionFirst" xml:space="preserve">
+    <value>Сначала скопируйте действие в редакторе команд.</value>
+  </data>
+  <data name="ExtendVIPRemoval" xml:space="preserve">
+    <value>Продлить текущий срок действия статуса VIP</value>
+  </data>
+  <data name="VIPTimeRemainingHelp" xml:space="preserve">
+    <value>$uservipremainingseconds показывает, сколько секунд осталось до запланированного снятия статуса VIP на Twitch. Если снятие не запланировано, значение равно 0.</value>
+  </data>
+  <data name="JoystickSubscriptions" xml:space="preserve">
+    <value>Подписки Joystick</value>
+  </data>
+  <data name="RazoSubscriptions" xml:space="preserve">
+    <value>Подписки Razo</value>
+  </data>
+  <data name="Aitum" xml:space="preserve">
+    <value>Aitum Vertical + Multistream</value>
+  </data>
+  <data name="AitumVertical" xml:space="preserve">
+    <value>Aitum Vertical</value>
+  </data>
+  <data name="AitumMultistream" xml:space="preserve">
+    <value>Aitum Multistream</value>
+  </data>
+  <data name="AitumGetScenes" xml:space="preserve">
+    <value>Получить список сцен</value>
+  </data>
+  <data name="AitumGetCurrentScene" xml:space="preserve">
+    <value>Получить текущую сцену</value>
+  </data>
+  <data name="AitumSwitchScene" xml:space="preserve">
+    <value>Переключить сцену</value>
+  </data>
+  <data name="AitumGetStatus" xml:space="preserve">
+    <value>Проверить состояние холста</value>
+  </data>
+  <data name="AitumStartStreaming" xml:space="preserve">
+    <value>Начать трансляцию</value>
+  </data>
+  <data name="AitumStopStreaming" xml:space="preserve">
+    <value>Остановить трансляцию</value>
+  </data>
+  <data name="AitumToggleStreaming" xml:space="preserve">
+    <value>Переключить трансляцию</value>
+  </data>
+  <data name="AitumStartRecording" xml:space="preserve">
+    <value>Начать запись</value>
+  </data>
+  <data name="AitumStopRecording" xml:space="preserve">
+    <value>Остановить запись</value>
+  </data>
+  <data name="AitumToggleRecording" xml:space="preserve">
+    <value>Переключить запись</value>
+  </data>
+  <data name="AitumPauseRecording" xml:space="preserve">
+    <value>Приостановить запись</value>
+  </data>
+  <data name="AitumResumeRecording" xml:space="preserve">
+    <value>Продолжить запись</value>
+  </data>
+  <data name="AitumAddChapter" xml:space="preserve">
+    <value>Добавить главу записи</value>
+  </data>
+  <data name="AitumStartBacktrack" xml:space="preserve">
+    <value>Запустить Backtrack</value>
+  </data>
+  <data name="AitumStopBacktrack" xml:space="preserve">
+    <value>Остановить Backtrack</value>
+  </data>
+  <data name="AitumSaveBacktrack" xml:space="preserve">
+    <value>Сохранить повтор</value>
+  </data>
+  <data name="AitumStartVirtualCamera" xml:space="preserve">
+    <value>Запустить виртуальную камеру</value>
+  </data>
+  <data name="AitumStopVirtualCamera" xml:space="preserve">
+    <value>Остановить виртуальную камеру</value>
+  </data>
+  <data name="AitumUpdateStreamServer" xml:space="preserve">
+    <value>Обновить сервер трансляции</value>
+  </data>
+  <data name="AitumUpdateStreamKey" xml:space="preserve">
+    <value>Обновить ключ трансляции</value>
+  </data>
+  <data name="AitumGetOutputs" xml:space="preserve">
+    <value>Получить список выходов</value>
+  </data>
+  <data name="AitumStartOutput" xml:space="preserve">
+    <value>Запустить выход</value>
+  </data>
+  <data name="AitumStopOutput" xml:space="preserve">
+    <value>Остановить выход</value>
+  </data>
+  <data name="AitumGetOutputStatus" xml:space="preserve">
+    <value>Проверить состояние выхода</value>
+  </data>
+  <data name="AitumInfo" xml:space="preserve">
+    <value>Подключите OBS Studio и установите в OBS хотя бы один из отдельных плагинов. Aitum Stream Suite может препятствовать их загрузке.</value>
+  </data>
+  <data name="AitumUndetected" xml:space="preserve">
+    <value>Не обнаружено</value>
+  </data>
+  <data name="AitumConnectOBS" xml:space="preserve">
+    <value>Сначала подключите OBS Studio.</value>
+  </data>
+  <data name="AitumNoResponse" xml:space="preserve">
+    <value>OBS не ответила на запрос.</value>
+  </data>
+  <data name="AitumInvalidResponse" xml:space="preserve">
+    <value>Ответ неполный или имеет неверный формат.</value>
+  </data>
+  <data name="AitumNotConnected" xml:space="preserve">
+    <value>Сначала подключите Aitum в разделе сервисов.</value>
+  </data>
+  <data name="AitumUnsupportedAction" xml:space="preserve">
+    <value>Этот плагин не поддерживает выбранное действие.</value>
+  </data>
+  <data name="AitumPluginUnavailable" xml:space="preserve">
+    <value>OBS не удалось найти плагин {0}.</value>
+  </data>
+  <data name="AitumRequestFailed" xml:space="preserve">
+    <value>Плагин отклонил запрос.</value>
+  </data>
+  <data name="AitumOutputNotFound" xml:space="preserve">
+    <value>Назначение с таким именем не найдено.</value>
+  </data>
+  <data name="AitumOutputNotCreated" xml:space="preserve">
+    <value>OBS ещё не создала этот выход. Его состояние неизвестно.</value>
+  </data>
+  <data name="AitumValueRequired" xml:space="preserve">
+    <value>Введите значение для этого действия.</value>
+  </data>
+  <data name="AitumInvalidNumber" xml:space="preserve">
+    <value>Введите целое число не меньше нуля.</value>
+  </data>
+  <data name="AitumReplayFilename" xml:space="preserve">
+    <value>Имя файла повтора (необязательно)</value>
+  </data>
+  <data name="AitumChapterName" xml:space="preserve">
+    <value>Название главы</value>
+  </data>
+  <data name="AitumStreamServer" xml:space="preserve">
+    <value>Адрес сервера трансляции</value>
+  </data>
+  <data name="AitumStreamKey" xml:space="preserve">
+    <value>Ключ трансляции</value>
+  </data>
+  <data name="AitumCanvasSizeHint" xml:space="preserve">
+    <value>Оставьте размер пустым или укажите ноль, чтобы принять любой размер по этой оси.</value>
+  </data>
+  <data name="AitumOutputIndex" xml:space="preserve">
+    <value>Индекс назначения (начиная с 0)</value>
+  </data>
+  <data name="AitumVerticalSceneChanged" xml:space="preserve">
+    <value>Vertical · Смена сцены</value>
+  </data>
+  <data name="AitumVerticalStreamingStarting" xml:space="preserve">
+    <value>Vertical · Трансляция · Запуск</value>
+  </data>
+  <data name="AitumVerticalStreamingStarted" xml:space="preserve">
+    <value>Vertical · Трансляция · Запуск завершён</value>
+  </data>
+  <data name="AitumVerticalStreamingStopping" xml:space="preserve">
+    <value>Vertical · Трансляция · Остановка</value>
+  </data>
+  <data name="AitumVerticalStreamingStopped" xml:space="preserve">
+    <value>Vertical · Трансляция · Остановка завершена</value>
+  </data>
+  <data name="AitumVerticalRecordingStarting" xml:space="preserve">
+    <value>Vertical · Запись · Запуск</value>
+  </data>
+  <data name="AitumVerticalRecordingStarted" xml:space="preserve">
+    <value>Vertical · Запись · Запуск завершён</value>
+  </data>
+  <data name="AitumVerticalRecordingStopping" xml:space="preserve">
+    <value>Vertical · Запись · Остановка</value>
+  </data>
+  <data name="AitumVerticalRecordingStopped" xml:space="preserve">
+    <value>Vertical · Запись · Остановка завершена</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarting" xml:space="preserve">
+    <value>Vertical · Backtrack · Запуск</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarted" xml:space="preserve">
+    <value>Vertical · Backtrack · Запуск завершён</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopping" xml:space="preserve">
+    <value>Vertical · Backtrack · Остановка</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopped" xml:space="preserve">
+    <value>Vertical · Backtrack · Остановка завершена</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaving" xml:space="preserve">
+    <value>Vertical · Backtrack · Сохранение</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaved" xml:space="preserve">
+    <value>Vertical · Backtrack · Сохранено</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarting" xml:space="preserve">
+    <value>Vertical · Виртуальная камера · Запуск</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarted" xml:space="preserve">
+    <value>Vertical · Виртуальная камера · Запуск завершён</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopping" xml:space="preserve">
+    <value>Vertical · Виртуальная камера · Остановка</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopped" xml:space="preserve">
+    <value>Vertical · Виртуальная камера · Остановка завершена</value>
+  </data>
+  <data name="AitumMultistreamOutputStarted" xml:space="preserve">
+    <value>Multistream · Выход · Запуск завершён</value>
+  </data>
+  <data name="AitumMultistreamOutputStopped" xml:space="preserve">
+    <value>Multistream · Выход · Остановка завершена</value>
+  </data>
+  <data name="Warudo" xml:space="preserve">
+    <value>Warudo</value>
+  </data>
+  <data name="WarudoInfo" xml:space="preserve">
+    <value>Запустите Warudo на этом ПК и нажмите «Подключить». Mix It Up установит управление и прочитает открытую сцену.</value>
+  </data>
+  <data name="WarudoJsonMessage" xml:space="preserve">
+    <value>Сообщение JSON</value>
+  </data>
+  <data name="WarudoMessageHelp" xml:space="preserve">
+    <value>Поместите специальные идентификаторы внутрь строк JSON.</value>
+  </data>
+  <data name="WarudoInvalidMessage" xml:space="preserve">
+    <value>Введите корректное сообщение JSON.</value>
+  </data>
+  <data name="WarudoInvalidAddress" xml:space="preserve">
+    <value>Введите адрес WebSocket, начинающийся с ws:// или wss://.</value>
+  </data>
+  <data name="ChatScrollbackLimit" xml:space="preserve">
+    <value>Количество сообщений в истории чата</value>
+  </data>
+  <data name="ChatScrollbackRange" xml:space="preserve">
+    <value>Хранить от {0} до {1} сообщений.</value>
+  </data>
+  <data name="StreamlootsSubscription" xml:space="preserve">
+    <value>Оповещение о подписке</value>
+  </data>
+  <data name="Streamfog" xml:space="preserve">
+    <value>Streamfog</value>
+  </data>
+  <data name="StreamfogInfo" xml:space="preserve">
+    <value>Откройте Streamfog на этом компьютере. В разделе Integrations выберите Streamer.bot, чтобы узнать порт UDP и скопировать действие линзы или костюма. Результат каждого действия отображается в окне Streamfog.</value>
+  </data>
+  <data name="StreamfogUnavailable" xml:space="preserve">
+    <value>Streamfog не прослушивает порт UDP {0}. Откройте Streamfog и проверьте порт в разделе Integrations.</value>
+  </data>
+  <data name="StreamfogApplyLens" xml:space="preserve">
+    <value>Применить линзу</value>
+  </data>
+  <data name="StreamfogRemoveLens" xml:space="preserve">
+    <value>Снять линзу</value>
+  </data>
+  <data name="StreamfogLensAction" xml:space="preserve">
+    <value>Запустить действие линзы</value>
+  </data>
+  <data name="StreamfogActivateOutfit" xml:space="preserve">
+    <value>Включить костюм</value>
+  </data>
+  <data name="StreamfogLensID" xml:space="preserve">
+    <value>ID линзы</value>
+  </data>
+  <data name="StreamfogGroupID" xml:space="preserve">
+    <value>ID группы (необязательно)</value>
+  </data>
+  <data name="StreamfogActionIndex" xml:space="preserve">
+    <value>Индекс действия линзы</value>
+  </data>
+  <data name="StreamfogOutfitIndex" xml:space="preserve">
+    <value>Индекс костюма</value>
+  </data>
+  <data name="StreamfogPastePayload" xml:space="preserve">
+    <value>Вставить из Streamfog</value>
+  </data>
+  <data name="StreamfogInvalidPayload" xml:space="preserve">
+    <value>Скопируйте действие из генератора UDP-сообщений в Streamfog.</value>
+  </data>
+  <data name="StreamfogInvalidIndex" xml:space="preserve">
+    <value>Введите неотрицательное целое число в поле индекса.</value>
+  </data>
+  <data name="GetStateStatus" xml:space="preserve">
+    <value>Получить статус состояния</value>
+  </data>
+  <data name="RahiTuberNamedState" xml:space="preserve">
+    <value>Имя состояния</value>
+  </data>
+  <data name="RahiTuberAllStates" xml:space="preserve">
+    <value>Все состояния</value>
+  </data>
+  <data name="RahiTuberStateStatusInfo" xml:space="preserve">
+    <value>В следующих действиях можно использовать $rahituberstatestatus. Для указанного состояния возвращается 1, если оно активно, и 0, если неактивно. Для всех состояний возвращается объект JSON, ключами которого служат имена состояний.</value>
+  </data>
+  <data name="RahiTuberStateStatusFailed" xml:space="preserve">
+    <value>RahiTuber не удалось вернуть запрошенный статус. Проверьте, поддерживает ли ваша версия запросы статуса и существует ли указанное имя состояния.</value>
+  </data>
+  <data name="RearSilver" xml:space="preserve">
+    <value>RearSilver Avatar Suite</value>
+  </data>
+  <data name="RearSilverInfo" xml:space="preserve">
+    <value>Запустите RearSilver Avatar Suite на этом компьютере, чтобы управлять сохранёнными действиями, пресетами, слоями, группами и эффектами.</value>
+  </data>
+  <data name="RearSilverRunSavedAction" xml:space="preserve">
+    <value>Выполнить сохранённое действие</value>
+  </data>
+  <data name="RearSilverActivatePreset" xml:space="preserve">
+    <value>Активировать пресет</value>
+  </data>
+  <data name="RearSilverLayerVisibility" xml:space="preserve">
+    <value>Видимость слоя</value>
+  </data>
+  <data name="RearSilverGroupVisibility" xml:space="preserve">
+    <value>Видимость группы</value>
+  </data>
+  <data name="RearSilverEffectEnabled" xml:space="preserve">
+    <value>Включить или выключить эффект</value>
+  </data>
+  <data name="RearSilverEffectSetting" xml:space="preserve">
+    <value>Изменить настройку эффекта</value>
+  </data>
+  <data name="RearSilverEffectRestore" xml:space="preserve">
+    <value>Восстановить настройки эффекта</value>
+  </data>
+  <data name="RearSilverRunSequence" xml:space="preserve">
+    <value>Выполнить свою последовательность</value>
+  </data>
+  <data name="RearSilverSavedAction" xml:space="preserve">
+    <value>Сохранённое действие</value>
+  </data>
+  <data name="RearSilverPreset" xml:space="preserve">
+    <value>Пресет</value>
+  </data>
+  <data name="RearSilverShared" xml:space="preserve">
+    <value>Общие</value>
+  </data>
+  <data name="RearSilverShow" xml:space="preserve">
+    <value>Показать</value>
+  </data>
+  <data name="RearSilverEditorOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite не подключён. Подключите его в разделе «Сервисы», чтобы просмотреть каталог.</value>
+  </data>
+  <data name="RearSilverMissingSelection" xml:space="preserve">
+    <value>Выбранного элемента нет в текущем каталоге.</value>
+  </data>
+  <data name="RearSilverSelectTarget" xml:space="preserve">
+    <value>Выберите элемент каталога для каждого обязательного поля.</value>
+  </data>
+  <data name="RearSilverSequenceLength" xml:space="preserve">
+    <value>Последовательность должна содержать от 1 до 32 шагов.</value>
+  </data>
+  <data name="RearSilverWaitDuration" xml:space="preserve">
+    <value>Ожидание (миллисекунды)</value>
+  </data>
+  <data name="RearSilverInvalidWait" xml:space="preserve">
+    <value>Укажите время ожидания не менее 100 миллисекунд.</value>
+  </data>
+  <data name="RearSilverInvalidSettingValue" xml:space="preserve">
+    <value>Выберите доступный вариант или число, соответствующее диапазону и шагу настройки.</value>
+  </data>
+  <data name="RearSilverSettingRange" xml:space="preserve">
+    <value>Диапазон от {0} до {1}, шаг {2}</value>
+  </data>
+  <data name="RearSilverSequenceStep" xml:space="preserve">
+    <value>Шаг последовательности</value>
+  </data>
+  <data name="RearSilverOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite не в сети. Запустите приложение на этом компьютере для подключения.</value>
+  </data>
+  <data name="RearSilverInvalidReply" xml:space="preserve">
+    <value>Avatar Suite вернул недопустимый ответ.</value>
+  </data>
+  <data name="RearSilverUnsupportedProtocol" xml:space="preserve">
+    <value>Эта версия Avatar Suite использует неподдерживаемый протокол.</value>
+  </data>
+  <data name="RearSilverUnsupportedOperation" xml:space="preserve">
+    <value>Эта версия Avatar Suite не поддерживает эту операцию.</value>
+  </data>
+  <data name="RearSilverInvalidSequence" xml:space="preserve">
+    <value>Выберите от 1 до 32 допустимых шагов. Время ожидания должно составлять не менее 100 мс.</value>
+  </data>
+  <data name="RearSilverStaleSelection" xml:space="preserve">
+    <value>Выбранного элемента больше нет в каталоге. Выберите его заново.</value>
+  </data>
+  <data name="RearSilverInvalidSetting" xml:space="preserve">
+    <value>Выберите доступный вариант или число с учётом диапазона и шага настройки.</value>
+  </data>
+  <data name="RearSilverQueueFull" xml:space="preserve">
+    <value>В очереди Avatar Suite слишком много запросов. Повторите попытку после завершения текущих действий.</value>
+  </data>
+  <data name="RearSilverNoReply" xml:space="preserve">
+    <value>Avatar Suite не подтвердил запрос. Некоторые шаги могли уже выполниться.</value>
+  </data>
+  <data name="RearSilverLicenseRequired" xml:space="preserve">
+    <value>Активируйте лицензию Avatar Suite для использования автоматизации.</value>
+  </data>
+  <data name="RearSilverBuildExpired" xml:space="preserve">
+    <value>Установите актуальную тестовую версию Avatar Suite для использования автоматизации.</value>
+  </data>
+  <data name="RearSilverRequestTooLarge" xml:space="preserve">
+    <value>Запрос превышает ограничение Avatar Suite в 65 535 байт.</value>
+  </data>
+  <data name="WarudoActionSendJson" xml:space="preserve"><value>Отправить свой JSON (расширенный режим)</value></data>
+  <data name="WarudoActionGetAssetState" xml:space="preserve"><value>Получить состояние объекта</value></data>
+  <data name="WarudoActionShowAsset" xml:space="preserve"><value>Показать объект</value></data>
+  <data name="WarudoActionHideAsset" xml:space="preserve"><value>Скрыть объект</value></data>
+  <data name="WarudoActionToggleVisibility" xml:space="preserve"><value>Переключить видимость</value></data>
+  <data name="WarudoActionSetPosition" xml:space="preserve"><value>Задать положение</value></data>
+  <data name="WarudoActionSetRotation" xml:space="preserve"><value>Задать поворот</value></data>
+  <data name="WarudoActionSetScale" xml:space="preserve"><value>Задать масштаб</value></data>
+  <data name="WarudoActionEnableExpression" xml:space="preserve"><value>Включить выражение</value></data>
+  <data name="WarudoActionDisableExpression" xml:space="preserve"><value>Отключить выражение</value></data>
+  <data name="WarudoActionToggleExpression" xml:space="preserve"><value>Переключить выражение</value></data>
+  <data name="WarudoActionGetExpressionState" xml:space="preserve"><value>Получить состояние выражения</value></data>
+  <data name="WarudoActionRunBlueprintTrigger" xml:space="preserve"><value>Запустить триггер схемы</value></data>
+  <data name="WarudoAssetLabel" xml:space="preserve"><value>Объект сцены</value></data>
+  <data name="WarudoCharacterLabel" xml:space="preserve"><value>Персонаж</value></data>
+  <data name="WarudoExpressionLabel" xml:space="preserve"><value>Выражение</value></data>
+  <data name="WarudoTriggerLabel" xml:space="preserve"><value>Триггер схемы</value></data>
+  <data name="WarudoStartLocal" xml:space="preserve"><value>Запустите Warudo на этом ПК и используйте адрес localhost.</value></data>
+  <data name="WarudoSetupNeeded" xml:space="preserve"><value>Подключите Warudo в разделе сервисов, чтобы загрузить сцену.</value></data>
+  <data name="WarudoSceneTimeout" xml:space="preserve"><value>Warudo не отвечает. Дождитесь загрузки в Playground и обновите список.</value></data>
+  <data name="WarudoReadingScene" xml:space="preserve"><value>Чтение сцены Warudo…</value></data>
+  <data name="WarudoSceneSummary" xml:space="preserve"><value>{0} (объекты: {1}, триггеры: {2})</value></data>
+  <data name="WarudoInvalidSelection" xml:space="preserve"><value>Выберите цель и заполните поля.</value></data>
+  <data name="WarudoAssetHelp" xml:space="preserve"><value>Используйте $warudoassetname и $warudovisible в следующих действиях.</value></data>
+  <data name="WarudoExpressionHelp" xml:space="preserve"><value>Проверьте выражение через $warudoexpressionactive в следующем действии.</value></data>
+  <data name="WarudoVectorHelp" xml:space="preserve"><value>Введите абсолютные локальные значения X, Y и Z. Поворот задаётся в градусах.</value></data>
+  <data name="WarudoTriggerHelp" xml:space="preserve"><value>Выберите узел действия WebSocket без данных в активной схеме.</value></data>
+  <data name="WarudoRemoteMode" xml:space="preserve"><value>Удалённые подключения поддерживают свой JSON. Для выбора объектов сцены запустите Warudo на этом ПК.</value></data>
+  <data name="WarudoConnectedScene" xml:space="preserve"><value>Подключено к {0}. Объекты: {1}, выражения: {2}, триггеры схем: {3}.</value></data>
+  <data name="StreamfogPartnerSetup" xml:space="preserve"><value>В Streamfog откройте Automation → Stream Deck &amp; tools → Elgato. Скопируйте Remote Key и вставьте его сюда.</value></data>
+  <data name="StreamfogRemoteKey" xml:space="preserve"><value>Remote Key</value></data>
+  <data name="StreamfogRandomLens" xml:space="preserve"><value>Случайная линза</value></data>
+  <data name="StreamfogPlayAnimation" xml:space="preserve"><value>Запустить анимацию</value></data>
+  <data name="StreamfogStopAnimation" xml:space="preserve"><value>Остановить анимацию</value></data>
+  <data name="StreamfogBeautyOn" xml:space="preserve"><value>Включить Beauty</value></data>
+  <data name="StreamfogBeautyOff" xml:space="preserve"><value>Выключить Beauty</value></data>
+  <data name="StreamfogCameraStatus" xml:space="preserve"><value>Состояние камеры</value></data>
+  <data name="StreamfogOutfitID" xml:space="preserve"><value>ID наряда</value></data>
+  <data name="StreamfogDuration" xml:space="preserve"><value>Длительность (мс, необязательно)</value></data>
+  <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Только мои линзы</value></data>
+  <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog поставил команду в очередь. Камера не в сети.</value></data>
+  <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
+  <data name="AlertRaidWithoutViewerCount" xml:space="preserve">
+    <value>{0} устроил рейд на канал!</value>
+  </data>
+  <data name="ShowUpdateHighlights" xml:space="preserve">
+    <value>Показывать главное об обновлении</value>
+  </data>
+  <data name="ShowUpdateHighlightsTooltip" xml:space="preserve">
+    <value>Показывает главное после входа, если для новой версии есть обзор изменений.</value>
+  </data>
+  <data name="UpdateHighlights" xml:space="preserve">
+    <value>Главное об обновлении</value>
+  </data>
+  <data name="UpdateHighlightsDontShowAgain" xml:space="preserve">
+    <value>Больше не показывать</value>
+  </data>
+  <data name="UpdateHighlightsFinish" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="UpdateHighlightsFullChangelogBody" xml:space="preserve">
+    <value>Здесь не поместится ВСЁ!&#10;Посмотрите все изменения, новые функции и исправления, которые делают Mix It Up ещё лучше.</value>
+  </data>
+  <data name="UpdateHighlightsPatreonCredit" xml:space="preserve">
+    <value>Это обновление стало возможным благодаря нашим подписчикам на Patreon. Особая благодарность:</value>
+  </data>
+  <data name="UpdateHighlightsPosition" xml:space="preserve">
+    <value>{0} из {1}</value>
+  </data>
+  <data name="UpdateHighlightsSupportBody" xml:space="preserve">
+    <value>Mix It Up существует только благодаря нашим подписчикам на Patreon. Если Mix It Up помог вам улучшить трансляции, подумайте о том, чтобы поддержать нас подпиской от 1 доллара США.</value>
+  </data>
+  <data name="UpdateHighlightsSupportOnPatreon" xml:space="preserve">
+    <value>Поддержать Mix It Up на Patreon</value>
+  </data>
+  <data name="UpdateHighlightsSupportTitle" xml:space="preserve">
+    <value>Поддержать Mix It Up</value>
+  </data>
+  <data name="UpdateHighlightsVersion" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="UpdateHighlightsViewFullChangelog" xml:space="preserve">
+    <value>Посмотреть полный список изменений</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Обновление готово</value>
+  </data>
+  <data name="VelumAvatars" xml:space="preserve">
+    <value>Velum Avatars</value>
+  </data>
+  <data name="VelumAvatarsInfo" xml:space="preserve">
+    <value>Velum Avatars подключается к серверу WebSocket в Velum Studio. Установите Velum Avatars из галереи Studio и добавьте слой аватара, чтобы использовать его в команде.</value>
   </data>
 </root>

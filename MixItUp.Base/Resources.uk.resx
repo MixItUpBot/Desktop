@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -158,7 +158,7 @@
     <comment>Manual</comment>
   </data>
   <data name="AccountsDetails" xml:space="preserve">
-    <value>Облікові записи стрімера - це ваш фактичний обліковий запис, з якого ви здійснюєте потокове мовлення. Облікові записи ботів - це окремі, необов’язкові облікові записи, з яких можна надсилати повідомлення у своєму каналі. Облікові записи ботів повинні бути створені вами вручну, і ви повинні переконатися, що ввійшли в них, перш ніж спробувати під'єднати їх у Mix It Up.</value>
+    <value>Для AltStream або Razo достатньо підключити обліковий запис бота. На інших платформах увійдіть в обліковий запис стримера. Якщо ви маєте окремий обліковий запис бота, увійдіть у нього під час підключення бота.</value>
     <comment>Manual</comment>
   </data>
   <data name="AccountsWizardInstructions" xml:space="preserve">
@@ -5665,7 +5665,7 @@
     <value>Сервіс OBS Studio дозволяє вам безпосередньо взаємодіяти з примірником OBS Studio для внесення змін до сцен і джерел.</value>
   </data>
   <data name="OBSStudioInfo2" xml:space="preserve">
-    <value>Підключення OBS Studio можна ввімкнути, перейшовши до Інструменти -&gt; obs-websocket в OBS Studio та натиснувши «Увімкнути сервер WebSocket». Переконайтеся, що прапорець «Увімкнути автентифікацію» знятий або ви встановили пароль як в OBS Studio, так і в Mix It Up.</value>
+    <value>Підключення OBS Studio можна ввімкнути, перейшовши до Інструменти -&gt; obs-websocket в OBS Studio та натиснувши «Увімкнути сервер WebSocket». Переконайтеся, що прапорець «Увімкнути автентифікацію» знятий або ви встановили пароль як в OBS Studio, так і в Mix It Up. На цьому комп’ютері використовуйте ws://127.0.0.1:4455. Для іншого комп’ютера після ws:// вкажіть ім’я вузла та налаштований порт.</value>
   </data>
   <data name="OBSStudioSuccess" xml:space="preserve">
     <value>Тест підключення до OBS Studio пройшов!</value>
@@ -6436,6 +6436,9 @@
   </data>
   <data name="StreamlabsOBSFailed" xml:space="preserve">
     <value>Streamlabs OBS не вдалося отримати доступ</value>
+  </data>
+  <data name="StreamlabsEventServerConnectionFailed" xml:space="preserve">
+    <value>Не вдалося підключитися до сервера подій Streamlabs (sockets.streamlabs.com). Перевірте підключення до мережі й повторіть спробу.</value>
   </data>
   <data name="StreamlabsWebSocketTokenFailed" xml:space="preserve">
     <value>Не вдалося отримати маркер веб-сокета</value>
@@ -8653,7 +8656,7 @@
     <value>@$username обміняв $itemtotal $itemname на @$targetusername за $targetitemtotal $targetitemname</value>
   </data>
   <data name="NewUserWizardAtLeastOneAccountMustBeSignedIn" xml:space="preserve">
-    <value>Необхідно ввійти принаймні в 1 обліковий запис Streamer</value>
+    <value>Щоб продовжити, підключіть обліковий запис стримера або бота AltStream чи Razo.</value>
   </data>
   <data name="SettingsAlreadyExistForAccount" xml:space="preserve">
     <value>Уже існують налаштування для того самого облікового запису для {0}. Увійдіть, використовуючи інший обліковий запис, або перезапустіть Mix It Up, щоб вибрати ці налаштування зі спадного меню.</value>
@@ -8876,7 +8879,7 @@
     <value>Команда Mix It Up|*.miucommand|Усі файли (*.*)|*.*</value>
   </data>
   <data name="SoundFileFormatFilter" xml:space="preserve">
-    <value>Звукові файли|*.mp3;*.wav;*.flac;*.mp4;*.m4a;*.aac;*.wma|Усі файли (*.*)|*.*</value>
+    <value>Звукові файли|*.mp3;*.wav;*.flac;*.mp4;*.m4a;*.aac;*.wma;*.ogg|Усі файли (*.*)|*.*</value>
   </data>
   <data name="TextFileFormatFilter" xml:space="preserve">
     <value>Текстові файли|*.txt|Усі файли (*.*)|*.*</value>
@@ -10662,16 +10665,16 @@ print(run())</value>
     <value>Використання Amazon Polly для функції перетворення тексту в мовлення є платною послугою з AWS, яку безпосередньо покриває Mix It Up, але існують обмеження щодо того, скільки ми можемо фінансово покрити за використання послуги для всіх користувачів. Щоб збалансувати це, ми обмежуємо використання мовлення Amazon Polly одним запитом кожні 5 хвилин. Користувачі можуть підключити власні облікові записи AWS, щоб усунути це обмеження, але всі витрати на використання Amazon Polly потім будуть оплачуватися з власного облікового запису AWS користувача. Щоб отримати інформацію про це налаштування, перейдіть за посиланням нижче:</value>
   </data>
   <data name="MicrosoftAzureSpeechInfo1" xml:space="preserve">
-    <value>Підключення служби Microsoft Azure Speech дає змогу підключити власний обліковий запис Microsoft Azure, щоб обійти обмеження швидкості використання за замовчуванням Microsoft Azure Speech за допомогою дії Text To Speech.</value>
+    <value>Для Microsoft Azure Speech потрібні власний ресурс Azure Speech, ключ підписки та регіон.</value>
   </data>
   <data name="MicrosoftAzureSpeechInfo2" xml:space="preserve">
-    <value>Використання Microsoft Azure Speech для функції перетворення тексту в мовлення є платною послугою з Microsoft Azure, яка покриває безпосередньо Mix It Up, але існують обмеження щодо того, скільки ми можемо фінансово покрити за використання служби для всіх користувачів. Щоб збалансувати це, ми обмежуємо використання мовлення Microsoft Azure одним запитом кожні 5 хвилин. Користувачі можуть підключити власні облікові записи Microsoft Azure, щоб усунути це обмеження, але всі витрати на використання Microsoft Azure Speech будуть оплачені з власного облікового запису Microsoft Azure користувача. Щоб отримати інформацію про це налаштування, перейдіть за посиланням нижче:</value>
+    <value>Mix It Up не надає спільний доступ до Azure Speech. Використання оплачується через ваш обліковий запис Azure за тарифами Microsoft. Підключіть ресурс за інструкцією нижче.</value>
   </data>
   <data name="NoCustomAmazonPollyAccount" xml:space="preserve">
     <value>Обліковий запис Amazon Polly не підключено, тому використання буде обмежено 1 дією кожні 5 хвилин. Щоб скасувати це обмеження, відвідайте розділ Amazon Polly на сторінці «Послуги», щоб підключити свій обліковий запис Amazon Polly.</value>
   </data>
   <data name="NoCustomMicrosoftAzureSpeechAccount" xml:space="preserve">
-    <value>Обліковий запис Microsoft Azure Speech не підключено, тому використання буде обмежено 1 дією кожні 5 хвилин. Щоб зняти це обмеження швидкості, відвідайте розділ Microsoft Azure Speech на сторінці «Служби», щоб підключити власний обліковий запис Microsoft Azure Speech.</value>
+    <value>Перш ніж використовувати голос, підключіть власний ресурс у розділі Сервіси &gt; Microsoft Azure Speech.</value>
   </data>
   <data name="TextToSpeechActionResponsiveVoicePitch" xml:space="preserve">
     <value>Висота (0% - 200%)</value>
@@ -11347,11 +11350,7 @@ print(run())</value>
     <value>Додано цитату</value>
   </data>
   <data name="NoStreamerAccountsConnected" xml:space="preserve">
-    <value>Наразі не підключено жодного акаунта стрімера.
-
-Щоб використовувати Mix It Up, вам потрібно підключити принаймні один обліковий запис стрімінгової платформи.
-
-Будь ласка, перейдіть на сторінку Акаунти в головному меню, щоб підключити свій потоковий акаунт, а потім перезапустіть Mix It Up.</value>
+    <value>Немає підключених облікових записів. Відкрийте розділ облікових записів і підключіть обліковий запис стримера або бота AltStream чи Razo.</value>
   </data>
   <data name="DisableHardwareAcceleration" xml:space="preserve">
     <value>Вимкнути апаратне прискорення</value>
@@ -11481,6 +11480,9 @@ print(run())</value>
   </data>
   <data name="KickKicks" xml:space="preserve">
     <value>Kick Kicks</value>
+  </data>
+  <data name="KickKicksGifted" xml:space="preserve">
+    <value>Подаровані Kicks на Kick</value>
   </data>
   <data name="KickKicksCommandsAlreadyExistsDuplicateAmount" xml:space="preserve">
     <value>Вже існує інша команда Kick Kicks із такою ж кількістю/діапазоном, що й ця команда.</value>
@@ -12127,6 +12129,430 @@ print(run())</value>
     <value>Колірну схему, тло, передній план, повну тему, шрифт інтерфейсу, загальний розмір шрифту та розмір шрифту вікна чату буде скинуто до типових значень. Ви впевнені?</value>
     <comment>Confirmation prompt shown before resetting the Theme settings page</comment>
   </data>
+  <data name="ChatUserList" xml:space="preserve">
+    <value>Список користувачів чату</value>
+    <comment>Screen reader label for the user list beside the chat window</comment>
+  </data>
+  <data name="ResizeChatUserList" xml:space="preserve">
+    <value>Змінити розмір списку користувачів чату</value>
+    <comment>Screen reader label for the splitter between the chat window and the user list</comment>
+  </data>
+  <data name="ShowHideChatActionButtons" xml:space="preserve">
+    <value>Показати або приховати кнопки дій у чаті</value>
+    <comment>Screen reader label for the small toggle that collapses the row of buttons above chat</comment>
+  </data>
+  <data name="UsernameSuggestions" xml:space="preserve">
+    <value>Підказки імен користувачів</value>
+    <comment>Screen reader label for the username suggestion list that opens while typing in chat</comment>
+  </data>
+  <data name="EmoteSuggestions" xml:space="preserve">
+    <value>Підказки смайликів</value>
+    <comment>Screen reader label for the emote suggestion list that opens while typing in chat</comment>
+  </data>
+  <data name="NavigationMenu" xml:space="preserve">
+    <value>Меню навігації</value>
+    <comment>Screen reader label for the main navigation menu and the button that opens it</comment>
+  </data>
+  <data name="CloseNavigationMenu" xml:space="preserve">
+    <value>Закрити меню навігації</value>
+    <comment>Screen reader label for the button that closes the navigation drawer</comment>
+  </data>
+  <data name="EditNavigationMenu" xml:space="preserve">
+    <value>Редагувати меню навігації</value>
+    <comment>Screen reader label for the toggle that switches the navigation menu into reorder and hide mode</comment>
+  </data>
+  <data name="ShowMenuItemFormat" xml:space="preserve">
+    <value>Показати {0}</value>
+    <comment>Format for the screen reader label on each navigation menu visibility checkbox, filled with the menu entry name</comment>
+  </data>
+  <data name="ConnectionLost" xml:space="preserve">
+    <value>З’єднання втрачено</value>
+    <comment>Screen reader label for the alert button shown when a platform connection drops</comment>
+  </data>
+  <data name="SourceCode" xml:space="preserve">
+    <value>Вихідний код</value>
+    <comment>Screen reader label for links and buttons that open the project's source repository</comment>
+  </data>
+  <data name="Wiki" xml:space="preserve">
+    <value>Вікі</value>
+    <comment>Screen reader label for the button that opens the help wiki</comment>
+  </data>
+  <data name="EnableDisableFormat" xml:space="preserve">
+    <value>Увімкнути або вимкнути {0}</value>
+    <comment>Format for the screen reader label on a per-item enable switch, filled with the item name</comment>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Вибрати все</value>
+    <comment>Screen reader label for the checkbox in a table header that selects every row</comment>
+  </data>
+  <data name="OpenStream" xml:space="preserve">
+    <value>Відкрити трансляцію</value>
+    <comment>Screen reader label for the button that opens a broadcast in the browser</comment>
+  </data>
+  <data name="GiveawayRequireClaim" xml:space="preserve">
+    <value>Вимагати від переможця підтвердження отримання призу</value>
+    <comment>Screen reader label for the giveaway option that makes winners claim their prize in chat</comment>
+  </data>
+  <data name="GiveawayAllowPastWinners" xml:space="preserve">
+    <value>Дозволити участь попереднім переможцям</value>
+    <comment>Screen reader label for the giveaway option that lets previous winners enter again</comment>
+  </data>
+  <data name="UseCommunityBannedWordsList" xml:space="preserve">
+    <value>Використовувати список заборонених слів спільноти</value>
+    <comment>Screen reader label for the moderation toggle that adopts the shared community banned word list</comment>
+  </data>
+  <data name="FilteredWords" xml:space="preserve">
+    <value>Слова для фільтрування</value>
+    <comment>Screen reader label for the moderation box listing words to filter, one per line</comment>
+  </data>
+  <data name="MaxCapsType" xml:space="preserve">
+    <value>Спосіб підрахунку обмеження на великі літери</value>
+    <comment>Screen reader label for the selector that chooses how the max caps limit is counted</comment>
+  </data>
+  <data name="MaxPunctuationSymbolsEmotes" xml:space="preserve">
+    <value>Обмеження на розділові знаки, символи та смайлики</value>
+    <comment>Screen reader label for the moderation limit on punctuation, symbols and emotes</comment>
+  </data>
+  <data name="MaxPunctuationSymbolsEmotesType" xml:space="preserve">
+    <value>Спосіб підрахунку обмеження на розділові знаки, символи та смайлики</value>
+    <comment>Screen reader label for the selector that chooses how the punctuation, symbols and emotes limit is counted</comment>
+  </data>
+  <data name="BlockLinks" xml:space="preserve">
+    <value>Блокувати посилання</value>
+    <comment>Screen reader label for the moderation toggle that blocks links in chat</comment>
+  </data>
+  <data name="MusicPlayerTrackPosition" xml:space="preserve">
+    <value>Позиція в композиції</value>
+    <comment>Screen reader label for the music player scrubber</comment>
+  </data>
+  <data name="MusicPlayerPreviousTrack" xml:space="preserve">
+    <value>Попередня композиція</value>
+    <comment>Screen reader label for the music player previous track button</comment>
+  </data>
+  <data name="MusicPlayerPlayPause" xml:space="preserve">
+    <value>Відтворення/пауза</value>
+    <comment>Screen reader label for the music player play and pause button</comment>
+  </data>
+  <data name="MusicPlayerNextTrack" xml:space="preserve">
+    <value>Наступна композиція</value>
+    <comment>Screen reader label for the music player next track button</comment>
+  </data>
+  <data name="EnableQuotes" xml:space="preserve">
+    <value>Увімкнути цитати</value>
+    <comment>Screen reader label for the toggle that turns the quote system on</comment>
+  </data>
+  <data name="QuotesLatestAtTop" xml:space="preserve">
+    <value>Спочатку показувати найновіші цитати</value>
+    <comment>Screen reader label for the button that flips the quote list sort order</comment>
+  </data>
+  <data name="EnableRedemptionStore" xml:space="preserve">
+    <value>Увімкнути магазин винагород</value>
+    <comment>Screen reader label for the toggle that turns the redemption store on</comment>
+  </data>
+  <data name="TimersRandomize" xml:space="preserve">
+    <value>Перемішати порядок таймерів</value>
+    <comment>Screen reader label for the toggle that randomises timer order</comment>
+  </data>
+  <data name="TimersDisableAll" xml:space="preserve">
+    <value>Вимкнути всі таймери</value>
+    <comment>Screen reader label for the toggle that disables every timer</comment>
+  </data>
+  <data name="CommunityCommandsSeeMore" xml:space="preserve">
+    <value>Показати більше команд у цій категорії</value>
+    <comment>Screen reader label for the arrow that opens a full community command category</comment>
+  </data>
+  <data name="SearchResults" xml:space="preserve">
+    <value>Результати пошуку</value>
+    <comment>Screen reader label for a list of search results</comment>
+  </data>
+  <data name="CommunityCommandsRatingsAndReviews" xml:space="preserve">
+    <value>Оцінки та відгуки</value>
+    <comment>Screen reader label for the review list on a community command's detail page</comment>
+  </data>
+  <data name="ConditionalClauses" xml:space="preserve">
+    <value>Умови</value>
+    <comment>Screen reader label for the list of clauses in a conditional action</comment>
+  </data>
+  <data name="OverlayHtml" xml:space="preserve">
+    <value>HTML накладки</value>
+    <comment>Screen reader label for the HTML editor on a custom overlay item</comment>
+  </data>
+  <data name="OverlayCss" xml:space="preserve">
+    <value>CSS накладки</value>
+    <comment>Screen reader label for the CSS editor on a custom overlay item</comment>
+  </data>
+  <data name="OverlayJavascript" xml:space="preserve">
+    <value>JavaScript накладки</value>
+    <comment>Screen reader label for the Javascript editor on a custom overlay item</comment>
+  </data>
+  <data name="Parameters" xml:space="preserve">
+    <value>Параметри</value>
+    <comment>Screen reader label for a list of parameters</comment>
+  </data>
+  <data name="Variables" xml:space="preserve">
+    <value>Змінні</value>
+    <comment>Screen reader label for a list of variables</comment>
+  </data>
+  <data name="RequestHeaders" xml:space="preserve">
+    <value>Заголовки запиту</value>
+    <comment>Screen reader label for the header list on a web request action</comment>
+  </data>
+  <data name="JSONValues" xml:space="preserve">
+    <value>Значення JSON</value>
+    <comment>Screen reader label for the list mapping JSON values to special identifiers</comment>
+  </data>
+  <data name="Bold" xml:space="preserve">
+    <value>Напівжирний</value>
+    <comment>Screen reader label for the bold text style toggle</comment>
+  </data>
+  <data name="Italics" xml:space="preserve">
+    <value>Курсив</value>
+    <comment>Screen reader label for the italic text style toggle</comment>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>Підкреслення</value>
+    <comment>Screen reader label for the underline text style toggle</comment>
+  </data>
+  <data name="LeftAlignment" xml:space="preserve">
+    <value>Вирівняти ліворуч</value>
+    <comment>Screen reader label for the left text alignment toggle</comment>
+  </data>
+  <data name="CenterAlignment" xml:space="preserve">
+    <value>Вирівняти по центру</value>
+    <comment>Screen reader label for the center text alignment toggle</comment>
+  </data>
+  <data name="RightAlignment" xml:space="preserve">
+    <value>Вирівняти праворуч</value>
+    <comment>Screen reader label for the right text alignment toggle</comment>
+  </data>
+  <data name="JustifyAlignment" xml:space="preserve">
+    <value>Вирівняти за шириною</value>
+    <comment>Screen reader label for the justified text alignment toggle</comment>
+  </data>
+  <data name="FontStyle" xml:space="preserve">
+    <value>Стиль шрифту</value>
+    <comment>Screen reader label for the group of bold, italic and underline toggles</comment>
+  </data>
+  <data name="TextAlignment" xml:space="preserve">
+    <value>Вирівнювання тексту</value>
+    <comment>Screen reader label for the group of text alignment toggles</comment>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>Оцінка</value>
+    <comment>Screen reader label for a star rating control</comment>
+  </data>
+  <data name="ResizePanels" xml:space="preserve">
+    <value>Змінити розмір панелей</value>
+    <comment>Screen reader label for the splitter between two resizable panels</comment>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>Теги</value>
+    <comment>Screen reader label for a list of channel tags</comment>
+  </data>
+  <data name="Answers" xml:space="preserve">
+    <value>Відповіді</value>
+    <comment>Screen reader label for the list of answers on a trivia game</comment>
+  </data>
+  <data name="WordWrap" xml:space="preserve">
+    <value>Перенесення за словами</value>
+    <comment>Screen reader label for the word wrap toggle in a code editor</comment>
+  </data>
+  <data name="ShowWhitespace" xml:space="preserve">
+    <value>Показати пробільні символи</value>
+    <comment>Screen reader label for the whitespace toggle in a code editor</comment>
+  </data>
+  <data name="Metrics" xml:space="preserve">
+    <value>Показники</value>
+    <comment>Screen reader label for a list of user metrics</comment>
+  </data>
+  <data name="ColorHexValue" xml:space="preserve">
+    <value>Шістнадцяткове значення</value>
+    <comment>Screen reader label for the hex entry in the color picker</comment>
+  </data>
+  <data name="ScanForMissingFiles" xml:space="preserve">
+    <value>Знайти відсутні файли</value>
+    <comment>Screen reader label for the button that starts the missing file scan</comment>
+  </data>
+  <data name="MissingFiles" xml:space="preserve">
+    <value>Відсутні файли</value>
+    <comment>Screen reader label for the table of missing files</comment>
+  </data>
+  <data name="Ranks" xml:space="preserve">
+    <value>Ранги</value>
+    <comment>Screen reader label for the list of ranks on a currency</comment>
+  </data>
+  <data name="InventoryItems" xml:space="preserve">
+    <value>Предмети інвентарю</value>
+    <comment>Screen reader label for the list of items in an inventory</comment>
+  </data>
+  <data name="Prizes" xml:space="preserve">
+    <value>Призи</value>
+    <comment>Screen reader label for the list of prizes on a wheel</comment>
+  </data>
+  <data name="ContentClassificationLabels" xml:space="preserve">
+    <value>Позначки класифікації вмісту</value>
+    <comment>Screen reader label for the list of Twitch content classification labels</comment>
+  </data>
+  <data name="ColorSpectrum" xml:space="preserve">
+    <value>Колірний спектр</value>
+    <comment>Screen reader label for the two-dimensional color picker</comment>
+  </data>
+  <data name="PickColor" xml:space="preserve">
+    <value>Вибрати колір</value>
+    <comment>Screen reader label for the button that opens the color picker</comment>
+  </data>
+  <data name="ChatCommandTriggers" xml:space="preserve">
+    <value>Тригери команд</value>
+    <comment>Screen reader label for the box listing a chat command's triggers</comment>
+  </data>
+  <data name="GoalSegments" xml:space="preserve">
+    <value>Сегменти цілі</value>
+    <comment>Screen reader label for the list of segments on a goal widget</comment>
+  </data>
+  <data name="EndCreditsSections" xml:space="preserve">
+    <value>Розділи завершальних титрів</value>
+    <comment>Screen reader label for the list of sections in the end credits widget</comment>
+  </data>
+  <data name="EventTypes" xml:space="preserve">
+    <value>Типи подій</value>
+    <comment>Screen reader label for the list of event types a widget reacts to</comment>
+  </data>
+  <data name="SimplePosition" xml:space="preserve">
+    <value>Просте позиціонування</value>
+    <comment>Screen reader label for the grid of nine preset position buttons</comment>
+  </data>
+  <data name="TestParameterValue" xml:space="preserve">
+    <value>Тестове значення параметра</value>
+    <comment>Screen reader label for a value entered when testing a command</comment>
+  </data>
+  <data name="ModifierShift" xml:space="preserve">
+    <value>Shift</value>
+    <comment>Screen reader label for the Shift modifier checkbox in the hotkey editor</comment>
+  </data>
+  <data name="ModifierControl" xml:space="preserve">
+    <value>Ctrl</value>
+    <comment>Screen reader label for the Ctrl modifier checkbox in the hotkey editor</comment>
+  </data>
+  <data name="ModifierAlt" xml:space="preserve">
+    <value>Alt</value>
+    <comment>Screen reader label for the Alt modifier checkbox in the hotkey editor</comment>
+  </data>
+  <data name="CommandGroups" xml:space="preserve">
+    <value>Групи команд</value>
+    <comment>Screen reader label for the list of command groups on a commands screen</comment>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Категорії</value>
+    <comment>Screen reader label for a list of categories</comment>
+  </data>
+  <data name="Icons" xml:space="preserve">
+    <value>Піктограми</value>
+    <comment>Screen reader label for the icon list on the icon map screen</comment>
+  </data>
+  <data name="IconAlternates" xml:space="preserve">
+    <value>Альтернативні назви піктограм</value>
+    <comment>Screen reader label for the alternate icon names shown beside an icon</comment>
+  </data>
+  <data name="CurrenciesRanksAndInventories" xml:space="preserve">
+    <value>Валюти, ранги та інвентарі</value>
+    <comment>Screen reader label for the table listing every currency, rank and inventory</comment>
+  </data>
+  <data name="TestCommandFormat" xml:space="preserve">
+    <value>Перевірити {0}</value>
+    <comment>Format for the screen reader label on a row's test button, filled with the command name</comment>
+  </data>
+  <data name="StopCommandFormat" xml:space="preserve">
+    <value>Зупинити {0}</value>
+    <comment>Format for the screen reader label on a row's stop button, filled with the command name</comment>
+  </data>
+  <data name="EditCommandFormat" xml:space="preserve">
+    <value>Редагувати {0}</value>
+    <comment>Format for the screen reader label on a row's edit button, filled with the item name</comment>
+  </data>
+  <data name="DeleteCommandFormat" xml:space="preserve">
+    <value>Видалити {0}</value>
+    <comment>Format for the screen reader label on a row's delete button, filled with the item name</comment>
+  </data>
+  <data name="EnableDisableCommandFormat" xml:space="preserve">
+    <value>Увімкнути або вимкнути {0}</value>
+    <comment>Format for the screen reader label on a row's enable switch, filled with the command name</comment>
+  </data>
+  <data name="CopyFormat" xml:space="preserve">
+    <value>Копіювати {0}</value>
+    <comment>Format for the screen reader label on a row's copy button, filled with the item name</comment>
+  </data>
+  <data name="MoveUpFormat" xml:space="preserve">
+    <value>Перемістити {0} вгору</value>
+    <comment>Format for the screen reader label on a row's move up button, filled with the item name</comment>
+  </data>
+  <data name="MoveDownFormat" xml:space="preserve">
+    <value>Перемістити {0} вниз</value>
+    <comment>Format for the screen reader label on a row's move down button, filled with the item name</comment>
+  </data>
+  <data name="RemoveFormat" xml:space="preserve">
+    <value>Прибрати {0}</value>
+    <comment>Format for the screen reader label on a row's remove button, filled with the item name</comment>
+  </data>
+  <data name="OpenFormat" xml:space="preserve">
+    <value>Відкрити {0}</value>
+    <comment>Format for the screen reader label on a row's open button, filled with the item name</comment>
+  </data>
+  <data name="RaidFormat" xml:space="preserve">
+    <value>Розпочати рейд на канал {0}</value>
+    <comment>Format for the screen reader label on a row's raid button, filled with the channel name</comment>
+  </data>
+  <data name="CancelFormat" xml:space="preserve">
+    <value>Скасувати {0}</value>
+    <comment>Format for the screen reader label on a row's cancel button, filled with the command name</comment>
+  </data>
+  <data name="ReplayFormat" xml:space="preserve">
+    <value>Відтворити {0} ще раз</value>
+    <comment>Format for the screen reader label on a row's replay button, filled with the command name</comment>
+  </data>
+  <data name="SelectFormat" xml:space="preserve">
+    <value>Вибрати {0}</value>
+    <comment>Format for the screen reader label on a row's selection checkbox, filled with the item name</comment>
+  </data>
+  <data name="RefundFormat" xml:space="preserve">
+    <value>Повернути кошти за {0}</value>
+    <comment>Format for the screen reader label on a row's refund button, filled with the product name</comment>
+  </data>
+  <data name="ManualRedeemFormat" xml:space="preserve">
+    <value>Обміняти бали на {0} вручну</value>
+    <comment>Format for the screen reader label on a row's manual redeem button, filled with the product name</comment>
+  </data>
+  <data name="ResetFormat" xml:space="preserve">
+    <value>Скинути {0}</value>
+    <comment>Format for the screen reader label on a row's reset button, filled with the widget name</comment>
+  </data>
+  <data name="CopyLinkFormat" xml:space="preserve">
+    <value>Скопіювати посилання на {0}</value>
+    <comment>Format for the screen reader label on a row's copy link button, filled with the widget name</comment>
+  </data>
+  <data name="SeeMoreCategoryFormat" xml:space="preserve">
+    <value>Показати більше команд із категорії {0}</value>
+    <comment>Format for the screen reader label on a category's see more arrow, filled with the category name</comment>
+  </data>
+  <data name="LaunchFormat" xml:space="preserve">
+    <value>Запустити {0}</value>
+    <comment>Format for the screen reader label on a row's launch button, filled with the endpoint name</comment>
+  </data>
+  <data name="EditDateFormat" xml:space="preserve">
+    <value>Змінити дату для {0}</value>
+    <comment>Format for the screen reader label on a row's date button, filled with the quote text</comment>
+  </data>
+  <data name="EditTimeFormat" xml:space="preserve">
+    <value>Змінити час для {0}</value>
+    <comment>Format for the screen reader label on a row's time button, filled with the quote text</comment>
+  </data>
+  <data name="OptionalArgumentFormat" xml:space="preserve">
+    <value>{0} — необов’язковий параметр</value>
+    <comment>Format for the screen reader label on an argument row's optional checkbox, filled with the argument name</comment>
+  </data>
+  <data name="AnyOrderFormat" xml:space="preserve">
+    <value>Довільний порядок для {0}</value>
+    <comment>Format for the screen reader label on a slot outcome's any order toggle, filled with the first symbol</comment>
+  </data>
   <data name="Veadotube" xml:space="preserve">
     <value>veadotube</value>
   </data>
@@ -12545,5 +12971,839 @@ print(run())</value>
   </data>
   <data name="VPZoneChannelPointsGrantFailed" xml:space="preserve">
     <value>Не вдалося нарахувати бали каналу VPZone. Потрібен прив'язаний до каналу ключ API з областю нарахування.</value>
+  </data>
+  <data name="NotYetRated" xml:space="preserve">
+    <value>Ще немає оцінок</value>
+  </data>
+  <data name="OBSStudioAutoStartReplayBuffer" xml:space="preserve">
+    <value>Автоматично запускати буфер повтору</value>
+  </data>
+  <data name="ToggleSourceVisibility" xml:space="preserve">
+    <value>Перемкнути видимість джерела</value>
+  </data>
+  <data name="SearchFirstOccurrenceInFile" xml:space="preserve">
+    <value>Знайти перший збіг у файлі</value>
+  </data>
+  <data name="SearchAndLoopInFile" xml:space="preserve">
+    <value>Знайти й перебрати збіги у файлі</value>
+  </data>
+  <data name="FileSearchLineNumberHint" xml:space="preserve">
+    <value>Результат містить знайдений рядок. Додайте linenumber до назви спеціального ідентифікатора, щоб отримати номер рядка (0, якщо збігів немає).</value>
+  </data>
+  <data name="ChangeChannelName" xml:space="preserve">
+    <value>Змінити назву каналу</value>
+  </data>
+  <data name="DiscordChannelNameInvalid" xml:space="preserve">
+    <value>Назва каналу має містити від 1 до 100 символів.</value>
+  </data>
+  <data name="DiscordManageChannelsRequired" xml:space="preserve">
+    <value>Боту Discord потрібен дозвіл «Керувати каналами». Підключіть Discord знову або надайте цей дозвіл його ролі й каналу.</value>
+  </data>
+  <data name="DiscardUnsavedCommandChanges" xml:space="preserve">
+    <value>У команді є незбережені зміни. Відкинути їх і закрити?</value>
+  </data>
+  <data name="HidePlatformActionsAndEvents" xml:space="preserve">
+    <value>Приховати дії та події платформ</value>
+  </data>
+  <data name="EndPoll" xml:space="preserve">
+    <value>Завершити опитування</value>
+  </data>
+  <data name="GetActivePoll" xml:space="preserve">
+    <value>Отримати активне опитування</value>
+  </data>
+  <data name="PollIdentifier" xml:space="preserve">
+    <value>ID опитування</value>
+  </data>
+  <data name="AllowMultipleSelections" xml:space="preserve">
+    <value>Дозволити кілька варіантів</value>
+  </data>
+  <data name="VeloraPollSettingsHint" xml:space="preserve">
+    <value>Введіть 2–6 варіантів, по одному в рядку, і тривалість 15–3600 секунд. Результати: $velorapoll і $velorapollid.</value>
+  </data>
+  <data name="CollectDiagnostics" xml:space="preserve">
+    <value>Зібрати й надіслати діагностику</value>
+  </data>
+  <data name="DiagnosticsAccessCode" xml:space="preserve">
+    <value>Введіть шестизначний код підтримки.</value>
+  </data>
+  <data name="DiagnosticsSuccess" xml:space="preserve">
+    <value>Діагностику додано до вашого запиту в підтримку.</value>
+  </data>
+  <data name="DiagnosticsFailure" xml:space="preserve">
+    <value>Діагностику надіслано не повністю. Повторіть надсилання тих самих підготовлених файлів або зверніться в підтримку.</value>
+  </data>
+  <data name="DiagnosticsPartialConsent" xml:space="preserve">
+    <value>Для деяких перевірок Windows потрібні права адміністратора. Надіслати доступну діагностику?</value>
+  </data>
+  <data name="DiagnosticsConsent" xml:space="preserve">
+    <value>Надіслати команді Mix It Up для цього запиту оригінали збережених налаштувань, базу даних, сім журналів, відомості про встановлення, Windows, мережу та перевірки інтеграцій? Дані у файлах не приховуються й можуть містити облікові дані та особисту інформацію.</value>
+  </data>
+  <data name="IUnderstand" xml:space="preserve">
+    <value>Я розумію й надаю згоду</value>
+  </data>
+  <data name="TwitchChannelSharedChatStarted" xml:space="preserve">
+    <value>Спільний чат Twitch розпочато</value>
+  </data>
+  <data name="TwitchChannelSharedChatEnded" xml:space="preserve">
+    <value>Спільний чат Twitch завершено</value>
+  </data>
+  <data name="ReconnectServices" xml:space="preserve">
+    <value>Повторно підключити сервіси</value>
+  </data>
+  <data name="RepeatCurrentSong" xml:space="preserve">
+    <value>Повторювати поточну пісню</value>
+  </data>
+  <data name="LaunchAtLogin" xml:space="preserve">
+    <value>Запускати Mix It Up під час входу у Windows</value>
+  </data>
+  <data name="TwitchMigrationFailed" xml:space="preserve">
+    <value>Оновлення підключення до Twitch не завершено. Спробуйте ще раз, щоб продовжити. Якщо помилка повториться, зверніться до служби підтримки та додайте журнал застосунку.</value>
+  </data>
+  <data name="TwitchMigrationRewardPromptRejected" xml:space="preserve">
+    <value>Twitch відхилив опис винагороди за бали каналу «{0}». Змініть або видаліть опис нижче, щоб продовжити (щонайбільше 200 символів). Можна скасувати дію та продовжити пізніше.</value>
+  </data>
+  <data name="TwitchMigrationRewardPaused" xml:space="preserve">
+    <value>Оновлення підключення до Twitch зупинено, оскільки Twitch відхилив опис «{0}». Спробуйте ще раз, щоб змінити опис і продовжити. Відновлення старої резервної копії не поверне видалені винагороди Twitch.</value>
+  </data>
+  <data name="TwitchMigrationRewardFailed" xml:space="preserve">
+    <value>Оновлення підключення до Twitch зупинено під час оновлення винагороди за бали каналу «{0}». Спробуйте ще раз, щоб продовжити. Якщо помилка повториться, зверніться до служби підтримки та додайте журнал застосунку перед відновленням резервної копії.</value>
+  </data>
+  <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
+    <value>Цей вхід у Twitch не відповідає очікуваному обліковому запису або застосунку. Увійдіть у той самий обліковий запис Twitch і спробуйте ще раз.</value>
+  </data>
+  <data name="TwitchMigrationTitle" xml:space="preserve">
+    <value>Повторне підключення до Twitch</value>
+  </data>
+  <data name="TwitchMigrationPrompt" xml:space="preserve">
+    <value>Увійдіть у той самий обліковий запис стримера Twitch, щоб оновити підключення. Mix It Up перенесе свої нагороди за бали каналу й оновить пов’язані команди. Власні зображення нагород потрібно буде завантажити у Twitch знову.</value>
+  </data>
+  <data name="TwitchMigrationBotOptional" xml:space="preserve">
+    <value>Вхід в обліковий запис бота необов’язковий. Якщо пропустити цей крок, бот залишатиметься відключеним до повторного входу.</value>
+  </data>
+  <data name="TwitchMigrationSignedIn" xml:space="preserve">
+    <value>Вхід виконано</value>
+  </data>
+  <data name="MuteAudioSource" xml:space="preserve">
+    <value>Вимкнути звук джерела</value>
+  </data>
+  <data name="UnmuteAudioSource" xml:space="preserve">
+    <value>Увімкнути звук джерела</value>
+  </data>
+  <data name="ToggleAudioMute" xml:space="preserve">
+    <value>Перемкнути вимкнення звуку</value>
+  </data>
+  <data name="VelumStudio" xml:space="preserve"><value>Velum Studio</value></data>
+  <data name="VelumStudioInfo" xml:space="preserve"><value>Для віддалених підключень потрібен токен автентифікації. Локальні підключення знаходять токен автоматично. Залиште адресу порожньою для пошуку локального екземпляра.</value></data>
+  <data name="VelumStudioToken" xml:space="preserve"><value>Токен автентифікації (лише віддалено)</value></data>
+  <data name="VelumStudioFingerprint" xml:space="preserve"><value>Відбиток сертифіката (необов’язково)</value></data>
+  <data name="VelumStudioInvalidConnection" xml:space="preserve"><value>Використовуйте адресу ws:// або wss://. Якщо вказано відбиток сертифіката, він має містити 64 шістнадцяткові символи.</value></data>
+  <data name="RunHotKeyByName" xml:space="preserve">
+    <value>Запустити гарячу клавішу за назвою</value>
+  </data>
+  <data name="HotKeyPress" xml:space="preserve">
+    <value>Натискання клавіші</value>
+  </data>
+  <data name="HotKeyDown" xml:space="preserve">
+    <value>При натисканні</value>
+  </data>
+  <data name="HotKeyUp" xml:space="preserve">
+    <value>При відпусканні</value>
+  </data>
+  <data name="HotKeyTriggerMode" xml:space="preserve">
+    <value>Режим спрацьовування</value>
+  </data>
+  <data name="HotKeyUnavailable" xml:space="preserve">
+    <value>Це сполучення клавіш недоступне.</value>
+  </data>
+  <data name="Joystick" xml:space="preserve">
+    <value>Joystick.tv</value>
+  </data>
+  <data name="LogInWithJoystick" xml:space="preserve">
+    <value>Увійдіть за допомогою Joystick.tv</value>
+  </data>
+  <data name="LogOutOfJoystick" xml:space="preserve">
+    <value>Вийдіть з Joystick.tv</value>
+  </data>
+  <data name="JoystickChannelStreamStart" xml:space="preserve">
+    <value>Початок трансляції Joystick.tv Channel</value>
+  </data>
+  <data name="JoystickChannelStreamStop" xml:space="preserve">
+    <value>Зупинка потоку каналу Joystick.tv Channel</value>
+  </data>
+  <data name="JoystickChannelFollowed" xml:space="preserve">
+    <value>Joystick.tv Channel Підписка</value>
+  </data>
+  <data name="JoystickChannelSubscribed" xml:space="preserve">
+    <value>Підписався на канал Joystick.tv</value>
+  </data>
+  <data name="JoystickChannelResubscribed" xml:space="preserve">
+    <value>Joystick.tv Channel Перепідписався на канал</value>
+  </data>
+  <data name="JoystickChannelSubscriptionGifted" xml:space="preserve">
+    <value>Підписка на канал Joystick.tv Подаровано</value>
+  </data>
+  <data name="JoystickChannelMassSubscriptionsGifted" xml:space="preserve">
+    <value>Joystick.tv Channel Масова підписка подарована</value>
+  </data>
+  <data name="JoystickChannelTipped" xml:space="preserve">
+    <value>Чайові в токенах на Joystick.tv</value>
+  </data>
+  <data name="JoystickTipped" xml:space="preserve">
+    <value>Чайові в токенах на Joystick.tv</value>
+  </data>
+  <data name="LatestJoystickTipped" xml:space="preserve">
+    <value>Останні чайові в токенах на Joystick.tv</value>
+  </data>
+  <data name="AltStreamChannelStreamStart" xml:space="preserve">
+    <value>Початок трансляції AltStream Channel</value>
+  </data>
+  <data name="AltStreamChannelStreamStop" xml:space="preserve">
+    <value>Зупинка потоку каналу AltStream Channel</value>
+  </data>
+  <data name="AltStreamChannelRaided" xml:space="preserve">
+    <value>Рейд на канал AltStream</value>
+  </data>
+  <data name="AltStreamChannelPointsRedeemed" xml:space="preserve">
+    <value>AltStream Channel Бали погашено</value>
+  </data>
+  <data name="AltStreamChannelPoints" xml:space="preserve">
+    <value>Бали каналу AltStream</value>
+  </data>
+  <data name="RazoChannelStreamStart" xml:space="preserve">
+    <value>Початок трансляції Razo Channel</value>
+  </data>
+  <data name="RazoChannelStreamStop" xml:space="preserve">
+    <value>Зупинка потоку каналу Razo Channel</value>
+  </data>
+  <data name="RazoChannelFollowed" xml:space="preserve">
+    <value>Razo Channel Підписка</value>
+  </data>
+  <data name="RazoChannelSubscribed" xml:space="preserve">
+    <value>Підписався на канал Razo</value>
+  </data>
+  <data name="RazoChannelResubscribed" xml:space="preserve">
+    <value>Razo Channel Перепідписався на канал</value>
+  </data>
+  <data name="RazoChannelMassSubscriptionsGifted" xml:space="preserve">
+    <value>Razo Channel Масова підписка подарована</value>
+  </data>
+  <data name="RazoChannelRaided" xml:space="preserve">
+    <value>Рейд на канал Razo</value>
+  </data>
+  <data name="RazoChannelClipCreated" xml:space="preserve">
+    <value>Створено кліп каналу Razo</value>
+  </data>
+  <data name="Razo" xml:space="preserve">
+    <value>Razo</value>
+  </data>
+  <data name="AltStream" xml:space="preserve">
+    <value>AltStream</value>
+  </data>
+  <data name="RazoChannelGift" xml:space="preserve">
+    <value>Подарунок у Razos</value>
+  </data>
+  <data name="RazoGift" xml:space="preserve">
+    <value>Подарунок у Razos</value>
+  </data>
+  <data name="LatestRazoGift" xml:space="preserve">
+    <value>Останній подарунок у Razos</value>
+  </data>
+  <data name="RazoChannelClipFeatured" xml:space="preserve">
+    <value>Razo · Рекомендований кліп</value>
+  </data>
+  <data name="RazoChannelBoost" xml:space="preserve">
+    <value>Razo · Просування каналу</value>
+  </data>
+  <data name="RazoChannelJumpscare" xml:space="preserve">
+    <value>Razo · Скример</value>
+  </data>
+  <data name="RazoPrivateCode" xml:space="preserve">
+    <value>Приватний код</value>
+  </data>
+  <data name="RazoGiftedSubscriptions" xml:space="preserve">
+    <value>Razo · Подаровані підписки</value>
+  </data>
+  <data name="FulfillRedemption" xml:space="preserve">
+    <value>Виконати запит на нагороду</value>
+  </data>
+  <data name="RefundRedemption" xml:space="preserve">
+    <value>Повернути бали за нагороду</value>
+  </data>
+  <data name="RedemptionIdentifier" xml:space="preserve">
+    <value>Ідентифікатор запиту на нагороду</value>
+  </data>
+  <data name="RestartToUpdate" xml:space="preserve">
+    <value>Перезапустити, щоб застосувати оновлення</value>
+  </data>
+  <data name="ShowAltStreamChannelPoints" xml:space="preserve">
+    <value>Показати очки каналу AltStream</value>
+  </data>
+  <data name="AlertAltStreamChannelPointRedeemed" xml:space="preserve">
+    <value>{0} використав(ла) {1}</value>
+    <comment>{0} is the name of the user, {1} is the name of the reward</comment>
+  </data>
+  <data name="AltStreamChannelFollowed" xml:space="preserve">
+    <value>Новий підписник каналу AltStream</value>
+  </data>
+  <data name="AltStreamMessagePinned" xml:space="preserve">
+    <value>Повідомлення закріплено в AltStream</value>
+  </data>
+  <data name="AltStreamMessageUnpinned" xml:space="preserve">
+    <value>Повідомлення відкріплено в AltStream</value>
+  </data>
+  <data name="AltStreamOutgoingRaidStarted" xml:space="preserve">
+    <value>Вихідний рейд AltStream розпочато</value>
+  </data>
+  <data name="AltStreamOutgoingRaidCancelled" xml:space="preserve">
+    <value>Вихідний рейд AltStream скасовано</value>
+  </data>
+  <data name="AltStreamShoutout" xml:space="preserve">
+    <value>Рекомендація каналу в AltStream</value>
+  </data>
+  <data name="AltStreamSystemMessage" xml:space="preserve">
+    <value>Системне повідомлення AltStream</value>
+  </data>
+  <data name="GetChannelInfo" xml:space="preserve">
+    <value>Отримати інформацію про канал</value>
+  </data>
+  <data name="GetChannelPanels" xml:space="preserve">
+    <value>Отримати панелі каналу</value>
+  </data>
+  <data name="GetChannelRewards" xml:space="preserve">
+    <value>Отримати нагороди каналу</value>
+  </data>
+  <data name="GetChannelEmotes" xml:space="preserve">
+    <value>Отримати емоції каналу</value>
+  </data>
+  <data name="GetChannelTags" xml:space="preserve">
+    <value>Отримати теги каналу</value>
+  </data>
+  <data name="GetUserProfile" xml:space="preserve">
+    <value>Отримати профіль користувача</value>
+  </data>
+  <data name="GetUserSettings" xml:space="preserve">
+    <value>Отримати публічні налаштування користувача</value>
+  </data>
+  <data name="GetUserAchievements" xml:space="preserve">
+    <value>Отримати досягнення користувача</value>
+  </data>
+  <data name="GetStickers" xml:space="preserve">
+    <value>Отримати наліпки</value>
+  </data>
+  <data name="GetModerators" xml:space="preserve">
+    <value>Отримати список модераторів</value>
+  </data>
+  <data name="GetRedemptions" xml:space="preserve">
+    <value>Отримати історію обміну балів на нагороди</value>
+  </data>
+  <data name="JoystickChatSendUnconfirmed" xml:space="preserve">
+    <value>Joystick.tv не підтвердив доставку повідомлення в чат.</value>
+  </data>
+  <data name="TwitchIgnoreRewardInputCommands" xml:space="preserve">
+    <value>Ігнорувати команди чату в тексті запиту на винагороду за бали каналу Twitch</value>
+  </data>
+  <data name="PasteAction" xml:space="preserve">
+    <value>Вставити дію</value>
+  </data>
+  <data name="OverlayChatTestMessage" xml:space="preserve">
+    <value>Привіт, світе! Це тестове повідомлення від {0}.</value>
+  </data>
+  <data name="CopyActionFirst" xml:space="preserve">
+    <value>Спочатку скопіюйте дію в редакторі команд.</value>
+  </data>
+  <data name="ExtendVIPRemoval" xml:space="preserve">
+    <value>Подовжити поточний термін дії статусу VIP</value>
+  </data>
+  <data name="VIPTimeRemainingHelp" xml:space="preserve">
+    <value>$uservipremainingseconds показує, скільки секунд залишилося до запланованого зняття статусу VIP на Twitch. Якщо зняття не заплановано, значення дорівнює 0.</value>
+  </data>
+  <data name="JoystickSubscriptions" xml:space="preserve">
+    <value>Підписки Joystick</value>
+  </data>
+  <data name="RazoSubscriptions" xml:space="preserve">
+    <value>Підписки Razo</value>
+  </data>
+  <data name="Aitum" xml:space="preserve">
+    <value>Aitum Vertical + Multistream</value>
+  </data>
+  <data name="AitumVertical" xml:space="preserve">
+    <value>Aitum Vertical</value>
+  </data>
+  <data name="AitumMultistream" xml:space="preserve">
+    <value>Aitum Multistream</value>
+  </data>
+  <data name="AitumGetScenes" xml:space="preserve">
+    <value>Отримати список сцен</value>
+  </data>
+  <data name="AitumGetCurrentScene" xml:space="preserve">
+    <value>Отримати поточну сцену</value>
+  </data>
+  <data name="AitumSwitchScene" xml:space="preserve">
+    <value>Перемкнути сцену</value>
+  </data>
+  <data name="AitumGetStatus" xml:space="preserve">
+    <value>Перевірити стан полотна</value>
+  </data>
+  <data name="AitumStartStreaming" xml:space="preserve">
+    <value>Почати трансляцію</value>
+  </data>
+  <data name="AitumStopStreaming" xml:space="preserve">
+    <value>Зупинити трансляцію</value>
+  </data>
+  <data name="AitumToggleStreaming" xml:space="preserve">
+    <value>Перемкнути трансляцію</value>
+  </data>
+  <data name="AitumStartRecording" xml:space="preserve">
+    <value>Почати запис</value>
+  </data>
+  <data name="AitumStopRecording" xml:space="preserve">
+    <value>Зупинити запис</value>
+  </data>
+  <data name="AitumToggleRecording" xml:space="preserve">
+    <value>Перемкнути запис</value>
+  </data>
+  <data name="AitumPauseRecording" xml:space="preserve">
+    <value>Призупинити запис</value>
+  </data>
+  <data name="AitumResumeRecording" xml:space="preserve">
+    <value>Продовжити запис</value>
+  </data>
+  <data name="AitumAddChapter" xml:space="preserve">
+    <value>Додати розділ запису</value>
+  </data>
+  <data name="AitumStartBacktrack" xml:space="preserve">
+    <value>Запустити Backtrack</value>
+  </data>
+  <data name="AitumStopBacktrack" xml:space="preserve">
+    <value>Зупинити Backtrack</value>
+  </data>
+  <data name="AitumSaveBacktrack" xml:space="preserve">
+    <value>Зберегти повтор</value>
+  </data>
+  <data name="AitumStartVirtualCamera" xml:space="preserve">
+    <value>Запустити віртуальну камеру</value>
+  </data>
+  <data name="AitumStopVirtualCamera" xml:space="preserve">
+    <value>Зупинити віртуальну камеру</value>
+  </data>
+  <data name="AitumUpdateStreamServer" xml:space="preserve">
+    <value>Оновити сервер трансляції</value>
+  </data>
+  <data name="AitumUpdateStreamKey" xml:space="preserve">
+    <value>Оновити ключ трансляції</value>
+  </data>
+  <data name="AitumGetOutputs" xml:space="preserve">
+    <value>Отримати список виходів</value>
+  </data>
+  <data name="AitumStartOutput" xml:space="preserve">
+    <value>Запустити вихід</value>
+  </data>
+  <data name="AitumStopOutput" xml:space="preserve">
+    <value>Зупинити вихід</value>
+  </data>
+  <data name="AitumGetOutputStatus" xml:space="preserve">
+    <value>Перевірити стан виходу</value>
+  </data>
+  <data name="AitumInfo" xml:space="preserve">
+    <value>Підключіть OBS Studio та встановіть в OBS хоча б один з окремих плагінів. Aitum Stream Suite може перешкоджати їх завантаженню.</value>
+  </data>
+  <data name="AitumUndetected" xml:space="preserve">
+    <value>Не виявлено</value>
+  </data>
+  <data name="AitumConnectOBS" xml:space="preserve">
+    <value>Спочатку підключіть OBS Studio.</value>
+  </data>
+  <data name="AitumNoResponse" xml:space="preserve">
+    <value>OBS не відповіла на запит.</value>
+  </data>
+  <data name="AitumInvalidResponse" xml:space="preserve">
+    <value>Відповідь неповна або має хибний формат.</value>
+  </data>
+  <data name="AitumNotConnected" xml:space="preserve">
+    <value>Спочатку підключіть Aitum у розділі сервісів.</value>
+  </data>
+  <data name="AitumUnsupportedAction" xml:space="preserve">
+    <value>Цей плагін не підтримує вибрану дію.</value>
+  </data>
+  <data name="AitumPluginUnavailable" xml:space="preserve">
+    <value>OBS не вдалося знайти плагін {0}.</value>
+  </data>
+  <data name="AitumRequestFailed" xml:space="preserve">
+    <value>Плагін відхилив запит.</value>
+  </data>
+  <data name="AitumOutputNotFound" xml:space="preserve">
+    <value>Призначення з такою назвою не знайдено.</value>
+  </data>
+  <data name="AitumOutputNotCreated" xml:space="preserve">
+    <value>OBS ще не створила цей вихід. Його стан невідомий.</value>
+  </data>
+  <data name="AitumValueRequired" xml:space="preserve">
+    <value>Введіть значення для цієї дії.</value>
+  </data>
+  <data name="AitumInvalidNumber" xml:space="preserve">
+    <value>Введіть ціле число, не менше за нуль.</value>
+  </data>
+  <data name="AitumReplayFilename" xml:space="preserve">
+    <value>Назва файлу повтору (необов’язково)</value>
+  </data>
+  <data name="AitumChapterName" xml:space="preserve">
+    <value>Назва розділу</value>
+  </data>
+  <data name="AitumStreamServer" xml:space="preserve">
+    <value>Адреса сервера трансляції</value>
+  </data>
+  <data name="AitumStreamKey" xml:space="preserve">
+    <value>Ключ трансляції</value>
+  </data>
+  <data name="AitumCanvasSizeHint" xml:space="preserve">
+    <value>Залиште розмір порожнім або вкажіть нуль, щоб прийняти будь-який розмір уздовж цієї осі.</value>
+  </data>
+  <data name="AitumOutputIndex" xml:space="preserve">
+    <value>Індекс призначення (починаючи з 0)</value>
+  </data>
+  <data name="AitumVerticalSceneChanged" xml:space="preserve">
+    <value>Vertical · Зміна сцени</value>
+  </data>
+  <data name="AitumVerticalStreamingStarting" xml:space="preserve">
+    <value>Vertical · Трансляція · Запуск</value>
+  </data>
+  <data name="AitumVerticalStreamingStarted" xml:space="preserve">
+    <value>Vertical · Трансляція · Запуск завершено</value>
+  </data>
+  <data name="AitumVerticalStreamingStopping" xml:space="preserve">
+    <value>Vertical · Трансляція · Зупинка</value>
+  </data>
+  <data name="AitumVerticalStreamingStopped" xml:space="preserve">
+    <value>Vertical · Трансляція · Зупинку завершено</value>
+  </data>
+  <data name="AitumVerticalRecordingStarting" xml:space="preserve">
+    <value>Vertical · Запис · Запуск</value>
+  </data>
+  <data name="AitumVerticalRecordingStarted" xml:space="preserve">
+    <value>Vertical · Запис · Запуск завершено</value>
+  </data>
+  <data name="AitumVerticalRecordingStopping" xml:space="preserve">
+    <value>Vertical · Запис · Зупинка</value>
+  </data>
+  <data name="AitumVerticalRecordingStopped" xml:space="preserve">
+    <value>Vertical · Запис · Зупинку завершено</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarting" xml:space="preserve">
+    <value>Vertical · Backtrack · Запуск</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarted" xml:space="preserve">
+    <value>Vertical · Backtrack · Запуск завершено</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopping" xml:space="preserve">
+    <value>Vertical · Backtrack · Зупинка</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopped" xml:space="preserve">
+    <value>Vertical · Backtrack · Зупинку завершено</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaving" xml:space="preserve">
+    <value>Vertical · Backtrack · Збереження</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaved" xml:space="preserve">
+    <value>Vertical · Backtrack · Збережено</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarting" xml:space="preserve">
+    <value>Vertical · Віртуальна камера · Запуск</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarted" xml:space="preserve">
+    <value>Vertical · Віртуальна камера · Запуск завершено</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopping" xml:space="preserve">
+    <value>Vertical · Віртуальна камера · Зупинка</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopped" xml:space="preserve">
+    <value>Vertical · Віртуальна камера · Зупинку завершено</value>
+  </data>
+  <data name="AitumMultistreamOutputStarted" xml:space="preserve">
+    <value>Multistream · Вихід · Запуск завершено</value>
+  </data>
+  <data name="AitumMultistreamOutputStopped" xml:space="preserve">
+    <value>Multistream · Вихід · Зупинку завершено</value>
+  </data>
+  <data name="Warudo" xml:space="preserve">
+    <value>Warudo</value>
+  </data>
+  <data name="WarudoInfo" xml:space="preserve">
+    <value>Запустіть Warudo на цьому ПК та натисніть «Підключити». Mix It Up встановить керування й прочитає відкриту сцену.</value>
+  </data>
+  <data name="WarudoJsonMessage" xml:space="preserve">
+    <value>Повідомлення JSON</value>
+  </data>
+  <data name="WarudoMessageHelp" xml:space="preserve">
+    <value>Розміщуйте спеціальні ідентифікатори всередині рядків JSON.</value>
+  </data>
+  <data name="WarudoInvalidMessage" xml:space="preserve">
+    <value>Введіть коректне повідомлення JSON.</value>
+  </data>
+  <data name="WarudoInvalidAddress" xml:space="preserve">
+    <value>Введіть адресу WebSocket, що починається з ws:// або wss://.</value>
+  </data>
+  <data name="ChatScrollbackLimit" xml:space="preserve">
+    <value>Кількість повідомлень в історії чату</value>
+  </data>
+  <data name="ChatScrollbackRange" xml:space="preserve">
+    <value>Зберігати від {0} до {1} повідомлень.</value>
+  </data>
+  <data name="StreamlootsSubscription" xml:space="preserve">
+    <value>Сповіщення про підписку</value>
+  </data>
+  <data name="Streamfog" xml:space="preserve">
+    <value>Streamfog</value>
+  </data>
+  <data name="StreamfogInfo" xml:space="preserve">
+    <value>Відкрийте Streamfog на цьому комп’ютері. У розділі Integrations виберіть Streamer.bot, щоб дізнатися порт UDP і скопіювати дію лінзи або вбрання. Результат кожної дії відображається у вікні Streamfog.</value>
+  </data>
+  <data name="StreamfogUnavailable" xml:space="preserve">
+    <value>Streamfog не прослуховує порт UDP {0}. Відкрийте Streamfog і перевірте порт у розділі Integrations.</value>
+  </data>
+  <data name="StreamfogApplyLens" xml:space="preserve">
+    <value>Застосувати лінзу</value>
+  </data>
+  <data name="StreamfogRemoveLens" xml:space="preserve">
+    <value>Зняти лінзу</value>
+  </data>
+  <data name="StreamfogLensAction" xml:space="preserve">
+    <value>Запустити дію лінзи</value>
+  </data>
+  <data name="StreamfogActivateOutfit" xml:space="preserve">
+    <value>Активувати вбрання</value>
+  </data>
+  <data name="StreamfogLensID" xml:space="preserve">
+    <value>ID лінзи</value>
+  </data>
+  <data name="StreamfogGroupID" xml:space="preserve">
+    <value>ID групи (необов’язково)</value>
+  </data>
+  <data name="StreamfogActionIndex" xml:space="preserve">
+    <value>Індекс дії лінзи</value>
+  </data>
+  <data name="StreamfogOutfitIndex" xml:space="preserve">
+    <value>Індекс вбрання</value>
+  </data>
+  <data name="StreamfogPastePayload" xml:space="preserve">
+    <value>Вставити зі Streamfog</value>
+  </data>
+  <data name="StreamfogInvalidPayload" xml:space="preserve">
+    <value>Скопіюйте дію з генератора UDP-повідомлень у Streamfog.</value>
+  </data>
+  <data name="StreamfogInvalidIndex" xml:space="preserve">
+    <value>Введіть невід’ємне ціле число в поле індексу.</value>
+  </data>
+  <data name="GetStateStatus" xml:space="preserve">
+    <value>Отримати статус стану</value>
+  </data>
+  <data name="RahiTuberNamedState" xml:space="preserve">
+    <value>Назва стану</value>
+  </data>
+  <data name="RahiTuberAllStates" xml:space="preserve">
+    <value>Усі стани</value>
+  </data>
+  <data name="RahiTuberStateStatusInfo" xml:space="preserve">
+    <value>У наступних діях можна використовувати $rahituberstatestatus. Для вказаного стану повертається 1, якщо він активний, і 0, якщо неактивний. Для всіх станів повертається об’єкт JSON, ключами якого є назви станів.</value>
+  </data>
+  <data name="RahiTuberStateStatusFailed" xml:space="preserve">
+    <value>RahiTuber не вдалося повернути запитаний статус. Перевірте, чи підтримує ваша версія запити статусу та чи існує вказана назва стану.</value>
+  </data>
+  <data name="RearSilver" xml:space="preserve">
+    <value>RearSilver Avatar Suite</value>
+  </data>
+  <data name="RearSilverInfo" xml:space="preserve">
+    <value>Запустіть RearSilver Avatar Suite на цьому комп’ютері, щоб керувати збереженими діями, пресетами, шарами, групами й ефектами.</value>
+  </data>
+  <data name="RearSilverRunSavedAction" xml:space="preserve">
+    <value>Виконати збережену дію</value>
+  </data>
+  <data name="RearSilverActivatePreset" xml:space="preserve">
+    <value>Активувати пресет</value>
+  </data>
+  <data name="RearSilverLayerVisibility" xml:space="preserve">
+    <value>Видимість шару</value>
+  </data>
+  <data name="RearSilverGroupVisibility" xml:space="preserve">
+    <value>Видимість групи</value>
+  </data>
+  <data name="RearSilverEffectEnabled" xml:space="preserve">
+    <value>Увімкнути або вимкнути ефект</value>
+  </data>
+  <data name="RearSilverEffectSetting" xml:space="preserve">
+    <value>Змінити налаштування ефекту</value>
+  </data>
+  <data name="RearSilverEffectRestore" xml:space="preserve">
+    <value>Відновити налаштування ефекту</value>
+  </data>
+  <data name="RearSilverRunSequence" xml:space="preserve">
+    <value>Виконати власну послідовність</value>
+  </data>
+  <data name="RearSilverSavedAction" xml:space="preserve">
+    <value>Збережена дія</value>
+  </data>
+  <data name="RearSilverPreset" xml:space="preserve">
+    <value>Пресет</value>
+  </data>
+  <data name="RearSilverShared" xml:space="preserve">
+    <value>Спільні</value>
+  </data>
+  <data name="RearSilverShow" xml:space="preserve">
+    <value>Показати</value>
+  </data>
+  <data name="RearSilverEditorOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite не підключено. Підключіть його в розділі «Сервіси», щоб переглянути каталог.</value>
+  </data>
+  <data name="RearSilverMissingSelection" xml:space="preserve">
+    <value>Вибраного елемента немає в поточному каталозі.</value>
+  </data>
+  <data name="RearSilverSelectTarget" xml:space="preserve">
+    <value>Виберіть елемент каталогу для кожного обов’язкового поля.</value>
+  </data>
+  <data name="RearSilverSequenceLength" xml:space="preserve">
+    <value>Послідовність має містити від 1 до 32 кроків.</value>
+  </data>
+  <data name="RearSilverWaitDuration" xml:space="preserve">
+    <value>Очікування (мілісекунди)</value>
+  </data>
+  <data name="RearSilverInvalidWait" xml:space="preserve">
+    <value>Введіть час очікування щонайменше 100 мілісекунд.</value>
+  </data>
+  <data name="RearSilverInvalidSettingValue" xml:space="preserve">
+    <value>Виберіть доступний варіант або число, яке відповідає діапазону та кроку налаштування.</value>
+  </data>
+  <data name="RearSilverSettingRange" xml:space="preserve">
+    <value>Діапазон від {0} до {1}, крок {2}</value>
+  </data>
+  <data name="RearSilverSequenceStep" xml:space="preserve">
+    <value>Крок послідовності</value>
+  </data>
+  <data name="RearSilverOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite не в мережі. Запустіть програму на цьому комп’ютері для підключення.</value>
+  </data>
+  <data name="RearSilverInvalidReply" xml:space="preserve">
+    <value>Avatar Suite повернув недійсну відповідь.</value>
+  </data>
+  <data name="RearSilverUnsupportedProtocol" xml:space="preserve">
+    <value>Ця версія Avatar Suite використовує непідтримуваний протокол.</value>
+  </data>
+  <data name="RearSilverUnsupportedOperation" xml:space="preserve">
+    <value>Ця версія Avatar Suite не підтримує цю операцію.</value>
+  </data>
+  <data name="RearSilverInvalidSequence" xml:space="preserve">
+    <value>Виберіть від 1 до 32 допустимих кроків. Кожне очікування має тривати щонайменше 100 мс.</value>
+  </data>
+  <data name="RearSilverStaleSelection" xml:space="preserve">
+    <value>Вибраного елемента більше немає в каталозі. Виберіть його знову.</value>
+  </data>
+  <data name="RearSilverInvalidSetting" xml:space="preserve">
+    <value>Виберіть доступний варіант або число відповідно до діапазону та кроку налаштування.</value>
+  </data>
+  <data name="RearSilverQueueFull" xml:space="preserve">
+    <value>У черзі Avatar Suite забагато запитів. Спробуйте ще раз після завершення поточних дій.</value>
+  </data>
+  <data name="RearSilverNoReply" xml:space="preserve">
+    <value>Avatar Suite не підтвердив запит. Деякі кроки могли вже виконатися.</value>
+  </data>
+  <data name="RearSilverLicenseRequired" xml:space="preserve">
+    <value>Активуйте ліцензію Avatar Suite для використання автоматизації.</value>
+  </data>
+  <data name="RearSilverBuildExpired" xml:space="preserve">
+    <value>Установіть актуальну тестову версію Avatar Suite для використання автоматизації.</value>
+  </data>
+  <data name="RearSilverRequestTooLarge" xml:space="preserve">
+    <value>Запит перевищує обмеження Avatar Suite у 65 535 байтів.</value>
+  </data>
+  <data name="WarudoActionSendJson" xml:space="preserve"><value>Надіслати власний JSON (розширений режим)</value></data>
+  <data name="WarudoActionGetAssetState" xml:space="preserve"><value>Отримати стан об’єкта</value></data>
+  <data name="WarudoActionShowAsset" xml:space="preserve"><value>Показати об’єкт</value></data>
+  <data name="WarudoActionHideAsset" xml:space="preserve"><value>Приховати об’єкт</value></data>
+  <data name="WarudoActionToggleVisibility" xml:space="preserve"><value>Перемкнути видимість</value></data>
+  <data name="WarudoActionSetPosition" xml:space="preserve"><value>Задати положення</value></data>
+  <data name="WarudoActionSetRotation" xml:space="preserve"><value>Задати поворот</value></data>
+  <data name="WarudoActionSetScale" xml:space="preserve"><value>Задати масштаб</value></data>
+  <data name="WarudoActionEnableExpression" xml:space="preserve"><value>Увімкнути вираз</value></data>
+  <data name="WarudoActionDisableExpression" xml:space="preserve"><value>Вимкнути вираз</value></data>
+  <data name="WarudoActionToggleExpression" xml:space="preserve"><value>Перемкнути вираз</value></data>
+  <data name="WarudoActionGetExpressionState" xml:space="preserve"><value>Отримати стан виразу</value></data>
+  <data name="WarudoActionRunBlueprintTrigger" xml:space="preserve"><value>Запустити тригер схеми</value></data>
+  <data name="WarudoAssetLabel" xml:space="preserve"><value>Об’єкт сцени</value></data>
+  <data name="WarudoCharacterLabel" xml:space="preserve"><value>Персонаж</value></data>
+  <data name="WarudoExpressionLabel" xml:space="preserve"><value>Вираз</value></data>
+  <data name="WarudoTriggerLabel" xml:space="preserve"><value>Тригер схеми</value></data>
+  <data name="WarudoStartLocal" xml:space="preserve"><value>Запустіть Warudo на цьому ПК та використовуйте адресу localhost.</value></data>
+  <data name="WarudoSetupNeeded" xml:space="preserve"><value>Підключіть Warudo у розділі сервісів, щоб завантажити сцену.</value></data>
+  <data name="WarudoSceneTimeout" xml:space="preserve"><value>Warudo не відповідає. Дочекайтеся завантаження в Playground та оновіть список.</value></data>
+  <data name="WarudoReadingScene" xml:space="preserve"><value>Читання сцени Warudo…</value></data>
+  <data name="WarudoSceneSummary" xml:space="preserve"><value>{0} (об’єкти: {1}, тригери: {2})</value></data>
+  <data name="WarudoInvalidSelection" xml:space="preserve"><value>Виберіть ціль і заповніть поля.</value></data>
+  <data name="WarudoAssetHelp" xml:space="preserve"><value>Використовуйте $warudoassetname і $warudovisible у наступних діях.</value></data>
+  <data name="WarudoExpressionHelp" xml:space="preserve"><value>Перевіряйте вираз за допомогою $warudoexpressionactive у наступній дії.</value></data>
+  <data name="WarudoVectorHelp" xml:space="preserve"><value>Введіть абсолютні локальні значення X, Y і Z. Поворот задається в градусах.</value></data>
+  <data name="WarudoTriggerHelp" xml:space="preserve"><value>Виберіть вузол дії WebSocket без даних в активній схемі.</value></data>
+  <data name="WarudoRemoteMode" xml:space="preserve"><value>Віддалене підключення підтримує власний JSON. Для вибору об’єктів сцени запустіть Warudo на цьому ПК.</value></data>
+  <data name="WarudoConnectedScene" xml:space="preserve"><value>Підключено до {0}. Об’єкти: {1}, вирази: {2}, тригери схем: {3}.</value></data>
+  <data name="StreamfogPartnerSetup" xml:space="preserve"><value>У Streamfog відкрийте Automation → Stream Deck &amp; tools → Elgato. Скопіюйте Remote Key та вставте його сюди.</value></data>
+  <data name="StreamfogRemoteKey" xml:space="preserve"><value>Remote Key</value></data>
+  <data name="StreamfogRandomLens" xml:space="preserve"><value>Випадкова лінза</value></data>
+  <data name="StreamfogPlayAnimation" xml:space="preserve"><value>Запустити анімацію</value></data>
+  <data name="StreamfogStopAnimation" xml:space="preserve"><value>Зупинити анімацію</value></data>
+  <data name="StreamfogBeautyOn" xml:space="preserve"><value>Увімкнути Beauty</value></data>
+  <data name="StreamfogBeautyOff" xml:space="preserve"><value>Вимкнути Beauty</value></data>
+  <data name="StreamfogCameraStatus" xml:space="preserve"><value>Стан камери</value></data>
+  <data name="StreamfogOutfitID" xml:space="preserve"><value>ID вбрання</value></data>
+  <data name="StreamfogDuration" xml:space="preserve"><value>Тривалість (мс, необов’язково)</value></data>
+  <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Лише мої лінзи</value></data>
+  <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog додав команду до черги. Камера поза мережею.</value></data>
+  <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
+  <data name="AlertRaidWithoutViewerCount" xml:space="preserve">
+    <value>{0} здійснює рейд на канал!</value>
+  </data>
+  <data name="ShowUpdateHighlights" xml:space="preserve">
+    <value>Показувати головне про оновлення</value>
+  </data>
+  <data name="ShowUpdateHighlightsTooltip" xml:space="preserve">
+    <value>Показує головне після входу, якщо для нової версії є огляд змін.</value>
+  </data>
+  <data name="UpdateHighlights" xml:space="preserve">
+    <value>Головне про оновлення</value>
+  </data>
+  <data name="UpdateHighlightsDontShowAgain" xml:space="preserve">
+    <value>Більше не показувати</value>
+  </data>
+  <data name="UpdateHighlightsFinish" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="UpdateHighlightsFullChangelogBody" xml:space="preserve">
+    <value>Тут не поміститься ВСЕ!&#10;Перегляньте всі зміни, нові функції та виправлення, які роблять Mix It Up ще кращим.</value>
+  </data>
+  <data name="UpdateHighlightsPatreonCredit" xml:space="preserve">
+    <value>Це оновлення стало можливим завдяки нашим підписникам на Patreon. Особлива подяка:</value>
+  </data>
+  <data name="UpdateHighlightsPosition" xml:space="preserve">
+    <value>{0} з {1}</value>
+  </data>
+  <data name="UpdateHighlightsSupportBody" xml:space="preserve">
+    <value>Mix It Up існує лише завдяки нашим підписникам на Patreon. Якщо Mix It Up допоміг вам покращити трансляції, розгляньте можливість підтримати нас підпискою від 1 долара США.</value>
+  </data>
+  <data name="UpdateHighlightsSupportOnPatreon" xml:space="preserve">
+    <value>Підтримати Mix It Up на Patreon</value>
+  </data>
+  <data name="UpdateHighlightsSupportTitle" xml:space="preserve">
+    <value>Підтримати Mix It Up</value>
+  </data>
+  <data name="UpdateHighlightsVersion" xml:space="preserve">
+    <value>Версія {0}</value>
+  </data>
+  <data name="UpdateHighlightsViewFullChangelog" xml:space="preserve">
+    <value>Переглянути повний список змін</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Оновлення готове</value>
+  </data>
+  <data name="VelumAvatars" xml:space="preserve">
+    <value>Velum Avatars</value>
+  </data>
+  <data name="VelumAvatarsInfo" xml:space="preserve">
+    <value>Velum Avatars під’єднується до сервера WebSocket у Velum Studio. Установіть Velum Avatars із галереї Studio й додайте шар аватара, щоб використовувати його в команді.</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-﻿using MixItUp.Base.Util;
+using MixItUp.Base.Util;
 using MixItUp.WPF.Branding;
 using MixItUp.WPF.Controls.Services;
 using System.Collections.Generic;
@@ -26,6 +26,7 @@ namespace MixItUp.WPF.Controls.MainControls
         {
             List<UserControl> services = new List<UserControl>();
 
+            services.Add(new ServiceContainerControl(this.Window, new AitumServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new CrowdControlServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new DeveloperAPIServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new DiscordServiceControl()));
@@ -48,10 +49,12 @@ namespace MixItUp.WPF.Controls.MainControls
             services.Add(new ServiceContainerControl(this.Window, new PulsoidServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new RahiTuberServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new RainmakerServiceControl()));
+            services.Add(new ServiceContainerControl(this.Window, new RearSilverServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new SAMMIServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new StreamAvatarsServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new StreamDeckServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new StreamElementsServiceControl()));
+            services.Add(new ServiceContainerControl(this.Window, new StreamfogServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new StreamlabsServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new StreamlabsDesktopServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new StreamlootsServiceControl()));
@@ -72,14 +75,38 @@ namespace MixItUp.WPF.Controls.MainControls
             services.Add(new ServiceContainerControl(this.Window, new TreatStreamServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new VConnectServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new VeadotubeServiceControl()));
+            services.Add(new ServiceContainerControl(this.Window, new VelumAvatarsServiceControl()));
+            services.Add(new ServiceContainerControl(this.Window, new VelumStudioServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new VoicemodServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new VTSPogServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new VTubeStudioServiceControl()));
+            services.Add(new ServiceContainerControl(this.Window, new WarudoServiceControl()));
             services.Add(new ServiceContainerControl(this.Window, new XSplitServiceControl()));
 
             this.services.ClearAndAddRange(services);
 
             await base.InitializeInternal();
+        }
+
+        private async void ReconnectServicesButton_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            this.ReconnectServicesButton.IsEnabled = false;
+            try
+            {
+                await this.Window.RunAsyncOperation(async () =>
+                {
+                    IReadOnlyList<string> failures = await MixItUp.Base.ChannelSession.ReconnectServices();
+                    if (failures.Count > 0)
+                    {
+                        await DialogHelper.ShowMessage(string.Format(MixItUp.Base.Resources.ConnectedServicesFailed, string.Join(System.Environment.NewLine, failures)));
+                    }
+                    await this.InitializeInternal();
+                });
+            }
+            finally
+            {
+                this.ReconnectServicesButton.IsEnabled = true;
+            }
         }
 
         protected override async Task OnVisibilityChanged()

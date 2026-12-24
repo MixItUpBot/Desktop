@@ -1,23 +1,271 @@
 # Mix It Up Desktop Changelog
 
-## 1.8.200
+## 1.9.000
 
-Release Date: 2026-08-19
+Release Date: 2026-12-16
+
+**Breaking change: Twitch Channel Point reward images. After updating to Mix It Up 1.9.000, re-upload the images for any Twitch Channel Point rewards managed by Mix It Up. Rewards created directly on Twitch or through another app are unaffected.**
 
 ### FEATURES
 
-- Add VPZone Announce action for posting a channel announcement
-- Add VPZone Pin Message action, which sends a message and pins it as the channel banner, and Unpin Message for clearing whatever is pinned
-- Add /announce to the VPZone chat slash commands
-- Add VPZone platform integration, connected from the Accounts page with Streamer and Bot accounts:
+- **Joystick.tv** is now supported
+  - Chat, whispers, moderation, channel information and updating your stream title
+  - Stream Start, Stream Stop, Followed, Subscribed, Resubscribed, Subscription Gifted, Mass Subscriptions Gifted and Token Tip events
+  - New special identifiers: `$userjoystickid`, `$userjoystickcolor`, `$joysticktokens`
+  - Token tips additionally have `$cheeramount` and `$message` available
+- **AltStream** is now supported
+  - Chat, replies, highlights, emotes, stickers, channel information and browsing teams
+  - Stream Start, Stream Stop, Followed, Raided, Outgoing Raid Started, Outgoing Raid Canceled, Message Pinned, Message Unpinned, Shoutout and System Message events
+  - Added AltStream Channel Points commands and a Channel Points Redeemed event
+  - Actions to shout out another channel, fulfill and refund redemptions
+  - New special identifiers: `$useraltstreamid`, `$useraltstreamcolor`, `$altstreamtargetchannel`
+  - Added support for `$userstreamtitle`, `$userstreamgame`, `$userstreamgamename`, `$userstreamgameimage` and `$userstreamislive`
+  - Channel Points redemptions additionally have: `$rewardname`, `$rewardcost`, `$rewardid`, `$redemptionid`, `$message`
+  - User Lookup actions will also refresh the user's AltStream profile information
+- **Razo** is now supported
+  - Chat, message deletion and channel information
+  - Stream Start, Stream Stop, Followed, Subscribed, Resubscribed, Gifted Subscriptions, Raided, Razos Gift, Clip Created, Clip Featured, Channel Boost and Jump Scare events
+  - New special identifiers: `$userrazoid`, `$razoeventid`, `$razotest`, `$razosamount`, `$razogift`, `$razoboostminutes`
+  - Clip creation and featuring additionally have: `$clipid`, `$cliptitle`, `$clipurl`, `$clipthumbnail`, `$clipduration`, `$clipfeaturedrank`
+  - Razos gifts additionally have `$cheeramount`
+- You don't need to log in as a broadcaster to use Mix It Up if you only wish to connect an AltStream or Razo bot.
+- Subs and tips (Joystick.tv), subs and gifts (Razo) are supported in the relevant Overlay widgets
+- Chat alerts can be configured for Joystick.tv tips, AltStream Channel Points redemptions and Razos gifts
+- Added **Twitch Shared Chat Started** and **Twitch Shared Chat Ended** events
+  - New special identifiers: `$streamissharedchat`, `$sharedchatsessionid`, `$sharedchathost`, `$sharedchathostid`
+  - To determine if a particular message was sent in your channel, or another channel as part of Shared Chat, use `$messageinmychannel` and `$messageissharedchat`
+  - New special identifiers: `$messagesourcechannel`, `$messagesourcechannelid`
+- New special identifiers for **Twitch Stream Together**:
+  - `$streamtogetherparticipants` and `$streamtogetherparticipantscount`
+  - `$streamtogetherparticipant1username`, `$streamtogetherparticipant1userdisplayname`, `$streamtogetherparticipant1usertwitchid` and `$streamtogetherparticipant1useravatar`
+  - Replace `1` with the desired participant number (starting from 1 for the first guest)
+- Added `$hypetraintype`, `$hypetrainisgoldenkappa`, `$hypetrainistreasure` and `$hypetrainisshared` to Twitch Hype Train events
+- New special identifier for Twitch Chat User Banned event: `$banreason`
+- Added an option to extend a user's existing Twitch VIP time when running a VIP User action
+  - `$uservipremainingseconds` returns the number of seconds remaining until automatic VIP removal, or `0` if none is scheduled
+- Added an option under `Settings -> Commands` to ignore chat commands entered as part of a Twitch Channel Points redemption
+- Added support for Twitch GIFs in the Chat Overlay
+- Added `$twitchclipurl` to the Random Clip and Random Featured Clip Overlay actions
+  - This can be used independently of any overlay to fetch a random clip URL
+- Added actions to create, end and get active **Velora polls**
+  - Supports 2-6 options, multiple selections and durations between 15 and 3,600 seconds
+  - `$velorapoll` and `$velorapollid` available
+- Added a Subscription Alert event for **Streamloots**, including `$streamlootsmessage`
+- Added a Change Channel Name action for **Discord**
+  - Bot requires Manage Channels permission
+- Added support for **Aitum Vertical and Aitum Multistream** through OBS Studio
+  - Get and switch scenes, show/hide sources and enable/disable source filters
+  - Control streaming, recording, recording chapters, Backtrack and Virtual Camera
+  - Change stream server and key
+  - Retrieve list of outputs, start, stop and check status of each
+  - Added events for Vertical scene changes, streaming, recording, Backtrack, Virtual Camera and Multistream outputs
+  - Added `$aitumsuccess`, `$aitumerror`, `$aitumresponse`, `$aitumversion`, `$aitumscene`, `$aitumscenes` and `$aitumpreviousscene`
+  - Added `$aitumwidth`, `$aitumheight`, `$aitumstreaming`, `$aitumrecording`, `$aitumbacktrack` and `$aitumvirtualcamera`
+  - Added `$aitumoutputs`, `$aitumoutputname`, `$aitumoutputactive`, `$aitumoutputreconnecting`, `$aitumcode` and `$aitumlasterror`
+- Added support for **Velum Studio**
+  - Switch scenes and scene collections, update text, control layers, source filters and audio inputs
+  - Start and stop streaming and recording, save replay
+  - Supports local and remote connections
+- Added support for **Velum Avatars**
+  - Select an Avatar layer and control the settings and triggers available for that avatar
+- Added **Meld Studio** to the Streaming Software action and default streaming software options
+  - Supports scenes, layer visibility, streaming, recording and saving clips
+- Added Toggle Source Visibility to the Streaming Software action for OBS Studio, Streamlabs Desktop, XSplit, Meld Studio and Velum Studio
+- Mute Audio Source, Unmute Audio Source and Toggle Audio Mute actions added for OBS Studio and Velum Studio
+- Option in `Services -> OBS Studio` to prevent Replay Buffer starting automatically
+- Added support for **Warudo**
+  - Show/hide assets, change their position, rotation and scale, control expressions and run Blueprint triggers
+  - Get the current state of an asset or expression
+  - Send custom JSON messages with special identifiers
+  - `$warudoscene`, `$warudoassetid`, `$warudoassetname`, `$warudovisible`, `$warudoexpressionactive`, `$warudoposition`, `$warudorotation`, `$warudoscale`
+  - Scene controls require Warudo to be running on the same computer. Custom JSON messages also work with remote connections.
+- Added support for **Streamfog**
+  - Apply, remove or randomly select lenses, trigger lens actions, change outfits, play animations, toggle Beauty and check camera status
+  - Added `$streamfogconnected`, `$streamfogsource`, `$streamfogactivelensid`, `$streamfogbeautyon` and `$streamfogplayinganim`
+- Added support for **RearSilver Avatar Suite**
+  - Run saved actions, activate presets, show/hide layers and groups, and change or restore effect settings
+  - Build custom sequences of up to 32 steps, including waits between steps
+- Added a Get State Status action for **RahiTuber**
+  - `$rahituberstatestatus` returns `1` or `0` for a specific State, or a JSON object containing all States
+  - Requires appropriate version of RahiTuber to respond to status requests
+- Added Trigger Hotkey By Name to the **VTube Studio** action, including support for special identifiers
+- Added **Copy** and **Paste** for individual actions and groups of actions between commands, including sub-actions
+  - Duplicate still creates a copy in the current command
+- Added a confirmation when closing a command or game editor with unsaved changes
+- Added an option under `Settings -> Commands` to hide actions and events for individual streaming platforms
+- Added `$commandid` for the currently running command
+- Added `$messageemotes` and `$messageemoteurls` for comma-separated lists of emote names and image URLs in a chat message
+- Added two new **File** actions
+  - Search First Occurrence in File returns the first matching line
+  - Search and Loop in File runs a set of actions for each matching line
+  - Both support case-sensitive searches and special identifiers
+  - Append `linenumber` to your result identifier to get the matching line number (ex. `$resultlinenumber`). This also works with Read Each Line From File.
+- Added Key Press, Key Down and Key Up trigger options for Hot Keys
+- Added support for special identifiers in Heist game win percentages
+- Added `$gamecorrectanswernumber` to Trivia games
+  - `$gamecorrectanswer`, `$gamecorrectanswernumber` and the individual answers (`$gameanswer1`, `$gameanswer2`, etc.) are also available in the User Join command
+- Added a Wait For Finish option to the Sound action
+- Added support for Ogg Vorbis (`.ogg`) audio files
+- Added a Repeat Current Song option to the Music Player
+- Search facility added to list of tracks queued in Music Player, searches Title, Artist and Filename
+- Added `$musicplayeralbumart` and `$musicplayeralbumcover` for the current song's embedded album artwork
+- Added support for special identifiers in Overlay X and Y positions, including percentage positions and random position minimums and maximums
+- Added the ability to select which streaming platform to use when testing a Chat Overlay
+- Added a separate `Messages retained in chat` setting, configurable from 1-1,000 messages
+- Added a Reconnect Services button to the Services page
+- Added option to start Mix It Up on Windows logon (`Settings -> General`)
+- You can now start Mix It Up with a particular profile selected via the command line: `--profile` or `--profile-id` followed by your Profile ID (found in Settings -> Advanced)
+  - Your ID is available under `Settings -> Advanced`
+- Added the ability to collect and upload diagnostics for a support request under `Settings -> Advanced`
+  - Requires a six-character support code and your consent
+  - Diagnostic uploads include original settings, database, logs and system information. These files are not redacted.
+- Added background update downloads and an **Update Ready** button on the login screen and main menu
+  - Available updates are checked for hourly and installed when Mix It Up restarts
+  - Required updates will automatically restart Mix It Up after 24 hours if the update is ready
+- Added Update Highlights after logging in when a new version has features to show
+  - Can be disabled in the dialog or under `Settings -> Advanced`
+- Lookup of Joystick.tv users, and return of Joystick.tv, AltStream and Razo user IDs, added to Developer API v1
+- Added command triggers, wildcard usage, role requirements, subscriber tiers, YouTube membership levels and Patreon benefits to the Developer API v2 command results
+
+### FIXES
+
+- Corrected issue where some settings would not be correctly migrated on upgrade, which could result in loss of Commands if the upgrade failed
+- Fixed saved platform authentication details being overwritten when an account failed to connect
+- Corrected issue where restoring a backup made prior to upgrading Twitch authentication would not know about any Channel Points rewards already migrated
+- Fixed Twitch VIP roles and automatic removal times getting out of sync when Twitch rejected a VIP change
+- Corrected issue where `$userstreamgameimage` would return only part of the URL to the image for the game the user was streaming
+- Fixed Twitch Bits, User Intro, Highlighted Message and Power-up commands running for messages that failed moderation or were deleted
+- Fixed Twitch `/me` messages not always being recognized correctly
+- Fixed gifted YouTube memberships missing the user who gifted them
+- Fixed purging a user's messages also removing messages from that user on other streaming platforms
+- Corrected issue where Message Deleted events would fire if a user was purged
+- Fixed deleted chat messages occasionally appearing in the Chat Overlay after being deleted
+- Corrected issue where clearing all messages from chat would leave any pending messages to be displayed in the Chat Overlay
+- Fixed messages containing only emotes or stickers being skipped by the Chat Overlay
+- Corrected issue where new lines would not be preserved in chat or the default Chat Overlay
+- Fixed transparent Chat Overlay backgrounds and borders when using hex colors without the `#`
+- The Chat Overlay no longer shows a broken image when a user doesn’t have an avatar.
+- Unchecking every platform in the Chat Overlay no longer resets the selection.
+- Fixed Overlay Event Lists requiring Twitch subscriptions to be enabled to receive subscription events from other platforms
+- Fixed Overlay Event Lists showing subscription events for platforms that were disabled
+- Fixed Total Followers Overlay Labels counting follows from other connected platforms
+- Fixed Total Followers Overlay Labels for YouTube, Velora and VPZone
+- Fixed Overlay Labels losing saved display names and formatted donation amounts when edited
+- Exporting Overlay Labels no longer includes user and event information the labels previously displayed.
+- Monthly Overlay Goals now reset correctly and show the correct time remaining.
+- Cumulative Overlay Goals can now drop below a goal amount that was already reached.
+- Fixed special characters in usernames, messages, poll options, wheel outcomes and other Overlay values breaking widgets
+- Fixed volume and looping settings on Overlay videos, sounds and Twitch clips
+- Fixed random Twitch clips occasionally using the wrong channel when a username couldn't be resolved
+- Fixed JavaScript actions hanging indefinitely when a script contained an error
+- Sound actions no longer get stuck waiting for a disconnected Overlay or a sound that can’t play.
+- If the selected audio output device becomes unavailable, Mix It Up now plays the sound through the default device.
+- Fixed Music Player playback occasionally advancing incorrectly when stopping or changing songs
+- File actions can now save or append to a file even if the destination folder doesn’t exist.
+- Web Request actions now work when the full URL comes from a special identifier.
+- Less Than Or Equal To rank requirements no longer let users above the specified rank through.
+- Fixed Conditional actions incorrectly comparing invalid numeric values
+- Fixed Heist games using the wrong user's role to determine each participant's chance of winning
+- Hot Potato no longer picks the player who just threw the potato.
+- Fixed Hangman and Word Scramble custom word lists using Unix-style line endings
+- You can now add more than one custom Trivia question.
+- Fixed command groups disappearing or refreshing incorrectly while searching for commands
+- Fixed command and event tests using the wrong streaming platform or user, including `$streamingplatform`
+- Fixed changing the selected chat platform when connecting or disconnecting accounts
+- If a Hot Key can’t register because the key combination is unavailable, Mix It Up now tells you.
+- Fixed an issue where Crowd Control would not reconnect if the connection was closed
+- Fixed an issue where OBS Studio would not retry certain failed attempts to connect
+- Fixed an issue where requests to RahiTuber could conflict if more than one action was performed simultaneously
+- Fixed an issue where attempts to reconnect to VTube Studio would conflict with any current connection
+- Fixed Community Commands hiding ratings that didn't include a written review
+- Fixed an issue where some fonts installed on the system were not available to select in Mix It Up
+- Fixed an issue where new installs of Preview would check for updates available to Public
+- Fixed Mix It Up looking for settings in the wrong folder when launched from another directory
+
+### PERFORMANCE & GENERAL IMPROVEMENTS
+
+- **Twitch users will need to reconnect their accounts when prompted.**
+  - Sign in with the same streamer account you were previously using
+  - Any Channel Points rewards set up by Mix It Up will be re-created, and associated commands re-linked
+  - **Re-upload any custom reward images through Twitch**
+  - If Twitch rejects a reward description, you can edit it during the upgrade
+  - Bot sign-in is optional. If skipped, your bot will remain disconnected until you sign it in again.
+  - Interrupted upgrades can be resumed. Restoring an older backup will not restore deleted Twitch rewards.
+- Instructions added to connect to your own instance of Microsoft Azure Speech, including Subscription Key and Region
+- Updated Overlay handling of special identifiers containing HTML, JavaScript and CSS
+  - The HTML will be rendered as plain text, honoring `<br>` tags
+  - Custom Overlays using special identifiers to generate HTML tags, executable attributes or the domain of an embedded page will need to be updated
+  - Existing customized widget scripts are preserved
+- New user special identifiers also support the usual `$targetuser...` and `$arg1user...` variants
+- Chat and Dashboard alerts now change direction immediately when changing the Latest Chat At Top setting
+- Current profiles will continue to honor their current Max number of chat messages setting
+- Improved chat performance and memory usage when receiving large numbers of messages
+- Improved connection handling for services experiencing intermittent DNS, IPv4 or IPv6 connectivity issues
+- Better reconnection logic for WebSocket and Socket.IO based connections
+- Improved Streamlabs error messages to distinguish a rejected connection from a failure to reach the event server
+- Reduced repeated VTube Studio connection errors in the application log
+- Reduced unnecessary chat and event logging and removed sensitive connection information from several service logs
+- Check for new Tiltify donations every 75 seconds instead of 60
+- Better cleanup of audio on stop and track change
+- Improved update recovery if an update fails or is interrupted
+- Settings and databases are automatically backed up when upgrading from older profile versions
+- Login window is now part of the main application window
+- Community Commands without any ratings now show `Not Yet Rated`
+- Updated streaming platform logos, badges, service headers and theme colors
+- Updated translations across supported languages
+- Developer API v2 command types now return consistent names regardless of the selected display language
+- Included .NET runtime updated to 8.0.34
+
+## 1.8.203 (HOTFIX)
+
+Windows x64 channels on record: Preview, Public.
+
+Release Date: 2026-10-23
+
+### Fixes
+
+- Windows App Control publisher signature update
+
+## 1.8.202 (HOTFIX)
+
+Windows x64 channels on record: Preview, Public.
+
+Release Date: 2026-10-12
+
+### Fixes
+
+- Reprioritizing log capture to catch startup initialization crashes in better detail
+
+## 1.8.201 (HOTFIX)
+
+Windows x64 channels on record: Preview, Public.
+
+Release Date: 2026-08-19
+
+### Fixes
+
+- Fixed a crash when opening a command containing a Platform Message, User Lookup, or Veadotube action
+
+## 1.8.200
+
+Windows x64 channels on record: Preview, Public.
+
+Release Date: 2026-08-19
+
+### Features
+
+- Added VPZone Announce action for posting a channel announcement
+- Added VPZone Pin Message action, which sends a message and pins it as the channel banner, and Unpin Message for clearing whatever is pinned
+- Added /announce to the VPZone chat slash commands
+- Added VPZone platform integration, connected from the Accounts page with Streamer and Bot accounts:
   - Chat with emotes and badges, covering broadcaster, moderator, subscriber tier, VPZ+, Founder, and Ambassador
   - Viewer list, moderation, and channel management for your title and category from the Channel page
   - VPZ+ Member, VPZone Founder, and VPZone Ambassador roles for command permissions
-- Add VPZone actions for Set Title, Set Game, Set Tags, Clear Chat, Ban User, Unban User, Timeout User, and Untimeout User
+- Added VPZone actions for Set Title, Set Game, Set Tags, Clear Chat, Ban User, Unban User, Timeout User, and Untimeout User
   - A ban or timeout also deletes that viewer's messages, and a timeout with no duration lasts 300 seconds
-- Add VPZone Channel Points page for running a command when one of your existing rewards is redeemed
-- Add VPZone chat slash commands: /ban, /unban, /timeout, /untimeout, /purge, /clear, /title, and /game
-- Add VPZone events with their special identifiers:
+- Added VPZone Channel Points page for running a command when one of your existing rewards is redeemed
+- Added VPZone chat slash commands: /ban, /unban, /timeout, /untimeout, /purge, /clear, /title, and /game
+- Added VPZone events with their special identifiers:
   - Stream Start / Stop
   - Followed
   - Subscribed ($usersubmonths, $usersubtier, $usersubplan, $usersubplanname, $message)
@@ -29,13 +277,13 @@ Release Date: 2026-08-19
   - Cheered ($cheeramount, $pixelsamount, $message, $messagenoemotes)
   - Clip Created ($cliptitle, $clipurl, $clipid)
   - Shoutout ($shoutouttarget)
-- Add $uservpzoneid and $uservpzonecolor for a viewer's VPZone account ID and username color
-- Add $streamvpzonetags for a comma-separated list of your VPZone stream tags
+- Added $uservpzoneid and $uservpzonecolor for a viewer's VPZone account ID and username color
+- Added $streamvpzonetags for a comma-separated list of your VPZone stream tags
 - Existing special identifiers compatible with VPZone: $streamsubscribercount, $streamdescription, and $userstreamtitle / $userstreamgame / $userstreamgameimage / $userstreamislive
-- Add VPZone Subscriptions and VPZone Cheered to the Event List, Goal, Persistent Timer, Stream Boss, Custom, and End Credits overlay widgets
-- Add Latest VPZone Cheered to the Label overlay widget
-- Add VPZone Channel Points and VPZone Cheered alert colors to the Alerts settings page
-- Add VConnect integration, connected from the Services page with a port field (default 39542):
+- Added VPZone Subscriptions and VPZone Cheered to the Event List, Goal, Persistent Timer, Stream Boss, Custom, and End Credits overlay widgets
+- Added Latest VPZone Cheered to the Label overlay widget
+- Added VPZone Channel Points and VPZone Cheered alert colors to the Alerts settings page
+- Added VConnect integration, connected from the Services page with a port field (default 39542):
   - Activate Trigger action, picked from a list read out of VConnect
   - Send Custom Message action for sending a channel and arguments to the On WebSocket Receive nodes listening on it, one argument per line
   - Look Up Asset action, filling $vconnectassetuid, $vconnectassetname, $vconnectassettype, $vconnectassetscreenshotfilepath, and $vconnectassetsuccess
@@ -45,20 +293,20 @@ Release Date: 2026-08-19
   - Add Asset Spawned and Asset Despawned events ($vconnectassetuid, $vconnectassetname, $vconnecttriggeruid, $vconnecttriggernodeuid)
   - Add Asset Hit event, with those same identifiers plus $vconnecthitpointx, $vconnecthitpointy, $vconnecthitpointz, $vconnecthitnormalx, $vconnecthitnormaly, $vconnecthitnormalz, $vconnecthitvelocityx, $vconnecthitvelocityy, $vconnecthitvelocityz, and $vconnecthitforce
   - Add Custom Message Received event ($vconnectmessagechannel, $vconnectmessagedata, $vconnectmessageargumentcount, and $vconnectmessageargument1 onward)
-- Add RahiTuber integration, connected from the Services page with a port field (default 8000), with Control States via HTTP turned on in RahiTuber's Preferences on the Integration tab:
+- Added RahiTuber integration, connected from the Services page with a port field (default 8000), with Control States via HTTP turned on in RahiTuber's Preferences on the Integration tab:
   - Trigger State and Stop State actions, taking the state's name as it appears in RahiTuber or its position in the states list counting from 0
   - Toggle and Permanent states only need triggering. A While Held state stays on until a Stop State action for it runs
   - No RahiTuber events. Its integration only takes state changes and reports nothing back
-- Add a Timeout (seconds) field to the External Program action, used when Wait For Finish is on. The wait gives up once the timeout is reached and the rest of the command carries on
+- Added a Timeout (seconds) field to the External Program action, used when Wait For Finish is on. The wait gives up once the timeout is reached and the rest of the command carries on
   - The program itself is left running rather than being killed, so a TTS engine or voice control app is not cut off mid-sentence
   - Whatever the program printed before the wait gave up is still saved to $externalprogramresult
   - Actions saved before this existed use 30 seconds, which is also the default for new ones
   - Stopping the command, or an Exit Command action running elsewhere, now ends the wait instead of leaving it running out the timeout
-- Add an Only Public Videos setting to the Platforms page in Settings, on by default. Private, unlisted, and scheduled uploads are skipped when looking up your latest video, so an upload nobody can watch yet no longer wins as the newest one
+- Added an Only Public Videos setting to the Platforms page in Settings, on by default. Private, unlisted, and scheduled uploads are skipped when looking up your latest video, so an upload nobody can watch yet no longer wins as the newest one
   - Applies to $youtubelatestvideoid, $youtubelatestvideotitle, $youtubelatestvideourl, $youtubelatestshortid, $youtubelatestshorttitle, and $youtubelatestshorturl
   - Turn it off to go back to reporting whatever sits at the top of your uploads, public or not
 
-### FIXES
+### Fixes
 
 - Fixed VPZone announcements not showing in the chat window
 - Fixed VPZone Clear Chat deleting only the messages Mix It Up had buffered, one at a time
@@ -68,56 +316,135 @@ Release Date: 2026-08-19
 - Fixed Twitch failing to reconnect after the PC resumes from sleep, where the first subscription lookup came back on an expired token and the reconnect carried on as though it had worked
 - Twitch now reports as connected only once its event subscriptions are registered, rather than the moment the socket opens. A connection that registers nothing is treated as failed and retried instead of sitting there connected and silent
   - Connecting can take a little longer as a result, since it now waits for the whole set of subscriptions to register rather than returning the moment the session opens
-- Fixed the Special Identifier action working out its math before special identifiers were replaced, so an equation built from identifiers came out as raw text instead of a number
-- Fixed special identifier replacement reading $ sequences in the replacement as substitution syntax, so a viewer's message containing $& or $$ came out mangled, and fixed counter names containing ( or [ never replacing at all
-- Fixed the Special Identifier action's string functions mis-reading nested and unbalanced parentheses, which could cut the text down to just the contents of the call, quietly delete the call, or leave the command running with nothing to show for it
-- Fixed count() stopping the rest of the command from running when handed a pattern that is not valid, such as a lone ( or [ typed by a viewer, and capped how long a pattern is allowed to run
-- Fixed replace() stopping the rest of the command from running when the text being searched for came through empty, which a viewer's argument routinely does
-- Fixed Tiltify rewards failing to load on a campaign with an unlimited reward, leaving $tiltifyrewardname, $tiltifyrewardid, $tiltifyrewarddescription, and $tiltifyrewardamount empty on donations tied to a reward. One unreadable reward no longer throws away the rest of them either
-- The latest video and latest Short lookups now refresh every 10 minutes instead of being held until the app is restarted, so a newly published video shows up on its own
-- Fixed JustGiving failing to connect for fundraising pages on the newer justgiving.com/page/ addresses, and for justgiving.com/fundraising/ addresses pasted in full
-- Fixed JustGiving donation events never firing, so donations went unannounced even while the service showed as connected
+- The Special Identifier action now resolves identifiers before evaluating a math expression.
+- Replacement values now keep literal dollar sequences such as $& and $$. Counter names containing ( or [ resolve correctly.
+- Fixed how the Special Identifier string functions handle nested or unbalanced parentheses.
+- An invalid pattern no longer stops the rest of the command in count(). Pattern evaluation also has a time limit.
+- An empty search string in replace() no longer stops the rest of the command.
+- Tiltify can load rewards even when one is unlimited or unreadable. Reward donations keep $tiltifyrewardname, $tiltifyrewardid, $tiltifyrewarddescription, and $tiltifyrewardamount.
+- The latest video and latest Short lookups refresh every 10 minutes without restarting the app.
+- Fixed JustGiving connections for full justgiving.com/page/ and justgiving.com/fundraising/ links.
+- Fixed JustGiving donations not triggering events even when the service showed as connected.
 
-### PERFORMANCE & GENERAL IMPROVEMENTS
+### Performance and usability
 
-- Alejo pronoun lookups no longer log an error for every viewer who has not set pronouns
+- Alejo no longer logs an error for each viewer with no pronouns set.
 - YouTube membership levels no longer log an error on channels that do not have Channel Memberships turned on
+
+## 1.8.120
+
+Windows x64 channels on record: Preview.
+
+Release Date: 2026-08-11
+
+### Features
+
+- Added VConnect integration, connected from the Services page with a port field (default 39542):
+  - Activate Trigger action, picked from a list read out of VConnect
+  - Send Custom Message action for sending a channel and arguments to the On WebSocket Receive nodes listening on it, one argument per line
+  - Look Up Asset action, filling $vconnectassetuid, $vconnectassetname, $vconnectassettype, $vconnectassetscreenshotfilepath, and $vconnectassetsuccess
+  - Optional screenshot file path on the lookup saves the asset's preview there as a PNG, for 3D, VRM, and PNG assets
+  - Add Trigger Activated event ($vconnecttriggeruid, $vconnecttriggername)
+  - Add Trigger Ended event ($vconnecttriggeruid, $vconnecttriggername, $vconnecttriggersuccess, $vconnecttriggererror)
+  - Add Asset Spawned and Asset Despawned events ($vconnectassetuid, $vconnectassetname, $vconnecttriggeruid, $vconnecttriggernodeuid)
+  - Add Asset Hit event, with those same identifiers plus $vconnecthitpointx, $vconnecthitpointy, $vconnecthitpointz, $vconnecthitnormalx, $vconnecthitnormaly, $vconnecthitnormalz, $vconnecthitvelocityx, $vconnecthitvelocityy, $vconnecthitvelocityz, and $vconnecthitforce
+  - Add Custom Message Received event ($vconnectmessagechannel, $vconnectmessagedata, $vconnectmessageargumentcount, and $vconnectmessageargument1 onward)
+- Added RahiTuber integration, connected from the Services page with a port field (default 8000), with Control States via HTTP turned on in RahiTuber's Preferences on the Integration tab:
+  - Trigger State and Stop State actions, taking the state's name as it appears in RahiTuber or its position in the states list counting from 0
+  - Toggle and Permanent states only need triggering. A While Held state stays on until a Stop State action for it runs
+  - No RahiTuber events. Its integration only takes state changes and reports nothing back
+
+### Fixes
+
+- Fixed Velora gifted subscriptions crediting the recipient as the gifter, so the recipient's lifetime gifted sub count went up instead of the gifter's
+- Fixed Velora gifted subscription commands running with no target user, leaving $targetusername empty and the mass gifted event listing nobody
+- Fixed Velora raids never firing
+
+## 1.8.110
+
+Windows x64 channels on record: Preview.
+
+Release Date: 2026-08-09
+
+### Features
+
+- Added a Timeout (seconds) field to the External Program action, used when Wait For Finish is on. The wait gives up once the timeout is reached and the rest of the command carries on
+  - The program itself is left running rather than being killed, so a TTS engine or voice control app is not cut off mid-sentence
+  - Whatever the program printed before the wait gave up is still saved to $externalprogramresult
+  - Actions saved before this existed use 30 seconds, which is also the default for new ones
+  - Stopping the command, or an Exit Command action running elsewhere, now ends the wait instead of leaving it running out the timeout
+- Added an Only Public Videos setting to the Platforms page in Settings, on by default. Private, unlisted, and scheduled uploads are skipped when looking up your latest video, so an upload nobody can watch yet no longer wins as the newest one
+  - Applies to $youtubelatestvideoid, $youtubelatestvideotitle, $youtubelatestvideourl, $youtubelatestshortid, $youtubelatestshorttitle, and $youtubelatestshorturl
+  - Turn it off to go back to reporting whatever sits at the top of your uploads, public or not
+
+### Fixes
+
+- Fixed Twitch failing to reconnect after the PC resumes from sleep, where the first subscription lookup came back on an expired token and the reconnect carried on as though it had worked
+- Twitch now reports as connected only once its event subscriptions are registered, rather than the moment the socket opens. A connection that registers nothing is treated as failed and retried instead of sitting there connected and silent
+  - Connecting can take a little longer as a result, since it now waits for the whole set of subscriptions to register rather than returning the moment the session opens
+- The Special Identifier action now resolves identifiers before evaluating a math expression.
+- Replacement values now keep literal dollar sequences such as $& and $$. Counter names containing ( or [ resolve correctly.
+- Fixed how the Special Identifier string functions handle nested or unbalanced parentheses.
+- An invalid pattern no longer stops the rest of the command in count(). Pattern evaluation also has a time limit.
+- An empty search string in replace() no longer stops the rest of the command.
+- Tiltify can load rewards even when one is unlimited or unreadable. Reward donations keep $tiltifyrewardname, $tiltifyrewardid, $tiltifyrewarddescription, and $tiltifyrewardamount.
+- The latest video and latest Short lookups refresh every 10 minutes without restarting the app.
+- Fixed JustGiving connections for full justgiving.com/page/ and justgiving.com/fundraising/ links.
+- Fixed JustGiving donations not triggering events even when the service showed as connected.
+
+### Performance and usability
+
+- Alejo no longer logs an error for each viewer with no pronouns set.
+- YouTube membership levels no longer log an error on channels that do not have Channel Memberships turned on
+
+## 1.8.101 (HOTFIX)
+
+Windows x64 channels on record: Preview.
+
+Release Date: 2026-08-08
+
+### Fixes
+
+- Fixed JustGiving connections for full justgiving.com/page/ and justgiving.com/fundraising/ links.
+- Fixed JustGiving donations not triggering events even when the service showed as connected.
 
 ## 1.8.100
 
+Windows x64 channels on record: Preview, Public.
+
 Release Date: 2026-08-05
 
-### FEATURES
+### Features
 
-- Add OBS Studio events, fired by OBS itself rather than by anything Mix It Up sends it:
+- Added OBS Studio events, fired by OBS itself rather than by anything Mix It Up sends it:
   - Stream Started, Stream Stopped, Recording Started, Recording Stopped ($obsrecordingfilepath), Replay Buffer Saved ($obsreplayfilepath)
   - Scene Changed ($obsscenename, $obspreviousscenename)
   - Scene Transition Started and Scene Transition Ended ($obstransitionname)
   - Source Visibility Changed ($obsscenename, $obssourcename, $obssourcevisible)
   - Filter Visibility Changed ($obssourcename, $obsfiltername, $obsfiltervisible)
-- Add Platform Message action for sending chat to one specific platform, with its own Send As Streamer option. The Chat Message action still sends everywhere at once
-- Add User Lookup action for finding a viewer on a chosen platform by username or ID, filling $lookupusername, $lookupdisplayname, $lookupid, $lookupavatarurl, and $lookupsuccess for the actions after it
+- Added Platform Message action for sending chat to one specific platform, with its own Send As Streamer option. The Chat Message action still sends everywhere at once
+- Added User Lookup action for finding a viewer on a chosen platform by username or ID, filling $lookupusername, $lookupdisplayname, $lookupid, $lookupavatarurl, and $lookupsuccess for the actions after it
   - Someone Mix It Up has no record of is looked up on the platform itself, limited to once a minute
-- Add End Credits sections for VIPs, Regulars, First-Time Chatters, Channel Points, YouTube Jewels, Streamloots, Patreon, and Patreon Members List
+- Added End Credits sections for VIPs, Regulars, First-Time Chatters, Channel Points, YouTube Jewels, Streamloots, Patreon, and Patreon Members List
   - Channel Points covers Twitch, Kick, and Velora at once, totalling what each viewer spent
   - Patreon lists memberships started while the credits were tracking. Patreon Members List ignores tracking and lists your active members as they stand when the credits roll
 - End Credits widgets now have the Reset button the other tracking widgets have
-- Add a Platforms page to Settings, starting with YouTube's Shorts Video Length Cap. Uploads at or under it count as Shorts, anything longer as regular videos (default 180 seconds)
-- Add a filter box to the Counters settings page, and the list now scrolls instead of running off the bottom
-- Add $userlastseenprecise for a viewer's last activity down to the second, in a form the date and time actions can read back in. Works on every user prefix ($targetuserlastseenprecise, $arg1userlastseenprecise, and so on)
-- Add veadotube integration for PNGtuber avatars, detected automatically while veadotube is running with its WebSocket server turned on:
+- Added a Platforms page to Settings, starting with YouTube's Shorts Video Length Cap. Uploads at or under it count as Shorts, anything longer as regular videos (default 180 seconds)
+- Added a filter box to the Counters settings page, and the list now scrolls instead of running off the bottom
+- Added $userlastseenprecise for a viewer's last activity down to the second, in a form the date and time actions can read back in. Works on every user prefix ($targetuserlastseenprecise, $arg1userlastseenprecise, and so on)
+- Added veadotube integration for PNGtuber avatars, detected automatically while veadotube is running with its WebSocket server turned on:
   - Set Avatar State, Push Avatar State, Pop Avatar State, Toggle Avatar State, and Set Random Avatar State actions
   - Set Push-To-Talk action with On, Off, and Toggle options
   - Add Avatar State Changed event ($veadotubestateid, $veadotubestatename, $veadotubepreviousstateid, $veadotubepreviousstatename)
   - Add Push-To-Talk Changed event ($veadotubepushtotalk)
   - Optional address field for pointing at a copy of veadotube running on another computer
-- Add MCP Server service with initial toolset mirroring Dev API v2
+- Added MCP Server service with initial toolset mirroring Dev API v2
 - Date and Time labels now wrap each rendered part in its own span, so pieces can be styled on their own from the widget's CSS section (.date-MMMM for the month name, .time-A for the AM/PM, and so on, with [class^="date-"] or [class^="time-"] covering a whole group)
-- Add top subscriber leaderboards ranked by cumulative months subbed: $top10subscribers for the list, $topsubscriberamount for the leader's total, and the $topsubscriberuser set for the leader (for example $topsubscriberusername)
-- Add top sub gifter leaderboards ranked by all-time gifted subs: $top10subgifters, $topsubgifteramount, and the $topsubgifteruser set
-- Add longest current subscription streak leaderboards: $top10substreaks, $topsubstreaklength for a readable duration like 1 Year(s), 2 Month(s), 5 Day(s), $topsubstreakamount for the same streak in whole months, and the $topsubstreakuser set
+- Added top subscriber leaderboards ranked by cumulative months subbed: $top10subscribers for the list, $topsubscriberamount for the leader's total, and the $topsubscriberuser set for the leader (for example $topsubscriberusername)
+- Added top sub gifter leaderboards ranked by all-time gifted subs: $top10subgifters, $topsubgifteramount, and the $topsubgifteruser set
+- Added longest current subscription streak leaderboards: $top10substreaks, $topsubstreaklength for a readable duration like 1 Year(s), 2 Month(s), 5 Day(s), $topsubstreakamount for the same streak in whole months, and the $topsubstreakuser set
   - Swap the 10 in any of these for however many places you want listed
-- Add Cumulative Months Subbed, Subs Gifted, and Subscription Streak types to the Leaderboard overlay widget
+- Added Cumulative Months Subbed, Subs Gifted, and Subscription Streak types to the Leaderboard overlay widget
   - The Subscription Streak widget shows whole months as a number. The readable duration is only available through $topsubstreaklength
 - All of these leaderboards cover every connected platform at once. There is no per-platform version and nothing to choose, a viewer's months subbed and gifted subs are combined across Twitch, YouTube, Kick, and Velora
   - For a viewer subscribed on more than one platform, the subscription streak counts from the earliest of their subscribe dates
@@ -125,39 +452,39 @@ Release Date: 2026-08-05
 - Gifted subs are only credited when the gifter is not anonymous
 - These leaderboards use the viewer data Mix It Up has recorded for your channel, so they begin from when you started using Mix It Up rather than covering your channel's full history
   - **How completely each platform fills in these numbers varies. Twitch corrects a subscriber's month count on their next resubscription, and because Twitch never reports a subscribe date, a streak counts from the first subscription Mix It Up saw and restarts if the subscription lapses**
-- Add custom UI font selection, with each font previewed in its own typeface
-- Add overall UI font scaling from 50% to 150%, applied live app-wide
-- Add *Support Mode* toggle under Theme & Colors to apply default theme and fonts (for support screenshots) without changing saved settings
-- Add Reset To Defaults button (with confirmation) for all theme and font settings
+- Added custom UI font selection, with each font previewed in its own typeface
+- Added overall UI font scaling from 50% to 150%, applied live app-wide
+- Added *Support Mode* toggle under Theme & Colors to apply default theme and fonts (for support screenshots) without changing saved settings
+- Added Reset To Defaults button (with confirmation) for all theme and font settings
 - Relocated chat font size slider to Themes & Colors as Chat Window Font Size
-- Add Date, Time, and Custom Text display types to the Label overlay widget
+- Added Date, Time, and Custom Text display types to the Label overlay widget
   - Date and Time labels update live in the overlay and accept format tokens: YYYY YY (year), MMMM MMM MM M (month), DD D (day), dddd ddd (weekday), HH H (24-hour), hh h (12-hour), mm m (minute), ss s (second), A a (AM/PM)
   - Wrap literal wording in square brackets to keep its letters out of date formatting, for example: `h:mm A [in Las Vegas]`
   - Add an optional time zone to Date and Time labels, so a label can show the clock for somewhere other than the streaming PC, with localized daylight saving applied automatically
-- Add Entrance and Exit animations to the Label widget, played when the shown display changes in both Rotating Displays and Newest Only modes
+- Added Entrance and Exit animations to the Label widget, played when the shown display changes in both Rotating Displays and Newest Only modes
 
-### FIXES
+### Fixes
 
 - Fixed YouTube URL resolution that failed for Shorts and Live stream links $youtubelatestvideo and $youtubelatestshort
-- Fix the Twitch Power-Ups End Credits section staying empty, as nothing was reporting redeemed Power-Ups to it
-- Fix External Program and Script action output garbling accented and non-English characters
-- Fix the External Program action stalling on a program that writes heavily to error output, and dropping the tail of the output on exit
+- Fixed the Twitch Power-Ups End Credits section staying empty, as nothing was reporting redeemed Power-Ups to it
+- Fixed External Program and Script action output garbling accented and non-English characters
+- Fixed the External Program action stalling on a program that writes heavily to error output, and dropping the tail of the output on exit
 - Inventory window item list now fits the window instead of a fixed width, so the columns stay put and the horizontal scroll bar is gone
-- Fix $usersubplan and $usersubplanname coming back empty on Velora and Kick subscription events, and $usersubtier missing on Kick subscriptions, resubscriptions, and gifts
-- Fix $streamgameimage and $userstreamgameimage coming back empty on Velora
-- Fix setting your Velora category failing for anything outside the first 100 categories alphabetically, and report the failure instead of updating the title and quietly dropping the category
-- Fix Velora $userstreamtitle, $userstreamgame, and $userstreamislive printing as raw text for a user who has never streamed
-- Velora stream start now applies the category the stream started with before stream start commands run, instead of whatever the last refresh left behind
-- Fixed text stretching in multi-line entry boxes when a long word wraps
-- Fixed crash from ungated webhook retrieval when loading the Services page
-- Fixed Velora command syncing bug related to duplicate command names
-- Removed gating that blocked the Twitch Modiversary event from firing
-- Fixed bug under which Velora bot account was not provisioning internal Moderator role
-- Fixed Viewer Count and Chatter Count labels taking over the visible display every minute in Newest Only mode even when the count had not changed
-- Fixed widget flickering caused by animation and translation fight over the same properties
-- Fix platform login (all) failing with a blank error dialog and a button that spins forever during New User Wizard
+- Fixed $usersubplan and $usersubplanname coming back empty on Velora and Kick subscription events, and $usersubtier missing on Kick subscriptions, resubscriptions, and gifts
+- Fixed $streamgameimage and $userstreamgameimage coming back empty on Velora
+- Velora categories outside the first 100 results can now be selected. A failed category change is reported instead of silently updating only the title.
+- Fixed Velora $userstreamtitle, $userstreamgame, and $userstreamislive appearing as literal text for users who have never streamed.
+- Velora applies the stream’s starting category before running the Stream Start command.
+- Long words can wrap in multiline text boxes without stretching the text.
+- Fixed a crash while loading Webhooks on the Services page.
+- Fixed Velora command syncing when more than one command has the same name.
+- The Twitch Modiversary event can now fire.
+- Fixed the internal Moderator role not being set for a Velora bot account.
+- In Newest Only mode, unchanged Viewer Count and Chatter Count labels no longer replace the visible label every minute.
+- Fixed widgets flickering when position and animation changed at the same time.
+- Fixed platform login (all) failing with a blank error dialog and a button that spins forever during New User Wizard
 
-### PERFORMANCE & GENERAL IMPROVEMENTS
+### Performance and usability
 
 - Massive control name/id refactoring so screen readers and accessibility tools announce them properly (and localized)
 - Consolidated all text and icon sizing onto one shared, named size scale
@@ -165,34 +492,162 @@ Release Date: 2026-08-05
 - Updated the third-party license notices bundled with the application
 - Removed the unused pseudo-localization resource file from the project
 
+## 1.8.030
+
+Windows x64 channels on record: Preview.
+
+Release Date: 2026-08-02
+
+### Features
+
+- Added OBS Studio events, fired by OBS itself rather than by anything Mix It Up sends it:
+  - Stream Started, Stream Stopped, Recording Started, Recording Stopped ($obsrecordingfilepath), Replay Buffer Saved ($obsreplayfilepath)
+  - Scene Changed ($obsscenename, $obspreviousscenename)
+  - Scene Transition Started and Scene Transition Ended ($obstransitionname)
+  - Source Visibility Changed ($obsscenename, $obssourcename, $obssourcevisible)
+  - Filter Visibility Changed ($obssourcename, $obsfiltername, $obsfiltervisible)
+- Added Platform Message action for sending chat to one specific platform, with its own Send As Streamer option. The Chat Message action still sends everywhere at once
+- Added User Lookup action for finding a viewer on a chosen platform by username or ID, filling $lookupusername, $lookupdisplayname, $lookupid, $lookupavatarurl, and $lookupsuccess for the actions after it
+  - Someone Mix It Up has no record of is looked up on the platform itself, limited to once a minute
+- Added End Credits sections for VIPs, Regulars, First-Time Chatters, Channel Points, YouTube Jewels, Streamloots, Patreon, and Patreon Members List
+  - Channel Points covers Twitch, Kick, and Velora at once, totalling what each viewer spent
+  - Patreon lists memberships started while the credits were tracking. Patreon Members List ignores tracking and lists your active members as they stand when the credits roll
+- End Credits widgets now have the Reset button the other tracking widgets have
+- Added a Platforms page to Settings, starting with YouTube's Shorts Video Length Cap. Uploads at or under it count as Shorts, anything longer as regular videos (default 180 seconds)
+- Added a filter box to the Counters settings page, and the list now scrolls instead of running off the bottom
+- Added $userlastseenprecise for a viewer's last activity down to the second, in a form the date and time actions can read back in. Works on every user prefix ($targetuserlastseenprecise, $arg1userlastseenprecise, and so on)
+
+### Fixes
+
+- $youtubelatestvideo and $youtubelatestshort now read the channel's uploads list rather than YouTube search, so a video posted moments ago is found and the same one comes back every time. Shorts are told apart by length instead of by scraping the Shorts page
+- Fixed the Twitch Power-Ups End Credits section staying empty, as nothing was reporting redeemed Power-Ups to it
+- Fixed External Program and Script action output garbling accented and non-English characters
+- Fixed the External Program action stalling on a program that writes heavily to error output, and dropping the tail of the output on exit
+- Inventory window item list now fits the window instead of a fixed width, so the columns stay put and the horizontal scroll bar is gone
+- Fixed $usersubplan, $usersubplanname, and $usersubtier missing from the Kick and Velora subscription, resubscription, and gifted sub test events
+- veadotube connection handling:
+  - Every running copy is now tried in turn rather than only the most recently started one
+  - A hand-typed address missing its port, or using localhost as the host, is corrected instead of failing on port 80. One that cannot be read at all is reported rather than quietly falling back to detection
+  - Clearing the address field now really clears it, so detection turns itself back on
+  - Frames arriving behind a byte order mark or zero width character are no longer dropped without a word
+  - The Avatar State Changed event no longer fires for the state veadotube was already showing when Mix It Up connects or reconnects
+  - The Services page shows the address connected to, and the log records every address tried and why each was passed over
+
+## 1.8.021
+
+Windows x64 channels on record: Preview.
+
+### Fixes
+
+- Added missing $usersubplan and $usersubplanname from Velora & Kick event test command dialogs
+- Added defensive parsing and default loopback resolution for veadotube instance file websocket addresses
+
+## 1.8.020
+
+Windows x64 channels on record: Preview.
+
+### Features
+
+- Added veadotube integration for PNGtuber avatars, detected automatically while veadotube is running with its WebSocket server turned on:
+  - Set Avatar State, Push Avatar State, Pop Avatar State, Toggle Avatar State, and Set Random Avatar State actions
+  - Set Push-To-Talk action with On, Off, and Toggle options
+  - Add Avatar State Changed event ($veadotubestateid, $veadotubestatename, $veadotubepreviousstateid, $veadotubepreviousstatename)
+  - Add Push-To-Talk Changed event ($veadotubepushtotalk)
+  - Optional address field for pointing at a copy of veadotube running on another computer
+- Added MCP Server service with initial toolset mirroring Dev API v2
+- Date and Time labels now wrap each rendered part in its own span, so pieces can be styled on their own from the widget's CSS section (.date-MMMM for the month name, .time-A for the AM/PM, and so on, with [class^="date-"] or [class^="time-"] covering a whole group)
+- Added top subscriber leaderboards ranked by cumulative months subbed: $top10subscribers for the list, $topsubscriberamount for the leader's total, and the $topsubscriberuser set for the leader (for example $topsubscriberusername)
+- Added top sub gifter leaderboards ranked by all-time gifted subs: $top10subgifters, $topsubgifteramount, and the $topsubgifteruser set
+- Added longest current subscription streak leaderboards: $top10substreaks, $topsubstreaklength for a readable duration like 1 Year(s), 2 Month(s), 5 Day(s), $topsubstreakamount for the same streak in whole months, and the $topsubstreakuser set
+  - Swap the 10 in any of these for however many places you want listed
+- Added Cumulative Months Subbed, Subs Gifted, and Subscription Streak types to the Leaderboard overlay widget
+  - The Subscription Streak widget shows whole months as a number. The readable duration is only available through $topsubstreaklength
+- All of these leaderboards cover every connected platform at once. There is no per-platform version and nothing to choose, a viewer's months subbed and gifted subs are combined across Twitch, YouTube, Kick, and Velora
+  - For a viewer subscribed on more than one platform, the subscription streak counts from the earliest of their subscribe dates
+- Subscription tiers are not counted anywhere in these leaderboards. Subscribers rank by how long they have been subscribed and gifters rank by how many subs they have gifted
+- Gifted subs are only credited when the gifter is not anonymous
+- These leaderboards use the viewer data Mix It Up has recorded for your channel, so they begin from when you started using Mix It Up rather than covering your channel's full history
+  - **How completely each platform fills in these numbers varies. Twitch corrects a subscriber's month count on their next resubscription, and because Twitch never reports a subscribe date, a streak counts from the first subscription Mix It Up saw and restarts if the subscription lapses**
+
+### Fixes
+
+- Fixed $usersubplan and $usersubplanname coming back empty on Velora and Kick subscription events, and $usersubtier missing on Kick subscriptions, resubscriptions, and gifts
+- Fixed $streamgameimage and $userstreamgameimage coming back empty on Velora
+- Velora categories outside the first 100 results can now be selected. A failed category change is reported instead of silently updating only the title.
+- Fixed Velora $userstreamtitle, $userstreamgame, and $userstreamislive appearing as literal text for users who have never streamed.
+- Velora applies the stream’s starting category before running the Stream Start command.
+
+### Performance and usability
+
+- Massive control name/id refactoring so screen readers and accessibility tools announce them properly (and localized)
+
+## 1.8.010
+
+Windows x64 channels on record: Preview.
+
+### Features
+
+- Added custom UI font selection, with each font previewed in its own typeface
+- Added overall UI font scaling from 50% to 150%, applied live app-wide
+- Added *Support Mode* toggle under Theme & Colors to apply default theme and fonts (for support screenshots) without changing saved settings
+- Added Reset To Defaults button (with confirmation) for all theme and font settings
+- Relocated chat font size slider to Themes & Colors as Chat Window Font Size
+- Added Date, Time, and Custom Text display types to the Label overlay widget
+  - Date and Time labels update live in the overlay and accept format tokens: YYYY YY (year), MMMM MMM MM M (month), DD D (day), dddd ddd (weekday), HH H (24-hour), hh h (12-hour), mm m (minute), ss s (second), A a (AM/PM)
+  - Wrap literal wording in square brackets to keep its letters out of date formatting, for example: `h:mm A [in Las Vegas]`
+  - Add an optional time zone to Date and Time labels, so a label can show the clock for somewhere other than the streaming PC, with localized daylight saving applied automatically
+- Added Entrance and Exit animations to the Label widget, played when the shown display changes in both Rotating Displays and Newest Only modes
+
+### Fixes
+
+- Long words can wrap in multiline text boxes without stretching the text.
+- Fixed YouTube URL resolution that failed for Shorts and Live stream links
+- Login window now always uses the default font and size, staying readable
+- Fixed a crash while loading Webhooks on the Services page.
+- Fixed Velora command syncing when more than one command has the same name.
+- The Twitch Modiversary event can now fire.
+- Fixed the internal Moderator role not being set for a Velora bot account.
+- In Newest Only mode, unchanged Viewer Count and Chatter Count labels no longer replace the visible label every minute.
+- Fixed widgets flickering when position and animation changed at the same time.
+- Fixed platform login (all) failing with a blank error dialog and a button that spins forever during New User Wizard
+
+### Performance and usability
+
+- Consolidated all text and icon sizing onto one shared, named size scale
+- Added additional Velora debug logging entry points
+- Updated the third-party license notices bundled with the application
+- Removed the unused pseudo-localization resource file from the project
+
 ## 1.8.000
+
+Windows x64 channels on record: Preview, Public.
 
 Release Date: 2026-07-15
 
-### FEATURES
+### Features
 
-- Add Throne integration with Gift Purchased, Contribution, and Gift Crowdfunded events
-- Add Fourthwall integration with Donation, Order Placed, and Gift Purchase events
-- Add Ko-fi integration with Tip, Commission, Membership (First Time), Membership (Recurring), and Shop Order events
-- Add Pally.gg integration with Donation event
+- Added Throne integration with Gift Purchased, Contribution, and Gift Crowdfunded events
+- Added Fourthwall integration with Donation, Order Placed, and Gift Purchase events
+- Added Ko-fi integration with Tip, Commission, Membership (First Time), Membership (Recurring), and Shop Order events
+- Added Pally.gg integration with Donation event
 - All four new integrations support the donation special identifiers: $donationsource, $donationtype, $donationamount, $donationamountnumber, donationamountnumberdigits, $donationcurrency, $donationmessage, and $donationimage
-- Add $throneitemname (the Throne item purchased or crowdfunded)
-- Add $fourthwallitemname (the Fourthwall product name)
-- Add $kofitiername (the Ko-fi membership tier) and $kofishopitemname (the ordered Ko-fi shop items)
-- Add $pallypageslug / $pallypagetitle (the Pally.gg page the donation came through)
+- Added $throneitemname (the Throne item purchased or crowdfunded)
+- Added $fourthwallitemname (the Fourthwall product name)
+- Added $kofitiername (the Ko-fi membership tier) and $kofishopitemname (the ordered Ko-fi shop items)
+- Added $pallypageslug / $pallypagetitle (the Pally.gg page the donation came through)
 - Music Player Overhaul: new Now Playing & Queue interface with album art, WMA file support, track scrubber, add files/folders/playlists to the queue, drag-and-drop queue reordering, remove from queue, clear queue, export queue as M3U playlist, and Shuffle & Repeat modes that persist between sessions
-- Add new Music Player action options: Shuffle On, Shuffle Off, Shuffle Toggle, Repeat On, Repeat Off, Repeat Toggle, and Clear Queue
-- Add Twitch Channel Unban Request Created event ($message for the requester's appeal text) and Twitch Channel Unban Request Resolved event ($unbanrequeststatus for the approved/denied outcome, $message for the moderator's resolution text), with chat alerts for both
-- Add Twitch Channel Hype Train Progress event ($hypetraintotalpoints, $hypetrainlevelpoints, $hypetrainlevelgoal, $hypetrainlevel)
-- Add Twitch Channel Goal Progress event ($goaltype, $goaldescription, $goalcurrentamount, $goaltargetamount)
-- Add Twitch Power-Ups section to the End Credits overlay widget
-- Add Streamloots Pack Community Gifted event ($streamlootspurchasequantity)
-- Add $usersubdurationmonths special identifier for the number of months purchased in a multi-month subscription or resubscription
-- Add $userfollowmonths and $userfollowyears special identifiers for how long a user has  followed the channel
-- Add $donationcurrency special identifier for a donation's currency code, and show donation amounts with the actual currency's symbol and decimal places (e.g. ¥ with no decimals for JPY)
-- Add chat participation moderation options for accounts older than 6 months and 1 year
+- Added new Music Player action options: Shuffle On, Shuffle Off, Shuffle Toggle, Repeat On, Repeat Off, Repeat Toggle, and Clear Queue
+- Added Twitch Channel Unban Request Created event ($message for the requester's appeal text) and Twitch Channel Unban Request Resolved event ($unbanrequeststatus for the approved/denied outcome, $message for the moderator's resolution text), with chat alerts for both
+- Added Twitch Channel Hype Train Progress event ($hypetraintotalpoints, $hypetrainlevelpoints, $hypetrainlevelgoal, $hypetrainlevel)
+- Added Twitch Channel Goal Progress event ($goaltype, $goaldescription, $goalcurrentamount, $goaltargetamount)
+- Added Twitch Power-Ups section to the End Credits overlay widget
+- Added Streamloots Pack Community Gifted event ($streamlootspurchasequantity)
+- Added $usersubdurationmonths special identifier for the number of months purchased in a multi-month subscription or resubscription
+- Added $userfollowmonths and $userfollowyears special identifiers for how long a user has  followed the channel
+- Added $donationcurrency special identifier for a donation's currency code, and show donation amounts with the actual currency's symbol and decimal places (e.g. ¥ with no decimals for JPY)
+- Added chat participation moderation options for accounts older than 6 months and 1 year
 - Patreon member shoutout on the login screen now links to the featured member's social media page
-- Add Velora platform integration:
+- Added Velora platform integration:
   - Support for Streamer and Bot accounts
   - Chat with emotes and badges
   - Channel Points,
@@ -201,7 +656,7 @@ Release Date: 2026-07-15
   - Moderation
   - Channel Management
 
-- Add Velora events with their special identifiers:
+- Added Velora events with their special identifiers:
   - Stream Start / Stop
   - Channel Updated ($streamtitle, $streamgame, $streamgamename, $streamgameid)
   - Followed
@@ -213,7 +668,7 @@ Release Date: 2026-07-15
   - Channel Points Redeemed ($rewardname, $rewardcost, $message, $messagenoemotes, $messageemotecount)
   - Cheered ($cheeramount, $voltsamount, $message, $messagenoemotes)
 
-- Add Velora Command Actions for the following:
+- Added Velora Command Actions for the following:
   - Set Title
   - Set Game
   - Announce (Blue, Gold, Green, Red, Orange, or Coral)
@@ -226,68 +681,72 @@ Release Date: 2026-07-15
   - Shoutout
   - Grant/Deduct Channel Points
 
-- Add Velora Channel Points commands page to run commands when specific channel point rewards are redeemed  
-- Add $streamveloratags special identifier for a comma-separated list of your Velora stream tags
-- Add $userveloraid and $userveloracolor special identifiers for a user's Velora account ID and username color
+- Added Velora Channel Points commands page to run commands when specific channel point rewards are redeemed
+- Added $streamveloratags special identifier for a comma-separated list of your Velora stream tags
+- Added $userveloraid and $userveloracolor special identifiers for a user's Velora account ID and username color
 - Existing special identifiers compatible with Velora: $streamsubscribercount, $streamdescription, $userstreamtitle / $userstreamgame / $userstreamgameimage / $userstreamislive, and $userisvip includes Velora VIPs
-- Add Chat Slash Commands: /ban, /unban, /timeout, /untimeout, /purge, /mod, /unmod, /vip, /unvip, /clear, /title, /game, /raid, /shoutout, /announce (with color variants), /w (Twitch), and /cp (Velora channel points) typed in the chat box now run on every connected platform that supports them instead of being sent as chat text
-- Add animated emote support in chat for GIF and animated WebP emotes, with a new Emote Animation setting: None, Short, or Loop
-- Add Pause All User Entrance Commands and Unpause All User Entrance Commands options to the Command action; entrance commands triggered while paused queue up and run on unpause
+- Added Chat Slash Commands: /ban, /unban, /timeout, /untimeout, /purge, /mod, /unmod, /vip, /unvip, /clear, /title, /game, /raid, /shoutout, /announce (with color variants), /w (Twitch), and /cp (Velora channel points) typed in the chat box now run on every connected platform that supports them instead of being sent as chat text
+- Added animated emote support in chat for GIF and animated WebP emotes, with a new Emote Animation setting: None, Short, or Loop
+- Added Pause All User Entrance Commands and Unpause All User Entrance Commands options to the Command action; entrance commands triggered while paused queue up and run on unpause
 - Overhaul Velora bot support to use Velora's native bot system:
   - Set Up Bot on the Accounts page creates a new bot or selects one you already own, no separate bot login
   - Bot messages send under your bot's name and avatar
   - Edit Bot changes its profile image or renames it (Velora allows one rename every 90 days)
   - Enabled chat commands auto-sync to your bot's Velora profile page (role-restricted commands excluded)
   - Reconnect your Velora account if connected on an earlier version to grant the new bot permissions
-- Add TTS.Monster (API) provider to the Text To Speech action: connect with your API Token and use any TTS.Monster voice, including custom cloned voices
-- Add custom voice support to the existing TTS.Monster provider (now labeled "Overlay URL Method")
-- Add Title column to the Users page showing each user's custom title (used by $usertitle)
-- Add Has Title search filter to the Users page
+- Added TTS.Monster (API) provider to the Text To Speech action: connect with your API Token and use any TTS.Monster voice, including custom cloned voices
+- Added custom voice support to the existing TTS.Monster provider (now labeled "Overlay URL Method")
+- Added Title column to the Users page showing each user's custom title (used by $usertitle)
+- Added Has Title search filter to the Users page
 - Velora Announce action sends as bot by default, includes Send As Streamer option as well
 
-### FIXES
+### Fixes
 
-- Fix Kick Kicks gifted events not firing in overlay widgets
-- Fix donation amount parsing and special identifier math on PCs with non-English number formats
-- Fix $timersecondsadjusted special identifier for the Persistent Timer widget's Timer Adjusted command
+- Fixed Kick Kicks gifted events not firing in overlay widgets
+- Fixed donation amount parsing and special identifier math on PCs with non-English number formats
+- Fixed $timersecondsadjusted special identifier for the Persistent Timer widget's Timer Adjusted command
 - Prevent saving empty values in required text fields
 - Harden webhook reconnection against a rare concurrent-reconnect crash and cap retries at 100 attempts
-- Fix ResponsiveVoice text-to-speech ignoring the configured volume
-- Fix user edits (custom title, notes, entrance command, user-only commands, viewing time, Patreon link) not saving while the user was offline
-- Fix settings database creation failing silently; errors are now logged
+- Fixed ResponsiveVoice text-to-speech ignoring the configured volume
+- Fixed user edits (custom title, notes, entrance command, user-only commands, viewing time, Patreon link) not saving while the user was offline
+- Fixed settings database creation failing silently; errors are now logged
 - Fixed collapsible headers (Command Editor actions, Services page, End Credits sections) text and control clipping after branding overhaul
-- Fix header buttons blending invisibly into the header bar
-- Fix the Auto-Include "!" / Wildcards / Unlock Command row clipping at the default Command Editor window size
-- Fix counter display special identifiers (e.g. $counternamedisplay) outputting the raw amount with a stray "display" instead of the formatted number
-- Rejected (revoked/expired) authorizations on previously connected services (Discord, IFTTT, Streamlabs, Patreon, etc.) now prompt at startup to log in again or log out
+- Fixed header buttons blending invisibly into the header bar
+- The Auto-Include "!", Wildcards, and Unlock Command controls no longer clip at the Command Editor’s default size.
+- Counter display identifiers such as $counternamedisplay now return the formatted number instead of the raw value with display appended.
+- When a connected service’s authorization expires or is revoked, Mix It Up prompts at startup to sign in again or disconnect the service.
 
-### PERFORMANCE & GENERAL IMPROVEMENTS
+### Performance and usability
 
 - Overhaul iconography and brand imagery app-wide with Material Symbols icons and
   theme-aware platform logos
-- Reduce duplicate downloads and decoding when the same emote appears many times in chat
+- Repeated copies of the same chat emote no longer require as many downloads or decoding steps.
 
 ## 1.7.140
 
+Windows x64 channels on record: Preview.
+
 Release Date: 2026-07-11
 
-### FEATURES
+### Features
 
 - Velora Announce action sends as bot by default, includes Send As Streamer option as well
 
-### FIXES
+### Fixes
 
 - Fixed collapsible headers (Command Editor actions, Services page, End Credits sections) text and control clipping after branding overhaul
-- Fix header buttons blending invisibly into the header bar
-- Fix the Auto-Include "!" / Wildcards / Unlock Command row clipping at the default Command Editor window size
-- Fix counter display special identifiers (e.g. $counternamedisplay) outputting the raw amount with a stray "display" instead of the formatted number
-- Rejected (revoked/expired) authorizations on previously connected services (Discord, IFTTT, Streamlabs, Patreon, etc.) now prompt at startup to log in again or log out
+- Fixed header buttons blending invisibly into the header bar
+- The Auto-Include "!", Wildcards, and Unlock Command controls no longer clip at the Command Editor’s default size.
+- Counter display identifiers such as $counternamedisplay now return the formatted number instead of the raw value with display appended.
+- When a connected service’s authorization expires or is revoked, Mix It Up prompts at startup to sign in again or disconnect the service.
 
 ## 1.7.130
 
+Windows x64 channels on record: Preview.
+
 Release Date: 2026-07-10
 
-### FEATURES
+### Features
 
 - Overhaul Velora bot support to use Velora's native bot system:
   - Set Up Bot on the Accounts page creates a new bot or selects one you already own, no separate bot login
@@ -295,23 +754,25 @@ Release Date: 2026-07-10
   - Edit Bot changes its profile image or renames it (Velora allows one rename every 90 days)
   - Enabled chat commands auto-sync to your bot's Velora profile page (role-restricted commands excluded)
   - Reconnect your Velora account if connected on an earlier version to grant the new bot permissions
-- Add TTS.Monster (API) provider to the Text To Speech action: connect with your API Token and use any TTS.Monster voice, including custom cloned voices
-- Add custom voice support to the existing TTS.Monster provider (now labeled "Overlay URL Method")
-- Add Title column to the Users page showing each user's custom title (used by $usertitle)
-- Add Has Title search filter to the Users page
+- Added TTS.Monster (API) provider to the Text To Speech action: connect with your API Token and use any TTS.Monster voice, including custom cloned voices
+- Added custom voice support to the existing TTS.Monster provider (now labeled "Overlay URL Method")
+- Added Title column to the Users page showing each user's custom title (used by $usertitle)
+- Added Has Title search filter to the Users page
 
-### FIXES
+### Fixes
 
-- Fix user edits (custom title, notes, entrance command, user-only commands, viewing time, Patreon link) not saving while the user was offline
-- Fix settings database creation failing silently; errors are now logged
+- Fixed user edits (custom title, notes, entrance command, user-only commands, viewing time, Patreon link) not saving while the user was offline
+- Fixed settings database creation failing silently; errors are now logged
 
 ## 1.7.120
 
+Windows x64 channels on record: Preview.
+
 Release Date: 2026-07-09
 
-### FEATURES
+### Features
 
-- Add Velora platform integration:
+- Added Velora platform integration:
   - Support for Streamer and Bot accounts
   - Chat with emotes and badges
   - Channel Points,
@@ -320,7 +781,7 @@ Release Date: 2026-07-09
   - Moderation
   - Channel Management
 
-- Add Velora events with their special identifiers:
+- Added Velora events with their special identifiers:
   - Stream Start / Stop
   - Channel Updated ($streamtitle, $streamgame, $streamgamename, $streamgameid)
   - Followed
@@ -332,7 +793,7 @@ Release Date: 2026-07-09
   - Channel Points Redeemed ($rewardname, $rewardcost, $message, $messagenoemotes, $messageemotecount)
   - Cheered ($cheeramount, $voltsamount, $message, $messagenoemotes)
 
-- Add Velora Command Actions for the following:
+- Added Velora Command Actions for the following:
   - Set Title
   - Set Game
   - Announce (Blue, Gold, Green, Red, Orange, or Coral)
@@ -345,119 +806,178 @@ Release Date: 2026-07-09
   - Shoutout
   - Grant/Deduct Channel Points
 
-- Add Velora Channel Points commands page to run commands when specific channel point rewards are redeemed  
-- Add $streamveloratags special identifier for a comma-separated list of your Velora stream tags
-- Add $userveloraid and $userveloracolor special identifiers for a user's Velora account ID and username color
+- Added Velora Channel Points commands page to run commands when specific channel point rewards are redeemed
+- Added $streamveloratags special identifier for a comma-separated list of your Velora stream tags
+- Added $userveloraid and $userveloracolor special identifiers for a user's Velora account ID and username color
 - Existing special identifiers compatible with Velora: $streamsubscribercount, $streamdescription, $userstreamtitle / $userstreamgame / $userstreamgameimage / $userstreamislive, and $userisvip includes Velora VIPs
-- Add Chat Slash Commands: /ban, /unban, /timeout, /untimeout, /purge, /mod, /unmod, /vip, /unvip, /clear, /title, /game, /raid, /shoutout, /announce (with color variants), /w (Twitch), and /cp (Velora channel points) typed in the chat box now run on every connected platform that supports them instead of being sent as chat text
-- Add animated emote support in chat for GIF and animated WebP emotes, with a new Emote Animation setting: None, Short, or Loop
-- Add Pause All User Entrance Commands and Unpause All User Entrance Commands options to the Command action; entrance commands triggered while paused queue up and run on unpause
+- Added Chat Slash Commands: /ban, /unban, /timeout, /untimeout, /purge, /mod, /unmod, /vip, /unvip, /clear, /title, /game, /raid, /shoutout, /announce (with color variants), /w (Twitch), and /cp (Velora channel points) typed in the chat box now run on every connected platform that supports them instead of being sent as chat text
+- Added animated emote support in chat for GIF and animated WebP emotes, with a new Emote Animation setting: None, Short, or Loop
+- Added Pause All User Entrance Commands and Unpause All User Entrance Commands options to the Command action; entrance commands triggered while paused queue up and run on unpause
 
-### FIXES
+### Fixes
 
-- Fix ResponsiveVoice text-to-speech ignoring the configured volume
+- Fixed ResponsiveVoice text-to-speech ignoring the configured volume
 
-### PERFORMANCE & GENERAL IMPROVEMENTS
+### Performance and usability
 
 - Overhaul iconography and brand imagery app-wide with Material Symbols icons and
   theme-aware platform logos
-- Reduce duplicate downloads and decoding when the same emote appears many times in chat
+- Repeated copies of the same chat emote no longer require as many downloads or decoding steps.
 
 ## 1.7.110
 
+Windows x64 channels on record: Preview.
+
 Release Date: 2026-07-06
 
-### FEATURES
+### Features
 
-- Add Throne integration with Gift Purchased, Contribution, and Gift Crowdfunded events
-- Add Fourthwall integration with Donation, Order Placed, and Gift Purchase events
-- Add Ko-fi integration with Tip, Commission, Membership (First Time), Membership (Recurring), and Shop Order events
-- Add Pally.gg integration with Donation event
+- Added Throne integration with Gift Purchased, Contribution, and Gift Crowdfunded events
+- Added Fourthwall integration with Donation, Order Placed, and Gift Purchase events
+- Added Ko-fi integration with Tip, Commission, Membership (First Time), Membership (Recurring), and Shop Order events
+- Added Pally.gg integration with Donation event
 - All four new integrations support the donation special identifiers: $donationsource, $donationtype, $donationamount, $donationamountnumber, donationamountnumberdigits, $donationcurrency, $donationmessage, and $donationimage
-- Add $throneitemname (the Throne item purchased or crowdfunded)
-- Add $fourthwallitemname (the Fourthwall product name)
-- Add $kofitiername (the Ko-fi membership tier) and $kofishopitemname (the ordered Ko-fi shop items)
-- Add $pallypageslug / $pallypagetitle (the Pally.gg page the donation came through)
+- Added $throneitemname (the Throne item purchased or crowdfunded)
+- Added $fourthwallitemname (the Fourthwall product name)
+- Added $kofitiername (the Ko-fi membership tier) and $kofishopitemname (the ordered Ko-fi shop items)
+- Added $pallypageslug / $pallypagetitle (the Pally.gg page the donation came through)
 - Music Player Overhaul: new Now Playing & Queue interface with album art, WMA file support, track scrubber, add files/folders/playlists to the queue, drag-and-drop queue reordering, remove from queue, clear queue, export queue as M3U playlist, and Shuffle & Repeat modes that persist between sessions
-- Add new Music Player action options: Shuffle On, Shuffle Off, Shuffle Toggle, Repeat On, Repeat Off, Repeat Toggle, and Clear Queue
-- Add Twitch Channel Unban Request Created event ($message for the requester's appeal text) and Twitch Channel Unban Request Resolved event ($unbanrequeststatus for the approved/denied outcome, $message for the moderator's resolution text), with chat alerts for both
-- Add Twitch Channel Hype Train Progress event ($hypetraintotalpoints, $hypetrainlevelpoints, $hypetrainlevelgoal, $hypetrainlevel)
-- Add Twitch Channel Goal Progress event ($goaltype, $goaldescription, $goalcurrentamount, $goaltargetamount)
-- Add Twitch Power-Ups section to the End Credits overlay widget
-- Add Streamloots Pack Community Gifted event ($streamlootspurchasequantity)
-- Add $usersubdurationmonths special identifier for the number of months purchased in a multi-month subscription or resubscription
-- Add $userfollowmonths and $userfollowyears special identifiers for how long a user has  followed the channel
-- Add $donationcurrency special identifier for a donation's currency code, and show donation amounts with the actual currency's symbol and decimal places (e.g. ¥ with no decimals for JPY)
-- Add chat participation moderation options for accounts older than 6 months and 1 year
+- Added new Music Player action options: Shuffle On, Shuffle Off, Shuffle Toggle, Repeat On, Repeat Off, Repeat Toggle, and Clear Queue
+- Added Twitch Channel Unban Request Created event ($message for the requester's appeal text) and Twitch Channel Unban Request Resolved event ($unbanrequeststatus for the approved/denied outcome, $message for the moderator's resolution text), with chat alerts for both
+- Added Twitch Channel Hype Train Progress event ($hypetraintotalpoints, $hypetrainlevelpoints, $hypetrainlevelgoal, $hypetrainlevel)
+- Added Twitch Channel Goal Progress event ($goaltype, $goaldescription, $goalcurrentamount, $goaltargetamount)
+- Added Twitch Power-Ups section to the End Credits overlay widget
+- Added Streamloots Pack Community Gifted event ($streamlootspurchasequantity)
+- Added $usersubdurationmonths special identifier for the number of months purchased in a multi-month subscription or resubscription
+- Added $userfollowmonths and $userfollowyears special identifiers for how long a user has  followed the channel
+- Added $donationcurrency special identifier for a donation's currency code, and show donation amounts with the actual currency's symbol and decimal places (e.g. ¥ with no decimals for JPY)
+- Added chat participation moderation options for accounts older than 6 months and 1 year
 - Patreon member shoutout on the login screen now links to the featured member's social media page
 
-### FIXES
+### Fixes
 
-- Fix Kick Kicks gifted events not firing in overlay widgets
-- Fix donation amount parsing and special identifier math on PCs with non-English number formats
-- Fix $timersecondsadjusted special identifier for the Persistent Timer widget's Timer Adjusted command
+- Fixed Kick Kicks gifted events not firing in overlay widgets
+- Fixed donation amount parsing and special identifier math on PCs with non-English number formats
+- Fixed $timersecondsadjusted special identifier for the Persistent Timer widget's Timer Adjusted command
 - Prevent saving empty values in required text fields
 - Harden webhook reconnection against a rare concurrent-reconnect crash and cap retries at 100 attempts
 
 ## 1.7.102 (HOTFIX)
 
+Windows x64 channels on record: Preview, Public.
+
 Release Date: 2026-06-14
 
-### FIXES
+### Fixes
 
-- Redirect all routes to new Mix It Up domain due to ongoing DNSSEC error
+- Redirected routes to the new Mix It Up domain during the DNSSEC issue.
 
 ## 1.7.101 (HOTFIX)
 
+Windows x64 channels on record: Preview, Public.
+
 Release Date: 2026-06-05
 
-### FIXES
+### Fixes
 
-- Fixed websocket reconnect timeout error
+- Fixed a WebSocket reconnect timeout.
 
 ## 1.7.100
 
+Windows x64 channels on record: Preview, Public.
+
 Release Date: 2026-06-05
 
-### FEATURES
+### Features
 
-- Add Twitch Channel User Warned event
-- Add Twitch Channel Shoutout Received event
-- Add Twitch Channel Suspicious User Message and Twitch Channel Suspicious User Updated events
-- Add Twitch Channel Shield Mode Started and Twitch Channel Shield Mode Ended events
-- Add Twitch Channel Goal Started and Twitch Channel Goal Ended events
-- Add new Twitch action options: Pin Message, Unpin Message, Warn User, Shield Mode On, Shield Mode Off, Set Suspicious User Status, Remove Suspicious User Status, Block User, Unblock User, and Update Redemption Status
-- Add Kick channel points and kicks alerts to dashboard
-- Add author URL field to Discord embeds
-- Add Per Person Group Cooldown
-- Add Follower Role Bonus for Currencies and Ranks
-- Add $dayoftheweekname special identifier (similar to $dayoftheweek but this is localized to your PC language settings)
-- Add setting to hide Script action errors from being posted in chat and add "Open Logs" button to the action
-- Add setting for pre-made !game command to choose between Steam or Xbox/Microsoft lookup
+- Added Twitch Channel User Warned event
+- Added Twitch Channel Shoutout Received event
+- Added Twitch Channel Suspicious User Message and Twitch Channel Suspicious User Updated events
+- Added Twitch Channel Shield Mode Started and Twitch Channel Shield Mode Ended events
+- Added Twitch Channel Goal Started and Twitch Channel Goal Ended events
+- Added new Twitch action options: Pin Message, Unpin Message, Warn User, Shield Mode On, Shield Mode Off, Set Suspicious User Status, Remove Suspicious User Status, Block User, Unblock User, and Update Redemption Status
+- Added Kick channel points and kicks alerts to dashboard
+- Added author URL field to Discord embeds
+- Added Per Person Group Cooldown
+- Added Follower Role Bonus for Currencies and Ranks
+- Added $dayoftheweekname special identifier (similar to $dayoftheweek but this is localized to your PC language settings)
+- Added setting to hide Script action errors from being posted in chat and add "Open Logs" button to the action
+- Added setting for pre-made !game command to choose between Steam or Xbox/Microsoft lookup
 
-### FIXES
+### Fixes
 
 - Cancel Wait action when Exit Command or Cancel Command is triggered
 - SemVer parsing for leading zeros in patch
 - Typo in login screen
-- Fix crashes when adding or removing webhooks
-- Fix crashes in moderation page
+- Fixed crashes when adding or removing webhooks
+- Fixed crashes in moderation page
 - Changeover to new v2 update server
 
-### PERFORMANCE & GENERAL IMPROVEMENTS
+### Performance and usability
 
 - Update Twitch Custom Power-Ups event subscription from beta to generally available
 - Adjust update check timeout and backoff progression to speed up the login process
-- Add backoff progression for webhook reconnections
+- Added backoff progression for webhook reconnections
 - Improve webhooks connection and reconnection code
 - Adjust status loading bar in the login window
 - Adjust version logging on app launch
 
+## 1.7.020
+
+Windows x64 channels on record: Preview.
+
+### Features
+
+- Added $dayoftheweekname special identifier (similar to $dayoftheweek but this is localized to your PC language settings)
+- Added setting to hide Script action errors from being posted in chat and add "Open Logs" button to the action
+- Added setting for pre-made !game command to choose between Steam or Xbox/Microsoft lookup
+- Added Update Redemption Status to Twitch Action
+
+### Fixes
+
+- Added backoff progression for webhook reconnections
+- Fixed Mix it Up webhooks not loading after latest preview release
+- Fixed crashes when adding or removing webhooks
+- Changeover to new v2 update server
+
+### IMPROVEMENTS
+
+- Update Twitch Custom Power-Ups event subscription from beta to generally available
+- Adjust update check timeout and backoff progression to speed up the login process
+- Let pre-made !linkaccount command link more than 2 platforms
+
+## 1.7.010
+
+Windows x64 channels on record: Preview.
+
+### Features
+
+- Added Twitch Channel User Warned event
+- Added Twitch Channel Shoutout Received event
+- Added Twitch Channel Suspicious User Message and Twitch Channel Suspicious User Updated events
+- Added Twitch Channel Shield Mode Started and Twitch Channel Shield Mode Ended events
+- Added Twitch Channel Goal Started and Twitch Channel Goal Ended events
+- Added new Twitch action options: Pin Message, Unpin Message, Warn User, Shield Mode On, Shield Mode Off, Set Suspicious User Status, Remove Suspicious User Status, Block User, and Unblock User
+- Added Kick channel points and kicks alerts to dashboard
+- Added author url field to Discord embeds
+- Added Per Person Group Cooldown
+- Added Follower Role Bonus for Currencies and Ranks
+
+### Fixes
+
+- Cancel Wait action when Exit Command or Cancel Command is triggered
+- Adjust status loading bar in login window
+- Added progressive backoff for webhook reconnections
+- SemVer parsing for leading zeros in patch
+- Typo in login screen
+
 ## 1.7.001 (HOTFIX)
+
+Windows x64 channels on record: Preview, Public.
 
 Release Date: 2026-05-26
 
-### FIXES
+### Fixes
 
 - $messagenoemotes and $messageemotecount not working in some command types
 - Crash on app launch when app fails to check for updates
@@ -468,6 +988,8 @@ Release Date: 2026-05-26
 
 ## 1.7.000
 
+Windows x64 channels on record: Preview, Public.
+
 Release Date: 2026-05-20
 
 ### ***BREAKING CHANGES***
@@ -477,7 +999,7 @@ Release Date: 2026-05-20
 - Remove OvrStream integration
 - Webhooks Server Migration (Please update your integrations (EX: Ko-fi) from api.mixitupapp.com to desktop.api.mixitupapp.com by May 27)
 
-### FEATURES
+### Features
 
 - Added Kick integration for chat, events, channel points, and Kicks
 - Added Kick Action
@@ -488,7 +1010,7 @@ Release Date: 2026-05-20
 - YouTube Channel Jewel Gift Event
 - Patreon Member recognition
 - New Tiltify rewards special identifiers
-- New overlay compatibility setting as a workaround for OBS CEF freezes (Settings -> Overlay)
+- New overlay compatibility setting as a workaround for OBS CEF freezes (Settings > Overlay)
 - Added additional properties to Chat overlay widget & custom widget
 - New $messagenoemotes and $messageemotecount special identifiers
 - Reset moderation strikes for all users in Moderation Action
@@ -497,7 +1019,7 @@ Release Date: 2026-05-20
 - Actions drag and drop support to actions that contain nested sub actions list
 - Refreshed Login UI for branding & M3 alignment
 
-### FIXES
+### Fixes
 
 - Crash in channel page when YT does not return any broadcasts
 - Typo causing YouTube super sticker event to trigger from super chat events
@@ -506,29 +1028,57 @@ Release Date: 2026-05-20
 - Tiltify authentication when it expires
 - Scrollbar visibility in stream pass window
 
-### PERFORMANCE & GENERAL IMPROVEMENTS
+### Performance and usability
 
 - Typo in new user wizard
 - Move TTS services to new Desktop API
 - Move notifications and outage checks to new Desktop API
 - Update dependencies to latest version for improved performance and stability
 
+## 1.6.630
+
+Windows x64 channels on record: Preview.
+
+- [FEAT] Make Kick channel points trigger when status is accepted (Skip reward request queue enabled or approved by mod )
+- [FEAT] Track total subs gifted for Kick users
+- [FEAT] Added Kick to channel page to update tags, category, and title
+- [FEAT] Added banner in Webhooks page notifying user of API domain switch
+- [FEAT] Added additional properties to Chat overlay widget & custom widget
+- [FEAT] Login UI branding & M3 alignment
+- [FIX] Kick mass gifted event
+- [FIX] Update various Kick text strings
+- [FIX] Crash in channel page when YT does not return any broadcasts
+- [MAINT] Move TTS services to new Desktop API
+- [MAINT] Move notifications and outage checks to new Desktop API
+- [MAINT] Remove leftover Trovo references
+- [CHORE] Update dependencies to latest version for improved performance and stability
+
+## 1.6.620
+
+Windows x64 channels on record: Preview.
+
+- [FEAT] Added support for Twitch Custom Power-ups
+
 ## 1.6.600
+
+Windows x64 channels on record: Public.
 
 Release Date: 2026-05-13
 
-- [FEAT] Add support for Twitch Custom Power-ups
+- [FEAT] Added support for Twitch Custom Power-ups
 
 ## 1.6.520
 
+Windows x64 channels on record: Preview.
+
 Release Date: 2026-05-08
 
-- [FEAT] Add Kick integration for chat, events, channel points, and Kicks
-- [FEAT] Add Kick action
-- [FEAT] Add sort quotes button in quotes page
-- [FEAT] Add support for multiple cooldown usage requirements
-- [FEAT] Add actions drag and drop support to actions that contain nested sub actions list
-- [FEAT] Add Patreon recognition for Login, Update, and About windows
+- [FEAT] Added Kick integration for chat, events, channel points, and Kicks
+- [FEAT] Added Kick action
+- [FEAT] Added sort quotes button in quotes page
+- [FEAT] Added support for multiple cooldown usage requirements
+- [FEAT] Added actions drag and drop support to actions that contain nested sub actions list
+- [FEAT] Added Patreon recognition for Login, Update, and About windows
 - [FIX] Handle missing song titles during library load and title search for music player
 - [FIX] Webhook command crash when using duplicate json pairs
 - [FIX] Tiltify authentication when it expires
@@ -538,14 +1088,16 @@ Release Date: 2026-05-08
 
 ## 1.6.510
 
+Windows x64 channels on record: Preview.
+
 Release Date: 2026-04-24
 
-- [FEAT] Add YouTube Channel Jewel Gift Event
-- [FEAT] Add support for ten prediction outcomes in Twitch Action
-- [FEAT] Add fifth poll choice in Twitch Action
-- [FEAT] Add new overlay compatibility setting as a workaround for OBS CEF freezes
-- [FEAT] Add $messagenoemotes and $messageemotecount special identifiers
-- [FEAT] Add reset moderation strikes for all users in Moderation Action
+- [FEAT] Added YouTube Channel Jewel Gift Event
+- [FEAT] Added support for ten prediction outcomes in Twitch Action
+- [FEAT] Added fifth poll choice in Twitch Action
+- [FEAT] Added new overlay compatibility setting as a workaround for OBS CEF freezes
+- [FEAT] Added $messagenoemotes and $messageemotecount special identifiers
+- [FEAT] Added reset moderation strikes for all users in Moderation Action
 - [MAINT] **Remove Trovo platform**
 - [MAINT] **Remove Infinite Album integration**
 - [MAINT] **Remove OvrStream integration**
@@ -554,25 +1106,40 @@ Release Date: 2026-04-24
 
 ## 1.6.500
 
+Windows x64 channels on record: Preview, Public.
+
 Release Date: 2026-04-17
 
-- [FEAT] Add Twitch Watch Streak Alert in Settings -> Alerts
-- [FEAT] Add $message special identifier to Watch Streak event
-- [FEAT] Add StopOnCompletion for Music Player action after playing a specific song
-- [FEAT] Add Random Voice option to Text to Speech action
-- [FEAT] Add $voicemodcurrentvoice special identifier
-- [FEAT] Add support for multiple file attachments in Discord action
-- [FEAT] Add move up and move down arrow buttons to segments section in goal overlay widget
-- [FEAT] Add move up and move down arrow buttons to outcome section in wheel overlay widget
+- [FEAT] Added Twitch Watch Streak Alert in Settings > Alerts
+- [FEAT] Added $message special identifier to Watch Streak event
+- [FEAT] Added StopOnCompletion for Music Player action after playing a specific song
+- [FEAT] Added Random Voice option to Text to Speech action
+- [FEAT] Added $voicemodcurrentvoice special identifier
+- [FEAT] Added support for multiple file attachments in Discord action
+- [FEAT] Added move up and move down arrow buttons to segments section in goal overlay widget
+- [FEAT] Added move up and move down arrow buttons to outcome section in wheel overlay widget
 - [FEAT] send command chat replies only to the YouTube stream where the command was used instead of all active YT broadcasts
-- [MAINT] Add additional logging for StreamElements Donation event
+- [MAINT] Added additional logging for StreamElements Donation event
 - [FIX] Voicemod V2 connection failure for certain users
-- [FIX] Prevent viewer count from hiding when top chat buttons are collapsed, now follows the toggle in Settings -> Chat
+- [FIX] Prevent viewer count from hiding when top chat buttons are collapsed, now follows the toggle in Settings > Chat
 - [FIX] Crash when adding a blank user in the Users page
 - [FIX] Crash when using the test popup with blank fields
 - [FIX] Adjustments for VTube Studio model moves and hotkeys
 
+## 1.6.410
+
+Windows x64 channels on record: Preview.
+
+- [FEAT] Added Twitch Watch Streak Alert in Settings > Alerts
+- [FEAT] Added $message special identifier to Watch Streak event
+- [FEAT] Added StopOnCompletion for Music Player action after playing a specific song
+- [MAINT] Added escalated priority logging for Streamelements Donation event
+- [FIX] Voicemod V2 connection failure for certain users
+- [FIX] Prevent viewer count from hiding when top chat buttons are collapsed, now follows the toggle in settings > chat
+
 ## 1.6.400
+
+Windows x64 channels on record: Preview, Public.
 
 Release Date: 2026-04-06
 
@@ -584,36 +1151,86 @@ Release Date: 2026-04-06
 - [MAINT] Improve WebSocket connections for various services
 - [MAINT] Update MIU Installer error logging and shortcut creation
 
-- [FEAT] Add Twitch Watch Streak event (supports $userwatchstreak and $watchstreakchannelpointsawarded)
-- [FEAT] Add new option Settings -> Commands to run Entrance Commands only when live
-- [FEAT] Add custom code editor for script action and overlay HTML/CSS/JS tabs in widgets and overlay actions
-- [FEAT] Add $twitchclipduration clip duration special identifier for Twitch clips playback in Overlay action
-- [FEAT] Add Years and Months to dateto() and datefrom() functions in special identifier action
+- [FEAT] Added Twitch Watch Streak event (supports $userwatchstreak and $watchstreakchannelpointsawarded)
+- [FEAT] Added new option Settings > Commands to run Entrance Commands only when live
+- [FEAT] Added custom code editor for script action and overlay HTML/CSS/JS tabs in widgets and overlay actions
+- [FEAT] Added $twitchclipduration clip duration special identifier for Twitch clips playback in Overlay action
+- [FEAT] Added Years and Months to dateto() and datefrom() functions in special identifier action
 - [FEAT] Update branding in various places
-- [FEAT] Add Export Data button to inventory window
-- [FEAT] Add save source screenshot option to Streaming Software action (OBS Studio only)
-- [FEAT] Add delete all quotes button
-- [FEAT] Add custom refresh rate for leaderboard overlay widgets
-- [FEAT] Add reset button for persistent timer and persist timer amount between widget saves
+- [FEAT] Added Export Data button to inventory window
+- [FEAT] Added save source screenshot option to Streaming Software action (OBS Studio only)
+- [FEAT] Added delete all quotes button
+- [FEAT] Added custom refresh rate for leaderboard overlay widgets
+- [FEAT] Added reset button for persistent timer and persist timer amount between widget saves
 - [FEAT] Include user-only chat commands in the !commands pre-made command
 
 - [FIX] YouTube mass gifted memberships goal overlay and bonus currency
 - [FIX] Harden settings persistence to prevent settings loss in the case of a crash or power failure during a save operation
-- [FIX] Fix bug with Patreon account linking and losing subscriber status
-- [FIX] Fix crash when trying to edit Lumia Stream actions
-- [FIX] Add support for custom content-type and remove pre-made headers in Web Request Action
-- [FIX] Show full app history in changelog page
-- [FIX] Streamlabs Desktop minor fix for Y Scale typo
-- [FIX] Twitch gigantified emote $emoteurl
-- [FIX] Streamlabs Desktop source visibility fixed for dual output scenes
-- [FIX] Crashes when receiving mass gifted subs, and fix total gifted tracking
+- [FIX] Fixed bug with Patreon account linking and losing subscriber status
+- [FIX] Fixed a crash when editing a Lumia Stream action.
+- [FIX] Web Request Action now accepts a custom content type and lets you remove preset headers.
+- [FIX] The changelog page now shows the full app history.
+- [FIX] Corrected the Y Scale label in Streamlabs Desktop.
+- [FIX] The $emoteurl identifier now supports the image URL for a gigantified Twitch emote.
+- [FIX] Fixed source visibility for Streamlabs Desktop dual-output scenes.
+- [FIX] Fixed crashes on mass gifted subscriptions and corrected the recorded gift total.
 - [FIX] Minor UI fixes across the application
-- [FIX] Persistent timer showing 0:00 when editing
+- [FIX] Fixed Persistent Timer showing 0:00 when opened for editing.
+
+> **\* Legacy OBS WebSocket support (< v5.0) removed**\
+> **\*\* Test donations from SE Dashboard/Activity feed no longer triggers MIU SE Donation event**
+
+## 1.6.313
+
+Windows x64 channels on record: Preview.
+
+[MAINT]: Refactor Websocket handling for various services (VTube Studio, Voicemod, Discord, T.I.T.S, VTSPog, and InfiniteAlbum)
+[MAINT]: Update MIU Installer error logging and shortcut creation (release v0.7.0)
+[FEAT]: Add Export Data button to inventory window
+[FIX]: Various improvements to HTML/CSS/JS Overlay UI editors
+[FIX]: Adjust mandatory update logic and update window
+[FIX]: Streamlabs Desktop minor fix for Y Scale typo
+[FIX]: Twitch gigantified emote $emoteurl
+
+## 1.6.312
+
+Windows x64 channels on record: Preview.
+
+- [MAINT] Update WebSocket error handling
+- [MAINT] Remove pre-made headers for Web Request action
+- [MAINT] Update Window redesign and improvements when handling mandatory updates
+- [MAINT] Update Chagelog page to point to local file instead of external URL
+- [FEAT] Added save source screenshot option to Streaming Software action (OBS Studio only)
+- [FEAT] Added delete all quotes button
+- [FIX] Additional OBS Studio WebSocket connectivity improvements and fix source visibility in groups
+- [FIX] Renumbering quotes saving on app shutdown
+- [FIX] Fixed source visibility for Streamlabs Desktop dual-output scenes.
+- [FIX] Fixed crashes on mass gifted subscriptions and corrected the recorded gift total.
+
+## 1.6.311
+
+Windows x64 channels on record: Preview.
+
+- [MAINT] Significant improvements when opening the command editor and loading various actions
+- [MAINT] Update OBS Studio WebSocket V5 connections and stabilize reconnection logic *
+- [MAINT] Update Stream Elements service to new WebSocket server and remove deprecated Stream Elements Merch event **
+- [MAINT] Upgrade local authentication and overlay servers to Kestrel-based servers
+- [MAINT] Harden Stream Elements WebSocket reconnection and subscription flows
+- [MAINT] Improve WebSocket connections for various services
+- [FEAT] Added custom code editor for script action and overlay HTML/CSS/JS tabs in widgets and overlay actions
+- [FEAT] Added $twitchclipduration clip duration special identifier for Twitch clips playback in Overlay action
+- [FEAT] Added Years and Months to dateto() and datefrom() functions in special identifier action
+- [FEAT] Update branding in various places
+- [FIX] Harden settings persistence to prevent settings loss in the case of a crash or power failure during a save operation
+- [FIX] Fixed bug with Patreon account linking and losing subscriber status.
+- [FIX] Fixed a crash when editing a Lumia Stream action.
 
 > **\* Legacy OBS WebSocket support (< v5.0) removed**  
 > **\*\* Test donations from SE Dashboard/Activity feed no longer triggers MIU SE Donation event**
 
 ## 1.6.30
+
+Windows x64 channels on record: Preview, Public.
 
 Release Date: 2026-02-18
 
@@ -622,18 +1239,18 @@ Release Date: 2026-02-18
 - [MAINT] Rollback UI library version due to memory leaks, UI glitches, and random crashes
 - [MAINT] Adjust settings saves by adding validation and safer file writing to prevent settings corruption
 - [MAINT] Remind users once a month about enabling automatic backups
-- [MAINT] Add warning dialog message when saving settings fail
+- [MAINT] Added warning dialog message when saving settings fail
 - [MAINT] Replace manual URL parsing to properly handle URL-encoded parameters and edge cases.
 - [MAINT] Improve Streamloots Service and connection handling
 - [MAINT] Update MIU Reporter window
-- [FEAT] Add color picker control for easier color selection in actions and widgets
-- [FEAT] Add Embed messages to Discord action
-- [FEAT] Add $user_____itemstotal inventory special identifier to show total number of items a user has
-- [FEAT] Add reset window position option to login screen help menu to fix off-screen window issues for some users
-- [FEAT] Add support for StreamElements test events and replayed events from their Dashboard
+- [FEAT] Added color picker control for easier color selection in actions and widgets
+- [FEAT] Added Embed messages to Discord action
+- [FEAT] Added $user_____itemstotal inventory special identifier to show total number of items a user has
+- [FEAT] Added reset window position option to login screen help menu to fix off-screen window issues for some users
+- [FEAT] Added support for StreamElements test events and replayed events from their Dashboard
 - [FEAT] Display command name in editor window title
 - [FEAT] Additional logging if file action picks an empty line
-- [FEAT] Add disable hardware acceleration advanced setting for some users who are experiencing UCEERR_RENDERTHREADFAILURE crashes
+- [FEAT] Added disable hardware acceleration advanced setting for some users who are experiencing UCEERR_RENDERTHREADFAILURE crashes
 - [FEAT] Custom IP Address textbox for VTube Studio Service
 - [FIX] Preserve goal progress after editing and saving custom goal overlay widget settings
 - [FIX] Quotes importing from Excel files
@@ -641,21 +1258,54 @@ Release Date: 2026-02-18
 - [FIX] Developer API server startup order to fix method override (Fixes Stream Avatars service)
 - [FIX] Filter randomanyuser special identifiers by platform
 
+## 1.6.25
+
+Windows x64 channels on record: Preview.
+
+- [MAINT] Enable community commands page
+- [MAINT] Adjust settings saves by adding validation and safer file writing to prevent settings corruption
+- [MAINT] Warn users every 10 logins if they do not have automated backups enabled; enabling auto backups disables warning popup
+- [MAINT] Added warning dialog message when saving settings fail
+- [FEAT] Added $user_____itemstotal inventory special identifier to show total number of items a user has
+- [FEAT] Added reset window position option to login screen help menu to fix off-screen window issues for some users
+- [FEAT] Added support for StreamElements test events and replayed events from their Dashboard
+- [FEAT] Display command name in editor window title
+- [FEAT] Additional logging if file action picks an empty line
+- [FEAT] Added disable hardware acceleration advanced setting for some users who are experiencing UCEERR_RENDERTHREADFAILURE crashes
+- [FIX] Preserve goal progress after editing and saving custom goal overlay widget settings
+- [FIX] Quotes importing from Excel files
+
+## 1.6.21
+
+Windows x64 channels on record: Preview.
+
+- [FEAT] Added color picker control for easier color selection in commands and widgets
+- [FEAT] Added Embed messages to Discord action
+- [MAINT] Replace manual url parsing to properly handle URL-encoded parameters and edge cases.
+- [MAINT] Improve Streamloots Service and connection handling
+- [FIX] Improve Overlay Service and fix broken images
+- [FIX] Developer API server startup order to fix method override (Fixes Stream Avatars service)
+- [FIX] Filter randomanyuser special identifiers by platform
+
 ## 1.6.20
+
+Windows x64 channels on record: Preview, Public.
 
 Release Date: 2026-01-22
 
 - [MAINT] Downgrade to .NET8 framework due to compatibility issues
-- [FEAT] Add customizable foreground/text color in settings -> Themes to improve visual accessibility
-- [FEAT] Add new TikTok TTS voices
-- [FEAT] Add additional random user special identifiers to include users who are not in chat
+- [FEAT] Added customizable foreground/text color in settings > Themes to improve visual accessibility
+- [FEAT] Added new TikTok TTS voices
+- [FEAT] Added additional random user special identifiers to include users who are not in chat
 - [FEAT] Renumber quotes button in quotes page
 - [FEAT] Show message to user if logging in with no streaming account connected
 - [FIX] Minor UI improvements in various pages
 - [FIX] Make bold, italic, and underline buttons toggleable
-- [FIX] Fix Overlay Widgets deadlock and UI crashes
+- [FIX] Fixed Overlay Widgets deadlock and UI crashes
 
 ## 1.6.10
+
+Windows x64 channels on record: Preview.
 
 Release Date: 2026-01-15
 
@@ -663,12 +1313,14 @@ Release Date: 2026-01-15
 - [MAINT] Switch telemetry service to new host
 - [FIX] Improve Twitch Clips search and filtering featured clips
 - [FIX] Tiltify service trigger old alerts on startup
-- [FIX] Add Discord channels caching to reduce hitting Discord rate limits when loading channels in Discord action
+- [FIX] Added Discord channels caching to reduce hitting Discord rate limits when loading channels in Discord action
 - [FEAT] Bet Game: Add $gameallpayout special identifier to game complete subcommand
 - [FEAT] Added new inventory special identifiers for leaderboards, top user, and all items list
-- [FEAT] Add new rank special identifier to return the number of users who have the specific rank
+- [FEAT] Added new rank special identifier to return the number of users who have the specific rank
 
 ## 1.6.0
+
+Windows x64 channels on record: Preview, Public.
 
 Release Date: 2026-01-01
 
@@ -700,7 +1352,6 @@ Release Date: 2026-01-01
 - [Fix] Fix $messagenocheermotes and $usertotalsubsgifted
 
 ## 1.5.0
-
 Release Date: 2025-10-25
 
 - [Feat] Voicemod v3 Support
@@ -716,7 +1367,6 @@ Release Date: 2025-10-25
 - [Maint] Twitch Action Classification Menu Labels
 
 ## 1.4.0
-
 Release Date: 2025-10-24
 
 - Shift Desktop update checks and installer downloads to the new files.mixitupapp.com service with retry/backoff handling and channel awareness.
@@ -4081,3 +4731,4 @@ Release Date: 2017-12-16
 Release Date: 2017-12-16
 
 - Initial Pre-Release Alpha
+

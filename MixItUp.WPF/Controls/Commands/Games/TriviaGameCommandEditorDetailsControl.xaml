@@ -17,6 +17,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="20" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" HorizontalAlignment="Center">
@@ -95,7 +96,7 @@
                 </Grid>
             </GroupBox.Header>
 
-            <ItemsControl ItemsSource="{Binding CustomQuestions}" AutomationProperties.AutomationId="TriviaGameCommandEditorDetails.AnswersList" AutomationProperties.Name="{x:Static resx:Resources.Answers}">
+            <ItemsControl x:Name="CustomQuestionList" ItemsSource="{Binding CustomQuestions}" AutomationProperties.AutomationId="TriviaGameCommandEditorDetails.AnswersList" AutomationProperties.Name="{x:Static resx:Resources.Answers}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Grid Margin="15">
@@ -146,5 +147,8 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </GroupBox>
+        <Button Grid.Row="5" Margin="0,8,0,0" HorizontalAlignment="Right" MinWidth="130" Content="{x:Static resx:Resources.GameCommandTriviaAddQuestion}"
+                Command="{Binding AddQuestionCommand}" Visibility="{Binding HasItems, ElementName=CustomQuestionList, Converter={StaticResource BooleanToVisibilityConverter}}"
+                AutomationProperties.AutomationId="TriviaGameCommandEditorDetails.AddQuestionBottomButton" />
     </Grid>
 </local:GameCommandEditorDetailsControlBase>

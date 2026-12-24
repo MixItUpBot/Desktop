@@ -95,6 +95,9 @@ namespace MixItUp.WPF.Controls.MainControls
         public MainMenuControl()
         {
             InitializeComponent();
+#if DEBUG
+            this.UpdateIndicator.PreviewReady = Environment.GetCommandLineArgs().Contains("--preview-update-ready", StringComparer.Ordinal);
+#endif
 
             ServiceManager.OnServiceDisconnect += ServiceManager_OnServiceDisconnect;
             ServiceManager.OnServiceReconnect += ServiceManager_OnServiceReconnect;

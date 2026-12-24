@@ -1,4 +1,4 @@
-﻿using Google.Apis.YouTube.v3.Data;
+using Google.Apis.YouTube.v3.Data;
 using MixItUp.Base.Model;
 using MixItUp.Base.Model.Commands;
 using MixItUp.Base.Model.Currency;
@@ -13,6 +13,7 @@ using MixItUp.Base.Model.Twitch.Games;
 using MixItUp.Base.Model.User;
 using MixItUp.Base.Model.User.Platform;
 using MixItUp.Base.Services;
+using MixItUp.Base.Services.AltStream;
 using MixItUp.Base.Services.External;
 using MixItUp.Base.Services.Kick.New;
 using MixItUp.Base.Services.Twitch.New;
@@ -20,6 +21,7 @@ using MixItUp.Base.Services.YouTube.New;
 using MixItUp.Base.ViewModel.User;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -131,6 +133,15 @@ namespace MixItUp.Base.Util
             return siString.ToString();
         }
 
+        internal static async Task<string> ProcessSpecialIdentifiers(string str, CommandParametersModel parameters, Func<string, string> encodeReplacement)
+        {
+            SpecialIdentifierStringBuilder siString = new SpecialIdentifierStringBuilder(str);
+            siString.encodeReplacement = encodeReplacement;
+            siString.replacementCharacters = Enumerable.Repeat(false, siString.text.Length).ToList();
+            await siString.ReplaceCommonSpecialModifiers(parameters);
+            return siString.ToString();
+        }
+
         public static void AddGlobalSpecialIdentifier(string specialIdentifier, string replacement)
         {
             SpecialIdentifierStringBuilder.GlobalSpecialIdentifiers[specialIdentifier] = replacement;
@@ -211,6 +222,8 @@ namespace MixItUp.Base.Util
 
         private string text;
         private bool encode;
+        private Func<string, string> encodeReplacement;
+        private List<bool> replacementCharacters;
 
         public SpecialIdentifierStringBuilder(string text, bool encode = false)
         {
@@ -732,6 +745,12 @@ namespace MixItUp.Base.Util
                 this.ReplaceSpecialIdentifier(MusicPlayerSpecialIdentifierHeader + "state", ServiceManager.Get<IMusicPlayerService>().State.ToString());
 
                 MusicPlayerSong song = ServiceManager.Get<IMusicPlayerService>().CurrentSong;
+                if (this.ContainsSpecialIdentifier(MusicPlayerSpecialIdentifierHeader + "albumart") || this.ContainsSpecialIdentifier(MusicPlayerSpecialIdentifierHeader + "albumcover"))
+                {
+                    string albumArt = await ServiceManager.Get<IMusicPlayerService>().GetAlbumArt(song);
+                    this.ReplaceSpecialIdentifier(MusicPlayerSpecialIdentifierHeader + "albumart", albumArt);
+                    this.ReplaceSpecialIdentifier(MusicPlayerSpecialIdentifierHeader + "albumcover", albumArt);
+                }
                 if (song != null)
                 {
                     this.ReplaceSpecialIdentifier(MusicPlayerSpecialIdentifierHeader + "title", song.Title);
@@ -764,6 +783,25 @@ namespace MixItUp.Base.Util
                 }
 
                 StreamingPlatformSessionBase session = StreamingPlatforms.GetPlatformSession(platform);
+                this.ReplaceSpecialIdentifier("streamissharedchat", (session is TwitchSession { IsConnected: true, IsSharedChatActive: true }).ToString());
+                if (this.ContainsSpecialIdentifier("streamtogetherparticipant"))
+                {
+                    var guests = session is TwitchSession twitch ? await twitch.GetGuestRoster() : new List<MixItUp.Base.Model.Twitch.User.UserModel>();
+                    this.ReplaceSpecialIdentifier("streamtogetherparticipantscount", guests.Count.ToString());
+                    this.ReplaceSpecialIdentifier("streamtogetherparticipants", string.Join(", ", guests.Select(g => g.login)));
+                    foreach (Match match in Regex.Matches(this.text, @"\$streamtogetherparticipant(\d+)(username|userdisplayname|usertwitchid|useravatar)", RegexOptions.IgnoreCase))
+                    {
+                        var guest = int.TryParse(match.Groups[1].Value, out int slot) && slot > 0 && slot <= guests.Count ? guests[slot - 1] : null;
+                        string value = match.Groups[2].Value.ToLowerInvariant() switch
+                        {
+                            "username" => guest?.login,
+                            "userdisplayname" => guest?.display_name,
+                            "usertwitchid" => guest?.id,
+                            _ => guest?.profile_image_url,
+                        };
+                        this.ReplaceSpecialIdentifier(match.Value, value, includeSpecialIdentifierHeader: false);
+                    }
+                }
                 if (session.IsConnected)
                 {
                     this.ReplaceSpecialIdentifier(StreamSpecialIdentifierHeader + "islive", session.IsLive.ToString());
@@ -1178,7 +1216,22 @@ namespace MixItUp.Base.Util
                 return;
             }
 
-            this.text = this.text.Replace(search, replacement, StringComparison.OrdinalIgnoreCase);
+            if (this.encodeReplacement == null)
+            {
+                this.text = this.text.Replace(search, replacement, StringComparison.OrdinalIgnoreCase);
+            }
+            else
+            {
+                // Resolve nested identifiers before encoding, without treating their output as template code.
+                int index = 0;
+                while ((index = this.text.IndexOf(search, index, StringComparison.OrdinalIgnoreCase)) >= 0)
+                {
+                    this.text = this.text.Remove(index, search.Length).Insert(index, replacement);
+                    this.replacementCharacters.RemoveRange(index, search.Length);
+                    this.replacementCharacters.InsertRange(index, Enumerable.Repeat(true, replacement.Length));
+                    index += replacement.Length;
+                }
+            }
         }
 
         public bool ContainsSpecialIdentifier(string identifier)
@@ -1229,7 +1282,21 @@ namespace MixItUp.Base.Util
             }
         }
 
-        public override string ToString() { return this.text; }
+        public override string ToString()
+        {
+            if (this.encodeReplacement == null) { return this.text; }
+            System.Text.StringBuilder result = new System.Text.StringBuilder();
+            for (int start = 0; start < this.text.Length;)
+            {
+                bool replacement = this.replacementCharacters[start];
+                int end = start + 1;
+                while (end < this.text.Length && this.replacementCharacters[end] == replacement) { end++; }
+                string part = this.text.Substring(start, end - start);
+                result.Append(replacement ? this.encodeReplacement(part) : part);
+                start = end;
+            }
+            return result.ToString();
+        }
 
         private async Task HandleUserSpecialIdentifiers(UserV2ViewModel user, string identifierHeader)
         {
@@ -1377,6 +1444,14 @@ namespace MixItUp.Base.Util
                 this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "isregular", user.IsRegular.ToString());
                 this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "issubscriber", user.IsPlatformSubscriber.ToString());
                 this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "isvip", (user.HasRole(UserRoleEnum.TwitchVIP) || user.HasRole(UserRoleEnum.KickVIP) || user.HasRole(UserRoleEnum.VeloraVIP)).ToString());
+                string vipRemaining = identifierHeader + UserSpecialIdentifierHeader + "vipremainingseconds";
+                if (this.ContainsSpecialIdentifier(vipRemaining))
+                {
+                    string twitchID = user.Model.GetPlatformID(StreamingPlatformTypeEnum.Twitch);
+                    double seconds = twitchID != null && ChannelSession.Settings.TwitchVIPAutomaticRemovals.TryGetValue(twitchID, out DateTimeOffset expiry)
+                        ? Math.Max(0, Math.Ceiling((expiry - DateTimeOffset.Now).TotalSeconds)) : 0;
+                    this.ReplaceSpecialIdentifier(vipRemaining, seconds.ToString(CultureInfo.InvariantCulture));
+                }
                 this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "ismod", user.MeetsRole(UserRoleEnum.Moderator).ToString());
                 this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "isspecialtyexcluded", user.IsSpecialtyExcluded.ToString());
                 this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "notes", user.Notes);
@@ -1431,33 +1506,55 @@ namespace MixItUp.Base.Util
                     this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "vpzonecolor", pUser?.Color);
                 }
 
+                if (user.HasPlatformData(StreamingPlatformTypeEnum.Joystick))
+                {
+                    JoystickUserPlatformV2Model pUser = user.GetPlatformData<JoystickUserPlatformV2Model>(StreamingPlatformTypeEnum.Joystick);
+                    this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "joystickid", pUser?.ID);
+                    this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "joystickcolor", pUser?.Color);
+                }
+
+                if (user.HasPlatformData(StreamingPlatformTypeEnum.AltStream))
+                {
+                    AltStreamUserPlatformV2Model pUser = user.GetPlatformData<AltStreamUserPlatformV2Model>(StreamingPlatformTypeEnum.AltStream);
+                    this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "altstreamid", pUser?.ID);
+                    this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "altstreamcolor", pUser?.Color);
+                }
+
+                if (user.HasPlatformData(StreamingPlatformTypeEnum.Razo))
+                {
+                    RazoUserPlatformV2Model pUser = user.GetPlatformData<RazoUserPlatformV2Model>(StreamingPlatformTypeEnum.Razo);
+                    this.ReplaceSpecialIdentifier(identifierHeader + UserSpecialIdentifierHeader + "razoid", pUser?.ID);
+                }
+
                 string userStreamHeader = identifierHeader + UserSpecialIdentifierHeader + "stream";
                 if (this.ContainsSpecialIdentifier(userStreamHeader))
                 {
                     if (user.Platform == StreamingPlatformTypeEnum.Twitch && ServiceManager.Get<TwitchSession>().IsConnected)
                     {
                         TwitchUserPlatformV2Model twitchUser = user.GetPlatformData<TwitchUserPlatformV2Model>(StreamingPlatformTypeEnum.Twitch);
-                        if (twitchUser != null)
+                        var twitchService = ServiceManager.Get<TwitchSession>().StreamerService;
+                        var tUser = twitchUser == null ? null : await twitchService.GetNewAPIUserByID(twitchUser.ID);
+                        if (tUser == null)
                         {
-                            MixItUp.Base.Model.Twitch.User.UserModel tUser = await ServiceManager.Get<TwitchSession>().StreamerService.GetNewAPIUserByID(twitchUser.ID);
-                            if (tUser != null)
+                            this.ReplaceSpecialIdentifier(userStreamHeader + "gameimage", null);
+                        }
+                        else
+                        {
+                            var channelTask = twitchService.GetChannelInformation(tUser);
+                            var streamTask = twitchService.GetLatestStream(tUser);
+                            await Task.WhenAll(channelTask, streamTask);
+                            var channel = await channelTask;
+
+                            if (this.ContainsSpecialIdentifier(userStreamHeader + "gameimage"))
                             {
-                                Task<MixItUp.Base.Model.Twitch.Channels.ChannelInformationModel> tChannel = ServiceManager.Get<TwitchSession>().StreamerService.GetChannelInformation(tUser);
-                                Task<MixItUp.Base.Model.Twitch.Streams.StreamModel> stream = ServiceManager.Get<TwitchSession>().StreamerService.GetLatestStream(tUser);
-
-                                await Task.WhenAll(tChannel, stream);
-
-                                if (this.ContainsSpecialIdentifier(userStreamHeader + "gameimage"))
-                                {
-                                    Task<GameModel> game = ServiceManager.Get<TwitchSession>().StreamerService.GetNewAPIGameByID(tChannel.Result?.game_id);
-                                    this.ReplaceSpecialIdentifier(userStreamHeader + "gameimage", game.Result?.box_art_url);
-                                }
-
-                                this.ReplaceSpecialIdentifier(userStreamHeader + "title", tChannel.Result?.title);
-                                this.ReplaceSpecialIdentifier(userStreamHeader + "gamename", tChannel.Result?.game_name);
-                                this.ReplaceSpecialIdentifier(userStreamHeader + "game", tChannel.Result?.game_name);
-                                this.ReplaceSpecialIdentifier(userStreamHeader + "islive", (stream.Result != null).ToString());
+                                GameModel game = string.IsNullOrWhiteSpace(channel?.game_id) ? null : await twitchService.GetNewAPIGameByID(channel.game_id);
+                                this.ReplaceSpecialIdentifier(userStreamHeader + "gameimage", game?.GetBoxArtURL());
                             }
+
+                            this.ReplaceSpecialIdentifier(userStreamHeader + "title", channel?.title);
+                            this.ReplaceSpecialIdentifier(userStreamHeader + "gamename", channel?.game_name);
+                            this.ReplaceSpecialIdentifier(userStreamHeader + "game", channel?.game_name);
+                            this.ReplaceSpecialIdentifier(userStreamHeader + "islive", ((await streamTask) != null).ToString());
                         }
                     }
                     else if (user.Platform == StreamingPlatformTypeEnum.YouTube && ServiceManager.Get<YouTubeSession>().IsConnected)
@@ -1487,6 +1584,16 @@ namespace MixItUp.Base.Util
                                 this.ReplaceSpecialIdentifier(userStreamHeader + "islive", (kChannel.Stream?.IsLive ?? false).ToString());
                             }
                         }
+                    }
+                    else if (user.Platform == StreamingPlatformTypeEnum.AltStream)
+                    {
+                        var channel = await ServiceManager.Get<AltStreamSession>().GetChannelDetails(user.Username);
+                        var stream = channel?.Stream;
+                        this.ReplaceSpecialIdentifier(userStreamHeader + "title", stream?.Title);
+                        this.ReplaceSpecialIdentifier(userStreamHeader + "gameimage", stream?.Game?.CoverUrl);
+                        this.ReplaceSpecialIdentifier(userStreamHeader + "gamename", stream?.Game?.Name);
+                        this.ReplaceSpecialIdentifier(userStreamHeader + "game", stream?.Game?.Name);
+                        this.ReplaceSpecialIdentifier(userStreamHeader + "islive", (stream?.IsLive ?? false).ToString());
                     }
                     else if (user.Platform == StreamingPlatformTypeEnum.Velora && ServiceManager.Get<MixItUp.Base.Services.Velora.New.VeloraSession>().IsConnected)
                     {

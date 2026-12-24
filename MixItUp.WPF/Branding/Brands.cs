@@ -1,4 +1,4 @@
-﻿using MixItUp.Base.Services;
+using MixItUp.Base.Services;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -183,10 +183,19 @@ namespace MixItUp.WPF.Branding
         public static readonly Brand Velora = new Brand("velora", "Velora", "https://velora.tv", "#FDCB16", "#D18829", "#581012");
         public static readonly Brand VPZone = new Brand("vpzone", "VPZone", "https://vpzone.tv", "#7C3AED", "#5B21B6", "#120B1F");
 
+        public static readonly Brand Joystick = new Brand("joystick", "Joystick.tv", "https://joystick.tv", "#0AFFFF", "#09ABAB", "#182A36");
+
+        public static readonly Brand AltStream = new Brand("altstream", "AltStream", "https://altstream.online", "#FD4904", "#FFDBB8", "#2A1B05");
+        public static readonly Brand Razo = new Brand("razo", "Razo", "https://razo.tv", "#FA0C8D", "#FA0C8D", "#0A0A0B");
+
         // Streaming software
         public static readonly Brand OBSStudio = new Brand("obs", "OBS Studio", "https://obsproject.com", "#302E31", "#1F1E1F", "#000000");
+        public static readonly Brand Aitum = new Brand("aitum", "Aitum", "https://aitum.tv", "#000000", "#EBEBEB");
+        public static readonly Brand Streamfog = new Brand("streamfog", "Streamfog", "https://streamfog.com", "#086A3B", "#96C93D");
         public static readonly Brand Streamlabs = new Brand("streamlabs", "Streamlabs", "https://streamlabs.com", "#80F5D2", "#31C9B0", "#0F2A3F");
         public static readonly Brand MeldStudio = new Brand("meld-studio", "Meld Studio", "https://meldstudio.co", "#FF6B35", "#E55A2B", "#1C1C1C");
+        public static readonly Brand VelumStudio = new Brand("velum", "Velum Studio", "https://velumstudio.dev");
+        public static readonly Brand VelumAvatars = new Brand("velum-avatars", "Velum Avatars", "https://velumstudio.dev");
         public static readonly Brand XSplit = new Brand("xsplit", "XSplit", "https://www.xsplit.com", "#0095FF", "#0073C7", "#1C1C1C");
 
         // Donations & charity
@@ -222,11 +231,13 @@ namespace MixItUp.WPF.Branding
 
         // VTubing
         public static readonly Brand VTubeStudio = new Brand("vtube-studio", "VTube Studio", "https://denchisoft.com", "#00BCD4", "#0097A7", "#1A1A1A");
+        public static readonly Brand Warudo = new Brand("warudo", "Warudo", "https://warudo.app", "#39377A", "#FFFFFF");
         public static readonly Brand VTSPog = new Brand("vts-pog", "VTS Pog", "https://github.com/RurioFurry/VTSPog", "#FF6E40", "#DD2C00", "#1A1A1A");
         public static readonly Brand MtionStudio = new Brand("mtion", "mtion studio", "https://mtionstudio.com", "#7C4DFF", "#5E35B1", "#1A1A1A");
         public static readonly Brand StreamAvatars = new Brand("stream-avatars", "Stream Avatars", "https://www.streamavatars.com", "#FF9800", "#F57C00", "#1A1A1A");
         public static readonly Brand Veadotube = new Brand("veadotube", "veadotube", "https://veado.tube", "#3F0000", "#FFFFFF", "#FFFFFF");
         public static readonly Brand RahiTuber = new Brand("rahituber", "RahiTuber", "https://rahisaurus.itch.io/rahituber", "#DB3AF3", "#A800BB", "#430047");
+        public static readonly Brand RearSilver = new Brand("rearsilver", "RearSilver Avatar Suite", null, "#73CEE3", "#8C888E", "#0F1216");
 
         // Text-to-speech
         public static readonly Brand AWS = new Brand("aws", "AWS", "https://aws.amazon.com/polly/", "#FF9900", "#EC7211", "#232F3E");

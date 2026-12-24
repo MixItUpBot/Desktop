@@ -658,6 +658,11 @@ namespace MixItUp.Base.Services.External
             }
         }
 
+        private static DonorDriveIncentive FindIncentive(IEnumerable<DonorDriveIncentive> incentives, string incentiveID)
+        {
+            return incentives?.ToList().FirstOrDefault(i => string.Equals(i.incentiveID, incentiveID, StringComparison.OrdinalIgnoreCase));
+        }
+
         private async Task BackgroundDonationCheck(CancellationToken token)
         {
             try
@@ -697,7 +702,7 @@ namespace MixItUp.Base.Services.External
                                 {
                                     if (this.Incentives != null)
                                     {
-                                        DonorDriveIncentive incentive = this.Incentives.ToList().FirstOrDefault(i => string.Equals(i.incentiveID, donation.incentiveID, StringComparison.OrdinalIgnoreCase));
+                                        DonorDriveIncentive incentive = FindIncentive(this.Incentives, donation.incentiveID);
                                         if (incentive != null)
                                         {
                                             CommandParametersModel parameters = new CommandParametersModel(genericDonation.User, genericDonation.Platform, genericDonation.GetSpecialIdentifiers());
@@ -709,7 +714,7 @@ namespace MixItUp.Base.Services.External
 
                                     if (ChannelSession.Settings.DonorDriveIncludeTeamDonations && this.Team != null && this.TeamIncentives != null)
                                     {
-                                        DonorDriveIncentive incentive = this.TeamIncentives.ToList().FirstOrDefault(i => string.Equals(i.incentiveID, donation.incentiveID, StringComparison.OrdinalIgnoreCase));
+                                        DonorDriveIncentive incentive = FindIncentive(this.TeamIncentives, donation.incentiveID);
                                         if (incentive != null)
                                         {
                                             CommandParametersModel parameters = new CommandParametersModel(genericDonation.User, genericDonation.Platform, genericDonation.GetSpecialIdentifiers());

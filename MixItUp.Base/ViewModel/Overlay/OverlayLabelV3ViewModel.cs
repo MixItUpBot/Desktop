@@ -117,6 +117,8 @@ namespace MixItUp.Base.ViewModel.Overlay
                 case OverlayLabelDisplayV3TypeEnum.LatestSubscriptionGifter:
                 case OverlayLabelDisplayV3TypeEnum.LatestVeloraCheered:
                 case OverlayLabelDisplayV3TypeEnum.LatestVPZoneCheered:
+                case OverlayLabelDisplayV3TypeEnum.LatestJoystickTipped:
+                case OverlayLabelDisplayV3TypeEnum.LatestRazoGift:
                     this.Format = OverlayLabelV3ViewModel.UsernameAmountItemTemplate;
                     break;
 
@@ -358,7 +360,9 @@ namespace MixItUp.Base.ViewModel.Overlay
                     Format = display.Format,
 
                     UserID = display.Model?.UserID ?? Guid.Empty,
+                    UserFallback = display.Model?.UserFallback,
                     Amount = display.Model?.Amount ?? 0,
+                    AmountText = display.Model?.AmountText,
 
                     CounterName = display.SelectedCounter?.Name ?? null,
 

@@ -1,0 +1,50 @@
+<local:ActionEditorControlBase x:Class="MixItUp.WPF.Controls.Actions.StreamfogActionEditorControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MixItUp.WPF.Controls.Actions"
+             xmlns:util="clr-namespace:MixItUp.WPF.Util"
+             xmlns:resx="clr-namespace:MixItUp.Base;assembly=MixItUp.Base"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <local:ActionEditorControlBase.Resources>
+        <util:LocalizationConverter x:Key="LocalizationConverter" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </local:ActionEditorControlBase.Resources>
+    <StackPanel>
+        <DockPanel>
+            <Button DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center"
+                    Click="Paste_Click" Content="{x:Static resx:Resources.StreamfogPastePayload}"
+                    AutomationProperties.AutomationId="StreamfogActionEditor.PasteButton" />
+            <ComboBox ItemsSource="{Binding ActionTypes}" SelectedItem="{Binding SelectedActionType}"
+                      Style="{StaticResource MaterialDesignFloatingHintComboBox}" materialDesign:HintAssist.Hint="{x:Static resx:Resources.Action}"
+                      AutomationProperties.Name="{x:Static resx:Resources.Action}" AutomationProperties.AutomationId="StreamfogActionEditor.ActionComboBox">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate><TextBlock Text="{Binding Converter={StaticResource LocalizationConverter}}" /></DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </DockPanel>
+        <ComboBox Margin="0,10,0,0" ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedChoice}"
+                  Visibility="{Binding ShowValue, Converter={StaticResource BooleanToVisibilityConverter}}"
+                  Style="{StaticResource MaterialDesignFloatingHintComboBox}" materialDesign:HintAssist.Hint="{Binding ValueLabel}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Width="24" Height="24" Margin="0,0,5,0" Source="{Binding Icon}" />
+                        <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock Text="{Binding PickerError}" TextWrapping="Wrap" />
+        <TextBox Margin="0,10,0,0" Visibility="{Binding ShowValue, Converter={StaticResource BooleanToVisibilityConverter}}"
+                 Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
+                 Style="{StaticResource MaterialDesignFloatingHintTextBox}" materialDesign:HintAssist.Hint="{Binding ValueLabel}"
+                 AutomationProperties.AutomationId="StreamfogActionEditor.ValueTextBox" AutomationProperties.Name="{Binding ValueLabel}" />
+        <TextBox Margin="0,10,0,0" Visibility="{Binding ShowDuration, Converter={StaticResource BooleanToVisibilityConverter}}"
+                 Text="{Binding Duration, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                 materialDesign:HintAssist.Hint="{x:Static resx:Resources.StreamfogDuration}" />
+        <CheckBox Margin="0,10,0,0" IsChecked="{Binding OwnedOnly}" Content="{x:Static resx:Resources.StreamfogOwnedOnly}"
+                  Visibility="{Binding ShowRandom, Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <TextBlock Text="{x:Static resx:Resources.StreamfogStatusIdentifiers}" TextWrapping="Wrap"
+                   Visibility="{Binding ShowStatus, Converter={StaticResource BooleanToVisibilityConverter}}" />
+    </StackPanel>
+</local:ActionEditorControlBase>

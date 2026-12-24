@@ -1,9 +1,11 @@
-﻿using MixItUp.Base.Model;
+using MixItUp.Base.Model;
 using MixItUp.Base.Model.Commands;
 using MixItUp.Base.Services;
 using MixItUp.Base.Util;
 using MixItUp.Base.ViewModels;
+using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using System.Collections.ObjectModel;
 
 namespace MixItUp.Base.ViewModel.MainControls
@@ -89,7 +91,7 @@ namespace MixItUp.Base.ViewModel.MainControls
                 {
                     return Resources.JustGiving;
                 }
-                else if (this.EventType == EventTypeEnum.StreamlootsCardRedeemed || this.EventType == EventTypeEnum.StreamlootsPackGifted || this.EventType == EventTypeEnum.StreamlootsPackPurchased || this.EventType == EventTypeEnum.StreamlootsPackCommunityGifted)
+                else if (this.EventType >= EventTypeEnum.StreamlootsCardRedeemed && this.EventType <= EventTypeEnum.StreamlootsSubscription)
                 {
                     return Resources.Streamloots;
                 }
@@ -117,34 +119,17 @@ namespace MixItUp.Base.ViewModel.MainControls
                 {
                     return Resources.VConnect;
                 }
+                else if (this.EventType >= EventTypeEnum.AitumVerticalSceneChanged && this.EventType <= EventTypeEnum.AitumMultistreamOutputStopped)
+                {
+                    return Resources.Aitum;
+                }
                 else if (eventNumber >= 1200 && eventNumber < 1300)
                 {
                     return Resources.OBSStudio;
                 }
-                else if (eventNumber >= 200 && eventNumber < 300)
-                {
-                    return Resources.Twitch;
-                }
-                else if (eventNumber >= 300 && eventNumber < 400)
-                {
-                    return Resources.YouTube;
-                }
-                else if (eventNumber >= 600 && eventNumber < 700)
-                {
-                    return Resources.Kick;
-                }
-                else if (eventNumber >= 700 && eventNumber < 800)
-                {
-                    return Resources.Velora;
-                }
-                else if (eventNumber >= 800 && eventNumber < 900)
-                {
-                    return Resources.VPZone;
-                }
-                else
-                {
-                    return Resources.Generic;
-                }
+
+                var platform = EventCommandModel.GetEventPlatform(this.EventType);
+                return platform == StreamingPlatformTypeEnum.All ? Resources.Generic : EnumLocalizationHelper.GetLocalizedName(platform);
             }
         }
 
@@ -169,12 +154,32 @@ namespace MixItUp.Base.ViewModel.MainControls
 
         public Dictionary<EventTypeEnum, EventCommandItemViewModel> EventTypeItems { get; set; } = new Dictionary<EventTypeEnum, EventCommandItemViewModel>();
 
+        private readonly List<EventCommandGroupViewModel> allCommandGroups = new List<EventCommandGroupViewModel>();
+
+        protected override async Task OnVisibleInternal()
+        {
+            this.RefreshVisibleGroups();
+            await base.OnVisibleInternal();
+        }
+
+        private void RefreshVisibleGroups()
+        {
+            this.EventCommandGroups.Clear();
+            foreach (EventCommandGroupViewModel group in this.allCommandGroups)
+            {
+                if (!Enum.TryParse(group.BrandId, true, out StreamingPlatformTypeEnum platform) || !ChannelSession.Settings.PlatformsToHide.Contains(platform))
+                {
+                    this.EventCommandGroups.Add(group);
+                }
+            }
+        }
+
         public EventsMainControlViewModel(MainWindowViewModel windowViewModel)
             : base(windowViewModel)
         {
             this.EventCommandGroups.Clear();
 
-            List<EventCommandGroupViewModel> commandGroups = new List<EventCommandGroupViewModel>();
+            List<EventCommandGroupViewModel> commandGroups = this.allCommandGroups;
 
             EventCommandGroupViewModel genericCommands = new EventCommandGroupViewModel(Resources.Generic, iconName: "flash_on");
             genericCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.ApplicationLaunch));
@@ -223,6 +228,8 @@ namespace MixItUp.Base.ViewModel.MainControls
             twitchCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.TwitchChannelHypeTrainProgress));
             twitchCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.TwitchChannelHypeTrainLevelUp));
             twitchCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.TwitchChannelHypeTrainEnd));
+            twitchCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.TwitchChannelSharedChatStarted));
+            twitchCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.TwitchChannelSharedChatEnded));
             twitchCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.TwitchChannelUserWarned));
             twitchCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.TwitchChannelShoutoutReceived));
             twitchCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.TwitchChannelSuspiciousUserMessage));
@@ -290,6 +297,46 @@ namespace MixItUp.Base.ViewModel.MainControls
             vpzoneCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.VPZoneChannelShoutout));
             commandGroups.Add(vpzoneCommands);
 
+            var joystickCommands = new EventCommandGroupViewModel(Resources.Joystick, brandId: "joystick");
+            joystickCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.JoystickChannelStreamStart));
+            joystickCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.JoystickChannelStreamStop));
+            joystickCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.JoystickChannelFollowed));
+            joystickCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.JoystickChannelSubscribed));
+            joystickCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.JoystickChannelResubscribed));
+            joystickCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.JoystickChannelSubscriptionGifted));
+            joystickCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.JoystickChannelMassSubscriptionsGifted));
+            joystickCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.JoystickChannelTipped));
+            commandGroups.Add(joystickCommands);
+
+            var altStreamCommands = new EventCommandGroupViewModel("AltStream", brandId: "altstream");
+            altStreamCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AltStreamChannelStreamStart));
+            altStreamCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AltStreamChannelStreamStop));
+            altStreamCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AltStreamChannelRaided));
+            altStreamCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AltStreamChannelFollowed));
+            altStreamCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AltStreamMessagePinned));
+            altStreamCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AltStreamMessageUnpinned));
+            altStreamCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AltStreamOutgoingRaidStarted));
+            altStreamCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AltStreamOutgoingRaidCancelled));
+            altStreamCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AltStreamShoutout));
+            altStreamCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AltStreamSystemMessage));
+            altStreamCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AltStreamChannelPointsRedeemed));
+            commandGroups.Add(altStreamCommands);
+
+            var razoCommands = new EventCommandGroupViewModel("Razo", brandId: "razo");
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelStreamStart));
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelStreamStop));
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelFollowed));
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelSubscribed));
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelResubscribed));
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelMassSubscriptionsGifted));
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelRaided));
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelGift));
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelClipCreated));
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelClipFeatured));
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelBoost));
+            razoCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.RazoChannelJumpscare));
+            commandGroups.Add(razoCommands);
+
             EventCommandGroupViewModel chatCommands = new EventCommandGroupViewModel(Resources.Chat, iconName: "forum");
             chatCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.ChatUserEntranceCommand));
             chatCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.ChatUserFirstMessage));
@@ -323,6 +370,7 @@ namespace MixItUp.Base.ViewModel.MainControls
             streamlootsCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.StreamlootsPackPurchased));
             streamlootsCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.StreamlootsPackGifted));
             streamlootsCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.StreamlootsPackCommunityGifted));
+            streamlootsCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.StreamlootsSubscription));
             commandGroups.Add(streamlootsCommands);
 
             EventCommandGroupViewModel crowdControlCommands = new EventCommandGroupViewModel(Resources.CrowdControl, brandId: "crowd-control");
@@ -388,9 +436,33 @@ namespace MixItUp.Base.ViewModel.MainControls
             obsStudioCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.OBSStudioFilterVisibilityChanged));
             commandGroups.Add(obsStudioCommands);
 
-            this.EventCommandGroups.AddRange(commandGroups);
+            var aitumCommands = new EventCommandGroupViewModel(Resources.Aitum, brandId: "aitum");
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalSceneChanged));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalStreamingStarting));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalStreamingStarted));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalStreamingStopping));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalStreamingStopped));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalRecordingStarting));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalRecordingStarted));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalRecordingStopping));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalRecordingStopped));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackStarting));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackStarted));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackStopping));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackStopped));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackSaving));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalBacktrackSaved));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalVirtualCameraStarting));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalVirtualCameraStarted));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalVirtualCameraStopping));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumVerticalVirtualCameraStopped));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumMultistreamOutputStarted));
+            aitumCommands.Commands.Add(new EventCommandItemViewModel(EventTypeEnum.AitumMultistreamOutputStopped));
+            commandGroups.Add(aitumCommands);
 
-            foreach (EventCommandGroupViewModel group in this.EventCommandGroups)
+            this.RefreshVisibleGroups();
+
+            foreach (EventCommandGroupViewModel group in this.allCommandGroups)
             {
                 foreach (EventCommandItemViewModel item in group.Commands)
                 {

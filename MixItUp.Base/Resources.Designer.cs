@@ -29,7 +29,7 @@ namespace MixItUp.Base {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal Resources() {
+        public Resources() {
         }
         
         /// <summary>
@@ -232,7 +232,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Streamer accounts are your actual account that you are streaming from. Bot accounts are separate, optional accounts that you can use to send messages from in your channel. Bots accounts must be manually created by you and you must make sure to be signed in to them before you try connecting them in Mix It Up..
+        ///   Looks up a localized string similar to For AltStream or Razo, connect your bot account. Either one is enough to use Mix It Up. On other platforms, sign in with your streamer account. If you also use a separate bot account, sign in with it when connecting the bot..
         /// </summary>
         public static string AccountsDetails {
             get {
@@ -844,11 +844,623 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Aitum Vertical + Multistream.
+        /// </summary>
+        public static string Aitum {
+            get {
+                return ResourceManager.GetString("Aitum", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Recording Chapter.
+        /// </summary>
+        public static string AitumAddChapter {
+            get {
+                return ResourceManager.GetString("AitumAddChapter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Leave a dimension blank or set it to zero to match any canvas on that axis..
+        /// </summary>
+        public static string AitumCanvasSizeHint {
+            get {
+                return ResourceManager.GetString("AitumCanvasSizeHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chapter name.
+        /// </summary>
+        public static string AitumChapterName {
+            get {
+                return ResourceManager.GetString("AitumChapterName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect OBS Studio first..
+        /// </summary>
+        public static string AitumConnectOBS {
+            get {
+                return ResourceManager.GetString("AitumConnectOBS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Current Scene.
+        /// </summary>
+        public static string AitumGetCurrentScene {
+            get {
+                return ResourceManager.GetString("AitumGetCurrentScene", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Outputs.
+        /// </summary>
+        public static string AitumGetOutputs {
+            get {
+                return ResourceManager.GetString("AitumGetOutputs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Output Status.
+        /// </summary>
+        public static string AitumGetOutputStatus {
+            get {
+                return ResourceManager.GetString("AitumGetOutputStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Scenes.
+        /// </summary>
+        public static string AitumGetScenes {
+            get {
+                return ResourceManager.GetString("AitumGetScenes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Canvas Status.
+        /// </summary>
+        public static string AitumGetStatus {
+            get {
+                return ResourceManager.GetString("AitumGetStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect OBS Studio and install either standalone plugin in OBS. Aitum Stream Suite can prevent the standalone plugins from loading..
+        /// </summary>
+        public static string AitumInfo {
+            get {
+                return ResourceManager.GetString("AitumInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a whole number of zero or greater..
+        /// </summary>
+        public static string AitumInvalidNumber {
+            get {
+                return ResourceManager.GetString("AitumInvalidNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The response was incomplete or invalid..
+        /// </summary>
+        public static string AitumInvalidResponse {
+            get {
+                return ResourceManager.GetString("AitumInvalidResponse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aitum Multistream.
+        /// </summary>
+        public static string AitumMultistream {
+            get {
+                return ResourceManager.GetString("AitumMultistream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Multistream Output Started.
+        /// </summary>
+        public static string AitumMultistreamOutputStarted {
+            get {
+                return ResourceManager.GetString("AitumMultistreamOutputStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Multistream Output Stopped.
+        /// </summary>
+        public static string AitumMultistreamOutputStopped {
+            get {
+                return ResourceManager.GetString("AitumMultistreamOutputStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OBS did not reply to the request..
+        /// </summary>
+        public static string AitumNoResponse {
+            get {
+                return ResourceManager.GetString("AitumNoResponse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect Aitum in Services first..
+        /// </summary>
+        public static string AitumNotConnected {
+            get {
+                return ResourceManager.GetString("AitumNotConnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Destination index (starts at 0).
+        /// </summary>
+        public static string AitumOutputIndex {
+            get {
+                return ResourceManager.GetString("AitumOutputIndex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OBS has not created this output. Its activity is unknown..
+        /// </summary>
+        public static string AitumOutputNotCreated {
+            get {
+                return ResourceManager.GetString("AitumOutputNotCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The destination name was not found..
+        /// </summary>
+        public static string AitumOutputNotFound {
+            get {
+                return ResourceManager.GetString("AitumOutputNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pause Recording.
+        /// </summary>
+        public static string AitumPauseRecording {
+            get {
+                return ResourceManager.GetString("AitumPauseRecording", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OBS could not find the {0} plugin..
+        /// </summary>
+        public static string AitumPluginUnavailable {
+            get {
+                return ResourceManager.GetString("AitumPluginUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replay filename (optional).
+        /// </summary>
+        public static string AitumReplayFilename {
+            get {
+                return ResourceManager.GetString("AitumReplayFilename", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The plugin rejected the request..
+        /// </summary>
+        public static string AitumRequestFailed {
+            get {
+                return ResourceManager.GetString("AitumRequestFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resume Recording.
+        /// </summary>
+        public static string AitumResumeRecording {
+            get {
+                return ResourceManager.GetString("AitumResumeRecording", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save Backtrack.
+        /// </summary>
+        public static string AitumSaveBacktrack {
+            get {
+                return ResourceManager.GetString("AitumSaveBacktrack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Backtrack.
+        /// </summary>
+        public static string AitumStartBacktrack {
+            get {
+                return ResourceManager.GetString("AitumStartBacktrack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Output.
+        /// </summary>
+        public static string AitumStartOutput {
+            get {
+                return ResourceManager.GetString("AitumStartOutput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Recording.
+        /// </summary>
+        public static string AitumStartRecording {
+            get {
+                return ResourceManager.GetString("AitumStartRecording", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Streaming.
+        /// </summary>
+        public static string AitumStartStreaming {
+            get {
+                return ResourceManager.GetString("AitumStartStreaming", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Virtual Camera.
+        /// </summary>
+        public static string AitumStartVirtualCamera {
+            get {
+                return ResourceManager.GetString("AitumStartVirtualCamera", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop Backtrack.
+        /// </summary>
+        public static string AitumStopBacktrack {
+            get {
+                return ResourceManager.GetString("AitumStopBacktrack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop Output.
+        /// </summary>
+        public static string AitumStopOutput {
+            get {
+                return ResourceManager.GetString("AitumStopOutput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop Recording.
+        /// </summary>
+        public static string AitumStopRecording {
+            get {
+                return ResourceManager.GetString("AitumStopRecording", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop Streaming.
+        /// </summary>
+        public static string AitumStopStreaming {
+            get {
+                return ResourceManager.GetString("AitumStopStreaming", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop Virtual Camera.
+        /// </summary>
+        public static string AitumStopVirtualCamera {
+            get {
+                return ResourceManager.GetString("AitumStopVirtualCamera", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stream key.
+        /// </summary>
+        public static string AitumStreamKey {
+            get {
+                return ResourceManager.GetString("AitumStreamKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stream server URL.
+        /// </summary>
+        public static string AitumStreamServer {
+            get {
+                return ResourceManager.GetString("AitumStreamServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch Scene.
+        /// </summary>
+        public static string AitumSwitchScene {
+            get {
+                return ResourceManager.GetString("AitumSwitchScene", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Toggle Recording.
+        /// </summary>
+        public static string AitumToggleRecording {
+            get {
+                return ResourceManager.GetString("AitumToggleRecording", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Toggle Streaming.
+        /// </summary>
+        public static string AitumToggleStreaming {
+            get {
+                return ResourceManager.GetString("AitumToggleStreaming", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not detected.
+        /// </summary>
+        public static string AitumUndetected {
+            get {
+                return ResourceManager.GetString("AitumUndetected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This plugin does not support the selected action..
+        /// </summary>
+        public static string AitumUnsupportedAction {
+            get {
+                return ResourceManager.GetString("AitumUnsupportedAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update Stream Key.
+        /// </summary>
+        public static string AitumUpdateStreamKey {
+            get {
+                return ResourceManager.GetString("AitumUpdateStreamKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update Stream Server.
+        /// </summary>
+        public static string AitumUpdateStreamServer {
+            get {
+                return ResourceManager.GetString("AitumUpdateStreamServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a value for this action..
+        /// </summary>
+        public static string AitumValueRequired {
+            get {
+                return ResourceManager.GetString("AitumValueRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aitum Vertical.
+        /// </summary>
+        public static string AitumVertical {
+            get {
+                return ResourceManager.GetString("AitumVertical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Saved.
+        /// </summary>
+        public static string AitumVerticalBacktrackSaved {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Saving.
+        /// </summary>
+        public static string AitumVerticalBacktrackSaving {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackSaving", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Started.
+        /// </summary>
+        public static string AitumVerticalBacktrackStarted {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Starting.
+        /// </summary>
+        public static string AitumVerticalBacktrackStarting {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackStarting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Stopped.
+        /// </summary>
+        public static string AitumVerticalBacktrackStopped {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Backtrack Stopping.
+        /// </summary>
+        public static string AitumVerticalBacktrackStopping {
+            get {
+                return ResourceManager.GetString("AitumVerticalBacktrackStopping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Recording Started.
+        /// </summary>
+        public static string AitumVerticalRecordingStarted {
+            get {
+                return ResourceManager.GetString("AitumVerticalRecordingStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Recording Starting.
+        /// </summary>
+        public static string AitumVerticalRecordingStarting {
+            get {
+                return ResourceManager.GetString("AitumVerticalRecordingStarting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Recording Stopped.
+        /// </summary>
+        public static string AitumVerticalRecordingStopped {
+            get {
+                return ResourceManager.GetString("AitumVerticalRecordingStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Recording Stopping.
+        /// </summary>
+        public static string AitumVerticalRecordingStopping {
+            get {
+                return ResourceManager.GetString("AitumVerticalRecordingStopping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical · Scene Changed.
+        /// </summary>
+        public static string AitumVerticalSceneChanged {
+            get {
+                return ResourceManager.GetString("AitumVerticalSceneChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Streaming Started.
+        /// </summary>
+        public static string AitumVerticalStreamingStarted {
+            get {
+                return ResourceManager.GetString("AitumVerticalStreamingStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Streaming Starting.
+        /// </summary>
+        public static string AitumVerticalStreamingStarting {
+            get {
+                return ResourceManager.GetString("AitumVerticalStreamingStarting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Streaming Stopped.
+        /// </summary>
+        public static string AitumVerticalStreamingStopped {
+            get {
+                return ResourceManager.GetString("AitumVerticalStreamingStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Streaming Stopping.
+        /// </summary>
+        public static string AitumVerticalStreamingStopping {
+            get {
+                return ResourceManager.GetString("AitumVerticalStreamingStopping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Virtual Camera Started.
+        /// </summary>
+        public static string AitumVerticalVirtualCameraStarted {
+            get {
+                return ResourceManager.GetString("AitumVerticalVirtualCameraStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Virtual Camera Starting.
+        /// </summary>
+        public static string AitumVerticalVirtualCameraStarting {
+            get {
+                return ResourceManager.GetString("AitumVerticalVirtualCameraStarting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Virtual Camera Stopped.
+        /// </summary>
+        public static string AitumVerticalVirtualCameraStopped {
+            get {
+                return ResourceManager.GetString("AitumVerticalVirtualCameraStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical Virtual Camera Stopping.
+        /// </summary>
+        public static string AitumVerticalVirtualCameraStopping {
+            get {
+                return ResourceManager.GetString("AitumVerticalVirtualCameraStopping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to A JSON parameter name must be specified..
         /// </summary>
         public static string AJSONParameterNameMustBeSpecified {
             get {
                 return ResourceManager.GetString("AJSONParameterNameMustBeSpecified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Redeemed {1}.
+        /// </summary>
+        public static string AlertAltStreamChannelPointRedeemed {
+            get {
+                return ResourceManager.GetString("AlertAltStreamChannelPointRedeemed", resourceCulture);
             }
         }
         
@@ -957,6 +1569,15 @@ namespace MixItUp.Base {
         public static string AlertRaid {
             get {
                 return ResourceManager.GetString("AlertRaid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} raided the channel!.
+        /// </summary>
+        public static string AlertRaidWithoutViewerCount {
+            get {
+                return ResourceManager.GetString("AlertRaidWithoutViewerCount", resourceCulture);
             }
         }
         
@@ -1204,6 +1825,42 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} Redeemed {1}.
+        /// </summary>
+        public static string AlertVeloraChannelPointRedeemed {
+            get {
+                return ResourceManager.GetString("AlertVeloraChannelPointRedeemed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Cheered {1} Volts.
+        /// </summary>
+        public static string AlertVeloraCheered {
+            get {
+                return ResourceManager.GetString("AlertVeloraCheered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Redeemed {1}.
+        /// </summary>
+        public static string AlertVPZoneChannelPointRedeemed {
+            get {
+                return ResourceManager.GetString("AlertVPZoneChannelPointRedeemed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Cheered {1} Pixels.
+        /// </summary>
+        public static string AlertVPZoneCheered {
+            get {
+                return ResourceManager.GetString("AlertVPZoneCheered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} YouTube Jewels Gift - {1} ({2} Jewels).
         /// </summary>
         public static string AlertYouTubeJewelsGift {
@@ -1263,6 +1920,15 @@ namespace MixItUp.Base {
         public static string AllowEmoji {
             get {
                 return ResourceManager.GetString("AllowEmoji", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow multiple selections.
+        /// </summary>
+        public static string AllowMultipleSelections {
+            get {
+                return ResourceManager.GetString("AllowMultipleSelections", resourceCulture);
             }
         }
         
@@ -1330,6 +1996,123 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to AltStream.
+        /// </summary>
+        public static string AltStream {
+            get {
+                return ResourceManager.GetString("AltStream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream Channel Followed.
+        /// </summary>
+        public static string AltStreamChannelFollowed {
+            get {
+                return ResourceManager.GetString("AltStreamChannelFollowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream Channel Points.
+        /// </summary>
+        public static string AltStreamChannelPoints {
+            get {
+                return ResourceManager.GetString("AltStreamChannelPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream Channel Points Redeemed.
+        /// </summary>
+        public static string AltStreamChannelPointsRedeemed {
+            get {
+                return ResourceManager.GetString("AltStreamChannelPointsRedeemed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream Channel Raided.
+        /// </summary>
+        public static string AltStreamChannelRaided {
+            get {
+                return ResourceManager.GetString("AltStreamChannelRaided", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream Channel Stream Start.
+        /// </summary>
+        public static string AltStreamChannelStreamStart {
+            get {
+                return ResourceManager.GetString("AltStreamChannelStreamStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream Channel Stream Stop.
+        /// </summary>
+        public static string AltStreamChannelStreamStop {
+            get {
+                return ResourceManager.GetString("AltStreamChannelStreamStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream Message Pinned.
+        /// </summary>
+        public static string AltStreamMessagePinned {
+            get {
+                return ResourceManager.GetString("AltStreamMessagePinned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream Message Unpinned.
+        /// </summary>
+        public static string AltStreamMessageUnpinned {
+            get {
+                return ResourceManager.GetString("AltStreamMessageUnpinned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream Outgoing Raid Canceled.
+        /// </summary>
+        public static string AltStreamOutgoingRaidCancelled {
+            get {
+                return ResourceManager.GetString("AltStreamOutgoingRaidCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream Outgoing Raid Started.
+        /// </summary>
+        public static string AltStreamOutgoingRaidStarted {
+            get {
+                return ResourceManager.GetString("AltStreamOutgoingRaidStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream Shoutout.
+        /// </summary>
+        public static string AltStreamShoutout {
+            get {
+                return ResourceManager.GetString("AltStreamShoutout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AltStream System Message.
+        /// </summary>
+        public static string AltStreamSystemMessage {
+            get {
+                return ResourceManager.GetString("AltStreamSystemMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Always Use Command Locks When Testing Commands.
         /// </summary>
         public static string AlwaysUseCommandLocksWhenTestingCommands {
@@ -1357,7 +2140,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Usage of Amazon Polly for text to speech functionality is a paid service with AWS that Mix It Up directly covers, but there are limits to how much we can financially cover for usage of the service across all users. To balance that, we limit the use of Amazon Polly text to speech to one request every 5 minutes. Users are able to connect their own AWS accounts to remove this limitation, but all expenses for Amazon Polly usage will then be billed to the user&apos;s own AWS account. For information on setting this u [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to Usage of Amazon Polly for text to speech functionality is a paid service with AWS that Mix It Up directly covers, but there are limits to how much we can financially cover for usage of the service across all users. To balance that, we limit the use of Amazon Polly text to speech to one request every 5 minutes. Users are able to connect their own AWS accounts to remove this limitation, but all expenses for Amazon Polly usage will then be billed to the user&apos;s own AWS account. For information on setting this u [rest of string was truncated].
         /// </summary>
         public static string AmazonPollyInfo2 {
             get {
@@ -1492,6 +2275,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Announce.
+        /// </summary>
+        public static string Announce {
+            get {
+                return ResourceManager.GetString("Announce", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Anonymous.
         /// </summary>
         public static string Anonymous {
@@ -1510,6 +2302,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Answers.
+        /// </summary>
+        public static string Answers {
+            get {
+                return ResourceManager.GetString("Answers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Any Chat Message Sound.
         /// </summary>
         public static string AnyChatMessageSound {
@@ -1524,6 +2325,15 @@ namespace MixItUp.Base {
         public static string AnyOrder {
             get {
                 return ResourceManager.GetString("AnyOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Any Order For {0}.
+        /// </summary>
+        public static string AnyOrderFormat {
+            get {
+                return ResourceManager.GetString("AnyOrderFormat", resourceCulture);
             }
         }
         
@@ -1726,6 +2536,60 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Mix It Up could not open your web browser to complete the login. Copy the address below, paste it into your browser, and finish signing in there. This window will continue waiting for you..
+        /// </summary>
+        public static string AuthenticationBrowserLaunchFailed {
+            get {
+                return ResourceManager.GetString("AuthenticationBrowserLaunchFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The login could not be completed. Check the Logs folder in your Mix It Up install directory for details, or visit the Mix It Up Discord for assistance..
+        /// </summary>
+        public static string AuthenticationFailedGeneric {
+            get {
+                return ResourceManager.GetString("AuthenticationFailedGeneric", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mix It Up could not start the local login listener because Windows is blocking port {0}. This is usually caused by a reserved port range from Hyper-V, WSL, or Docker. Please visit the Mix It Up Discord for assistance..
+        /// </summary>
+        public static string AuthenticationPortBlocked {
+            get {
+                return ResourceManager.GetString("AuthenticationPortBlocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mix It Up could not start the local login listener because port {0} is already in use by another program. Please close any other program that may be using this port, including a second copy of Mix It Up, and then try again..
+        /// </summary>
+        public static string AuthenticationPortInUse {
+            get {
+                return ResourceManager.GetString("AuthenticationPortInUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The login was not completed in time and has been cancelled. Please try again..
+        /// </summary>
+        public static string AuthenticationTimedOut {
+            get {
+                return ResourceManager.GetString("AuthenticationTimedOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mix It Up received your login but could not exchange it for an access token. Please try again, or visit the Mix It Up Discord for assistance..
+        /// </summary>
+        public static string AuthenticationTokenExchangeFailed {
+            get {
+                return ResourceManager.GetString("AuthenticationTokenExchangeFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Authorization Pin.
         /// </summary>
         public static string AuthorizationPin {
@@ -1798,8 +2662,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Failed to create automatic backup. Please ensure you have set the
-        ///folder path correctly and that the folder path is accessible to Mix It Up..
+        ///   Looks up a localized string similar to Failed to create automatic backup. Please ensure you have set the folder path correctly and that the folder path is accessible to Mix It Up..
         /// </summary>
         public static string AutomaticBackupFailedToCreate {
             get {
@@ -2258,6 +3121,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Block Links.
+        /// </summary>
+        public static string BlockLinks {
+            get {
+                return ResourceManager.GetString("BlockLinks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Block User.
         /// </summary>
         public static string BlockUser {
@@ -2290,6 +3162,15 @@ namespace MixItUp.Base {
         public static string BoardHeader {
             get {
                 return ResourceManager.GetString("BoardHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bold.
+        /// </summary>
+        public static string Bold {
+            get {
+                return ResourceManager.GetString("Bold", resourceCulture);
             }
         }
         
@@ -2546,6 +3427,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cancel {0}.
+        /// </summary>
+        public static string CancelFormat {
+            get {
+                return ResourceManager.GetString("CancelFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cancel Giveaway.
         /// </summary>
         public static string CancelGiveaway {
@@ -2582,6 +3472,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Categories.
+        /// </summary>
+        public static string Categories {
+            get {
+                return ResourceManager.GetString("Categories", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Category.
         /// </summary>
         public static string Category {
@@ -2614,6 +3513,24 @@ namespace MixItUp.Base {
         public static string Center {
             get {
                 return ResourceManager.GetString("Center", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Align Center.
+        /// </summary>
+        public static string CenterAlignment {
+            get {
+                return ResourceManager.GetString("CenterAlignment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change Channel Name.
+        /// </summary>
+        public static string ChangeChannelName {
+            get {
+                return ResourceManager.GetString("ChangeChannelName", resourceCulture);
             }
         }
         
@@ -2933,6 +3850,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid command usage. Expected: {0}.
+        /// </summary>
+        public static string ChatCommandInvalidUsage {
+            get {
+                return ResourceManager.GetString("ChatCommandInvalidUsage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Missing chat triggers.
         /// </summary>
         public static string ChatCommandMissingTriggers {
@@ -2942,11 +3868,38 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The /{0} command is not supported on the selected platform.
+        /// </summary>
+        public static string ChatCommandNotSupportedOnPlatform {
+            get {
+                return ResourceManager.GetString("ChatCommandNotSupportedOnPlatform", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The following chat trigger is already used in another command: {0}.
         /// </summary>
         public static string ChatCommandTriggerAlreadyExists {
             get {
                 return ResourceManager.GetString("ChatCommandTriggerAlreadyExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Command Triggers.
+        /// </summary>
+        public static string ChatCommandTriggers {
+            get {
+                return ResourceManager.GetString("ChatCommandTriggers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is not in chat and exists on more than one connected platform. Select a specific platform to target them..
+        /// </summary>
+        public static string ChatCommandUserOnMultiplePlatforms {
+            get {
+                return ResourceManager.GetString("ChatCommandUserOnMultiplePlatforms", resourceCulture);
             }
         }
         
@@ -3028,6 +3981,24 @@ namespace MixItUp.Base {
         public static string ChatPurchaseCommand {
             get {
                 return ResourceManager.GetString("ChatPurchaseCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Messages retained in chat.
+        /// </summary>
+        public static string ChatScrollbackLimit {
+            get {
+                return ResourceManager.GetString("ChatScrollbackLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep between {0} and {1} messages..
+        /// </summary>
+        public static string ChatScrollbackRange {
+            get {
+                return ResourceManager.GetString("ChatScrollbackRange", resourceCulture);
             }
         }
         
@@ -3158,6 +4129,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Chat User List.
+        /// </summary>
+        public static string ChatUserList {
+            get {
+                return ResourceManager.GetString("ChatUserList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Chat User Purged.
         /// </summary>
         public static string ChatUserPurge {
@@ -3199,6 +4179,15 @@ namespace MixItUp.Base {
         public static string ChatWhisperSound {
             get {
                 return ResourceManager.GetString("ChatWhisperSound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat Window Font Size (px).
+        /// </summary>
+        public static string ChatWindowFontSize {
+            get {
+                return ResourceManager.GetString("ChatWindowFontSize", resourceCulture);
             }
         }
         
@@ -3455,6 +4444,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Close Navigation Menu.
+        /// </summary>
+        public static string CloseNavigationMenu {
+            get {
+                return ResourceManager.GetString("CloseNavigationMenu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Please wait while Mix It Up saves your settings and shuts down....
         /// </summary>
         public static string ClosingPleaseWait {
@@ -3491,6 +4489,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Collect and upload diagnostics.
+        /// </summary>
+        public static string CollectDiagnostics {
+            get {
+                return ResourceManager.GetString("CollectDiagnostics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Color.
         /// </summary>
         public static string Color {
@@ -3509,11 +4516,29 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hex Value.
+        /// </summary>
+        public static string ColorHexValue {
+            get {
+                return ResourceManager.GetString("ColorHexValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Color Scheme.
         /// </summary>
         public static string ColorScheme {
             get {
                 return ResourceManager.GetString("ColorScheme", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Color Spectrum.
+        /// </summary>
+        public static string ColorSpectrum {
+            get {
+                return ResourceManager.GetString("ColorSpectrum", resourceCulture);
             }
         }
         
@@ -3581,11 +4606,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to To have the Command Action wait until the selected sub-command is completed, the sub-command WILL NOT use the
-        ///built-in command locking system for this specific time it is run. This is to prevent what&apos;s known as a deadlock from occurring
-        ///(command gets stuck and can&apos;t complete). This also means that other commands of the same type as the selected
-        ///sub-command will be able to run at the same time if it&apos;s different than the current command. For example, if the selected
-        ///sub-command is an Action Group, then it [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to To have the Command Action wait until the selected sub-command is completed, the sub-command WILL NOT use the built-in command locking system for this specific time it is run. This is to prevent what&apos;s known as a deadlock from occurring (command gets stuck and can&apos;t complete). This also means that other commands of the same type as the selected sub-command will be able to run at the same time if it&apos;s different than the current command. For example, if the selected sub-command is an Action Group, then it wil [rest of string was truncated].
         /// </summary>
         public static string CommandActionWaitUntilCompleteHintText {
             get {
@@ -3630,6 +4651,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Command Groups.
+        /// </summary>
+        public static string CommandGroups {
+            get {
+                return ResourceManager.GetString("CommandGroups", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Command Group Timer Interval must be a positive number or left blank.
         /// </summary>
         public static string CommandGroupTimerIntervalMustBePositive {
@@ -3657,10 +4687,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to - Per Command Type: Each command type (Chat, Event, Timer, etc) has a lock that prevents other commands of the same type from running at the same time.
-        ///- Per Action Type: Each action type (Chat, Sound, Conditional, etc) has a lock that prevents other commands also containing those actions from running at the same time.
-        ///- Visual/Audio Actions: Commands containing visual/audio-based actions (Sound, Overlay, etc) share 1 lock while other commands will run as soon as they are triggered.
-        ///- Singular: All comma [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to - Per Command Type: Each command type (Chat, Event, Timer, etc) has a lock that prevents other commands of the same type from running at the same time. - Per Action Type: Each action type (Chat, Sound, Conditional, etc) has a lock that prevents other commands also containing those actions from running at the same time. - Visual/Audio Actions: Commands containing visual/audio-based actions (Sound, Overlay, etc) share 1 lock while other commands will run as soon as they are triggered. - Singular: All commands [rest of string was truncated].
         /// </summary>
         public static string CommandLockSystemTooltip {
             get {
@@ -3804,11 +4831,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The following command contains actions that may use external assets in some way (EX: Sound, Overlay, File). When this action is uploaded, it WILL NOT include these external assets, just the actions themselves. We encourage creators to do one of the following:
-        ///
-        ///- Explain what the intent of your command is so that users can understand how they use their own assets in your commands.
-        ///
-        ///- Upload these assets somewhere online and either use links to them in the actions themselves or include a link in the descr [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to The following command contains actions that may use external assets in some way (EX: Sound, Overlay, File). When this action is uploaded, it WILL NOT include these external assets, just the actions themselves. We encourage creators to do one of the following:  - Explain what the intent of your command is so that users can understand how they use their own assets in your commands.  - Upload these assets somewhere online and either use links to them in the actions themselves or include a link in the descripti [rest of string was truncated].
         /// </summary>
         public static string CommunityCommandsExternalAssetActionsDetected {
             get {
@@ -3853,15 +4876,20 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The following command contains actions that reference other commands inside of it (EX: Command A runs Command B using a Command Action). When this command is uploaded, it WILL NOT include these other referenced commands, just the current command. We encourage creators to do one of the following:
-        ///
-        ///- Combine your other referenced commands into this command so users only need this one to fully use your setup.
-        ///
-        ///- Upload the other commands needed for this command to work as well and reference their names in  [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to The following command contains actions that reference other commands inside of it (EX: Command A runs Command B using a Command Action). When this command is uploaded, it WILL NOT include these other referenced commands, just the current command. We encourage creators to do one of the following:  - Combine your other referenced commands into this command so users only need this one to fully use your setup.  - Upload the other commands needed for this command to work as well and reference their names in the  [rest of string was truncated].
         /// </summary>
         public static string CommunityCommandsOtherCommandReferencedDetected {
             get {
                 return ResourceManager.GetString("CommunityCommandsOtherCommandReferencedDetected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ratings and Reviews.
+        /// </summary>
+        public static string CommunityCommandsRatingsAndReviews {
+            get {
+                return ResourceManager.GetString("CommunityCommandsRatingsAndReviews", resourceCulture);
             }
         }
         
@@ -3875,9 +4903,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to By leaving a review for this Community Command, you agree that the contents of the review is appropriate for the general public and does not contain any sexually explicit material, hateful speech, or malicious processes.
-        ///
-        ///Failure to meet the above could lead to blocking of the ability to use the Community Commands service. Do you agree to these terms?.
+        ///   Looks up a localized string similar to By leaving a review for this Community Command, you agree that the contents of the review is appropriate for the general public and does not contain any sexually explicit material, hateful speech, or malicious processes.  Failure to meet the above could lead to blocking of the ability to use the Community Commands service. Do you agree to these terms?.
         /// </summary>
         public static string CommunityCommandsReviewAgreement {
             get {
@@ -3913,13 +4939,16 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to By uploading a command to the Community Command service, you agree to the following:
-        ///
-        ///- Any external assets used or referenced in this command are owned by me and I am granting permission for others to use them or available freely for use to the public.
-        ///
-        ///- The contents of these commands are appropriate for the general public and do not contain any sexually explicit material, hateful speech, or malicious processes.
-        ///
-        ///Failure to meet the above could have your command removed and lead to blocking of the a [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to See More Commands In This Category.
+        /// </summary>
+        public static string CommunityCommandsSeeMore {
+            get {
+                return ResourceManager.GetString("CommunityCommandsSeeMore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By uploading a command to the Community Command service, you agree to the following:  - Any external assets used or referenced in this command are owned by me and I am granting permission for others to use them or available freely for use to the public.  - The contents of these commands are appropriate for the general public and do not contain any sexually explicit material, hateful speech, or malicious processes.  Failure to meet the above could have your command removed and lead to blocking of the ability [rest of string was truncated].
         /// </summary>
         public static string CommunityCommandsUploadAgreement {
             get {
@@ -4027,6 +5056,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Conditional Clauses.
+        /// </summary>
+        public static string ConditionalClauses {
+            get {
+                return ResourceManager.GetString("ConditionalClauses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Copy From Existing Command.
         /// </summary>
         public static string ConditionalCommandCopyFromExistingCommand {
@@ -4099,15 +5137,20 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The following services could not be connected:
-        ///
-        ///{0}
-        ///
-        ///We will attempt to re-connect with the service when possible. If this continues, please go to the Services page to reconnect them manually..
+        ///   Looks up a localized string similar to The following services could not be connected:  {0}  We will attempt to re-connect with the service when possible. If this continues, please go to the Services page to reconnect them manually..
         /// </summary>
         public static string ConnectedServicesFailed {
             get {
                 return ResourceManager.GetString("ConnectedServicesFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection Lost.
+        /// </summary>
+        public static string ConnectionLost {
+            get {
+                return ResourceManager.GetString("ConnectionLost", resourceCulture);
             }
         }
         
@@ -4256,6 +5299,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Content Classification Labels.
+        /// </summary>
+        public static string ContentClassificationLabels {
+            get {
+                return ResourceManager.GetString("ContentClassificationLabels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Control.
         /// </summary>
         public static string Control {
@@ -4315,6 +5367,33 @@ namespace MixItUp.Base {
         public static string Copy {
             get {
                 return ResourceManager.GetString("Copy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy an action from a command editor first..
+        /// </summary>
+        public static string CopyActionFirst {
+            get {
+                return ResourceManager.GetString("CopyActionFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy {0}.
+        /// </summary>
+        public static string CopyFormat {
+            get {
+                return ResourceManager.GetString("CopyFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy Link For {0}.
+        /// </summary>
+        public static string CopyLinkFormat {
+            get {
+                return ResourceManager.GetString("CopyLinkFormat", resourceCulture);
             }
         }
         
@@ -4445,9 +5524,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Channel Point Reward was not able to be created: {0}
-        ///
-        ///If this problem persists, please visit the Mix It Up Support Discord for assistance..
+        ///   Looks up a localized string similar to Channel Point Reward was not able to be created: {0}  If this problem persists, please visit the Mix It Up Support Discord for assistance..
         /// </summary>
         public static string CreateChannelPointRewardFailure {
             get {
@@ -4645,6 +5722,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Currencies, Ranks and Inventories.
+        /// </summary>
+        public static string CurrenciesRanksAndInventories {
+            get {
+                return ResourceManager.GetString("CurrenciesRanksAndInventories", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Currency.
         /// </summary>
         public static string Currency {
@@ -4672,11 +5758,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to We were unable to import the data. Please ensure your file is in one of the following formats:
-        ///
-        ///&lt;USERNAME&gt; &lt;AMOUNT&gt;
-        ///&lt;USER ID&gt; &lt;AMOUNT&gt;
-        ///&lt;USER ID&gt; &lt;USERNAME&gt; &lt;AMOUNT&gt;.
+        ///   Looks up a localized string similar to We were unable to import the data. Please ensure your file is in one of the following formats:  &lt;USERNAME&gt; &lt;AMOUNT&gt; &lt;USER ID&gt; &lt;AMOUNT&gt; &lt;USER ID&gt; &lt;USERNAME&gt; &lt;AMOUNT&gt;.
         /// </summary>
         public static string CurrencyImportFailed {
             get {
@@ -4951,6 +6033,15 @@ namespace MixItUp.Base {
         public static string CustomSettings {
             get {
                 return ResourceManager.GetString("CustomSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Text.
+        /// </summary>
+        public static string CustomText {
+            get {
+                return ResourceManager.GetString("CustomText", resourceCulture);
             }
         }
         
@@ -5252,6 +6343,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Deduct Channel Points.
+        /// </summary>
+        public static string DeductChannelPoints {
+            get {
+                return ResourceManager.GetString("DeductChannelPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Deduct From User Running Command.
         /// </summary>
         public static string DeductFromUserRunningCommand {
@@ -5437,6 +6537,15 @@ namespace MixItUp.Base {
         public static string DeleteCommand {
             get {
                 return ResourceManager.GetString("DeleteCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete {0}.
+        /// </summary>
+        public static string DeleteCommandFormat {
+            get {
+                return ResourceManager.GetString("DeleteCommandFormat", resourceCulture);
             }
         }
         
@@ -5702,8 +6811,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Diagnostic Logging is currently enabled and could impact performance &amp; hard drive space. Please
-        ///ensure this option is disabled after any testing you are doing is done by heading to Settings -&gt; Advanced..
+        ///   Looks up a localized string similar to Diagnostic Logging is currently enabled and could impact performance &amp; hard drive space. Please ensure this option is disabled after any testing you are doing is done by heading to Settings -&gt; Advanced..
         /// </summary>
         public static string DiagnosticLoggingEnabledWarningTooltip {
             get {
@@ -5717,6 +6825,51 @@ namespace MixItUp.Base {
         public static string DiagnosticLoggingToolip {
             get {
                 return ResourceManager.GetString("DiagnosticLoggingToolip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the six-character support code..
+        /// </summary>
+        public static string DiagnosticsAccessCode {
+            get {
+                return ResourceManager.GetString("DiagnosticsAccessCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send original saved settings, the database, seven logs, installation inventory, Windows and network details, and integration checks to the Mix It Up team for this support request? Files are not redacted and may contain credentials and personal information..
+        /// </summary>
+        public static string DiagnosticsConsent {
+            get {
+                return ResourceManager.GetString("DiagnosticsConsent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diagnostics were not uploaded completely. Retry to send the same prepared files, or contact support..
+        /// </summary>
+        public static string DiagnosticsFailure {
+            get {
+                return ResourceManager.GetString("DiagnosticsFailure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some Windows checks need administrator access. Upload the available diagnostics?.
+        /// </summary>
+        public static string DiagnosticsPartialConsent {
+            get {
+                return ResourceManager.GetString("DiagnosticsPartialConsent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diagnostics uploaded to your support request..
+        /// </summary>
+        public static string DiagnosticsSuccess {
+            get {
+                return ResourceManager.GetString("DiagnosticsSuccess", resourceCulture);
             }
         }
         
@@ -6018,6 +7171,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You have unsaved command changes. Discard them and close?.
+        /// </summary>
+        public static string DiscardUnsavedCommandChanges {
+            get {
+                return ResourceManager.GetString("DiscardUnsavedCommandChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Could not get Bot Application Gateway data.
         /// </summary>
         public static string DiscoardBotGatewayFailed {
@@ -6095,6 +7257,15 @@ namespace MixItUp.Base {
         public static string DiscordBotWebSocketFailed {
             get {
                 return ResourceManager.GetString("DiscordBotWebSocketFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Channel names must contain 1 to 100 characters..
+        /// </summary>
+        public static string DiscordChannelNameInvalid {
+            get {
+                return ResourceManager.GetString("DiscordChannelNameInvalid", resourceCulture);
             }
         }
         
@@ -6275,6 +7446,15 @@ namespace MixItUp.Base {
         public static string DiscordInvalidSecret {
             get {
                 return ResourceManager.GetString("DiscordInvalidSecret", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Discord bot needs Manage Channels permission. Reconnect Discord or grant this permission to its role and channel..
+        /// </summary>
+        public static string DiscordManageChannelsRequired {
+            get {
+                return ResourceManager.GetString("DiscordManageChannelsRequired", resourceCulture);
             }
         }
         
@@ -6720,6 +7900,33 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Edit {0}.
+        /// </summary>
+        public static string EditCommandFormat {
+            get {
+                return ResourceManager.GetString("EditCommandFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Date For {0}.
+        /// </summary>
+        public static string EditDateFormat {
+            get {
+                return ResourceManager.GetString("EditDateFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Navigation Menu.
+        /// </summary>
+        public static string EditNavigationMenu {
+            get {
+                return ResourceManager.GetString("EditNavigationMenu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit Products.
         /// </summary>
         public static string EditProducts {
@@ -6734,6 +7941,15 @@ namespace MixItUp.Base {
         public static string EditTestSpecialIdentifierText {
             get {
                 return ResourceManager.GetString("EditTestSpecialIdentifierText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Time For {0}.
+        /// </summary>
+        public static string EditTimeFormat {
+            get {
+                return ResourceManager.GetString("EditTimeFormat", resourceCulture);
             }
         }
         
@@ -6790,7 +8006,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("EmoteAnimation", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Emote Effect.
         /// </summary>
@@ -6806,6 +8022,15 @@ namespace MixItUp.Base {
         public static string EmoteMode {
             get {
                 return ResourceManager.GetString("EmoteMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Emote Suggestions.
+        /// </summary>
+        public static string EmoteSuggestions {
+            get {
+                return ResourceManager.GetString("EmoteSuggestions", resourceCulture);
             }
         }
         
@@ -6878,6 +8103,24 @@ namespace MixItUp.Base {
         public static string EnableDisableCommand {
             get {
                 return ResourceManager.GetString("EnableDisableCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable/Disable {0}.
+        /// </summary>
+        public static string EnableDisableCommandFormat {
+            get {
+                return ResourceManager.GetString("EnableDisableCommandFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable/Disable {0}.
+        /// </summary>
+        public static string EnableDisableFormat {
+            get {
+                return ResourceManager.GetString("EnableDisableFormat", resourceCulture);
             }
         }
         
@@ -6999,6 +8242,24 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enable Quotes.
+        /// </summary>
+        public static string EnableQuotes {
+            get {
+                return ResourceManager.GetString("EnableQuotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable Redemption Store.
+        /// </summary>
+        public static string EnableRedemptionStore {
+            get {
+                return ResourceManager.GetString("EnableRedemptionStore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enable Slow Chat.
         /// </summary>
         public static string EnableSlowChat {
@@ -7116,6 +8377,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to End Credits Sections.
+        /// </summary>
+        public static string EndCreditsSections {
+            get {
+                return ResourceManager.GetString("EndCreditsSections", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to End Date.
         /// </summary>
         public static string EndDate {
@@ -7157,6 +8427,15 @@ namespace MixItUp.Base {
         public static string EndingAmountMustBeGreaterThanStartingAmount {
             get {
                 return ResourceManager.GetString("EndingAmountMustBeGreaterThanStartingAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to End Poll.
+        /// </summary>
+        public static string EndPoll {
+            get {
+                return ResourceManager.GetString("EndPoll", resourceCulture);
             }
         }
         
@@ -7350,6 +8629,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Event Types.
+        /// </summary>
+        public static string EventTypes {
+            get {
+                return ResourceManager.GetString("EventTypes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Exempt From Rule.
         /// </summary>
         public static string ExemptFromRule {
@@ -7422,9 +8710,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to By default, all user role requirements are hiearchy-based. This means that if a user has a role that is the requirement OR they have a role that is higher than the requirement, they will not be blocked by it. For example, if a role requirement is set to Subscriber, the user must either be a Subscriber or have a role that is higher on the list such as Mod or Channel Editor.
-        ///
-        ///This setting will change all role requirements to be explicit and require that the user has that role in order to pass the check. For [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to By default, all user role requirements are hiearchy-based. This means that if a user has a role that is the requirement OR they have a role that is higher than the requirement, they will not be blocked by it. For example, if a role requirement is set to Subscriber, the user must either be a Subscriber or have a role that is higher on the list such as Mod or Channel Editor.  This setting will change all role requirements to be explicit and require that the user has that role in order to pass the check. For e [rest of string was truncated].
         /// </summary>
         public static string ExplicitUserRoleRequirementsTooltip {
             get {
@@ -7465,6 +8751,15 @@ namespace MixItUp.Base {
         public static string ExportQuotes {
             get {
                 return ResourceManager.GetString("ExportQuotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Extend existing VIP time.
+        /// </summary>
+        public static string ExtendVIPRemoval {
+            get {
+                return ResourceManager.GetString("ExtendVIPRemoval", resourceCulture);
             }
         }
         
@@ -8063,6 +9358,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Failed to read the file: {0}.
+        /// </summary>
+        public static string FailedToReadFile {
+            get {
+                return ResourceManager.GetString("FailedToReadFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ERROR: Failed to restore settings file due to an error. Please try restarting your PC to ensure all files are not lock-protected and try again..
         /// </summary>
         public static string FailedToRestoreSettings {
@@ -8225,6 +9529,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The result contains the matching line. Append linenumber to your special identifier name for its line number (0 if not found)..
+        /// </summary>
+        public static string FileSearchLineNumberHint {
+            get {
+                return ResourceManager.GetString("FileSearchLineNumberHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Filter.
         /// </summary>
         public static string Filter {
@@ -8248,6 +9561,15 @@ namespace MixItUp.Base {
         public static string FilteredBannedWords {
             get {
                 return ResourceManager.GetString("FilteredBannedWords", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filtered Words.
+        /// </summary>
+        public static string FilteredWords {
+            get {
+                return ResourceManager.GetString("FilteredWords", resourceCulture);
             }
         }
         
@@ -8284,6 +9606,15 @@ namespace MixItUp.Base {
         public static string FindChannelToRaid {
             get {
                 return ResourceManager.GetString("FindChannelToRaid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to First-Time Chatters.
+        /// </summary>
+        public static string FirstTimeChatters {
+            get {
+                return ResourceManager.GetString("FirstTimeChatters", resourceCulture);
             }
         }
         
@@ -8567,6 +9898,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Font Style.
+        /// </summary>
+        public static string FontStyle {
+            get {
+                return ResourceManager.GetString("FontStyle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Force Damage.
         /// </summary>
         public static string ForceDamage {
@@ -8639,7 +9979,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fourthwall is a merch and shop platform for creators. Connecting it to Mix It Up generates a unique webhook URL that lets Fourthwall send order, donation, and gift alerts directly to the app.
+        ///   Looks up a localized string similar to Fourthwall is a merch and shop platform for creators. Connecting it to Mix It Up generates a unique webhook URL that lets Fourthwall send order, donation, and gift alerts directly to the app..
         /// </summary>
         public static string FourthwallInfo1 {
             get {
@@ -8648,7 +9988,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to After connecting, copy your webhook URL and paste it into your Fourthwall shop admin dashboard under Settings, For developers, Webhooks. Fourthwall events can then be customized on the Events page.
+        ///   Looks up a localized string similar to After connecting, copy your webhook URL and paste it into your Fourthwall shop admin dashboard under Settings &gt; For developers &gt; Webhooks. Fourthwall events can then be customized on the Events page..
         /// </summary>
         public static string FourthwallInfo2 {
             get {
@@ -8734,6 +10074,15 @@ namespace MixItUp.Base {
         public static string Fulfilled {
             get {
                 return ResourceManager.GetString("Fulfilled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fulfill Redemption.
+        /// </summary>
+        public static string FulfillRedemption {
+            get {
+                return ResourceManager.GetString("FulfillRedemption", resourceCulture);
             }
         }
         
@@ -9350,7 +10699,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The Hot Potato game gives a ticking potato bomb to a player, who must then pass it off to someone else before it explodes. The user who passed the potato bomb last is dubbed the winner ($username) and the user who had the potato bomb when it exploded is dubbed the loser ($targetusername). By default, the passing of the potato bomb is done randomly to a new user, but you can optionally allow the passer to specify who it gets tossed to. You may also set whether the time limit on the hot potato resets with eac [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to The Hot Potato game gives a ticking potato bomb to a player, who must then pass it off to someone else before it explodes. The user who passed the potato bomb last is dubbed the winner ($username) and the user who had the potato bomb when it exploded is dubbed the loser ($targetusername). By default, the passing of the potato bomb is done randomly to a new user, but you can optionally allow the passer to specify who it gets tossed to. You may also set whether the time limit on the hot potato resets with eac [rest of string was truncated].
         /// </summary>
         public static string GameCommandHotPotatoDescription {
             get {
@@ -10043,9 +11392,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The Treasure Defense game allows a user to start a winner-takes-all bet amongst all entered users. By default, the user that starts the game specifies how much the bet is and all subsequent users must bet that amount to join, with all winners of the game splitting the total payout equally.
-        ///
-        ///After the time limit is up, a user from the participants is selected to be King. All other users are either then selected to be Knights or Thieves. It is the job of the King to pick one participant in hopes that they a [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to The Treasure Defense game allows a user to start a winner-takes-all bet amongst all entered users. By default, the user that starts the game specifies how much the bet is and all subsequent users must bet that amount to join, with all winners of the game splitting the total payout equally.  After the time limit is up, a user from the participants is selected to be King. All other users are either then selected to be Knights or Thieves. It is the job of the King to pick one participant in hopes that they are [rest of string was truncated].
         /// </summary>
         public static string GameCommandTreasureDefenseDescription {
             get {
@@ -10423,9 +11770,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The Volcano game allows a user to deposit a specific amount of currency into a volcano with the chance for a personal payout and a payout for all users in chat. The volcano goes through 3 stages as more and more currency is deposited into it and a different set of Deposit &amp; Status commands are used depending on what stage the Volcano is at.
-        ///
-        ///Once the volcano reaches stage 3, each subsequent deposit has a chance to trigger an eruption. When an eruption occurs, the user who triggered it gets a specialized p [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to The Volcano game allows a user to deposit a specific amount of currency into a volcano with the chance for a personal payout and a payout for all users in chat. The volcano goes through 3 stages as more and more currency is deposited into it and a different set of Deposit &amp; Status commands are used depending on what stage the Volcano is at.  Once the volcano reaches stage 3, each subsequent deposit has a chance to trigger an eruption. When an eruption occurs, the user who triggered it gets a specialized pay [rest of string was truncated].
         /// </summary>
         public static string GameCommandVolcanoDescription {
             get {
@@ -10857,11 +12202,128 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Get Active Poll.
+        /// </summary>
+        public static string GetActivePoll {
+            get {
+                return ResourceManager.GetString("GetActivePoll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Channel Emotes.
+        /// </summary>
+        public static string GetChannelEmotes {
+            get {
+                return ResourceManager.GetString("GetChannelEmotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Channel Info.
+        /// </summary>
+        public static string GetChannelInfo {
+            get {
+                return ResourceManager.GetString("GetChannelInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Channel Panels.
+        /// </summary>
+        public static string GetChannelPanels {
+            get {
+                return ResourceManager.GetString("GetChannelPanels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Channel Rewards.
+        /// </summary>
+        public static string GetChannelRewards {
+            get {
+                return ResourceManager.GetString("GetChannelRewards", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Channel Tags.
+        /// </summary>
+        public static string GetChannelTags {
+            get {
+                return ResourceManager.GetString("GetChannelTags", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Get Current.
         /// </summary>
         public static string GetCurrent {
             get {
                 return ResourceManager.GetString("GetCurrent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Moderators.
+        /// </summary>
+        public static string GetModerators {
+            get {
+                return ResourceManager.GetString("GetModerators", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Reward Redemptions.
+        /// </summary>
+        public static string GetRedemptions {
+            get {
+                return ResourceManager.GetString("GetRedemptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get State Status.
+        /// </summary>
+        public static string GetStateStatus {
+            get {
+                return ResourceManager.GetString("GetStateStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Stickers.
+        /// </summary>
+        public static string GetStickers {
+            get {
+                return ResourceManager.GetString("GetStickers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get User Achievements.
+        /// </summary>
+        public static string GetUserAchievements {
+            get {
+                return ResourceManager.GetString("GetUserAchievements", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get User Profile.
+        /// </summary>
+        public static string GetUserProfile {
+            get {
+                return ResourceManager.GetString("GetUserProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get Public User Settings.
+        /// </summary>
+        public static string GetUserSettings {
+            get {
+                return ResourceManager.GetString("GetUserSettings", resourceCulture);
             }
         }
         
@@ -10934,6 +12396,15 @@ namespace MixItUp.Base {
         public static string Giveaway {
             get {
                 return ResourceManager.GetString("Giveaway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow Past Winners.
+        /// </summary>
+        public static string GiveawayAllowPastWinners {
+            get {
+                return ResourceManager.GetString("GiveawayAllowPastWinners", resourceCulture);
             }
         }
         
@@ -11024,6 +12495,15 @@ namespace MixItUp.Base {
         public static string GiveawayReminderMustBeZeroOrGreater {
             get {
                 return ResourceManager.GetString("GiveawayReminderMustBeZeroOrGreater", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Require Claim.
+        /// </summary>
+        public static string GiveawayRequireClaim {
+            get {
+                return ResourceManager.GetString("GiveawayRequireClaim", resourceCulture);
             }
         }
         
@@ -11352,6 +12832,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Goal Segments.
+        /// </summary>
+        public static string GoalSegments {
+            get {
+                return ResourceManager.GetString("GoalSegments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Goal Type.
         /// </summary>
         public static string GoalType {
@@ -11420,6 +12909,15 @@ namespace MixItUp.Base {
         public static string GoToLink {
             get {
                 return ResourceManager.GetString("GoToLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grant Channel Points.
+        /// </summary>
+        public static string GrantChannelPoints {
+            get {
+                return ResourceManager.GetString("GrantChannelPoints", resourceCulture);
             }
         }
         
@@ -11712,6 +13210,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hide platform actions and events.
+        /// </summary>
+        public static string HidePlatformActionsAndEvents {
+            get {
+                return ResourceManager.GetString("HidePlatformActionsAndEvents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hide Script Action error messages from chat.
         /// </summary>
         public static string HideScriptActionChatErrors {
@@ -11901,6 +13408,24 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Key Down.
+        /// </summary>
+        public static string HotKeyDown {
+            get {
+                return ResourceManager.GetString("HotKeyDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Key Press.
+        /// </summary>
+        public static string HotKeyPress {
+            get {
+                return ResourceManager.GetString("HotKeyPress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to A hot key configuration must be set..
         /// </summary>
         public static string HotKeyRequired {
@@ -11915,6 +13440,33 @@ namespace MixItUp.Base {
         public static string HotKeys {
             get {
                 return ResourceManager.GetString("HotKeys", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trigger Mode.
+        /// </summary>
+        public static string HotKeyTriggerMode {
+            get {
+                return ResourceManager.GetString("HotKeyTriggerMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This hotkey is unavailable..
+        /// </summary>
+        public static string HotKeyUnavailable {
+            get {
+                return ResourceManager.GetString("HotKeyUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Key Up.
+        /// </summary>
+        public static string HotKeyUp {
+            get {
+                return ResourceManager.GetString("HotKeyUp", resourceCulture);
             }
         }
         
@@ -11996,6 +13548,24 @@ namespace MixItUp.Base {
         public static string HypeTrainStarted {
             get {
                 return ResourceManager.GetString("HypeTrainStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alternates.
+        /// </summary>
+        public static string IconAlternates {
+            get {
+                return ResourceManager.GetString("IconAlternates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Icons.
+        /// </summary>
+        public static string Icons {
+            get {
+                return ResourceManager.GetString("Icons", resourceCulture);
             }
         }
         
@@ -12104,6 +13674,33 @@ namespace MixItUp.Base {
         public static string Image {
             get {
                 return ResourceManager.GetString("Image", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This file is larger than the {0} MB limit..
+        /// </summary>
+        public static string ImageFileBrowserFileTooLarge {
+            get {
+                return ResourceManager.GetString("ImageFileBrowserFileTooLarge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No file selected.
+        /// </summary>
+        public static string ImageFileBrowserNoFileSelected {
+            get {
+                return ResourceManager.GetString("ImageFileBrowserNoFileSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This file type is not supported. Supported types: {0}.
+        /// </summary>
+        public static string ImageFileBrowserUnsupportedType {
+            get {
+                return ResourceManager.GetString("ImageFileBrowserUnsupportedType", resourceCulture);
             }
         }
         
@@ -12603,6 +14200,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Inventory Items.
+        /// </summary>
+        public static string InventoryItems {
+            get {
+                return ResourceManager.GetString("InventoryItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Shop Items Bought.
         /// </summary>
         public static string InventoryItemsBoughtCommandName {
@@ -12846,6 +14452,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Italics.
+        /// </summary>
+        public static string Italics {
+            get {
+                return ResourceManager.GetString("Italics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Item.
         /// </summary>
         public static string Item {
@@ -13044,6 +14659,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to I understand and consent.
+        /// </summary>
+        public static string IUnderstand {
+            get {
+                return ResourceManager.GetString("IUnderstand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Jack In The Box.
         /// </summary>
         public static string JackInTheBox {
@@ -13107,6 +14731,114 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Joystick.tv.
+        /// </summary>
+        public static string Joystick {
+            get {
+                return ResourceManager.GetString("Joystick", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joystick.tv Channel Followed.
+        /// </summary>
+        public static string JoystickChannelFollowed {
+            get {
+                return ResourceManager.GetString("JoystickChannelFollowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joystick.tv Channel Mass Subscription Gifted.
+        /// </summary>
+        public static string JoystickChannelMassSubscriptionsGifted {
+            get {
+                return ResourceManager.GetString("JoystickChannelMassSubscriptionsGifted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joystick.tv Channel Resubscribed.
+        /// </summary>
+        public static string JoystickChannelResubscribed {
+            get {
+                return ResourceManager.GetString("JoystickChannelResubscribed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joystick.tv Channel Stream Start.
+        /// </summary>
+        public static string JoystickChannelStreamStart {
+            get {
+                return ResourceManager.GetString("JoystickChannelStreamStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joystick.tv Channel Stream Stop.
+        /// </summary>
+        public static string JoystickChannelStreamStop {
+            get {
+                return ResourceManager.GetString("JoystickChannelStreamStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joystick.tv Channel Subscribed.
+        /// </summary>
+        public static string JoystickChannelSubscribed {
+            get {
+                return ResourceManager.GetString("JoystickChannelSubscribed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joystick.tv Channel Subscription Gifted.
+        /// </summary>
+        public static string JoystickChannelSubscriptionGifted {
+            get {
+                return ResourceManager.GetString("JoystickChannelSubscriptionGifted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joystick.tv Token Tip.
+        /// </summary>
+        public static string JoystickChannelTipped {
+            get {
+                return ResourceManager.GetString("JoystickChannelTipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joystick.tv did not confirm delivery of the chat message..
+        /// </summary>
+        public static string JoystickChatSendUnconfirmed {
+            get {
+                return ResourceManager.GetString("JoystickChatSendUnconfirmed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joystick Subscriptions.
+        /// </summary>
+        public static string JoystickSubscriptions {
+            get {
+                return ResourceManager.GetString("JoystickSubscriptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joystick.tv Token Tip.
+        /// </summary>
+        public static string JoystickTipped {
+            get {
+                return ResourceManager.GetString("JoystickTipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to JSON to Special Identifiers.
         /// </summary>
         public static string JSONToSpecialIdentifiers {
@@ -13121,6 +14853,15 @@ namespace MixItUp.Base {
         public static string JSONValueName {
             get {
                 return ResourceManager.GetString("JSONValueName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to JSON Values.
+        /// </summary>
+        public static string JSONValues {
+            get {
+                return ResourceManager.GetString("JSONValues", resourceCulture);
             }
         }
         
@@ -13157,6 +14898,15 @@ namespace MixItUp.Base {
         public static string JustGivingUserDataFailed {
             get {
                 return ResourceManager.GetString("JustGivingUserDataFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Justify.
+        /// </summary>
+        public static string JustifyAlignment {
+            get {
+                return ResourceManager.GetString("JustifyAlignment", resourceCulture);
             }
         }
         
@@ -13215,8 +14965,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Channel Point Rewards must be created through Mix It Up to allow the app to be able to update them.
-        ///This can be done by clicking on Create Channel Point Reward on the Kick Channel Points page in Mix It Up..
+        ///   Looks up a localized string similar to Channel Point Rewards must be created through Mix It Up to allow the app to be able to update them. This can be done by clicking on Create Channel Point Reward on the Kick Channel Points page in Mix It Up..
         /// </summary>
         public static string KickActionChannelPointRewardMustBeCreatedInMixItUp {
             get {
@@ -13378,6 +15127,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Kick Kicks Gifted.
+        /// </summary>
+        public static string KickKicksGifted {
+            get {
+                return ResourceManager.GetString("KickKicksGifted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Kick Subscriptions.
         /// </summary>
         public static string KickSubscriptions {
@@ -13385,439 +15143,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("KickSubscriptions", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora.
-        /// </summary>
-        public static string Velora {
-            get {
-                return ResourceManager.GetString("Velora", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Log in with Velora.
-        /// </summary>
-        public static string LogInWithVelora {
-            get {
-                return ResourceManager.GetString("LogInWithVelora", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Log out of Velora.
-        /// </summary>
-        public static string LogOutOfVelora {
-            get {
-                return ResourceManager.GetString("LogOutOfVelora", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Set Up Bot.
-        /// </summary>
-        public static string VeloraSetUpBot {
-            get {
-                return ResourceManager.GetString("VeloraSetUpBot", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Remove Bot.
-        /// </summary>
-        public static string VeloraRemoveBot {
-            get {
-                return ResourceManager.GetString("VeloraRemoveBot", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Connect your Velora streamer account before setting up the bot..
-        /// </summary>
-        public static string VeloraBotStreamerAccountRequired {
-            get {
-                return ResourceManager.GetString("VeloraBotStreamerAccountRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select the Velora bot for Mix It Up to chat as.
-        /// </summary>
-        public static string VeloraBotSelectBotPrompt {
-            get {
-                return ResourceManager.GetString("VeloraBotSelectBotPrompt", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Create a new bot....
-        /// </summary>
-        public static string VeloraBotCreateNewBotOption {
-            get {
-                return ResourceManager.GetString("VeloraBotCreateNewBotOption", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a name for your new Velora bot.
-        /// </summary>
-        public static string VeloraBotEnterBotName {
-            get {
-                return ResourceManager.GetString("VeloraBotEnterBotName", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora bot names must be 3-20 characters and can only contain letters, numbers, and underscores..
-        /// </summary>
-        public static string VeloraBotNameRequirements {
-            get {
-                return ResourceManager.GetString("VeloraBotNameRequirements", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The bot name &apos;{0}&apos; is not available on Velora..
-        /// </summary>
-        public static string VeloraBotNameUnavailable {
-            get {
-                return ResourceManager.GetString("VeloraBotNameUnavailable", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora bot setup was canceled..
-        /// </summary>
-        public static string VeloraBotSetupCanceled {
-            get {
-                return ResourceManager.GetString("VeloraBotSetupCanceled", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The Velora bot is no longer connected to Mix It Up. Please set it up again from the Accounts page..
-        /// </summary>
-        public static string VeloraBotNotConnected {
-            get {
-                return ResourceManager.GetString("VeloraBotNotConnected", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Mix It Up was unable to connect the Velora bot. Please try again..
-        /// </summary>
-        public static string VeloraBotFailedToConnect {
-            get {
-                return ResourceManager.GetString("VeloraBotFailedToConnect", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to connect the Velora bot: {0}.
-        /// </summary>
-        public static string VeloraBotConnectFailed {
-            get {
-                return ResourceManager.GetString("VeloraBotConnectFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to create the Velora bot: {0}.
-        /// </summary>
-        public static string VeloraBotCreateFailed {
-            get {
-                return ResourceManager.GetString("VeloraBotCreateFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora handles bots differently than other platforms: there is no separate bot account to log in with. Set Up Bot creates or selects a bot that lives under your Velora streamer account..
-        /// </summary>
-        public static string VeloraBotSetupNote {
-            get {
-                return ResourceManager.GetString("VeloraBotSetupNote", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Edit Bot.
-        /// </summary>
-        public static string VeloraEditBot {
-            get {
-                return ResourceManager.GetString("VeloraEditBot", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Choose a profile image for your bot. Velora recommends a square image, 512x512 pixels or larger - JPEG, PNG, GIF, or WebP under 5 MB..
-        /// </summary>
-        public static string VeloraBotAvatarPrompt {
-            get {
-                return ResourceManager.GetString("VeloraBotAvatarPrompt", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to upload the bot profile image: {0}.
-        /// </summary>
-        public static string VeloraBotAvatarUploadFailed {
-            get {
-                return ResourceManager.GetString("VeloraBotAvatarUploadFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to What would you like to edit?.
-        /// </summary>
-        public static string VeloraBotEditPrompt {
-            get {
-                return ResourceManager.GetString("VeloraBotEditPrompt", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Change profile image....
-        /// </summary>
-        public static string VeloraBotEditChangeAvatar {
-            get {
-                return ResourceManager.GetString("VeloraBotEditChangeAvatar", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Rename bot....
-        /// </summary>
-        public static string VeloraBotEditRenameBot {
-            get {
-                return ResourceManager.GetString("VeloraBotEditRenameBot", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora only allows a bot to be renamed once every 90 days, and this bot&apos;s name was changed too recently..
-        /// </summary>
-        public static string VeloraBotRenameOnCooldown {
-            get {
-                return ResourceManager.GetString("VeloraBotRenameOnCooldown", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to rename the Velora bot: {0}.
-        /// </summary>
-        public static string VeloraBotRenameFailed {
-            get {
-                return ResourceManager.GetString("VeloraBotRenameFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to No file selected.
-        /// </summary>
-        public static string ImageFileBrowserNoFileSelected {
-            get {
-                return ResourceManager.GetString("ImageFileBrowserNoFileSelected", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This file type is not supported. Supported types: {0}.
-        /// </summary>
-        public static string ImageFileBrowserUnsupportedType {
-            get {
-                return ResourceManager.GetString("ImageFileBrowserUnsupportedType", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This file is larger than the {0} MB limit..
-        /// </summary>
-        public static string ImageFileBrowserFileTooLarge {
-            get {
-                return ResourceManager.GetString("ImageFileBrowserFileTooLarge", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to read the file: {0}.
-        /// </summary>
-        public static string FailedToReadFile {
-            get {
-                return ResourceManager.GetString("FailedToReadFile", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Stream Start.
-        /// </summary>
-        public static string VeloraChannelStreamStart {
-            get {
-                return ResourceManager.GetString("VeloraChannelStreamStart", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Stream Stop.
-        /// </summary>
-        public static string VeloraChannelStreamStop {
-            get {
-                return ResourceManager.GetString("VeloraChannelStreamStop", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Updated.
-        /// </summary>
-        public static string VeloraChannelUpdated {
-            get {
-                return ResourceManager.GetString("VeloraChannelUpdated", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Followed.
-        /// </summary>
-        public static string VeloraChannelFollowed {
-            get {
-                return ResourceManager.GetString("VeloraChannelFollowed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Subscribed.
-        /// </summary>
-        public static string VeloraChannelSubscribed {
-            get {
-                return ResourceManager.GetString("VeloraChannelSubscribed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Resubscribed.
-        /// </summary>
-        public static string VeloraChannelResubscribed {
-            get {
-                return ResourceManager.GetString("VeloraChannelResubscribed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Subscription Gifted.
-        /// </summary>
-        public static string VeloraChannelSubscriptionGifted {
-            get {
-                return ResourceManager.GetString("VeloraChannelSubscriptionGifted", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Mass Subscription Gifted.
-        /// </summary>
-        public static string VeloraChannelMassSubscriptionsGifted {
-            get {
-                return ResourceManager.GetString("VeloraChannelMassSubscriptionsGifted", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Raided.
-        /// </summary>
-        public static string VeloraChannelRaided {
-            get {
-                return ResourceManager.GetString("VeloraChannelRaided", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Points Redeemed.
-        /// </summary>
-        public static string VeloraChannelPointsRedeemed {
-            get {
-                return ResourceManager.GetString("VeloraChannelPointsRedeemed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Cheered.
-        /// </summary>
-        public static string VeloraChannelCheered {
-            get {
-                return ResourceManager.GetString("VeloraChannelCheered", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Points.
-        /// </summary>
-        public static string VeloraChannelPoints {
-            get {
-                return ResourceManager.GetString("VeloraChannelPoints", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Channel Points Command.
-        /// </summary>
-        public static string VeloraChannelPointsCommand {
-            get {
-                return ResourceManager.GetString("VeloraChannelPointsCommand", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Show Velora Channel Points.
-        /// </summary>
-        public static string ShowVeloraChannelPoints {
-            get {
-                return ResourceManager.GetString("ShowVeloraChannelPoints", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Show Velora Cheered.
-        /// </summary>
-        public static string ShowVeloraCheered {
-            get {
-                return ResourceManager.GetString("ShowVeloraCheered", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Cheered.
-        /// </summary>
-        public static string VeloraCheered {
-            get {
-                return ResourceManager.GetString("VeloraCheered", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to {0} Redeemed {1}.
-        /// </summary>
-        public static string AlertVeloraChannelPointRedeemed {
-            get {
-                return ResourceManager.GetString("AlertVeloraChannelPointRedeemed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to {0} Cheered {1} Volts.
-        /// </summary>
-        public static string AlertVeloraCheered {
-            get {
-                return ResourceManager.GetString("AlertVeloraCheered", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Velora Subscriptions.
-        /// </summary>
-        public static string VeloraSubscriptions {
-            get {
-                return ResourceManager.GetString("VeloraSubscriptions", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Kill Bonus Health.
         /// </summary>
@@ -13844,7 +15170,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("KoFiCommission", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Ko-fi Membership (First Time).
         /// </summary>
@@ -13853,9 +15179,9 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("KoFiFirstMembership", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Ko-fi lets supporters send you tips, memberships, and shop orders. Connecting it to Mix It Up generates a unique webhook URL that lets Ko-fi send payment alerts directly to the app.
+        ///   Looks up a localized string similar to Ko-fi lets supporters send you tips, memberships, and shop orders. Connecting it to Mix It Up generates a unique webhook URL that lets Ko-fi send payment alerts directly to the app..
         /// </summary>
         public static string KoFiInfo1 {
             get {
@@ -13864,7 +15190,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to After connecting, copy your webhook URL and paste it into the Webhook URL field on your Ko-fi Webhooks page. You can send test payments from that page to try it out; Ko-fi retries deliveries until they succeed.
+        ///   Looks up a localized string similar to After connecting, copy your webhook URL and paste it into the Webhook URL field on your Ko-fi Webhooks page. You can send test payments from that page to try it out; Ko-fi retries deliveries until they succeed..
         /// </summary>
         public static string KoFiInfo2 {
             get {
@@ -13898,7 +15224,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("KoFiTip", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Ko-fi Webhook URL.
         /// </summary>
@@ -13999,11 +15325,29 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Latest Joystick.tv Token Tip.
+        /// </summary>
+        public static string LatestJoystickTipped {
+            get {
+                return ResourceManager.GetString("LatestJoystickTipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Latest Raid.
         /// </summary>
         public static string LatestRaid {
             get {
                 return ResourceManager.GetString("LatestRaid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Latest Razos Gift.
+        /// </summary>
+        public static string LatestRazoGift {
+            get {
+                return ResourceManager.GetString("LatestRazoGift", resourceCulture);
             }
         }
         
@@ -14058,6 +15402,24 @@ namespace MixItUp.Base {
         public static string LatestYouTubeSuperChat {
             get {
                 return ResourceManager.GetString("LatestYouTubeSuperChat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Launch Mix It Up when I sign in to Windows.
+        /// </summary>
+        public static string LaunchAtLogin {
+            get {
+                return ResourceManager.GetString("LaunchAtLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Launch {0}.
+        /// </summary>
+        public static string LaunchFormat {
+            get {
+                return ResourceManager.GetString("LaunchFormat", resourceCulture);
             }
         }
         
@@ -14121,6 +15483,15 @@ namespace MixItUp.Base {
         public static string Left {
             get {
                 return ResourceManager.GetString("Left", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Align Left.
+        /// </summary>
+        public static string LeftAlignment {
+            get {
+                return ResourceManager.GetString("LeftAlignment", resourceCulture);
             }
         }
         
@@ -14575,6 +15946,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Log in with Joystick.tv.
+        /// </summary>
+        public static string LogInWithJoystick {
+            get {
+                return ResourceManager.GetString("LogInWithJoystick", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Log in with Kick.
         /// </summary>
         public static string LogInWithKick {
@@ -14598,6 +15978,24 @@ namespace MixItUp.Base {
         public static string LogInWithTwitch {
             get {
                 return ResourceManager.GetString("LogInWithTwitch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log in with Velora.
+        /// </summary>
+        public static string LogInWithVelora {
+            get {
+                return ResourceManager.GetString("LogInWithVelora", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log in with VPZone.
+        /// </summary>
+        public static string LogInWithVPZone {
+            get {
+                return ResourceManager.GetString("LogInWithVPZone", resourceCulture);
             }
         }
         
@@ -14629,6 +16027,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Log out of Joystick.tv.
+        /// </summary>
+        public static string LogOutOfJoystick {
+            get {
+                return ResourceManager.GetString("LogOutOfJoystick", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Log out of Kick.
         /// </summary>
         public static string LogOutOfKick {
@@ -14656,11 +16063,47 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Log out of Velora.
+        /// </summary>
+        public static string LogOutOfVelora {
+            get {
+                return ResourceManager.GetString("LogOutOfVelora", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log out of VPZone.
+        /// </summary>
+        public static string LogOutOfVPZone {
+            get {
+                return ResourceManager.GetString("LogOutOfVPZone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Log out of YouTube.
         /// </summary>
         public static string LogOutOfYouTube {
             get {
                 return ResourceManager.GetString("LogOutOfYouTube", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Look Up Asset.
+        /// </summary>
+        public static string LookupAsset {
+            get {
+                return ResourceManager.GetString("LookupAsset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loop.
+        /// </summary>
+        public static string Loop {
+            get {
+                return ResourceManager.GetString("Loop", resourceCulture);
             }
         }
         
@@ -14809,6 +16252,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Manually Redeem {0}.
+        /// </summary>
+        public static string ManualRedeemFormat {
+            get {
+                return ResourceManager.GetString("ManualRedeemFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Manual Redeem Needed.
         /// </summary>
         public static string ManualRedeemNeeded {
@@ -14845,9 +16297,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This option helps to ensure that only the regular Subscription Gifted OR Mass Subscription Gifted event commands are run depending on what the number is set to. This is designed to help reduce the spam of subscription gifted commands and provide a better experience for your stream. Note that this will cause the processing of Subscription Gifted &amp; Mass Subscription Gifted event commands to be slightly delayed, typically less than 10 seconds.
-        ///
-        ///This setting also only applies to streaming platforms that suppo [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to This option helps to ensure that only the regular Subscription Gifted OR Mass Subscription Gifted event commands are run depending on what the number is set to. This is designed to help reduce the spam of subscription gifted commands and provide a better experience for your stream. Note that this will cause the processing of Subscription Gifted &amp; Mass Subscription Gifted event commands to be slightly delayed, typically less than 10 seconds.  This setting also only applies to streaming platforms that support [rest of string was truncated].
         /// </summary>
         public static string MassGiftedSubsFilterAmountTooltip {
             get {
@@ -14906,6 +16356,15 @@ namespace MixItUp.Base {
         public static string MaxCaps {
             get {
                 return ResourceManager.GetString("MaxCaps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Max Caps Type.
+        /// </summary>
+        public static string MaxCapsType {
+            get {
+                return ResourceManager.GetString("MaxCapsType", resourceCulture);
             }
         }
         
@@ -14973,6 +16432,24 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Max Punctuation, Symbols and Emotes.
+        /// </summary>
+        public static string MaxPunctuationSymbolsEmotes {
+            get {
+                return ResourceManager.GetString("MaxPunctuationSymbolsEmotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Max Punctuation, Symbols and Emotes Type.
+        /// </summary>
+        public static string MaxPunctuationSymbolsEmotesType {
+            get {
+                return ResourceManager.GetString("MaxPunctuationSymbolsEmotesType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Max To Show.
         /// </summary>
         public static string MaxToShow {
@@ -14996,6 +16473,51 @@ namespace MixItUp.Base {
         public static string MaxWidthPixels {
             get {
                 return ResourceManager.GetString("MaxWidthPixels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MCP Server.
+        /// </summary>
+        public static string MCPServer {
+            get {
+                return ResourceManager.GetString("MCPServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Server Address:.
+        /// </summary>
+        public static string MCPServerAddress {
+            get {
+                return ResourceManager.GetString("MCPServerAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open To Local Network (Must run as Administrator):.
+        /// </summary>
+        public static string MCPServerAdvanced {
+            get {
+                return ResourceManager.GetString("MCPServerAdvanced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The MCP Server allows AI agents running on your computer to interact with Mix It Up through the Model Context Protocol. Point a client such as Claude Code at the server address below. For more information about this, please see the MCP Server Wiki page..
+        /// </summary>
+        public static string MCPServerInfo {
+            get {
+                return ResourceManager.GetString("MCPServerInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WARNING: Any agent connected to this server can read your configuration and run commands on your behalf, including sending chat messages. Only enable this while you are actively working with an agent you trust..
+        /// </summary>
+        public static string MCPServerWarning {
+            get {
+                return ResourceManager.GetString("MCPServerWarning", resourceCulture);
             }
         }
         
@@ -15053,51 +16575,6 @@ namespace MixItUp.Base {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to MCP Server.
-        /// </summary>
-        public static string MCPServer {
-            get {
-                return ResourceManager.GetString("MCPServer", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Server Address:.
-        /// </summary>
-        public static string MCPServerAddress {
-            get {
-                return ResourceManager.GetString("MCPServerAddress", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Open To Local Network (Must run as Administrator):.
-        /// </summary>
-        public static string MCPServerAdvanced {
-            get {
-                return ResourceManager.GetString("MCPServerAdvanced", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The MCP Server allows AI agents running on your computer to interact with Mix It Up through the Model Context Protocol. Point a client such as Claude Code at the server address below. For more information about this, please see the MCP Server Wiki page..
-        /// </summary>
-        public static string MCPServerInfo {
-            get {
-                return ResourceManager.GetString("MCPServerInfo", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to WARNING: Any agent connected to this server can read your configuration and run commands on your behalf, including sending chat messages. Only enable this while you are actively working with an agent you trust..
-        /// </summary>
-        public static string MCPServerWarning {
-            get {
-                return ResourceManager.GetString("MCPServerWarning", resourceCulture);
-            }
-        }
-
         /// <summary>
         ///   Looks up a localized string similar to Meet The Team.
         /// </summary>
@@ -15225,6 +16702,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Metrics.
+        /// </summary>
+        public static string Metrics {
+            get {
+                return ResourceManager.GetString("Metrics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Microsoft Azure Speech.
         /// </summary>
         public static string MicrosoftAzureSpeech {
@@ -15234,7 +16720,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The Microsoft Azure Speech service connectivity allows you to connect your own Microsoft Azure account to circumvent the rate limiting of the default usage of Microsoft Azure Speech with the Text To Speech Action..
+        ///   Looks up a localized string similar to Microsoft Azure Speech requires your own Azure Speech resource, subscription key, and region..
         /// </summary>
         public static string MicrosoftAzureSpeechInfo1 {
             get {
@@ -15243,7 +16729,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Usage of Microsoft Azure Speech for text to speech functionality is a paid service with Microsoft Azure that Mix It Up directly covers, but there are limits to how much we can financially cover for usage of the service across all users. To balance that, we limit the use of Microsoft Azure Speech text to speech to one request every 5 minutes. Users are able to connect their own Microsoft Azure accounts to remove this limitation, but all expenses for Microsoft Azure Speech usage will then be billed to the use [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to Mix It Up does not provide shared Azure Speech access. Usage is billed to your Azure account under Microsoft&apos;s pricing. Follow the guide below to connect your resource..
         /// </summary>
         public static string MicrosoftAzureSpeechInfo2 {
             get {
@@ -15419,6 +16905,15 @@ namespace MixItUp.Base {
         public static string MinValue {
             get {
                 return ResourceManager.GetString("MinValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missing Files.
+        /// </summary>
+        public static string MissingFiles {
+            get {
+                return ResourceManager.GetString("MissingFiles", resourceCulture);
             }
         }
         
@@ -15963,6 +17458,33 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Alt.
+        /// </summary>
+        public static string ModifierAlt {
+            get {
+                return ResourceManager.GetString("ModifierAlt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ctrl.
+        /// </summary>
+        public static string ModifierControl {
+            get {
+                return ResourceManager.GetString("ModifierControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shift.
+        /// </summary>
+        public static string ModifierShift {
+            get {
+                return ResourceManager.GetString("ModifierShift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mod Payout %.
         /// </summary>
         public static string ModPayoutPercentage {
@@ -16071,6 +17593,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Move {0} Down.
+        /// </summary>
+        public static string MoveDownFormat {
+            get {
+                return ResourceManager.GetString("MoveDownFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Move Model.
         /// </summary>
         public static string MoveModel {
@@ -16085,6 +17616,15 @@ namespace MixItUp.Base {
         public static string MoveUp {
             get {
                 return ResourceManager.GetString("MoveUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move {0} Up.
+        /// </summary>
+        public static string MoveUpFormat {
+            get {
+                return ResourceManager.GetString("MoveUpFormat", resourceCulture);
             }
         }
         
@@ -16143,6 +17683,69 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add File To Queue.
+        /// </summary>
+        public static string MusicPlayerAddFileToQueue {
+            get {
+                return ResourceManager.GetString("MusicPlayerAddFileToQueue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Folder To Queue.
+        /// </summary>
+        public static string MusicPlayerAddFolderToQueue {
+            get {
+                return ResourceManager.GetString("MusicPlayerAddFolderToQueue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Playlist To Queue.
+        /// </summary>
+        public static string MusicPlayerAddPlaylistToQueue {
+            get {
+                return ResourceManager.GetString("MusicPlayerAddPlaylistToQueue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to clear the music queue?.
+        /// </summary>
+        public static string MusicPlayerClearQueueConfirmation {
+            get {
+                return ResourceManager.GetString("MusicPlayerClearQueueConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export Queue As M3U Playlist.
+        /// </summary>
+        public static string MusicPlayerExportQueueAsPlaylist {
+            get {
+                return ResourceManager.GetString("MusicPlayerExportQueueAsPlaylist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to M3U Playlist|*.m3u.
+        /// </summary>
+        public static string MusicPlayerM3UPlaylistFileFormatFilter {
+            get {
+                return ResourceManager.GetString("MusicPlayerM3UPlaylistFileFormatFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next Track.
+        /// </summary>
+        public static string MusicPlayerNextTrack {
+            get {
+                return ResourceManager.GetString("MusicPlayerNextTrack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to On Song Changed.
         /// </summary>
         public static string MusicPlayerOnSongChanged {
@@ -16152,11 +17755,65 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Playlist Files|*.m3u;*.m3u8|All files (*.*)|*.*.
+        /// </summary>
+        public static string MusicPlayerPlaylistFileFormatFilter {
+            get {
+                return ResourceManager.GetString("MusicPlayerPlaylistFileFormatFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play/Pause.
+        /// </summary>
+        public static string MusicPlayerPlayPause {
+            get {
+                return ResourceManager.GetString("MusicPlayerPlayPause", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Previous Track.
+        /// </summary>
+        public static string MusicPlayerPreviousTrack {
+            get {
+                return ResourceManager.GetString("MusicPlayerPreviousTrack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use the buttons below to add files, folders, or playlists to the queue.
+        /// </summary>
+        public static string MusicPlayerQueueEmptyHint {
+            get {
+                return ResourceManager.GetString("MusicPlayerQueueEmptyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove From Queue.
+        /// </summary>
+        public static string MusicPlayerRemoveFromQueue {
+            get {
+                return ResourceManager.GetString("MusicPlayerRemoveFromQueue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Select a new folder to load in music from a folder or hit the Play button to load in music from the last used folder..
         /// </summary>
         public static string MusicPlayerSelectFolderOrPlayMusicToLoadInSongs {
             get {
                 return ResourceManager.GetString("MusicPlayerSelectFolderOrPlayMusicToLoadInSongs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Track Position.
+        /// </summary>
+        public static string MusicPlayerTrackPosition {
+            get {
+                return ResourceManager.GetString("MusicPlayerTrackPosition", resourceCulture);
             }
         }
         
@@ -16184,6 +17841,15 @@ namespace MixItUp.Base {
         public static string Mute {
             get {
                 return ResourceManager.GetString("Mute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mute Audio Source.
+        /// </summary>
+        public static string MuteAudioSource {
+            get {
+                return ResourceManager.GetString("MuteAudioSource", resourceCulture);
             }
         }
         
@@ -16292,6 +17958,15 @@ namespace MixItUp.Base {
         public static string NameRequired {
             get {
                 return ResourceManager.GetString("NameRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Navigation Menu.
+        /// </summary>
+        public static string NavigationMenu {
+            get {
+                return ResourceManager.GetString("NavigationMenu", resourceCulture);
             }
         }
         
@@ -16431,7 +18106,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At least 1 Streamer account must be signed in.
+        ///   Looks up a localized string similar to Connect a streamer account or an AltStream or Razo bot account to continue..
         /// </summary>
         public static string NewUserWizardAtLeastOneAccountMustBeSignedIn {
             get {
@@ -16494,7 +18169,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No Microsoft Azure Speech account has been connected, therefore usage will be limited to 1 action every 5 minutes. To remove this rate limit, please visit the Microsoft Azure Speech section on the Services page to connect your own Microsoft Azure Speech account..
+        ///   Looks up a localized string similar to Connect your own Azure Speech resource in Services &gt; Microsoft Azure Speech before using this voice..
         /// </summary>
         public static string NoCustomMicrosoftAzureSpeechAccount {
             get {
@@ -16584,11 +18259,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No streamer accounts are currently connected.
-        ///
-        ///To use Mix It Up, you need to connect at least one streaming platform account.
-        ///
-        ///Please go to the Accounts page in the main menu to connect your streaming account, then restart Mix It Up..
+        ///   Looks up a localized string similar to No platform accounts are connected. Open Accounts to connect a streamer account or an AltStream or Razo bot..
         /// </summary>
         public static string NoStreamerAccountsConnected {
             get {
@@ -16714,11 +18385,29 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Not Yet Rated.
+        /// </summary>
+        public static string NotYetRated {
+            get {
+                return ResourceManager.GetString("NotYetRated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No users found.
         /// </summary>
         public static string NoUsersFound {
             get {
                 return ResourceManager.GetString("NoUsersFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Now Playing.
+        /// </summary>
+        public static string NowPlaying {
+            get {
+                return ResourceManager.GetString("NowPlaying", resourceCulture);
             }
         }
         
@@ -16894,6 +18583,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Start replay buffer automatically.
+        /// </summary>
+        public static string OBSStudioAutoStartReplayBuffer {
+            get {
+                return ResourceManager.GetString("OBSStudioAutoStartReplayBuffer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to OBS Studio connection test failed, Please make sure OBS Studio is running, the obs-websocket plugin is installed, and the connection and password match your settings in OBS Studio..
         /// </summary>
         public static string OBSStudioFailed {
@@ -16901,7 +18599,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioFailed", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Filter Visibility Changed.
         /// </summary>
@@ -16910,7 +18608,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioFilterVisibilityChanged", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The OBS Studio service allows you to directly interact with your instance of OBS Studio to perform changes to scenes and sources..
         /// </summary>
@@ -16921,7 +18619,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to OBS Studio connectivity can be enabled by heading to Tools -&gt; obs-websocket in OBS Studio and clicking on &quot;Enable WebSocket server&quot;. Make sure &quot;Enable Authentication&quot; is un-checked or you have set a password in both OBS Studio and Mix It Up..
+        ///   Looks up a localized string similar to OBS Studio connectivity can be enabled by heading to Tools -&gt; obs-websocket in OBS Studio and clicking on &quot;Enable WebSocket server&quot;. Make sure &quot;Enable Authentication&quot; is un-checked or you have set a password in both OBS Studio and Mix It Up. On this computer, use ws://127.0.0.1:4455. For another computer, use ws:// followed by its hostname and configured port..
         /// </summary>
         public static string OBSStudioInfo2 {
             get {
@@ -16937,7 +18635,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioOldProtocol", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Recording Started.
         /// </summary>
@@ -16946,7 +18644,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioRecordingStarted", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Recording Stopped.
         /// </summary>
@@ -16955,7 +18653,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioRecordingStopped", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Replay Buffer Saved.
         /// </summary>
@@ -16964,7 +18662,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioReplayBufferSaved", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Scene Changed.
         /// </summary>
@@ -16973,7 +18671,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioSceneChanged", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Scene Transition Ended.
         /// </summary>
@@ -16982,7 +18680,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioSceneTransitionEnded", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Scene Transition Started.
         /// </summary>
@@ -16991,7 +18689,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioSceneTransitionStarted", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Source Visibility Changed.
         /// </summary>
@@ -17000,7 +18698,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioSourceVisibilityChanged", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Stream Started.
         /// </summary>
@@ -17009,7 +18707,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioStreamStarted", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Stream Stopped.
         /// </summary>
@@ -17018,7 +18716,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OBSStudioStreamStopped", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to OBS Studio connection test successful!.
         /// </summary>
@@ -17029,9 +18727,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Failed to connect to OBS Studio web socket. Please make sure OBS Studio is running, the obs-websocket is enabled under the Tools menu, and the connection and password match your settings in OBS Studio.
-        ///
-        ///See the Wiki page on OBS Studio for further troubleshooting steps by clicking the &quot;?&quot; button on the OBS Studio tab header in Mix It Up..
+        ///   Looks up a localized string similar to Failed to connect to OBS Studio web socket. Please make sure OBS Studio is running, the obs-websocket is enabled under the Tools menu, and the connection and password match your settings in OBS Studio.  See the Wiki page on OBS Studio for further troubleshooting steps by clicking the &quot;?&quot; button on the OBS Studio tab header in Mix It Up..
         /// </summary>
         public static string OBSWebSocketFailed {
             get {
@@ -17238,6 +18934,24 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Only Public Videos.
+        /// </summary>
+        public static string OnlyPublicVideos {
+            get {
+                return ResourceManager.GetString("OnlyPublicVideos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only report videos that are public. Private, unlisted, and scheduled videos are skipped..
+        /// </summary>
+        public static string OnlyPublicVideosTooltip {
+            get {
+                return ResourceManager.GetString("OnlyPublicVideosTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Only Show Added Users.
         /// </summary>
         public static string OnlyShowAddedUsers {
@@ -17337,6 +19051,24 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open {0}.
+        /// </summary>
+        public static string OpenFormat {
+            get {
+                return ResourceManager.GetString("OpenFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open Stream.
+        /// </summary>
+        public static string OpenStream {
+            get {
+                return ResourceManager.GetString("OpenStream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Operator.
         /// </summary>
         public static string Operator {
@@ -17351,6 +19083,15 @@ namespace MixItUp.Base {
         public static string Optional {
             get {
                 return ResourceManager.GetString("Optional", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Optional.
+        /// </summary>
+        public static string OptionalArgumentFormat {
+            get {
+                return ResourceManager.GetString("OptionalArgumentFormat", resourceCulture);
             }
         }
         
@@ -17472,6 +19213,33 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Output &amp; Commands.
+        /// </summary>
+        public static string OutputAndCommands {
+            get {
+                return ResourceManager.GetString("OutputAndCommands", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overall Font Size (%).
+        /// </summary>
+        public static string OverallFontSize {
+            get {
+                return ResourceManager.GetString("OverallFontSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to * Some fonts may not fit every control, and larger sizes can clip..
+        /// </summary>
+        public static string OverallFontSizeNote {
+            get {
+                return ResourceManager.GetString("OverallFontSizeNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Overkill Bonus.
         /// </summary>
         public static string OverkillBonus {
@@ -17544,6 +19312,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hello World! This is a test message from {0}..
+        /// </summary>
+        public static string OverlayChatTestMessage {
+            get {
+                return ResourceManager.GetString("OverlayChatTestMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Overlay connection test failed, please ensure you have the Mix It Up Overlay page visible and running in your streaming software..
         /// </summary>
         public static string OverlayConnectionFailed1 {
@@ -17571,9 +19348,16 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Warning: Testing workaround. Not recommended to enable unless needed for OBS CEF video freezing. This may increase memory usage or introduce other issues.
-        ///
-        ///Only enable if you know what you are doing. Continue?.
+        ///   Looks up a localized string similar to Overlay CSS.
+        /// </summary>
+        public static string OverlayCss {
+            get {
+                return ResourceManager.GetString("OverlayCss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warning: Testing workaround. Not recommended to enable unless needed for OBS CEF video freezing. This may increase memory usage or introduce other issues.  Only enable if you know what you are doing. Continue?.
         /// </summary>
         public static string OverlayDisableIFrameRemovalConfirmationMessage {
             get {
@@ -17717,6 +19501,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Overlay HTML.
+        /// </summary>
+        public static string OverlayHtml {
+            get {
+                return ResourceManager.GetString("OverlayHtml", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Overlay (Images &amp; Videos).
         /// </summary>
         public static string OverlayImagesAndVideos {
@@ -17771,11 +19564,38 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Overlay Javascript.
+        /// </summary>
+        public static string OverlayJavascript {
+            get {
+                return ResourceManager.GetString("OverlayJavascript", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to A valid counter must be selected.
         /// </summary>
         public static string OverlayLabelCounterNotSelected {
             get {
                 return ResourceManager.GetString("OverlayLabelCounterNotSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tokens: YYYY YY (year), MMMM MMM MM M (month), DD D (day), dddd ddd (weekday), HH H (24-hour), hh h (12-hour), mm m (minute), ss s (second), A a (AM/PM). Wrap literal wording in square brackets so its letters are left alone, for example: h:mm A [in Eindhoven].
+        /// </summary>
+        public static string OverlayLabelDateTimeFormatTooltip {
+            get {
+                return ResourceManager.GetString("OverlayLabelDateTimeFormatTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Each rendered part is wrapped in a span named after its token, so it can be styled on its own in the CSS section: .time-A for the AM/PM, .date-MMMM for the month name, and so on with the case of the token, so .date-MM is the month and .time-mm is the minute. A whole group is covered by [class^=&quot;date-&quot;] or [class^=&quot;time-&quot;]. Example: .time-A { font-size: 50% }.
+        /// </summary>
+        public static string OverlayLabelDateTimeStylingTooltip {
+            get {
+                return ResourceManager.GetString("OverlayLabelDateTimeStylingTooltip", resourceCulture);
             }
         }
         
@@ -17814,45 +19634,9 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("OverlayLabelFilePathMustBeSpecified", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Custom Text.
-        /// </summary>
-        public static string CustomText {
-            get {
-                return ResourceManager.GetString("CustomText", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Time Zone.
-        /// </summary>
-        public static string TimeZone {
-            get {
-                return ResourceManager.GetString("TimeZone", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Tokens: YYYY YY (year), MMMM MMM MM M (month), DD D (day), dddd ddd (weekday), HH H (24-hour), hh h (12-hour), mm m (minute), ss s (second), A a (AM/PM). Wrap literal wording in square brackets so its letters are left alone, for example: h:mm A [in Eindhoven]
-        /// </summary>
-        public static string OverlayLabelDateTimeFormatTooltip {
-            get {
-                return ResourceManager.GetString("OverlayLabelDateTimeFormatTooltip", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Each rendered part is wrapped in a span named after its token, so it can be styled on its own in the CSS section.
-        /// </summary>
-        public static string OverlayLabelDateTimeStylingTooltip {
-            get {
-                return ResourceManager.GetString("OverlayLabelDateTimeStylingTooltip", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Leave blank to use the time zone of the computer running the overlay.
+        ///   Looks up a localized string similar to Leave blank to use the time zone of the computer running the overlay. Zones are listed under their primary city, so Europe/Berlin also covers Amsterdam and Rome. You can also type any IANA time zone name directly, such as Europe/Amsterdam..
         /// </summary>
         public static string OverlayLabelTimeZoneTooltip {
             get {
@@ -18032,9 +19816,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Welcome to the new Overlay v3 update! As part of this update, a major change was done to how Overlay Endpoints are handled. Instead of each endpoint having a dedicate port number, they now all share the same port number and have a unique URL to them.
-        ///
-        ///We have detected that you have more than 1 Overlay Endpoint created, meaning the URLs for all Overlay Endpoints **EXCEPT** the Default one are now different. Please see the list below for all your custom Overlay Endpoints and click on the corresponding butto [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to Welcome to the new Overlay v3 update! As part of this update, a major change was done to how Overlay Endpoints are handled. Instead of each endpoint having a dedicate port number, they now all share the same port number and have a unique URL to them.  We have detected that you have more than 1 Overlay Endpoint created, meaning the URLs for all Overlay Endpoints **EXCEPT** the Default one are now different. Please see the list below for all your custom Overlay Endpoints and click on the corresponding buttons [rest of string was truncated].
         /// </summary>
         public static string OverlayV3EndpointsUpgradeDialog {
             get {
@@ -18466,7 +20248,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Failed to connect to the Pally.gg event feed. Please check that your API key is valid.
+        ///   Looks up a localized string similar to Failed to connect to the Pally.gg event feed. Please check that your API key is valid..
         /// </summary>
         public static string PallyFailedToConnect {
             get {
@@ -18475,7 +20257,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pally.gg is a team tipping platform that lets viewers support everyone on the stream at once. Connecting it to Mix It Up delivers tip alerts directly to the app in real time.
+        ///   Looks up a localized string similar to Pally.gg is a team tipping platform that lets viewers support everyone on the stream at once. Connecting it to Mix It Up delivers tip alerts directly to the app in real time..
         /// </summary>
         public static string PallyInfo1 {
             get {
@@ -18484,7 +20266,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to To connect, create an API key in your Pally.gg dashboard under Settings, API Keys, then paste it here.
+        ///   Looks up a localized string similar to To connect, create an API key in your Pally.gg dashboard under Settings &gt; API Keys, then paste it here..
         /// </summary>
         public static string PallyInfo2 {
             get {
@@ -18493,11 +20275,20 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A valid Pally.gg API key must be specified.
+        ///   Looks up a localized string similar to A valid Pally.gg API key must be specified..
         /// </summary>
         public static string PallyInvalidAPIKey {
             get {
                 return ResourceManager.GetString("PallyInvalidAPIKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parameters.
+        /// </summary>
+        public static string Parameters {
+            get {
+                return ResourceManager.GetString("Parameters", resourceCulture);
             }
         }
         
@@ -18547,6 +20338,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Paste Action.
+        /// </summary>
+        public static string PasteAction {
+            get {
+                return ResourceManager.GetString("PasteAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Patreon.
         /// </summary>
         public static string Patreon {
@@ -18579,6 +20379,15 @@ namespace MixItUp.Base {
         public static string PatreonInfo1 {
             get {
                 return ResourceManager.GetString("PatreonInfo1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Patreon Members List.
+        /// </summary>
+        public static string PatreonMembers {
+            get {
+                return ResourceManager.GetString("PatreonMembers", resourceCulture);
             }
         }
         
@@ -18835,6 +20644,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pick Color.
+        /// </summary>
+        public static string PickColor {
+            get {
+                return ResourceManager.GetString("PickColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Pin.
         /// </summary>
         public static string Pin {
@@ -19013,16 +20831,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("Platform", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Platform Message.
-        /// </summary>
-        public static string PlatformMessage {
-            get {
-                return ResourceManager.GetString("PlatformMessage", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Platform Agnostic.
         /// </summary>
@@ -19038,6 +20847,15 @@ namespace MixItUp.Base {
         public static string PlatformID {
             get {
                 return ResourceManager.GetString("PlatformID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Platform Message.
+        /// </summary>
+        public static string PlatformMessage {
+            get {
+                return ResourceManager.GetString("PlatformMessage", resourceCulture);
             }
         }
         
@@ -19168,6 +20986,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Poll ID.
+        /// </summary>
+        public static string PollIdentifier {
+            get {
+                return ResourceManager.GetString("PollIdentifier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to PolyPop.
         /// </summary>
         public static string PolyPop {
@@ -19209,6 +21036,15 @@ namespace MixItUp.Base {
         public static string PolyPopInfo2 {
             get {
                 return ResourceManager.GetString("PolyPopInfo2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pop Avatar State.
+        /// </summary>
+        public static string PopAvatarState {
+            get {
+                return ResourceManager.GetString("PopAvatarState", resourceCulture);
             }
         }
         
@@ -19573,6 +21409,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Prizes.
+        /// </summary>
+        public static string Prizes {
+            get {
+                return ResourceManager.GetString("Prizes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Pro.
         /// </summary>
         public static string Pro {
@@ -19906,6 +21751,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Push Avatar State.
+        /// </summary>
+        public static string PushAvatarState {
+            get {
+                return ResourceManager.GetString("PushAvatarState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Python.
         /// </summary>
         public static string Python {
@@ -19938,6 +21792,15 @@ namespace MixItUp.Base {
         public static string Question {
             get {
                 return ResourceManager.GetString("Question", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Queue.
+        /// </summary>
+        public static string Queue {
+            get {
+                return ResourceManager.GetString("Queue", resourceCulture);
             }
         }
         
@@ -20122,14 +21985,155 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Successful Imports: {0}
-        ///Failed Imports: {1}
-        ///
-        ///Imported quotes with IDs that match existing quotes will altered to the next maximum number. Failed imports could be due to invalid data or formatting. Please contact support for further help with this if needed..
+        ///   Looks up a localized string similar to Successful Imports: {0} Failed Imports: {1}  Imported quotes with IDs that match existing quotes will altered to the next maximum number. Failed imports could be due to invalid data or formatting. Please contact support for further help with this if needed..
         /// </summary>
         public static string QuotesImportResults {
             get {
                 return ResourceManager.GetString("QuotesImportResults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Latest Quotes First.
+        /// </summary>
+        public static string QuotesLatestAtTop {
+            get {
+                return ResourceManager.GetString("QuotesLatestAtTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RahiTuber.
+        /// </summary>
+        public static string RahiTuber {
+            get {
+                return ResourceManager.GetString("RahiTuber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A state name or index must be entered.
+        /// </summary>
+        public static string RahiTuberActionMissingState {
+            get {
+                return ResourceManager.GetString("RahiTuberActionMissingState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All States.
+        /// </summary>
+        public static string RahiTuberAllStates {
+            get {
+                return ResourceManager.GetString("RahiTuberAllStates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connected to {0}.
+        /// </summary>
+        public static string RahiTuberConnectedTo {
+            get {
+                return ResourceManager.GetString("RahiTuberConnectedTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mix It Up could not connect to RahiTuber on port {0}. Make sure RahiTuber is running, that Control States via HTTP is turned on, and that this port matches the one RahiTuber is listening on..
+        /// </summary>
+        public static string RahiTuberConnectionFailedToPort {
+            get {
+                return ResourceManager.GetString("RahiTuberConnectionFailedToPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn on Control States via HTTP in RahiTuber&apos;s Preferences, on the Integration tab, then enter the port it is listening on below..
+        /// </summary>
+        public static string RahiTuberHTTPControlRequired {
+            get {
+                return ResourceManager.GetString("RahiTuberHTTPControlRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RahiTuber is a PNGTuber app that animates a layered avatar from your microphone. Connecting it lets your commands trigger the states you have set up in RahiTuber, the same as pressing their hotkeys..
+        /// </summary>
+        public static string RahiTuberInfo {
+            get {
+                return ResourceManager.GetString("RahiTuberInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Named State.
+        /// </summary>
+        public static string RahiTuberNamedState {
+            get {
+                return ResourceManager.GetString("RahiTuberNamedState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RahiTuber is not connected.
+        /// </summary>
+        public static string RahiTuberNotConnected {
+            get {
+                return ResourceManager.GetString("RahiTuberNotConnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the port number RahiTuber is listening on, between 1 and 65535..
+        /// </summary>
+        public static string RahiTuberPortNumberInvalid {
+            get {
+                return ResourceManager.GetString("RahiTuberPortNumberInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to State Name or Index.
+        /// </summary>
+        public static string RahiTuberState {
+            get {
+                return ResourceManager.GetString("RahiTuberState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the state&apos;s name exactly as it appears in RahiTuber, or its position in the states list counting from 0. Triggering is all a Toggle or Permanent state needs. A state set to While Held stays on until a Stop State action for it runs..
+        /// </summary>
+        public static string RahiTuberStateInfo {
+            get {
+                return ResourceManager.GetString("RahiTuberStateInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RahiTuber did not accept the state change..
+        /// </summary>
+        public static string RahiTuberStateRequestFailed {
+            get {
+                return ResourceManager.GetString("RahiTuberStateRequestFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RahiTuber could not return the requested State status. Check that your version supports status queries and that the State name exists..
+        /// </summary>
+        public static string RahiTuberStateStatusFailed {
+            get {
+                return ResourceManager.GetString("RahiTuberStateStatusFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Later actions can use $rahituberstatestatus. A named State returns 1 when active and 0 when inactive. All States returns a JSON object keyed by State name..
+        /// </summary>
+        public static string RahiTuberStateStatusInfo {
+            get {
+                return ResourceManager.GetString("RahiTuberStateStatusInfo", resourceCulture);
             }
         }
         
@@ -20166,6 +22170,15 @@ namespace MixItUp.Base {
         public static string RaidedAmount {
             get {
                 return ResourceManager.GetString("RaidedAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Raid {0}.
+        /// </summary>
+        public static string RaidFormat {
+            get {
+                return ResourceManager.GetString("RaidFormat", resourceCulture);
             }
         }
         
@@ -20386,6 +22399,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ranks.
+        /// </summary>
+        public static string Ranks {
+            get {
+                return ResourceManager.GetString("Ranks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Rank System.
         /// </summary>
         public static string RankSystem {
@@ -20413,11 +22435,173 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Rating.
+        /// </summary>
+        public static string Rating {
+            get {
+                return ResourceManager.GetString("Rating", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Ratings &amp; Reviews.
         /// </summary>
         public static string RatingsAndReviews {
             get {
                 return ResourceManager.GetString("RatingsAndReviews", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo.
+        /// </summary>
+        public static string Razo {
+            get {
+                return ResourceManager.GetString("Razo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo · Channel Boost.
+        /// </summary>
+        public static string RazoChannelBoost {
+            get {
+                return ResourceManager.GetString("RazoChannelBoost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo Channel Clip Created.
+        /// </summary>
+        public static string RazoChannelClipCreated {
+            get {
+                return ResourceManager.GetString("RazoChannelClipCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo · Clip Featured.
+        /// </summary>
+        public static string RazoChannelClipFeatured {
+            get {
+                return ResourceManager.GetString("RazoChannelClipFeatured", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo Channel Followed.
+        /// </summary>
+        public static string RazoChannelFollowed {
+            get {
+                return ResourceManager.GetString("RazoChannelFollowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razos Gift.
+        /// </summary>
+        public static string RazoChannelGift {
+            get {
+                return ResourceManager.GetString("RazoChannelGift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo · Jump Scare.
+        /// </summary>
+        public static string RazoChannelJumpscare {
+            get {
+                return ResourceManager.GetString("RazoChannelJumpscare", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo Channel Mass Subscription Gifted.
+        /// </summary>
+        public static string RazoChannelMassSubscriptionsGifted {
+            get {
+                return ResourceManager.GetString("RazoChannelMassSubscriptionsGifted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo Channel Raided.
+        /// </summary>
+        public static string RazoChannelRaided {
+            get {
+                return ResourceManager.GetString("RazoChannelRaided", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo Channel Resubscribed.
+        /// </summary>
+        public static string RazoChannelResubscribed {
+            get {
+                return ResourceManager.GetString("RazoChannelResubscribed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo Channel Stream Start.
+        /// </summary>
+        public static string RazoChannelStreamStart {
+            get {
+                return ResourceManager.GetString("RazoChannelStreamStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo Channel Stream Stop.
+        /// </summary>
+        public static string RazoChannelStreamStop {
+            get {
+                return ResourceManager.GetString("RazoChannelStreamStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo Channel Subscribed.
+        /// </summary>
+        public static string RazoChannelSubscribed {
+            get {
+                return ResourceManager.GetString("RazoChannelSubscribed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razos Gift.
+        /// </summary>
+        public static string RazoGift {
+            get {
+                return ResourceManager.GetString("RazoGift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo · Gifted Subscriptions.
+        /// </summary>
+        public static string RazoGiftedSubscriptions {
+            get {
+                return ResourceManager.GetString("RazoGiftedSubscriptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Private Code.
+        /// </summary>
+        public static string RazoPrivateCode {
+            get {
+                return ResourceManager.GetString("RazoPrivateCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Razo Subscriptions.
+        /// </summary>
+        public static string RazoSubscriptions {
+            get {
+                return ResourceManager.GetString("RazoSubscriptions", resourceCulture);
             }
         }
         
@@ -20458,11 +22642,335 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to RearSilver Avatar Suite.
+        /// </summary>
+        public static string RearSilver {
+            get {
+                return ResourceManager.GetString("RearSilver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Activate preset.
+        /// </summary>
+        public static string RearSilverActivatePreset {
+            get {
+                return ResourceManager.GetString("RearSilverActivatePreset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install a current Avatar Suite test build to use automation..
+        /// </summary>
+        public static string RearSilverBuildExpired {
+            get {
+                return ResourceManager.GetString("RearSilverBuildExpired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RearSilver Avatar Suite is offline. Connect it in Services to browse the catalog..
+        /// </summary>
+        public static string RearSilverEditorOffline {
+            get {
+                return ResourceManager.GetString("RearSilverEditorOffline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable or disable effect.
+        /// </summary>
+        public static string RearSilverEffectEnabled {
+            get {
+                return ResourceManager.GetString("RearSilverEffectEnabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore effect settings.
+        /// </summary>
+        public static string RearSilverEffectRestore {
+            get {
+                return ResourceManager.GetString("RearSilverEffectRestore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change effect setting.
+        /// </summary>
+        public static string RearSilverEffectSetting {
+            get {
+                return ResourceManager.GetString("RearSilverEffectSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group visibility.
+        /// </summary>
+        public static string RearSilverGroupVisibility {
+            get {
+                return ResourceManager.GetString("RearSilverGroupVisibility", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run RearSilver Avatar Suite on this computer to control saved actions, presets, layers, groups, and effects..
+        /// </summary>
+        public static string RearSilverInfo {
+            get {
+                return ResourceManager.GetString("RearSilverInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Avatar Suite returned an invalid response..
+        /// </summary>
+        public static string RearSilverInvalidReply {
+            get {
+                return ResourceManager.GetString("RearSilverInvalidReply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose 1–32 valid steps. Each wait must be at least 100 ms..
+        /// </summary>
+        public static string RearSilverInvalidSequence {
+            get {
+                return ResourceManager.GetString("RearSilverInvalidSequence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose an advertised option or a number within the setting’s range and step..
+        /// </summary>
+        public static string RearSilverInvalidSetting {
+            get {
+                return ResourceManager.GetString("RearSilverInvalidSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose an available option or a number within the setting’s range and step..
+        /// </summary>
+        public static string RearSilverInvalidSettingValue {
+            get {
+                return ResourceManager.GetString("RearSilverInvalidSettingValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a wait of at least 100 milliseconds..
+        /// </summary>
+        public static string RearSilverInvalidWait {
+            get {
+                return ResourceManager.GetString("RearSilverInvalidWait", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Layer visibility.
+        /// </summary>
+        public static string RearSilverLayerVisibility {
+            get {
+                return ResourceManager.GetString("RearSilverLayerVisibility", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Activate your Avatar Suite licence to use automation..
+        /// </summary>
+        public static string RearSilverLicenseRequired {
+            get {
+                return ResourceManager.GetString("RearSilverLicenseRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This selection is missing from the current catalog..
+        /// </summary>
+        public static string RearSilverMissingSelection {
+            get {
+                return ResourceManager.GetString("RearSilverMissingSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Avatar Suite did not confirm the request. Steps may already have run..
+        /// </summary>
+        public static string RearSilverNoReply {
+            get {
+                return ResourceManager.GetString("RearSilverNoReply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RearSilver Avatar Suite is offline. Open it on this computer to connect..
+        /// </summary>
+        public static string RearSilverOffline {
+            get {
+                return ResourceManager.GetString("RearSilverOffline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preset.
+        /// </summary>
+        public static string RearSilverPreset {
+            get {
+                return ResourceManager.GetString("RearSilverPreset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Avatar Suite has too many queued requests. Try again after the current actions finish..
+        /// </summary>
+        public static string RearSilverQueueFull {
+            get {
+                return ResourceManager.GetString("RearSilverQueueFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The request exceeds Avatar Suite’s 65,535-byte limit..
+        /// </summary>
+        public static string RearSilverRequestTooLarge {
+            get {
+                return ResourceManager.GetString("RearSilverRequestTooLarge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run saved action.
+        /// </summary>
+        public static string RearSilverRunSavedAction {
+            get {
+                return ResourceManager.GetString("RearSilverRunSavedAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run custom sequence.
+        /// </summary>
+        public static string RearSilverRunSequence {
+            get {
+                return ResourceManager.GetString("RearSilverRunSequence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saved action.
+        /// </summary>
+        public static string RearSilverSavedAction {
+            get {
+                return ResourceManager.GetString("RearSilverSavedAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a catalog item for each required field..
+        /// </summary>
+        public static string RearSilverSelectTarget {
+            get {
+                return ResourceManager.GetString("RearSilverSelectTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A sequence must contain between 1 and 32 steps..
+        /// </summary>
+        public static string RearSilverSequenceLength {
+            get {
+                return ResourceManager.GetString("RearSilverSequenceLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sequence step.
+        /// </summary>
+        public static string RearSilverSequenceStep {
+            get {
+                return ResourceManager.GetString("RearSilverSequenceStep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Range {0} to {1}, step {2}.
+        /// </summary>
+        public static string RearSilverSettingRange {
+            get {
+                return ResourceManager.GetString("RearSilverSettingRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shared.
+        /// </summary>
+        public static string RearSilverShared {
+            get {
+                return ResourceManager.GetString("RearSilverShared", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show.
+        /// </summary>
+        public static string RearSilverShow {
+            get {
+                return ResourceManager.GetString("RearSilverShow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected item is no longer in the catalogue. Choose it again..
+        /// </summary>
+        public static string RearSilverStaleSelection {
+            get {
+                return ResourceManager.GetString("RearSilverStaleSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This version of Avatar Suite does not support this operation..
+        /// </summary>
+        public static string RearSilverUnsupportedOperation {
+            get {
+                return ResourceManager.GetString("RearSilverUnsupportedOperation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This version of Avatar Suite uses an unsupported protocol..
+        /// </summary>
+        public static string RearSilverUnsupportedProtocol {
+            get {
+                return ResourceManager.GetString("RearSilverUnsupportedProtocol", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wait (milliseconds).
+        /// </summary>
+        public static string RearSilverWaitDuration {
+            get {
+                return ResourceManager.GetString("RearSilverWaitDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reason.
         /// </summary>
         public static string Reason {
             get {
                 return ResourceManager.GetString("Reason", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reconnect services.
+        /// </summary>
+        public static string ReconnectServices {
+            get {
+                return ResourceManager.GetString("ReconnectServices", resourceCulture);
             }
         }
         
@@ -20508,6 +23016,15 @@ namespace MixItUp.Base {
         public static string Redemption {
             get {
                 return ResourceManager.GetString("Redemption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Redemption ID.
+        /// </summary>
+        public static string RedemptionIdentifier {
+            get {
+                return ResourceManager.GetString("RedemptionIdentifier", resourceCulture);
             }
         }
         
@@ -20602,6 +23119,24 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Refund {0}.
+        /// </summary>
+        public static string RefundFormat {
+            get {
+                return ResourceManager.GetString("RefundFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refund Redemption.
+        /// </summary>
+        public static string RefundRedemption {
+            get {
+                return ResourceManager.GetString("RefundRedemption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Regex Match.
         /// </summary>
         public static string RegexMatch {
@@ -20652,6 +23187,15 @@ namespace MixItUp.Base {
         public static string RegularBonusZeroOrMore {
             get {
                 return ResourceManager.GetString("RegularBonusZeroOrMore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regulars.
+        /// </summary>
+        public static string Regulars {
+            get {
+                return ResourceManager.GetString("Regulars", resourceCulture);
             }
         }
         
@@ -20773,6 +23317,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Remove {0}.
+        /// </summary>
+        public static string RemoveFormat {
+            get {
+                return ResourceManager.GetString("RemoveFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Remove Line With Specific Text From File.
         /// </summary>
         public static string RemoveLineWithSpecificTextFromFile {
@@ -20854,6 +23407,51 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Repeat.
+        /// </summary>
+        public static string Repeat {
+            get {
+                return ResourceManager.GetString("Repeat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repeat current song.
+        /// </summary>
+        public static string RepeatCurrentSong {
+            get {
+                return ResourceManager.GetString("RepeatCurrentSong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repeat Off.
+        /// </summary>
+        public static string RepeatOff {
+            get {
+                return ResourceManager.GetString("RepeatOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repeat On.
+        /// </summary>
+        public static string RepeatOn {
+            get {
+                return ResourceManager.GetString("RepeatOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Repeat Toggle.
+        /// </summary>
+        public static string RepeatToggle {
+            get {
+                return ResourceManager.GetString("RepeatToggle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Repeat While True.
         /// </summary>
         public static string RepeatWhileTrue {
@@ -20926,6 +23524,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Replay {0}.
+        /// </summary>
+        public static string ReplayFormat {
+            get {
+                return ResourceManager.GetString("ReplayFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Replay Selected.
         /// </summary>
         public static string ReplaySelected {
@@ -20949,6 +23556,15 @@ namespace MixItUp.Base {
         public static string RequestBody {
             get {
                 return ResourceManager.GetString("RequestBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Request Headers.
+        /// </summary>
+        public static string RequestHeaders {
+            get {
+                return ResourceManager.GetString("RequestHeaders", resourceCulture);
             }
         }
         
@@ -21016,11 +23632,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to - Default: Each requirement for each command tracks it&apos;s own error message cooldown
-        ///- Per Command: Each command tracks it&apos;s own error message cooldown for all of it&apos;s requirements
-        ///- Per Requirement: Each requirement type tracks it&apos;s own error message cooldown across all commands
-        ///- Singular: One universal error message cooldown that applies to all commands &amp; requirements
-        ///- None: No requirement error messages will be shown.
+        ///   Looks up a localized string similar to - Default: Each requirement for each command tracks it&apos;s own error message cooldown - Per Command: Each command tracks it&apos;s own error message cooldown for all of it&apos;s requirements - Per Requirement: Each requirement type tracks it&apos;s own error message cooldown across all commands - Singular: One universal error message cooldown that applies to all commands &amp; requirements - None: No requirement error messages will be shown.
         /// </summary>
         public static string RequirementErrorsCooldownTypeTooltip {
             get {
@@ -21119,6 +23731,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Reset {0}.
+        /// </summary>
+        public static string ResetFormat {
+            get {
+                return ResourceManager.GetString("ResetFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reset for user.
         /// </summary>
         public static string ResetForUser {
@@ -21173,6 +23794,33 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Reset Theme &amp; Font Settings.
+        /// </summary>
+        public static string ResetThemeAndFontSettings {
+            get {
+                return ResourceManager.GetString("ResetThemeAndFontSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This will reset the color scheme, background, foreground, full theme, UI font, overall font size and chat window font size back to their defaults. Are you sure?.
+        /// </summary>
+        public static string ResetThemeAndFontSettingsConfirmation {
+            get {
+                return ResourceManager.GetString("ResetThemeAndFontSettingsConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset To Defaults.
+        /// </summary>
+        public static string ResetToDefaults {
+            get {
+                return ResourceManager.GetString("ResetToDefaults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reset Window Position.
         /// </summary>
         public static string ResetWindowPosition {
@@ -21187,6 +23835,24 @@ namespace MixItUp.Base {
         public static string ResetWindowPositionDialog {
             get {
                 return ResourceManager.GetString("ResetWindowPositionDialog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resize Chat User List.
+        /// </summary>
+        public static string ResizeChatUserList {
+            get {
+                return ResourceManager.GetString("ResizeChatUserList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resize Panels.
+        /// </summary>
+        public static string ResizePanels {
+            get {
+                return ResourceManager.GetString("ResizePanels", resourceCulture);
             }
         }
         
@@ -21241,6 +23907,15 @@ namespace MixItUp.Base {
         public static string ResponsiveVoiceInvalidAPIKey {
             get {
                 return ResourceManager.GetString("ResponsiveVoiceInvalidAPIKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart to apply the update.
+        /// </summary>
+        public static string RestartToUpdate {
+            get {
+                return ResourceManager.GetString("RestartToUpdate", resourceCulture);
             }
         }
         
@@ -21412,6 +24087,15 @@ namespace MixItUp.Base {
         public static string RewardName {
             get {
                 return ResourceManager.GetString("RewardName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Align Right.
+        /// </summary>
+        public static string RightAlignment {
+            get {
+                return ResourceManager.GetString("RightAlignment", resourceCulture);
             }
         }
         
@@ -21794,6 +24478,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Trigger Hotkey By Name.
+        /// </summary>
+        public static string RunHotKeyByName {
+            get {
+                return ResourceManager.GetString("RunHotKeyByName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mix It Up will restart and the New User Wizard will be re-run when you log in. This will allow you to re-import your data, which could duplicate and overwrite your Commands &amp; User data. Are you sure you wish to do this?.
         /// </summary>
         public static string RunNewUserWizardWarning {
@@ -22010,6 +24703,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Scan For Missing Files.
+        /// </summary>
+        public static string ScanForMissingFiles {
+            get {
+                return ResourceManager.GetString("ScanForMissingFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Scene.
         /// </summary>
         public static string Scene {
@@ -22091,22 +24793,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to using System;
-        ///            
-        ///namespace CustomNamespace
-        ///{
-        ///    public class CustomClass
-        ///    {
-        ///        public object Run()
-        ///        {
-        ///            // Your code goes here
-        ///            System.Console.WriteLine(&quot;Hello World!&quot;);
-        ///
-        ///            // Return any data here that you&apos;d like to use
-        ///            return 42;
-        ///        }
-        ///    }
-        ///}.
+        ///   Looks up a localized string similar to using System;              namespace CustomNamespace {     public class CustomClass     {         public object Run()         {             // Your code goes here             System.Console.WriteLine(&quot;Hello World!&quot;);              // Return any data here that you&apos;d like to use             return 42;         }     } }.
         /// </summary>
         public static string ScriptActionCSharpDefaultScriptTemplate {
             get {
@@ -22124,17 +24811,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to function run()
-        ///{
-        ///    // Your code goes here
-        ///    var text = &apos;Hello World!&apos;;
-        ///
-        ///    // Return any data here that you&apos;d like to use
-        ///    return 42;
-        ///}
-        ///
-        ///var result = run();
-        ///sendParentMessage({ Type: &quot;ScriptComplete&quot;, ID: &quot;{ID}&quot;, Result: result });.
+        ///   Looks up a localized string similar to function run() {     // Your code goes here     var text = &apos;Hello World!&apos;;      // Return any data here that you&apos;d like to use     return 42; }  var result = run(); sendParentMessage({ Type: &quot;ScriptComplete&quot;, ID: &quot;{ID}&quot;, Result: result });.
         /// </summary>
         public static string ScriptActionJavascriptDefaultScriptTemplate {
             get {
@@ -22161,14 +24838,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to def run():
-        ///    # Your code goes here
-        ///    text = &quot;Hello World!&quot;
-        ///
-        ///    # Return any data here that you&apos;d like to use
-        ///    return 42
-        ///
-        ///print(run()).
+        ///   Looks up a localized string similar to def run():     # Your code goes here     text = &quot;Hello World!&quot;      # Return any data here that you&apos;d like to use     return 42  print(run()).
         /// </summary>
         public static string ScriptActionPythonDefaultScriptTemplate {
             get {
@@ -22213,6 +24883,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Search and Loop in File.
+        /// </summary>
+        public static string SearchAndLoopInFile {
+            get {
+                return ResourceManager.GetString("SearchAndLoopInFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Search Criteria.
         /// </summary>
         public static string SearchCriteria {
@@ -22222,11 +24901,29 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Search First Occurrence in File.
+        /// </summary>
+        public static string SearchFirstOccurrenceInFile {
+            get {
+                return ResourceManager.GetString("SearchFirstOccurrenceInFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Search Folder.
         /// </summary>
         public static string SearchFolder {
             get {
                 return ResourceManager.GetString("SearchFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search Results.
+        /// </summary>
+        public static string SearchResults {
+            get {
+                return ResourceManager.GetString("SearchResults", resourceCulture);
             }
         }
         
@@ -22339,6 +25036,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to See More {0} Commands.
+        /// </summary>
+        public static string SeeMoreCategoryFormat {
+            get {
+                return ResourceManager.GetString("SeeMoreCategoryFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Segment Completed.
         /// </summary>
         public static string SegmentCompleted {
@@ -22380,6 +25086,15 @@ namespace MixItUp.Base {
         public static string Select {
             get {
                 return ResourceManager.GetString("Select", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select All.
+        /// </summary>
+        public static string SelectAll {
+            get {
+                return ResourceManager.GetString("SelectAll", resourceCulture);
             }
         }
         
@@ -22434,6 +25149,15 @@ namespace MixItUp.Base {
         public static string SelectFirstType {
             get {
                 return ResourceManager.GetString("SelectFirstType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select {0}.
+        /// </summary>
+        public static string SelectFormat {
+            get {
+                return ResourceManager.GetString("SelectFormat", resourceCulture);
             }
         }
         
@@ -22533,6 +25257,15 @@ namespace MixItUp.Base {
         public static string SendChatAnnouncement {
             get {
                 return ResourceManager.GetString("SendChatAnnouncement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send Custom Message.
+        /// </summary>
+        public static string SendCustomMessage {
+            get {
+                return ResourceManager.GetString("SendCustomMessage", resourceCulture);
             }
         }
         
@@ -22663,6 +25396,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Your saved login for {0} is no longer valid and was rejected by the service.  Select Yes to log in again, or No to log out and remove the saved login..
+        /// </summary>
+        public static string ServiceConnectionInvalidPrompt {
+            get {
+                return ResourceManager.GetString("ServiceConnectionInvalidPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Service Connect Sound.
         /// </summary>
         public static string ServiceConnectSound {
@@ -22670,18 +25412,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("ServiceConnectSound", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Your saved login for {0} is no longer valid and was rejected by the service.
-        ///
-        ///Select Yes to log in again, or No to log out and remove the saved login..
-        /// </summary>
-        public static string ServiceConnectionInvalidPrompt {
-            get {
-                return ResourceManager.GetString("ServiceConnectionInvalidPrompt", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to These services have disconnected.
         /// </summary>
@@ -22742,6 +25473,15 @@ namespace MixItUp.Base {
         public static string SetAudioTrackGain {
             get {
                 return ResourceManager.GetString("SetAudioTrackGain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set Avatar State.
+        /// </summary>
+        public static string SetAvatarState {
+            get {
+                return ResourceManager.GetString("SetAvatarState", resourceCulture);
             }
         }
         
@@ -22818,6 +25558,24 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Set Push-To-Talk.
+        /// </summary>
+        public static string SetPushToTalk {
+            get {
+                return ResourceManager.GetString("SetPushToTalk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set Random Avatar State.
+        /// </summary>
+        public static string SetRandomAvatarState {
+            get {
+                return ResourceManager.GetString("SetRandomAvatarState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Set Suspicious User Status.
         /// </summary>
         public static string SetSuspiciousUserStatus {
@@ -22863,9 +25621,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The backup file is valid, but is from a newer version of Mix It Up. Be sure to upgrade to the latest version.
-        ///
-        ///NOTE: This may require you to opt-in to the Preview build from the General tab in Settings if this was made in a Preview build..
+        ///   Looks up a localized string similar to The backup file is valid, but is from a newer version of Mix It Up. Be sure to upgrade to the latest version.  NOTE: This may require you to opt-in to the Preview build from the General tab in Settings if this was made in a Preview build..
         /// </summary>
         public static string SettingsBackupTooNew {
             get {
@@ -23061,7 +25817,16 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("ShopCurrencyRequired", resourceCulture);
             }
         }
-
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Short.
+        /// </summary>
+        public static string Short {
+            get {
+                return ResourceManager.GetString("Short", resourceCulture);
+            }
+        }
+        
         /// <summary>
         ///   Looks up a localized string similar to Shorts Video Length Cap (Seconds).
         /// </summary>
@@ -23070,7 +25835,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("ShortsVideoLengthCap", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Videos at or under this length count as Shorts. Anything longer counts as a regular video..
         /// </summary>
@@ -23079,25 +25844,16 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("ShortsVideoLengthCapTooltip", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Only Public Videos.
+        ///   Looks up a localized string similar to Shoutout.
         /// </summary>
-        public static string OnlyPublicVideos {
+        public static string Shoutout {
             get {
-                return ResourceManager.GetString("OnlyPublicVideos", resourceCulture);
+                return ResourceManager.GetString("Shoutout", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Only report videos that are public. Private, unlisted, and scheduled videos are skipped..
-        /// </summary>
-        public static string OnlyPublicVideosTooltip {
-            get {
-                return ResourceManager.GetString("OnlyPublicVideosTooltip", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Show Alejo Pronouns (Requires Restart).
         /// </summary>
@@ -23113,6 +25869,15 @@ namespace MixItUp.Base {
         public static string ShowAllPaths {
             get {
                 return ResourceManager.GetString("ShowAllPaths", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show AltStream Channel Points.
+        /// </summary>
+        public static string ShowAltStreamChannelPoints {
+            get {
+                return ResourceManager.GetString("ShowAltStreamChannelPoints", resourceCulture);
             }
         }
         
@@ -23185,6 +25950,15 @@ namespace MixItUp.Base {
         public static string ShowGiftedSubs {
             get {
                 return ResourceManager.GetString("ShowGiftedSubs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show/Hide Chat Action Buttons.
+        /// </summary>
+        public static string ShowHideChatActionButtons {
+            get {
+                return ResourceManager.GetString("ShowHideChatActionButtons", resourceCulture);
             }
         }
         
@@ -23284,6 +26058,15 @@ namespace MixItUp.Base {
         public static string ShowMassGiftedSubs {
             get {
                 return ResourceManager.GetString("ShowMassGiftedSubs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show {0}.
+        /// </summary>
+        public static string ShowMenuItemFormat {
+            get {
+                return ResourceManager.GetString("ShowMenuItemFormat", resourceCulture);
             }
         }
         
@@ -23567,6 +26350,24 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show Update Highlights.
+        /// </summary>
+        public static string ShowUpdateHighlights {
+            get {
+                return ResourceManager.GetString("ShowUpdateHighlights", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show highlights after login when a new version includes them..
+        /// </summary>
+        public static string ShowUpdateHighlightsTooltip {
+            get {
+                return ResourceManager.GetString("ShowUpdateHighlightsTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Show User First Message.
         /// </summary>
         public static string ShowUserFirstMessage {
@@ -23594,11 +26395,56 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show Velora Channel Points.
+        /// </summary>
+        public static string ShowVeloraChannelPoints {
+            get {
+                return ResourceManager.GetString("ShowVeloraChannelPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Velora Cheered.
+        /// </summary>
+        public static string ShowVeloraCheered {
+            get {
+                return ResourceManager.GetString("ShowVeloraCheered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show VPZone Channel Points.
+        /// </summary>
+        public static string ShowVPZoneChannelPoints {
+            get {
+                return ResourceManager.GetString("ShowVPZoneChannelPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show VPZone Cheered.
+        /// </summary>
+        public static string ShowVPZoneCheered {
+            get {
+                return ResourceManager.GetString("ShowVPZoneCheered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Show warning paths.
         /// </summary>
         public static string ShowWarningPaths {
             get {
                 return ResourceManager.GetString("ShowWarningPaths", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Whitespace.
+        /// </summary>
+        public static string ShowWhitespace {
+            get {
+                return ResourceManager.GetString("ShowWhitespace", resourceCulture);
             }
         }
         
@@ -23630,6 +26476,42 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Shuffle.
+        /// </summary>
+        public static string Shuffle {
+            get {
+                return ResourceManager.GetString("Shuffle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shuffle Off.
+        /// </summary>
+        public static string ShuffleOff {
+            get {
+                return ResourceManager.GetString("ShuffleOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shuffle On.
+        /// </summary>
+        public static string ShuffleOn {
+            get {
+                return ResourceManager.GetString("ShuffleOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shuffle Toggle.
+        /// </summary>
+        public static string ShuffleToggle {
+            get {
+                return ResourceManager.GetString("ShuffleToggle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Simple.
         /// </summary>
         public static string Simple {
@@ -23644,6 +26526,15 @@ namespace MixItUp.Base {
         public static string SimpleEntrance {
             get {
                 return ResourceManager.GetString("SimpleEntrance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Simple Position.
+        /// </summary>
+        public static string SimplePosition {
+            get {
+                return ResourceManager.GetString("SimplePosition", resourceCulture);
             }
         }
         
@@ -23855,7 +26746,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sound Files|*.mp3;*.wav;*.flac;*.mp4;*.m4a;*.aac|All files (*.*)|*.*.
+        ///   Looks up a localized string similar to Sound Files|*.mp3;*.wav;*.flac;*.mp4;*.m4a;*.aac;*.wma;*.ogg|All files (*.*)|*.*.
         /// </summary>
         public static string SoundFileFormatFilter {
             get {
@@ -23878,6 +26769,15 @@ namespace MixItUp.Base {
         public static string Source {
             get {
                 return ResourceManager.GetString("Source", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Source Code.
+        /// </summary>
+        public static string SourceCode {
+            get {
+                return ResourceManager.GetString("SourceCode", resourceCulture);
             }
         }
         
@@ -24053,10 +26953,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Specialty Excluded users are ignored for various interactions and features through the app.
-        ///This includes things such as Currency/Rank requirements, random user selection, and
-        ///leaderboards. This option is recommended to be enabled on users such as bot accounts or
-        ///special users that you want to allow more control to such as a Moderator..
+        ///   Looks up a localized string similar to Specialty Excluded users are ignored for various interactions and features through the app. This includes things such as Currency/Rank requirements, random user selection, and leaderboards. This option is recommended to be enabled on users such as bot accounts or special users that you want to allow more control to such as a Moderator..
         /// </summary>
         public static string SpecialtyExcludedTooltip {
             get {
@@ -24344,11 +27241,29 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Stop {0}.
+        /// </summary>
+        public static string StopCommandFormat {
+            get {
+                return ResourceManager.GetString("StopCommandFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Stop on Completion.
         /// </summary>
         public static string StopOnCompletion {
             get {
                 return ResourceManager.GetString("StopOnCompletion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop State.
+        /// </summary>
+        public static string StopState {
+            get {
+                return ResourceManager.GetString("StopState", resourceCulture);
             }
         }
         
@@ -24547,6 +27462,249 @@ namespace MixItUp.Base {
         public static string StreamerAgeHeader {
             get {
                 return ResourceManager.GetString("StreamerAgeHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Streamfog.
+        /// </summary>
+        public static string Streamfog {
+            get {
+                return ResourceManager.GetString("Streamfog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lens action index.
+        /// </summary>
+        public static string StreamfogActionIndex {
+            get {
+                return ResourceManager.GetString("StreamfogActionIndex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Activate outfit.
+        /// </summary>
+        public static string StreamfogActivateOutfit {
+            get {
+                return ResourceManager.GetString("StreamfogActivateOutfit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply lens.
+        /// </summary>
+        public static string StreamfogApplyLens {
+            get {
+                return ResourceManager.GetString("StreamfogApplyLens", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn Beauty off.
+        /// </summary>
+        public static string StreamfogBeautyOff {
+            get {
+                return ResourceManager.GetString("StreamfogBeautyOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn Beauty on.
+        /// </summary>
+        public static string StreamfogBeautyOn {
+            get {
+                return ResourceManager.GetString("StreamfogBeautyOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Streamfog queued the command. The camera is offline..
+        /// </summary>
+        public static string StreamfogCameraOffline {
+            get {
+                return ResourceManager.GetString("StreamfogCameraOffline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Camera status.
+        /// </summary>
+        public static string StreamfogCameraStatus {
+            get {
+                return ResourceManager.GetString("StreamfogCameraStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duration (ms, optional).
+        /// </summary>
+        public static string StreamfogDuration {
+            get {
+                return ResourceManager.GetString("StreamfogDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group ID (optional).
+        /// </summary>
+        public static string StreamfogGroupID {
+            get {
+                return ResourceManager.GetString("StreamfogGroupID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open Streamfog on this PC. Under Integrations, select Streamer.bot to find the UDP port and copy a lens or outfit action. Streamfog displays action results in its own window..
+        /// </summary>
+        public static string StreamfogInfo {
+            get {
+                return ResourceManager.GetString("StreamfogInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a nonnegative whole number for the index..
+        /// </summary>
+        public static string StreamfogInvalidIndex {
+            get {
+                return ResourceManager.GetString("StreamfogInvalidIndex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy an action from the UDP payload generator in Streamfog..
+        /// </summary>
+        public static string StreamfogInvalidPayload {
+            get {
+                return ResourceManager.GetString("StreamfogInvalidPayload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trigger lens action.
+        /// </summary>
+        public static string StreamfogLensAction {
+            get {
+                return ResourceManager.GetString("StreamfogLensAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lens ID.
+        /// </summary>
+        public static string StreamfogLensID {
+            get {
+                return ResourceManager.GetString("StreamfogLensID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outfit ID.
+        /// </summary>
+        public static string StreamfogOutfitID {
+            get {
+                return ResourceManager.GetString("StreamfogOutfitID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outfit index.
+        /// </summary>
+        public static string StreamfogOutfitIndex {
+            get {
+                return ResourceManager.GetString("StreamfogOutfitIndex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only my lenses.
+        /// </summary>
+        public static string StreamfogOwnedOnly {
+            get {
+                return ResourceManager.GetString("StreamfogOwnedOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In Streamfog, open Automation → Stream Deck &amp; tools → Elgato. Copy your Remote Key and paste it here..
+        /// </summary>
+        public static string StreamfogPartnerSetup {
+            get {
+                return ResourceManager.GetString("StreamfogPartnerSetup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paste from Streamfog.
+        /// </summary>
+        public static string StreamfogPastePayload {
+            get {
+                return ResourceManager.GetString("StreamfogPastePayload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play animation.
+        /// </summary>
+        public static string StreamfogPlayAnimation {
+            get {
+                return ResourceManager.GetString("StreamfogPlayAnimation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Random lens.
+        /// </summary>
+        public static string StreamfogRandomLens {
+            get {
+                return ResourceManager.GetString("StreamfogRandomLens", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remote Key.
+        /// </summary>
+        public static string StreamfogRemoteKey {
+            get {
+                return ResourceManager.GetString("StreamfogRemoteKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove lens.
+        /// </summary>
+        public static string StreamfogRemoveLens {
+            get {
+                return ResourceManager.GetString("StreamfogRemoveLens", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to $streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim.
+        /// </summary>
+        public static string StreamfogStatusIdentifiers {
+            get {
+                return ResourceManager.GetString("StreamfogStatusIdentifiers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop animation.
+        /// </summary>
+        public static string StreamfogStopAnimation {
+            get {
+                return ResourceManager.GetString("StreamfogStopAnimation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Streamfog is not listening on UDP port {0}. Open Streamfog and check the port under Integrations..
+        /// </summary>
+        public static string StreamfogUnavailable {
+            get {
+                return ResourceManager.GetString("StreamfogUnavailable", resourceCulture);
             }
         }
         
@@ -24790,6 +27948,15 @@ namespace MixItUp.Base {
         public static string StreamlabsDonation {
             get {
                 return ResourceManager.GetString("StreamlabsDonation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not connect to the Streamlabs event server (sockets.streamlabs.com). Check your network connection and try again..
+        /// </summary>
+        public static string StreamlabsEventServerConnectionFailed {
+            get {
+                return ResourceManager.GetString("StreamlabsEventServerConnectionFailed", resourceCulture);
             }
         }
         
@@ -25051,6 +28218,15 @@ namespace MixItUp.Base {
         public static string StreamlootsRedeemedCardAlert {
             get {
                 return ResourceManager.GetString("StreamlootsRedeemedCardAlert", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Subscription Alert.
+        /// </summary>
+        public static string StreamlootsSubscription {
+            get {
+                return ResourceManager.GetString("StreamlootsSubscription", resourceCulture);
             }
         }
         
@@ -25388,6 +28564,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Subscription Streak.
+        /// </summary>
+        public static string SubscriptionStreak {
+            get {
+                return ResourceManager.GetString("SubscriptionStreak", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Subs Gifted.
         /// </summary>
         public static string SubsGifted {
@@ -25456,6 +28641,24 @@ namespace MixItUp.Base {
         public static string SuperChat {
             get {
                 return ResourceManager.GetString("SuperChat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Support Mode.
+        /// </summary>
+        public static string SupportMode {
+            get {
+                return ResourceManager.GetString("SupportMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Temporarily shows the app with the default theme, font and text size without changing your saved settings. Turn it off to go straight back to your own settings..
+        /// </summary>
+        public static string SupportModeTooltip {
+            get {
+                return ResourceManager.GetString("SupportModeTooltip", resourceCulture);
             }
         }
         
@@ -25537,6 +28740,15 @@ namespace MixItUp.Base {
         public static string TaggedInChat {
             get {
                 return ResourceManager.GetString("TaggedInChat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tags.
+        /// </summary>
+        public static string Tags {
+            get {
+                return ResourceManager.GetString("Tags", resourceCulture);
             }
         }
         
@@ -25649,6 +28861,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Test {0}.
+        /// </summary>
+        public static string TestCommandFormat {
+            get {
+                return ResourceManager.GetString("TestCommandFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Test Connection.
         /// </summary>
         public static string TestConnection {
@@ -25658,11 +28879,29 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Test Parameter Value.
+        /// </summary>
+        public static string TestParameterValue {
+            get {
+                return ResourceManager.GetString("TestParameterValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Text.
         /// </summary>
         public static string Text {
             get {
                 return ResourceManager.GetString("Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text Alignment.
+        /// </summary>
+        public static string TextAlignment {
+            get {
+                return ResourceManager.GetString("TextAlignment", resourceCulture);
             }
         }
         
@@ -26160,16 +29399,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("Timeout", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Timeout (Secs).
-        /// </summary>
-        public static string TimeoutSeconds {
-            get {
-                return ResourceManager.GetString("TimeoutSeconds", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Timeout 5 Min.
         /// </summary>
@@ -26185,6 +29415,15 @@ namespace MixItUp.Base {
         public static string TimeoutOneMin {
             get {
                 return ResourceManager.GetString("TimeoutOneMin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Timeout (Secs).
+        /// </summary>
+        public static string TimeoutSeconds {
+            get {
+                return ResourceManager.GetString("TimeoutSeconds", resourceCulture);
             }
         }
         
@@ -26252,6 +29491,24 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Disable All Timers.
+        /// </summary>
+        public static string TimersDisableAll {
+            get {
+                return ResourceManager.GetString("TimersDisableAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Randomize Timers.
+        /// </summary>
+        public static string TimersRandomize {
+            get {
+                return ResourceManager.GetString("TimersRandomize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Run Only When Live.
         /// </summary>
         public static string TimersRunOnlyWhenLive {
@@ -26293,6 +29550,15 @@ namespace MixItUp.Base {
         public static string TimeYears {
             get {
                 return ResourceManager.GetString("TimeYears", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time Zone.
+        /// </summary>
+        public static string TimeZone {
+            get {
+                return ResourceManager.GetString("TimeZone", resourceCulture);
             }
         }
         
@@ -26504,11 +29770,38 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Toggle Audio Mute.
+        /// </summary>
+        public static string ToggleAudioMute {
+            get {
+                return ResourceManager.GetString("ToggleAudioMute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Toggle Avatar State.
+        /// </summary>
+        public static string ToggleAvatarState {
+            get {
+                return ResourceManager.GetString("ToggleAvatarState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Toggle Command.
         /// </summary>
         public static string ToggleCommand {
             get {
                 return ResourceManager.GetString("ToggleCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Toggle Source Visibility.
+        /// </summary>
+        public static string ToggleSourceVisibility {
+            get {
+                return ResourceManager.GetString("ToggleSourceVisibility", resourceCulture);
             }
         }
         
@@ -26797,6 +30090,15 @@ namespace MixItUp.Base {
         public static string TriggerShoutout {
             get {
                 return ResourceManager.GetString("TriggerShoutout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trigger State.
+        /// </summary>
+        public static string TriggerState {
+            get {
+                return ResourceManager.GetString("TriggerState", resourceCulture);
             }
         }
         
@@ -27431,8 +30733,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Channel Point Rewards must be created through Mix It Up to allow the app to be able to update them.
-        ///This can be done by clicking on Create Channel Point Reward on the Channel Points page in Mix It Up..
+        ///   Looks up a localized string similar to Channel Point Rewards must be created through Mix It Up to allow the app to be able to update them. This can be done by clicking on Create Channel Point Reward on the Channel Points page in Mix It Up..
         /// </summary>
         public static string TwitchActionChannelPointRewardMustBeCreatedInMixItUp {
             get {
@@ -27927,6 +31228,24 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Twitch Shared Chat Ended.
+        /// </summary>
+        public static string TwitchChannelSharedChatEnded {
+            get {
+                return ResourceManager.GetString("TwitchChannelSharedChatEnded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Twitch Shared Chat Started.
+        /// </summary>
+        public static string TwitchChannelSharedChatStarted {
+            get {
+                return ResourceManager.GetString("TwitchChannelSharedChatStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Twitch Channel Shield Mode Ended.
         /// </summary>
         public static string TwitchChannelShieldModeEnded {
@@ -28323,11 +31642,101 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ignore chat commands in Twitch Channel Points reward input.
+        /// </summary>
+        public static string TwitchIgnoreRewardInputCommands {
+            get {
+                return ResourceManager.GetString("TwitchIgnoreRewardInputCommands", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Twitch Integrated Throwing System (T.I.T.S.).
         /// </summary>
         public static string TwitchIntegratedThrowingSystem {
             get {
                 return ResourceManager.GetString("TwitchIntegratedThrowingSystem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This Twitch sign-in does not match the expected account or application. Sign in with the same Twitch account and try again..
+        /// </summary>
+        public static string TwitchMigrationAccountMismatch {
+            get {
+                return ResourceManager.GetString("TwitchMigrationAccountMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bot sign-in is optional. If you skip it, your bot will be disconnected until you sign it in again..
+        /// </summary>
+        public static string TwitchMigrationBotOptional {
+            get {
+                return ResourceManager.GetString("TwitchMigrationBotOptional", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Twitch connection update did not finish. Try again to resume. If it fails again, contact support with your application log..
+        /// </summary>
+        public static string TwitchMigrationFailed {
+            get {
+                return ResourceManager.GetString("TwitchMigrationFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sign in with the same Twitch streamer account to update your connection. Mix It Up will move its channel point rewards and update linked commands. Any custom reward images must be uploaded again in Twitch..
+        /// </summary>
+        public static string TwitchMigrationPrompt {
+            get {
+                return ResourceManager.GetString("TwitchMigrationPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Twitch connection update stopped while updating the channel point reward &quot;{0}&quot;. Try again to resume. If it fails again, contact support with your application log before restoring a backup..
+        /// </summary>
+        public static string TwitchMigrationRewardFailed {
+            get {
+                return ResourceManager.GetString("TwitchMigrationRewardFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Twitch connection update stopped because Twitch rejected the description for &quot;{0}&quot;. Try again to edit the description and resume. Restoring an older backup will not restore deleted Twitch rewards..
+        /// </summary>
+        public static string TwitchMigrationRewardPaused {
+            get {
+                return ResourceManager.GetString("TwitchMigrationRewardPaused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Twitch rejected the description for the channel point reward &quot;{0}&quot;. Edit or clear the description below to continue (maximum 200 characters). You can cancel and continue later..
+        /// </summary>
+        public static string TwitchMigrationRewardPromptRejected {
+            get {
+                return ResourceManager.GetString("TwitchMigrationRewardPromptRejected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Signed in.
+        /// </summary>
+        public static string TwitchMigrationSignedIn {
+            get {
+                return ResourceManager.GetString("TwitchMigrationSignedIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reconnect to Twitch.
+        /// </summary>
+        public static string TwitchMigrationTitle {
+            get {
+                return ResourceManager.GetString("TwitchMigrationTitle", resourceCulture);
             }
         }
         
@@ -28593,6 +32002,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to UI Font.
+        /// </summary>
+        public static string UIFont {
+            get {
+                return ResourceManager.GetString("UIFont", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Ukrainian.
         /// </summary>
         public static string Ukrainian {
@@ -28618,61 +32036,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("UnableToStartAuthenticationSession", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Mix It Up could not start the local login listener because port {0} is already in use by another program. Please close any other program that may be using this port, including a second copy of Mix It Up, and then try again..
-        /// </summary>
-        public static string AuthenticationPortInUse {
-            get {
-                return ResourceManager.GetString("AuthenticationPortInUse", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Mix It Up could not start the local login listener because Windows is blocking port {0}. This is usually caused by a reserved port range from Hyper-V, WSL, or Docker. Please visit the Mix It Up Discord for assistance..
-        /// </summary>
-        public static string AuthenticationPortBlocked {
-            get {
-                return ResourceManager.GetString("AuthenticationPortBlocked", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Mix It Up could not open your web browser to complete the login. Copy the address below, paste it into your browser, and finish signing in there. This window will continue waiting for you..
-        /// </summary>
-        public static string AuthenticationBrowserLaunchFailed {
-            get {
-                return ResourceManager.GetString("AuthenticationBrowserLaunchFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The login was not completed in time and has been cancelled. Please try again..
-        /// </summary>
-        public static string AuthenticationTimedOut {
-            get {
-                return ResourceManager.GetString("AuthenticationTimedOut", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The login could not be completed. Check the Logs folder in your Mix It Up install directory for details, or visit the Mix It Up Discord for assistance..
-        /// </summary>
-        public static string AuthenticationFailedGeneric {
-            get {
-                return ResourceManager.GetString("AuthenticationFailedGeneric", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Mix It Up received your login but could not exchange it for an access token. Please try again, or visit the Mix It Up Discord for assistance..
-        /// </summary>
-        public static string AuthenticationTokenExchangeFailed {
-            get {
-                return ResourceManager.GetString("AuthenticationTokenExchangeFailed", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Unassigned.
         /// </summary>
@@ -28715,6 +32079,15 @@ namespace MixItUp.Base {
         public static string Undeafened {
             get {
                 return ResourceManager.GetString("Undeafened", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Underline.
+        /// </summary>
+        public static string Underline {
+            get {
+                return ResourceManager.GetString("Underline", resourceCulture);
             }
         }
         
@@ -28791,11 +32164,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Mix It Up has build in Command locking functionality which ensures
-        ///only 1 command type (Chat, Interactive, etc) can run at the same time
-        ///and ensures that each command finishes in the order it was run in.
-        ///This option will allow you to disable locking on this command. Be aware
-        ///that this could cause some unforeseen issues, so please use with caution..
+        ///   Looks up a localized string similar to Mix It Up has build in Command locking functionality which ensures only 1 command type (Chat, Interactive, etc) can run at the same time and ensures that each command finishes in the order it was run in. This option will allow you to disable locking on this command. Be aware that this could cause some unforeseen issues, so please use with caution..
         /// </summary>
         public static string UnlockCommandHelpText {
             get {
@@ -28809,6 +32178,15 @@ namespace MixItUp.Base {
         public static string UnmodUser {
             get {
                 return ResourceManager.GetString("UnmodUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unmute Audio Source.
+        /// </summary>
+        public static string UnmuteAudioSource {
+            get {
+                return ResourceManager.GetString("UnmuteAudioSource", resourceCulture);
             }
         }
         
@@ -28863,6 +32241,15 @@ namespace MixItUp.Base {
         public static string UnpinMessage {
             get {
                 return ResourceManager.GetString("UnpinMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Untimeout User.
+        /// </summary>
+        public static string UntimeoutUser {
+            get {
+                return ResourceManager.GetString("UntimeoutUser", resourceCulture);
             }
         }
         
@@ -28930,6 +32317,105 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Highlights.
+        /// </summary>
+        public static string UpdateHighlights {
+            get {
+                return ResourceManager.GetString("UpdateHighlights", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Don’t show this again.
+        /// </summary>
+        public static string UpdateHighlightsDontShowAgain {
+            get {
+                return ResourceManager.GetString("UpdateHighlightsDontShowAgain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finish.
+        /// </summary>
+        public static string UpdateHighlightsFinish {
+            get {
+                return ResourceManager.GetString("UpdateHighlightsFinish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to We can’t fit it ALL here! Click to view every change, every feature, every fix, every thing we&apos;ve done that keeps making Mix It Up even better..
+        /// </summary>
+        public static string UpdateHighlightsFullChangelogBody {
+            get {
+                return ResourceManager.GetString("UpdateHighlightsFullChangelogBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update was made possible by our Patreon members. Special thanks to.
+        /// </summary>
+        public static string UpdateHighlightsPatreonCredit {
+            get {
+                return ResourceManager.GetString("UpdateHighlightsPatreonCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1}.
+        /// </summary>
+        public static string UpdateHighlightsPosition {
+            get {
+                return ResourceManager.GetString("UpdateHighlightsPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mix It Up exists solely because of our Patreon members. If Mix It Up has made a difference in your stream, please consider becoming a member for as little as $1.
+        /// </summary>
+        public static string UpdateHighlightsSupportBody {
+            get {
+                return ResourceManager.GetString("UpdateHighlightsSupportBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Support Mix It Up on Patreon.
+        /// </summary>
+        public static string UpdateHighlightsSupportOnPatreon {
+            get {
+                return ResourceManager.GetString("UpdateHighlightsSupportOnPatreon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Support Mix It Up.
+        /// </summary>
+        public static string UpdateHighlightsSupportTitle {
+            get {
+                return ResourceManager.GetString("UpdateHighlightsSupportTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0}.
+        /// </summary>
+        public static string UpdateHighlightsVersion {
+            get {
+                return ResourceManager.GetString("UpdateHighlightsVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to View the full changelog.
+        /// </summary>
+        public static string UpdateHighlightsViewFullChangelog {
+            get {
+                return ResourceManager.GetString("UpdateHighlightsViewFullChangelog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Name.
         /// </summary>
         public static string UpdateName {
@@ -28953,6 +32439,15 @@ namespace MixItUp.Base {
         public static string UpdatePreviewProgramTooltip {
             get {
                 return ResourceManager.GetString("UpdatePreviewProgramTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update Ready.
+        /// </summary>
+        public static string UpdateReady {
+            get {
+                return ResourceManager.GetString("UpdateReady", resourceCulture);
             }
         }
         
@@ -29052,6 +32547,15 @@ namespace MixItUp.Base {
         public static string UseCommandLocks {
             get {
                 return ResourceManager.GetString("UseCommandLocks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Community Banned Words List.
+        /// </summary>
+        public static string UseCommunityBannedWordsList {
+            get {
+                return ResourceManager.GetString("UseCommunityBannedWordsList", resourceCulture);
             }
         }
         
@@ -29200,13 +32704,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Successful Imports: {0}
-        ///Pending Imports: {1}
-        ///Failed Imports: {2}
-        ///
-        ///Users who have not visited your channel yet while Mix It Up is running have their data import pending and will be successfully imported when they first visit.
-        ///
-        ///Failed imports could be due to invalid data or failure to find their information on the platform. Please contact support for further help with this if needed..
+        ///   Looks up a localized string similar to Successful Imports: {0} Pending Imports: {1} Failed Imports: {2}  Users who have not visited your channel yet while Mix It Up is running have their data import pending and will be successfully imported when they first visit.  Failed imports could be due to invalid data or failure to find their information on the platform. Please contact support for further help with this if needed..
         /// </summary>
         public static string UserImportResults {
             get {
@@ -29249,7 +32747,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("UserLeftChat", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to User Lookup.
         /// </summary>
@@ -29258,7 +32756,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("UserLookup", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to User Lookup Action: Missing username or ID.
         /// </summary>
@@ -29267,7 +32765,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("UserLookupActionMissingUsernameOrID", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Username or ID.
         /// </summary>
@@ -29276,7 +32774,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("UserLookupUsernameOrID", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to User Metrics.
         /// </summary>
@@ -29314,47 +32812,20 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Username Suggestions.
+        /// </summary>
+        public static string UsernameSuggestions {
+            get {
+                return ResourceManager.GetString("UsernameSuggestions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The user could not be found.
         /// </summary>
         public static string UserNotFound {
             get {
                 return ResourceManager.GetString("UserNotFound", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid command usage. Expected: {0}.
-        /// </summary>
-        public static string ChatCommandInvalidUsage {
-            get {
-                return ResourceManager.GetString("ChatCommandInvalidUsage", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The /{0} command is not supported on the selected platform.
-        /// </summary>
-        public static string ChatCommandNotSupportedOnPlatform {
-            get {
-                return ResourceManager.GetString("ChatCommandNotSupportedOnPlatform", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to {0} is not in chat and exists on more than one connected platform. Select a specific platform to target them..
-        /// </summary>
-        public static string ChatCommandUserOnMultiplePlatforms {
-            get {
-                return ResourceManager.GetString("ChatCommandUserOnMultiplePlatforms", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The Velora {0} action failed. See the log for details..
-        /// </summary>
-        public static string VeloraModerationActionFailed {
-            get {
-                return ResourceManager.GetString("VeloraModerationActionFailed", resourceCulture);
             }
         }
         
@@ -29773,11 +33244,821 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Variables.
+        /// </summary>
+        public static string Variables {
+            get {
+                return ResourceManager.GetString("Variables", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Variable Value.
         /// </summary>
         public static string VariableValue {
             get {
                 return ResourceManager.GetString("VariableValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VConnect.
+        /// </summary>
+        public static string VConnect {
+            get {
+                return ResourceManager.GetString("VConnect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An asset must be selected.
+        /// </summary>
+        public static string VConnectActionMissingAsset {
+            get {
+                return ResourceManager.GetString("VConnectActionMissingAsset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A channel must be entered.
+        /// </summary>
+        public static string VConnectActionMissingChannel {
+            get {
+                return ResourceManager.GetString("VConnectActionMissingChannel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A trigger must be selected.
+        /// </summary>
+        public static string VConnectActionMissingTrigger {
+            get {
+                return ResourceManager.GetString("VConnectActionMissingTrigger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asset.
+        /// </summary>
+        public static string VConnectAsset {
+            get {
+                return ResourceManager.GetString("VConnectAsset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asset Despawned.
+        /// </summary>
+        public static string VConnectAssetDespawned {
+            get {
+                return ResourceManager.GetString("VConnectAssetDespawned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asset Hit.
+        /// </summary>
+        public static string VConnectAssetHit {
+            get {
+                return ResourceManager.GetString("VConnectAssetHit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Asset Spawned.
+        /// </summary>
+        public static string VConnectAssetSpawned {
+            get {
+                return ResourceManager.GetString("VConnectAssetSpawned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connected to {0}.
+        /// </summary>
+        public static string VConnectConnectedTo {
+            get {
+                return ResourceManager.GetString("VConnectConnectedTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to connect to VConnect. Make sure it is running with its WebSocket server turned on..
+        /// </summary>
+        public static string VConnectConnectionFailed {
+            get {
+                return ResourceManager.GetString("VConnectConnectionFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mix It Up could not connect to VConnect on port {0}. Make sure VConnect is running, that its WebSocket server is turned on, and that this port matches the one VConnect is serving on..
+        /// </summary>
+        public static string VConnectConnectionFailedToPort {
+            get {
+                return ResourceManager.GetString("VConnectConnectionFailedToPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VConnect is a streaming overlay and automation tool built around a visual node editor. Connecting it lets your commands fire VConnect triggers and send custom messages into a graph, and lets anything happening in VConnect run a command here..
+        /// </summary>
+        public static string VConnectInfo {
+            get {
+                return ResourceManager.GetString("VConnectInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arguments.
+        /// </summary>
+        public static string VConnectMessageArguments {
+            get {
+                return ResourceManager.GetString("VConnectMessageArguments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One argument per line, sent to the On WebSocket Receive nodes listening on this channel. A line that is valid JSON on its own is sent as that value, so 42 arrives as a number and true as a flag. Everything else is sent as text..
+        /// </summary>
+        public static string VConnectMessageArgumentsInfo {
+            get {
+                return ResourceManager.GetString("VConnectMessageArgumentsInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Channel.
+        /// </summary>
+        public static string VConnectMessageChannel {
+            get {
+                return ResourceManager.GetString("VConnectMessageChannel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Message Received.
+        /// </summary>
+        public static string VConnectMessageReceived {
+            get {
+                return ResourceManager.GetString("VConnectMessageReceived", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VConnect is not connected.
+        /// </summary>
+        public static string VConnectNotConnected {
+            get {
+                return ResourceManager.GetString("VConnectNotConnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the port number VConnect is serving on, between 1 and 65535..
+        /// </summary>
+        public static string VConnectPortNumberInvalid {
+            get {
+                return ResourceManager.GetString("VConnectPortNumberInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VConnect did not answer in time..
+        /// </summary>
+        public static string VConnectRequestTimedOut {
+            get {
+                return ResourceManager.GetString("VConnectRequestTimedOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Screenshot File Path (Optional).
+        /// </summary>
+        public static string VConnectScreenshotFilePath {
+            get {
+                return ResourceManager.GetString("VConnectScreenshotFilePath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Leave this empty to look the asset up without its preview image. With a path set, the preview is saved there as a PNG. VConnect only renders previews for 3D, VRM and PNG assets..
+        /// </summary>
+        public static string VConnectScreenshotFilePathInfo {
+            get {
+                return ResourceManager.GetString("VConnectScreenshotFilePathInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trigger.
+        /// </summary>
+        public static string VConnectTrigger {
+            get {
+                return ResourceManager.GetString("VConnectTrigger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trigger Activated.
+        /// </summary>
+        public static string VConnectTriggerActivated {
+            get {
+                return ResourceManager.GetString("VConnectTriggerActivated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trigger Ended.
+        /// </summary>
+        public static string VConnectTriggerEnded {
+            get {
+                return ResourceManager.GetString("VConnectTriggerEnded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn on the WebSocket server in VConnect&apos;s WebSocket settings before connecting, then enter the port it is serving on below..
+        /// </summary>
+        public static string VConnectWebSocketServerRequired {
+            get {
+                return ResourceManager.GetString("VConnectWebSocketServerRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to veadotube.
+        /// </summary>
+        public static string Veadotube {
+            get {
+                return ResourceManager.GetString("Veadotube", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An avatar state must be selected.
+        /// </summary>
+        public static string VeadotubeActionMissingState {
+            get {
+                return ResourceManager.GetString("VeadotubeActionMissingState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Avatar State.
+        /// </summary>
+        public static string VeadotubeAvatarState {
+            get {
+                return ResourceManager.GetString("VeadotubeAvatarState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Avatar State Changed.
+        /// </summary>
+        public static string VeadotubeAvatarStateChanged {
+            get {
+                return ResourceManager.GetString("VeadotubeAvatarStateChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connected to {0} at {1}.
+        /// </summary>
+        public static string VeadotubeConnectedTo {
+            get {
+                return ResourceManager.GetString("VeadotubeConnectedTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to connect to veadotube. Make sure it is running with its WebSocket server turned on..
+        /// </summary>
+        public static string VeadotubeConnectionFailed {
+            get {
+                return ResourceManager.GetString("VeadotubeConnectionFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mix It Up could not connect to veadotube at {0}. Make sure veadotube is running with the WebSocket server turned on in its program settings. If you typed an address in below, clear it out and try again so Mix It Up can find veadotube itself..
+        /// </summary>
+        public static string VeadotubeConnectionFailedToAddress {
+            get {
+                return ResourceManager.GetString("VeadotubeConnectionFailedToAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to veadotube is a PNGtuber app that swaps between still images of your character as you talk. Connecting it lets your commands change the avatar state, and lets a state change run a command. Mix It Up finds veadotube on its own, so there is nothing to type in..
+        /// </summary>
+        public static string VeadotubeInfo {
+            get {
+                return ResourceManager.GetString("VeadotubeInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mix It Up could not find a running copy of veadotube. Open veadotube, turn on the WebSocket server in its program settings, then try connecting again..
+        /// </summary>
+        public static string VeadotubeInstanceNotFound {
+            get {
+                return ResourceManager.GetString("VeadotubeInstanceNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Address (Optional).
+        /// </summary>
+        public static string VeadotubeManualAddress {
+            get {
+                return ResourceManager.GetString("VeadotubeManualAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The address you entered is not a valid address and port. Use the one veadotube shows next to &quot;serving at&quot;, such as 127.0.0.1:2424, or clear the box so Mix It Up can find veadotube itself..
+        /// </summary>
+        public static string VeadotubeManualAddressInvalid {
+            get {
+                return ResourceManager.GetString("VeadotubeManualAddressInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to veadotube is not connected.
+        /// </summary>
+        public static string VeadotubeNotConnected {
+            get {
+                return ResourceManager.GetString("VeadotubeNotConnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Push-To-Talk.
+        /// </summary>
+        public static string VeadotubePushToTalk {
+            get {
+                return ResourceManager.GetString("VeadotubePushToTalk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Push-To-Talk Changed.
+        /// </summary>
+        public static string VeadotubePushToTalkChanged {
+            get {
+                return ResourceManager.GetString("VeadotubePushToTalkChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The push-to-talk action needs &quot;use websocket&quot; turned on under push-to-talk in veadotube&apos;s microphone settings. Remove any push-to-talk keyboard shortcut as well, because a shortcut overrides anything Mix It Up sends..
+        /// </summary>
+        public static string VeadotubePushToTalkRequiresWebSocket {
+            get {
+                return ResourceManager.GetString("VeadotubePushToTalkRequiresWebSocket", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This copy of veadotube is older than version 2.1. Toggling avatar states and every push-to-talk action will do nothing until you update..
+        /// </summary>
+        public static string VeadotubeVersionTooOldWarning {
+            get {
+                return ResourceManager.GetString("VeadotubeVersionTooOldWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn on the WebSocket server in veadotube&apos;s program settings before connecting. Its address changes every time veadotube starts, which is why Mix It Up reads it for you..
+        /// </summary>
+        public static string VeadotubeWebSocketServerRequired {
+            get {
+                return ResourceManager.GetString("VeadotubeWebSocketServerRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora.
+        /// </summary>
+        public static string Velora {
+            get {
+                return ResourceManager.GetString("Velora", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a profile image for your bot. Velora recommends a square image, 512x512 pixels or larger - JPEG, PNG, GIF, or WebP under 5 MB..
+        /// </summary>
+        public static string VeloraBotAvatarPrompt {
+            get {
+                return ResourceManager.GetString("VeloraBotAvatarPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to upload the bot profile image: {0}.
+        /// </summary>
+        public static string VeloraBotAvatarUploadFailed {
+            get {
+                return ResourceManager.GetString("VeloraBotAvatarUploadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to connect the Velora bot: {0}.
+        /// </summary>
+        public static string VeloraBotConnectFailed {
+            get {
+                return ResourceManager.GetString("VeloraBotConnectFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to create the Velora bot: {0}.
+        /// </summary>
+        public static string VeloraBotCreateFailed {
+            get {
+                return ResourceManager.GetString("VeloraBotCreateFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create a new bot....
+        /// </summary>
+        public static string VeloraBotCreateNewBotOption {
+            get {
+                return ResourceManager.GetString("VeloraBotCreateNewBotOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change profile image....
+        /// </summary>
+        public static string VeloraBotEditChangeAvatar {
+            get {
+                return ResourceManager.GetString("VeloraBotEditChangeAvatar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What would you like to edit?.
+        /// </summary>
+        public static string VeloraBotEditPrompt {
+            get {
+                return ResourceManager.GetString("VeloraBotEditPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rename bot....
+        /// </summary>
+        public static string VeloraBotEditRenameBot {
+            get {
+                return ResourceManager.GetString("VeloraBotEditRenameBot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a name for your new Velora bot.
+        /// </summary>
+        public static string VeloraBotEnterBotName {
+            get {
+                return ResourceManager.GetString("VeloraBotEnterBotName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mix It Up was unable to connect the Velora bot. Please try again..
+        /// </summary>
+        public static string VeloraBotFailedToConnect {
+            get {
+                return ResourceManager.GetString("VeloraBotFailedToConnect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora bot names must be 3-20 characters and can only contain letters, numbers, and underscores..
+        /// </summary>
+        public static string VeloraBotNameRequirements {
+            get {
+                return ResourceManager.GetString("VeloraBotNameRequirements", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The bot name &apos;{0}&apos; is not available on Velora..
+        /// </summary>
+        public static string VeloraBotNameUnavailable {
+            get {
+                return ResourceManager.GetString("VeloraBotNameUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Velora bot is no longer connected to Mix It Up. Please set it up again from the Accounts page..
+        /// </summary>
+        public static string VeloraBotNotConnected {
+            get {
+                return ResourceManager.GetString("VeloraBotNotConnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to rename the Velora bot: {0}.
+        /// </summary>
+        public static string VeloraBotRenameFailed {
+            get {
+                return ResourceManager.GetString("VeloraBotRenameFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora only allows a bot to be renamed once every 90 days, and this bot&apos;s name was changed too recently..
+        /// </summary>
+        public static string VeloraBotRenameOnCooldown {
+            get {
+                return ResourceManager.GetString("VeloraBotRenameOnCooldown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select the Velora bot for Mix It Up to chat as.
+        /// </summary>
+        public static string VeloraBotSelectBotPrompt {
+            get {
+                return ResourceManager.GetString("VeloraBotSelectBotPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora bot setup was canceled..
+        /// </summary>
+        public static string VeloraBotSetupCanceled {
+            get {
+                return ResourceManager.GetString("VeloraBotSetupCanceled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora handles bots differently than other platforms: there is no separate bot account to log in with. Set Up Bot creates or selects a bot that lives under your Velora streamer account..
+        /// </summary>
+        public static string VeloraBotSetupNote {
+            get {
+                return ResourceManager.GetString("VeloraBotSetupNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect your Velora streamer account before setting up the bot..
+        /// </summary>
+        public static string VeloraBotStreamerAccountRequired {
+            get {
+                return ResourceManager.GetString("VeloraBotStreamerAccountRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Cheered.
+        /// </summary>
+        public static string VeloraChannelCheered {
+            get {
+                return ResourceManager.GetString("VeloraChannelCheered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Followed.
+        /// </summary>
+        public static string VeloraChannelFollowed {
+            get {
+                return ResourceManager.GetString("VeloraChannelFollowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Mass Subscription Gifted.
+        /// </summary>
+        public static string VeloraChannelMassSubscriptionsGifted {
+            get {
+                return ResourceManager.GetString("VeloraChannelMassSubscriptionsGifted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Points.
+        /// </summary>
+        public static string VeloraChannelPoints {
+            get {
+                return ResourceManager.GetString("VeloraChannelPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Points Command.
+        /// </summary>
+        public static string VeloraChannelPointsCommand {
+            get {
+                return ResourceManager.GetString("VeloraChannelPointsCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Points Redeemed.
+        /// </summary>
+        public static string VeloraChannelPointsRedeemed {
+            get {
+                return ResourceManager.GetString("VeloraChannelPointsRedeemed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Raided.
+        /// </summary>
+        public static string VeloraChannelRaided {
+            get {
+                return ResourceManager.GetString("VeloraChannelRaided", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Resubscribed.
+        /// </summary>
+        public static string VeloraChannelResubscribed {
+            get {
+                return ResourceManager.GetString("VeloraChannelResubscribed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Stream Start.
+        /// </summary>
+        public static string VeloraChannelStreamStart {
+            get {
+                return ResourceManager.GetString("VeloraChannelStreamStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Stream Stop.
+        /// </summary>
+        public static string VeloraChannelStreamStop {
+            get {
+                return ResourceManager.GetString("VeloraChannelStreamStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Subscribed.
+        /// </summary>
+        public static string VeloraChannelSubscribed {
+            get {
+                return ResourceManager.GetString("VeloraChannelSubscribed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Subscription Gifted.
+        /// </summary>
+        public static string VeloraChannelSubscriptionGifted {
+            get {
+                return ResourceManager.GetString("VeloraChannelSubscriptionGifted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Channel Updated.
+        /// </summary>
+        public static string VeloraChannelUpdated {
+            get {
+                return ResourceManager.GetString("VeloraChannelUpdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Cheered.
+        /// </summary>
+        public static string VeloraCheered {
+            get {
+                return ResourceManager.GetString("VeloraCheered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Bot.
+        /// </summary>
+        public static string VeloraEditBot {
+            get {
+                return ResourceManager.GetString("VeloraEditBot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Velora {0} action failed. See the log for details..
+        /// </summary>
+        public static string VeloraModerationActionFailed {
+            get {
+                return ResourceManager.GetString("VeloraModerationActionFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter 2–6 options, one per line, and a duration of 15–3600 seconds. Results: $velorapoll and $velorapollid..
+        /// </summary>
+        public static string VeloraPollSettingsHint {
+            get {
+                return ResourceManager.GetString("VeloraPollSettingsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove Bot.
+        /// </summary>
+        public static string VeloraRemoveBot {
+            get {
+                return ResourceManager.GetString("VeloraRemoveBot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set Up Bot.
+        /// </summary>
+        public static string VeloraSetUpBot {
+            get {
+                return ResourceManager.GetString("VeloraSetUpBot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velora Subscriptions.
+        /// </summary>
+        public static string VeloraSubscriptions {
+            get {
+                return ResourceManager.GetString("VeloraSubscriptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velum Avatars.
+        /// </summary>
+        public static string VelumAvatars {
+            get {
+                return ResourceManager.GetString("VelumAvatars", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velum Avatars connects to the WebSocket server in Velum Studio. Install Velum Avatars from the Studio Gallery and add an Avatar layer to use it in a command..
+        /// </summary>
+        public static string VelumAvatarsInfo {
+            get {
+                return ResourceManager.GetString("VelumAvatarsInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Velum Studio.
+        /// </summary>
+        public static string VelumStudio {
+            get {
+                return ResourceManager.GetString("VelumStudio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Certificate fingerprint (optional).
+        /// </summary>
+        public static string VelumStudioFingerprint {
+            get {
+                return ResourceManager.GetString("VelumStudioFingerprint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remote connections require an authentication token. Local connections find the token automatically. Leave the address blank to discover a local instance..
+        /// </summary>
+        public static string VelumStudioInfo {
+            get {
+                return ResourceManager.GetString("VelumStudioInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use a ws:// or wss:// address. If provided, the certificate fingerprint must contain 64 hexadecimal characters..
+        /// </summary>
+        public static string VelumStudioInvalidConnection {
+            get {
+                return ResourceManager.GetString("VelumStudioInvalidConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Authentication token (remote only).
+        /// </summary>
+        public static string VelumStudioToken {
+            get {
+                return ResourceManager.GetString("VelumStudioToken", resourceCulture);
             }
         }
         
@@ -29967,6 +34248,24 @@ namespace MixItUp.Base {
         public static string VIPExclusive {
             get {
                 return ResourceManager.GetString("VIPExclusive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VIPs.
+        /// </summary>
+        public static string VIPs {
+            get {
+                return ResourceManager.GetString("VIPs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to $uservipremainingseconds gives the seconds until scheduled Twitch VIP removal, or 0 when none remain..
+        /// </summary>
+        public static string VIPTimeRemainingHelp {
+            get {
+                return ResourceManager.GetString("VIPTimeRemainingHelp", resourceCulture);
             }
         }
         
@@ -30174,6 +34473,393 @@ namespace MixItUp.Base {
         public static string VolumeUp {
             get {
                 return ResourceManager.GetString("VolumeUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone.
+        /// </summary>
+        public static string VPZone {
+            get {
+                return ResourceManager.GetString("VPZone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Ambassador.
+        /// </summary>
+        public static string VPZoneAmbassador {
+            get {
+                return ResourceManager.GetString("VPZoneAmbassador", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone rejected the chat announcement. Check the log for details..
+        /// </summary>
+        public static string VPZoneAnnouncementFailed {
+            get {
+                return ResourceManager.GetString("VPZoneAnnouncementFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Cheered.
+        /// </summary>
+        public static string VPZoneChannelCheered {
+            get {
+                return ResourceManager.GetString("VPZoneChannelCheered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Clip Created.
+        /// </summary>
+        public static string VPZoneChannelClipCreated {
+            get {
+                return ResourceManager.GetString("VPZoneChannelClipCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Followed.
+        /// </summary>
+        public static string VPZoneChannelFollowed {
+            get {
+                return ResourceManager.GetString("VPZoneChannelFollowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Mass Subscription Gifted.
+        /// </summary>
+        public static string VPZoneChannelMassSubscriptionsGifted {
+            get {
+                return ResourceManager.GetString("VPZoneChannelMassSubscriptionsGifted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to delete the VPZone channel point reward.
+        /// </summary>
+        public static string VPZoneChannelPointRewardDeleteFailed {
+            get {
+                return ResourceManager.GetString("VPZoneChannelPointRewardDeleteFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Points.
+        /// </summary>
+        public static string VPZoneChannelPoints {
+            get {
+                return ResourceManager.GetString("VPZoneChannelPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Points Command.
+        /// </summary>
+        public static string VPZoneChannelPointsCommand {
+            get {
+                return ResourceManager.GetString("VPZoneChannelPointsCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to grant VPZone channel points. A channel-bound API key with the grant scope is required..
+        /// </summary>
+        public static string VPZoneChannelPointsGrantFailed {
+            get {
+                return ResourceManager.GetString("VPZoneChannelPointsGrantFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That user has no VPZone account on record.
+        /// </summary>
+        public static string VPZoneChannelPointsGrantNoUser {
+            get {
+                return ResourceManager.GetString("VPZoneChannelPointsGrantNoUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Points Redeemed.
+        /// </summary>
+        public static string VPZoneChannelPointsRedeemed {
+            get {
+                return ResourceManager.GetString("VPZoneChannelPointsRedeemed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Raided.
+        /// </summary>
+        public static string VPZoneChannelRaided {
+            get {
+                return ResourceManager.GetString("VPZoneChannelRaided", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Resubscribed.
+        /// </summary>
+        public static string VPZoneChannelResubscribed {
+            get {
+                return ResourceManager.GetString("VPZoneChannelResubscribed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Shoutout.
+        /// </summary>
+        public static string VPZoneChannelShoutout {
+            get {
+                return ResourceManager.GetString("VPZoneChannelShoutout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Stream Start.
+        /// </summary>
+        public static string VPZoneChannelStreamStart {
+            get {
+                return ResourceManager.GetString("VPZoneChannelStreamStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Stream Stop.
+        /// </summary>
+        public static string VPZoneChannelStreamStop {
+            get {
+                return ResourceManager.GetString("VPZoneChannelStreamStop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Subscribed.
+        /// </summary>
+        public static string VPZoneChannelSubscribed {
+            get {
+                return ResourceManager.GetString("VPZoneChannelSubscribed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Subscription Gifted.
+        /// </summary>
+        public static string VPZoneChannelSubscriptionGifted {
+            get {
+                return ResourceManager.GetString("VPZoneChannelSubscriptionGifted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Channel Updated.
+        /// </summary>
+        public static string VPZoneChannelUpdated {
+            get {
+                return ResourceManager.GetString("VPZoneChannelUpdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to connect to the VPZone chat gateway.
+        /// </summary>
+        public static string VPZoneChatSocketConnectFailed {
+            get {
+                return ResourceManager.GetString("VPZoneChatSocketConnectFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No VPZone channel is available for the chat connection.
+        /// </summary>
+        public static string VPZoneChatSocketNoChannel {
+            get {
+                return ResourceManager.GetString("VPZoneChatSocketNoChannel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Cheered.
+        /// </summary>
+        public static string VPZoneCheered {
+            get {
+                return ResourceManager.GetString("VPZoneCheered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Founder.
+        /// </summary>
+        public static string VPZoneFounder {
+            get {
+                return ResourceManager.GetString("VPZoneFounder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone rejected the message: {0}.
+        /// </summary>
+        public static string VPZoneMessageRejected {
+            get {
+                return ResourceManager.GetString("VPZoneMessageRejected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The VPZone {0} action failed. Check the log for details..
+        /// </summary>
+        public static string VPZoneModerationActionFailed {
+            get {
+                return ResourceManager.GetString("VPZoneModerationActionFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone does not support changing moderators from an app. Use the VPZone website instead..
+        /// </summary>
+        public static string VPZoneModUserUnsupported {
+            get {
+                return ResourceManager.GetString("VPZoneModUserUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Pixels.
+        /// </summary>
+        public static string VPZonePixels {
+            get {
+                return ResourceManager.GetString("VPZonePixels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZ+ Member.
+        /// </summary>
+        public static string VPZonePlus {
+            get {
+                return ResourceManager.GetString("VPZonePlus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to the connection is not signed in.
+        /// </summary>
+        public static string VPZoneSendErrorAuthRequired {
+            get {
+                return ResourceManager.GetString("VPZoneSendErrorAuthRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to this account is banned from the channel.
+        /// </summary>
+        public static string VPZoneSendErrorBanned {
+            get {
+                return ResourceManager.GetString("VPZoneSendErrorBanned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to the message contained a blocked word.
+        /// </summary>
+        public static string VPZoneSendErrorBannedWord {
+            get {
+                return ResourceManager.GetString("VPZoneSendErrorBannedWord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to the message was held by the channel&apos;s content filter.
+        /// </summary>
+        public static string VPZoneSendErrorCozyFiltered {
+            get {
+                return ResourceManager.GetString("VPZoneSendErrorCozyFiltered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to the channel is in emote-only mode.
+        /// </summary>
+        public static string VPZoneSendErrorEmoteOnly {
+            get {
+                return ResourceManager.GetString("VPZoneSendErrorEmoteOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to the channel is in followers-only mode.
+        /// </summary>
+        public static string VPZoneSendErrorFollowersOnly {
+            get {
+                return ResourceManager.GetString("VPZoneSendErrorFollowersOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to messages are being sent too quickly.
+        /// </summary>
+        public static string VPZoneSendErrorRateLimited {
+            get {
+                return ResourceManager.GetString("VPZoneSendErrorRateLimited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to slow mode is on, try again in {0} seconds.
+        /// </summary>
+        public static string VPZoneSendErrorSlowMode {
+            get {
+                return ResourceManager.GetString("VPZoneSendErrorSlowMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to the channel is in subscribers-only mode.
+        /// </summary>
+        public static string VPZoneSendErrorSubsOnly {
+            get {
+                return ResourceManager.GetString("VPZoneSendErrorSubsOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VPZone Subscriptions.
+        /// </summary>
+        public static string VPZoneSubscriptions {
+            get {
+                return ResourceManager.GetString("VPZoneSubscriptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The VPZone event callback address is unavailable.
+        /// </summary>
+        public static string VPZoneWebhookCallbackUnavailable {
+            get {
+                return ResourceManager.GetString("VPZoneWebhookCallbackUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to remove the VPZone event callback.
+        /// </summary>
+        public static string VPZoneWebhookDeleteFailed {
+            get {
+                return ResourceManager.GetString("VPZoneWebhookDeleteFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to register the VPZone event callback.
+        /// </summary>
+        public static string VPZoneWebhookRegistrationFailed {
+            get {
+                return ResourceManager.GetString("VPZoneWebhookRegistrationFailed", resourceCulture);
             }
         }
         
@@ -30421,6 +35107,321 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Warudo.
+        /// </summary>
+        public static string Warudo {
+            get {
+                return ResourceManager.GetString("Warudo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disable expression.
+        /// </summary>
+        public static string WarudoActionDisableExpression {
+            get {
+                return ResourceManager.GetString("WarudoActionDisableExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable expression.
+        /// </summary>
+        public static string WarudoActionEnableExpression {
+            get {
+                return ResourceManager.GetString("WarudoActionEnableExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get asset state.
+        /// </summary>
+        public static string WarudoActionGetAssetState {
+            get {
+                return ResourceManager.GetString("WarudoActionGetAssetState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get expression state.
+        /// </summary>
+        public static string WarudoActionGetExpressionState {
+            get {
+                return ResourceManager.GetString("WarudoActionGetExpressionState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hide asset.
+        /// </summary>
+        public static string WarudoActionHideAsset {
+            get {
+                return ResourceManager.GetString("WarudoActionHideAsset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run blueprint trigger.
+        /// </summary>
+        public static string WarudoActionRunBlueprintTrigger {
+            get {
+                return ResourceManager.GetString("WarudoActionRunBlueprintTrigger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send custom JSON (advanced).
+        /// </summary>
+        public static string WarudoActionSendJson {
+            get {
+                return ResourceManager.GetString("WarudoActionSendJson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set position.
+        /// </summary>
+        public static string WarudoActionSetPosition {
+            get {
+                return ResourceManager.GetString("WarudoActionSetPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set rotation.
+        /// </summary>
+        public static string WarudoActionSetRotation {
+            get {
+                return ResourceManager.GetString("WarudoActionSetRotation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set scale.
+        /// </summary>
+        public static string WarudoActionSetScale {
+            get {
+                return ResourceManager.GetString("WarudoActionSetScale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show asset.
+        /// </summary>
+        public static string WarudoActionShowAsset {
+            get {
+                return ResourceManager.GetString("WarudoActionShowAsset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Toggle expression.
+        /// </summary>
+        public static string WarudoActionToggleExpression {
+            get {
+                return ResourceManager.GetString("WarudoActionToggleExpression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Toggle asset visibility.
+        /// </summary>
+        public static string WarudoActionToggleVisibility {
+            get {
+                return ResourceManager.GetString("WarudoActionToggleVisibility", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Read the selected asset&apos;s state in later actions with $warudoassetname and $warudovisible..
+        /// </summary>
+        public static string WarudoAssetHelp {
+            get {
+                return ResourceManager.GetString("WarudoAssetHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scene asset.
+        /// </summary>
+        public static string WarudoAssetLabel {
+            get {
+                return ResourceManager.GetString("WarudoAssetLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Character.
+        /// </summary>
+        public static string WarudoCharacterLabel {
+            get {
+                return ResourceManager.GetString("WarudoCharacterLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connected to {0}. Found {1} assets, {2} expressions and {3} blueprint triggers..
+        /// </summary>
+        public static string WarudoConnectedScene {
+            get {
+                return ResourceManager.GetString("WarudoConnectedScene", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use $warudoexpressionactive in a later action to check the selected expression..
+        /// </summary>
+        public static string WarudoExpressionHelp {
+            get {
+                return ResourceManager.GetString("WarudoExpressionHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expression.
+        /// </summary>
+        public static string WarudoExpressionLabel {
+            get {
+                return ResourceManager.GetString("WarudoExpressionLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Warudo on this PC and select Connect. Mix It Up installs its scene controls and reads the open scene..
+        /// </summary>
+        public static string WarudoInfo {
+            get {
+                return ResourceManager.GetString("WarudoInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a WebSocket address starting with ws:// or wss://..
+        /// </summary>
+        public static string WarudoInvalidAddress {
+            get {
+                return ResourceManager.GetString("WarudoInvalidAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid JSON message..
+        /// </summary>
+        public static string WarudoInvalidMessage {
+            get {
+                return ResourceManager.GetString("WarudoInvalidMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a target and complete the fields for this action..
+        /// </summary>
+        public static string WarudoInvalidSelection {
+            get {
+                return ResourceManager.GetString("WarudoInvalidSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to JSON message.
+        /// </summary>
+        public static string WarudoJsonMessage {
+            get {
+                return ResourceManager.GetString("WarudoJsonMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Place special identifiers inside JSON strings..
+        /// </summary>
+        public static string WarudoMessageHelp {
+            get {
+                return ResourceManager.GetString("WarudoMessageHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading the open Warudo scene….
+        /// </summary>
+        public static string WarudoReadingScene {
+            get {
+                return ResourceManager.GetString("WarudoReadingScene", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remote connections support custom JSON. Scene pickers require Warudo on this PC..
+        /// </summary>
+        public static string WarudoRemoteMode {
+            get {
+                return ResourceManager.GetString("WarudoRemoteMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} ({1} assets, {2} triggers).
+        /// </summary>
+        public static string WarudoSceneSummary {
+            get {
+                return ResourceManager.GetString("WarudoSceneSummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warudo did not reply. Check that Playground has finished loading the scene controls, then refresh..
+        /// </summary>
+        public static string WarudoSceneTimeout {
+            get {
+                return ResourceManager.GetString("WarudoSceneTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect to Warudo in Services to load the open scene..
+        /// </summary>
+        public static string WarudoSetupNeeded {
+            get {
+                return ResourceManager.GetString("WarudoSetupNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Warudo on this PC and use its localhost address for scene controls..
+        /// </summary>
+        public static string WarudoStartLocal {
+            get {
+                return ResourceManager.GetString("WarudoStartLocal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose an On WebSocket Action node with no data from an enabled blueprint..
+        /// </summary>
+        public static string WarudoTriggerHelp {
+            get {
+                return ResourceManager.GetString("WarudoTriggerHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Blueprint trigger.
+        /// </summary>
+        public static string WarudoTriggerLabel {
+            get {
+                return ResourceManager.GetString("WarudoTriggerLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter absolute local X, Y and Z values. Rotation uses degrees..
+        /// </summary>
+        public static string WarudoVectorHelp {
+            get {
+                return ResourceManager.GetString("WarudoVectorHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Watching Now.
         /// </summary>
         public static string WatchingNow {
@@ -30664,11 +35665,7 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Whispers are supported on Twitch, but are highly discouraged from being used. Twitch does not intend
-        ///whispers to be used as a form of automated communication. There are severe restrictions placed on the
-        ///amount of whispers that can be sent in a timeline that make it very impractical for use, as well as spam
-        ///preventative measures if the user is not on your friends list on Twitch. So although you can send whispers
-        ///via Twitch, it&apos;s a &quot;your mileage may vary&quot; situation..
+        ///   Looks up a localized string similar to Whispers are supported on Twitch, but are highly discouraged from being used. Twitch does not intend whispers to be used as a form of automated communication. There are severe restrictions placed on the amount of whispers that can be sent in a timeline that make it very impractical for use, as well as spam preventative measures if the user is not on your friends list on Twitch. So although you can send whispers via Twitch, it&apos;s a &quot;your mileage may vary&quot; situation..
         /// </summary>
         public static string WhisperTooltip {
             get {
@@ -30718,6 +35715,15 @@ namespace MixItUp.Base {
         public static string Width {
             get {
                 return ResourceManager.GetString("Width", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wiki.
+        /// </summary>
+        public static string Wiki {
+            get {
+                return ResourceManager.GetString("Wiki", resourceCulture);
             }
         }
         
@@ -30952,6 +35958,15 @@ namespace MixItUp.Base {
         public static string WordScramble {
             get {
                 return ResourceManager.GetString("WordScramble", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Word Wrap.
+        /// </summary>
+        public static string WordWrap {
+            get {
+                return ResourceManager.GetString("WordWrap", resourceCulture);
             }
         }
         
@@ -31397,6 +36412,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to YouTube Jewels.
+        /// </summary>
+        public static string YouTubeJewels {
+            get {
+                return ResourceManager.GetString("YouTubeJewels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to YouTube Member.
         /// </summary>
         public static string YouTubeMember {
@@ -31591,2273 +36615,6 @@ namespace MixItUp.Base {
         public static string ZoomOutUp {
             get {
                 return ResourceManager.GetString("ZoomOutUp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add File To Queue.
-        /// </summary>
-        public static string MusicPlayerAddFileToQueue {
-            get {
-                return ResourceManager.GetString("MusicPlayerAddFileToQueue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add Folder To Queue.
-        /// </summary>
-        public static string MusicPlayerAddFolderToQueue {
-            get {
-                return ResourceManager.GetString("MusicPlayerAddFolderToQueue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add Playlist To Queue.
-        /// </summary>
-        public static string MusicPlayerAddPlaylistToQueue {
-            get {
-                return ResourceManager.GetString("MusicPlayerAddPlaylistToQueue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Are you sure you want to clear the music queue?.
-        /// </summary>
-        public static string MusicPlayerClearQueueConfirmation {
-            get {
-                return ResourceManager.GetString("MusicPlayerClearQueueConfirmation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Export Queue As M3U Playlist.
-        /// </summary>
-        public static string MusicPlayerExportQueueAsPlaylist {
-            get {
-                return ResourceManager.GetString("MusicPlayerExportQueueAsPlaylist", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to M3U Playlist|*.m3u.
-        /// </summary>
-        public static string MusicPlayerM3UPlaylistFileFormatFilter {
-            get {
-                return ResourceManager.GetString("MusicPlayerM3UPlaylistFileFormatFilter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Playlist Files|*.m3u;*.m3u8|All files (*.*)|*.*.
-        /// </summary>
-        public static string MusicPlayerPlaylistFileFormatFilter {
-            get {
-                return ResourceManager.GetString("MusicPlayerPlaylistFileFormatFilter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Use the buttons below to add files, folders, or playlists to the queue.
-        /// </summary>
-        public static string MusicPlayerQueueEmptyHint {
-            get {
-                return ResourceManager.GetString("MusicPlayerQueueEmptyHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Remove From Queue.
-        /// </summary>
-        public static string MusicPlayerRemoveFromQueue {
-            get {
-                return ResourceManager.GetString("MusicPlayerRemoveFromQueue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Now Playing.
-        /// </summary>
-        public static string NowPlaying {
-            get {
-                return ResourceManager.GetString("NowPlaying", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Output &amp; Commands.
-        /// </summary>
-        public static string OutputAndCommands {
-            get {
-                return ResourceManager.GetString("OutputAndCommands", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Queue.
-        /// </summary>
-        public static string Queue {
-            get {
-                return ResourceManager.GetString("Queue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Repeat.
-        /// </summary>
-        public static string Repeat {
-            get {
-                return ResourceManager.GetString("Repeat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Repeat Off.
-        /// </summary>
-        public static string RepeatOff {
-            get {
-                return ResourceManager.GetString("RepeatOff", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Repeat On.
-        /// </summary>
-        public static string RepeatOn {
-            get {
-                return ResourceManager.GetString("RepeatOn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Repeat Toggle.
-        /// </summary>
-        public static string RepeatToggle {
-            get {
-                return ResourceManager.GetString("RepeatToggle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Shuffle.
-        /// </summary>
-        public static string Shuffle {
-            get {
-                return ResourceManager.GetString("Shuffle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Shuffle Off.
-        /// </summary>
-        public static string ShuffleOff {
-            get {
-                return ResourceManager.GetString("ShuffleOff", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Shuffle On.
-        /// </summary>
-        public static string ShuffleOn {
-            get {
-                return ResourceManager.GetString("ShuffleOn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Shuffle Toggle.
-        /// </summary>
-        public static string ShuffleToggle {
-            get {
-                return ResourceManager.GetString("ShuffleToggle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to UI Font.
-        /// </summary>
-        public static string UIFont {
-            get {
-                return ResourceManager.GetString("UIFont", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Overall Font Size (%).
-        /// </summary>
-        public static string OverallFontSize {
-            get {
-                return ResourceManager.GetString("OverallFontSize", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Chat Window Font Size (px).
-        /// </summary>
-        public static string ChatWindowFontSize {
-            get {
-                return ResourceManager.GetString("ChatWindowFontSize", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to * Some fonts may not fit every control, and larger sizes can clip.
-        /// </summary>
-        public static string OverallFontSizeNote {
-            get {
-                return ResourceManager.GetString("OverallFontSizeNote", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Support Mode.
-        /// </summary>
-        public static string SupportMode {
-            get {
-                return ResourceManager.GetString("SupportMode", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Temporarily shows the app with the default theme, font and text size without changing your saved settings.
-        /// </summary>
-        public static string SupportModeTooltip {
-            get {
-                return ResourceManager.GetString("SupportModeTooltip", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Reset Theme &amp; Font Settings.
-        /// </summary>
-        public static string ResetThemeAndFontSettings {
-            get {
-                return ResourceManager.GetString("ResetThemeAndFontSettings", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Reset To Defaults.
-        /// </summary>
-        public static string ResetToDefaults {
-            get {
-                return ResourceManager.GetString("ResetToDefaults", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This will reset the color scheme, background, foreground, full theme, UI font, overall font size and chat window font size back to their defaults. Are you sure?.
-        /// </summary>
-        public static string ResetThemeAndFontSettingsConfirmation {
-            get {
-                return ResourceManager.GetString("ResetThemeAndFontSettingsConfirmation", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Chat User List.
-        /// </summary>
-        public static string ChatUserList {
-            get {
-                return ResourceManager.GetString("ChatUserList", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Resize Chat User List.
-        /// </summary>
-        public static string ResizeChatUserList {
-            get {
-                return ResourceManager.GetString("ResizeChatUserList", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Show/Hide Chat Action Buttons.
-        /// </summary>
-        public static string ShowHideChatActionButtons {
-            get {
-                return ResourceManager.GetString("ShowHideChatActionButtons", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Username Suggestions.
-        /// </summary>
-        public static string UsernameSuggestions {
-            get {
-                return ResourceManager.GetString("UsernameSuggestions", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Emote Suggestions.
-        /// </summary>
-        public static string EmoteSuggestions {
-            get {
-                return ResourceManager.GetString("EmoteSuggestions", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Navigation Menu.
-        /// </summary>
-        public static string NavigationMenu {
-            get {
-                return ResourceManager.GetString("NavigationMenu", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Close Navigation Menu.
-        /// </summary>
-        public static string CloseNavigationMenu {
-            get {
-                return ResourceManager.GetString("CloseNavigationMenu", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Edit Navigation Menu.
-        /// </summary>
-        public static string EditNavigationMenu {
-            get {
-                return ResourceManager.GetString("EditNavigationMenu", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Show {0}.
-        /// </summary>
-        public static string ShowMenuItemFormat {
-            get {
-                return ResourceManager.GetString("ShowMenuItemFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Connection Lost.
-        /// </summary>
-        public static string ConnectionLost {
-            get {
-                return ResourceManager.GetString("ConnectionLost", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Source Code.
-        /// </summary>
-        public static string SourceCode {
-            get {
-                return ResourceManager.GetString("SourceCode", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Wiki.
-        /// </summary>
-        public static string Wiki {
-            get {
-                return ResourceManager.GetString("Wiki", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enable/Disable {0}.
-        /// </summary>
-        public static string EnableDisableFormat {
-            get {
-                return ResourceManager.GetString("EnableDisableFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select All.
-        /// </summary>
-        public static string SelectAll {
-            get {
-                return ResourceManager.GetString("SelectAll", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Open Stream.
-        /// </summary>
-        public static string OpenStream {
-            get {
-                return ResourceManager.GetString("OpenStream", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Require Claim.
-        /// </summary>
-        public static string GiveawayRequireClaim {
-            get {
-                return ResourceManager.GetString("GiveawayRequireClaim", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Allow Past Winners.
-        /// </summary>
-        public static string GiveawayAllowPastWinners {
-            get {
-                return ResourceManager.GetString("GiveawayAllowPastWinners", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Use Community Banned Words List.
-        /// </summary>
-        public static string UseCommunityBannedWordsList {
-            get {
-                return ResourceManager.GetString("UseCommunityBannedWordsList", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Filtered Words.
-        /// </summary>
-        public static string FilteredWords {
-            get {
-                return ResourceManager.GetString("FilteredWords", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Max Caps Type.
-        /// </summary>
-        public static string MaxCapsType {
-            get {
-                return ResourceManager.GetString("MaxCapsType", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Max Punctuation, Symbols and Emotes.
-        /// </summary>
-        public static string MaxPunctuationSymbolsEmotes {
-            get {
-                return ResourceManager.GetString("MaxPunctuationSymbolsEmotes", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Max Punctuation, Symbols and Emotes Type.
-        /// </summary>
-        public static string MaxPunctuationSymbolsEmotesType {
-            get {
-                return ResourceManager.GetString("MaxPunctuationSymbolsEmotesType", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Block Links.
-        /// </summary>
-        public static string BlockLinks {
-            get {
-                return ResourceManager.GetString("BlockLinks", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Track Position.
-        /// </summary>
-        public static string MusicPlayerTrackPosition {
-            get {
-                return ResourceManager.GetString("MusicPlayerTrackPosition", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Previous Track.
-        /// </summary>
-        public static string MusicPlayerPreviousTrack {
-            get {
-                return ResourceManager.GetString("MusicPlayerPreviousTrack", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Play/Pause.
-        /// </summary>
-        public static string MusicPlayerPlayPause {
-            get {
-                return ResourceManager.GetString("MusicPlayerPlayPause", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Next Track.
-        /// </summary>
-        public static string MusicPlayerNextTrack {
-            get {
-                return ResourceManager.GetString("MusicPlayerNextTrack", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enable Quotes.
-        /// </summary>
-        public static string EnableQuotes {
-            get {
-                return ResourceManager.GetString("EnableQuotes", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Show Latest Quotes First.
-        /// </summary>
-        public static string QuotesLatestAtTop {
-            get {
-                return ResourceManager.GetString("QuotesLatestAtTop", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enable Redemption Store.
-        /// </summary>
-        public static string EnableRedemptionStore {
-            get {
-                return ResourceManager.GetString("EnableRedemptionStore", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Randomize Timers.
-        /// </summary>
-        public static string TimersRandomize {
-            get {
-                return ResourceManager.GetString("TimersRandomize", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Disable All Timers.
-        /// </summary>
-        public static string TimersDisableAll {
-            get {
-                return ResourceManager.GetString("TimersDisableAll", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to See More Commands In This Category.
-        /// </summary>
-        public static string CommunityCommandsSeeMore {
-            get {
-                return ResourceManager.GetString("CommunityCommandsSeeMore", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Search Results.
-        /// </summary>
-        public static string SearchResults {
-            get {
-                return ResourceManager.GetString("SearchResults", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Ratings and Reviews.
-        /// </summary>
-        public static string CommunityCommandsRatingsAndReviews {
-            get {
-                return ResourceManager.GetString("CommunityCommandsRatingsAndReviews", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Conditional Clauses.
-        /// </summary>
-        public static string ConditionalClauses {
-            get {
-                return ResourceManager.GetString("ConditionalClauses", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Overlay HTML.
-        /// </summary>
-        public static string OverlayHtml {
-            get {
-                return ResourceManager.GetString("OverlayHtml", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Overlay CSS.
-        /// </summary>
-        public static string OverlayCss {
-            get {
-                return ResourceManager.GetString("OverlayCss", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Overlay Javascript.
-        /// </summary>
-        public static string OverlayJavascript {
-            get {
-                return ResourceManager.GetString("OverlayJavascript", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Parameters.
-        /// </summary>
-        public static string Parameters {
-            get {
-                return ResourceManager.GetString("Parameters", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Variables.
-        /// </summary>
-        public static string Variables {
-            get {
-                return ResourceManager.GetString("Variables", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Request Headers.
-        /// </summary>
-        public static string RequestHeaders {
-            get {
-                return ResourceManager.GetString("RequestHeaders", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to JSON Values.
-        /// </summary>
-        public static string JSONValues {
-            get {
-                return ResourceManager.GetString("JSONValues", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Bold.
-        /// </summary>
-        public static string Bold {
-            get {
-                return ResourceManager.GetString("Bold", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Italics.
-        /// </summary>
-        public static string Italics {
-            get {
-                return ResourceManager.GetString("Italics", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Underline.
-        /// </summary>
-        public static string Underline {
-            get {
-                return ResourceManager.GetString("Underline", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Align Left.
-        /// </summary>
-        public static string LeftAlignment {
-            get {
-                return ResourceManager.GetString("LeftAlignment", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Align Center.
-        /// </summary>
-        public static string CenterAlignment {
-            get {
-                return ResourceManager.GetString("CenterAlignment", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Align Right.
-        /// </summary>
-        public static string RightAlignment {
-            get {
-                return ResourceManager.GetString("RightAlignment", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Justify.
-        /// </summary>
-        public static string JustifyAlignment {
-            get {
-                return ResourceManager.GetString("JustifyAlignment", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Font Style.
-        /// </summary>
-        public static string FontStyle {
-            get {
-                return ResourceManager.GetString("FontStyle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Text Alignment.
-        /// </summary>
-        public static string TextAlignment {
-            get {
-                return ResourceManager.GetString("TextAlignment", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Rating.
-        /// </summary>
-        public static string Rating {
-            get {
-                return ResourceManager.GetString("Rating", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Resize Panels.
-        /// </summary>
-        public static string ResizePanels {
-            get {
-                return ResourceManager.GetString("ResizePanels", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Tags.
-        /// </summary>
-        public static string Tags {
-            get {
-                return ResourceManager.GetString("Tags", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Answers.
-        /// </summary>
-        public static string Answers {
-            get {
-                return ResourceManager.GetString("Answers", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Word Wrap.
-        /// </summary>
-        public static string WordWrap {
-            get {
-                return ResourceManager.GetString("WordWrap", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Show Whitespace.
-        /// </summary>
-        public static string ShowWhitespace {
-            get {
-                return ResourceManager.GetString("ShowWhitespace", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Metrics.
-        /// </summary>
-        public static string Metrics {
-            get {
-                return ResourceManager.GetString("Metrics", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Hex Value.
-        /// </summary>
-        public static string ColorHexValue {
-            get {
-                return ResourceManager.GetString("ColorHexValue", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Scan For Missing Files.
-        /// </summary>
-        public static string ScanForMissingFiles {
-            get {
-                return ResourceManager.GetString("ScanForMissingFiles", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Missing Files.
-        /// </summary>
-        public static string MissingFiles {
-            get {
-                return ResourceManager.GetString("MissingFiles", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Ranks.
-        /// </summary>
-        public static string Ranks {
-            get {
-                return ResourceManager.GetString("Ranks", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Inventory Items.
-        /// </summary>
-        public static string InventoryItems {
-            get {
-                return ResourceManager.GetString("InventoryItems", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Prizes.
-        /// </summary>
-        public static string Prizes {
-            get {
-                return ResourceManager.GetString("Prizes", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Content Classification Labels.
-        /// </summary>
-        public static string ContentClassificationLabels {
-            get {
-                return ResourceManager.GetString("ContentClassificationLabels", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Color Spectrum.
-        /// </summary>
-        public static string ColorSpectrum {
-            get {
-                return ResourceManager.GetString("ColorSpectrum", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Pick Color.
-        /// </summary>
-        public static string PickColor {
-            get {
-                return ResourceManager.GetString("PickColor", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Command Triggers.
-        /// </summary>
-        public static string ChatCommandTriggers {
-            get {
-                return ResourceManager.GetString("ChatCommandTriggers", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Goal Segments.
-        /// </summary>
-        public static string GoalSegments {
-            get {
-                return ResourceManager.GetString("GoalSegments", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to End Credits Sections.
-        /// </summary>
-        public static string EndCreditsSections {
-            get {
-                return ResourceManager.GetString("EndCreditsSections", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Event Types.
-        /// </summary>
-        public static string EventTypes {
-            get {
-                return ResourceManager.GetString("EventTypes", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Simple Position.
-        /// </summary>
-        public static string SimplePosition {
-            get {
-                return ResourceManager.GetString("SimplePosition", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Test Parameter Value.
-        /// </summary>
-        public static string TestParameterValue {
-            get {
-                return ResourceManager.GetString("TestParameterValue", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Shift.
-        /// </summary>
-        public static string ModifierShift {
-            get {
-                return ResourceManager.GetString("ModifierShift", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Ctrl.
-        /// </summary>
-        public static string ModifierControl {
-            get {
-                return ResourceManager.GetString("ModifierControl", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Alt.
-        /// </summary>
-        public static string ModifierAlt {
-            get {
-                return ResourceManager.GetString("ModifierAlt", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Command Groups.
-        /// </summary>
-        public static string CommandGroups {
-            get {
-                return ResourceManager.GetString("CommandGroups", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Categories.
-        /// </summary>
-        public static string Categories {
-            get {
-                return ResourceManager.GetString("Categories", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Icons.
-        /// </summary>
-        public static string Icons {
-            get {
-                return ResourceManager.GetString("Icons", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Alternates.
-        /// </summary>
-        public static string IconAlternates {
-            get {
-                return ResourceManager.GetString("IconAlternates", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Currencies, Ranks and Inventories.
-        /// </summary>
-        public static string CurrenciesRanksAndInventories {
-            get {
-                return ResourceManager.GetString("CurrenciesRanksAndInventories", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Test {0}.
-        /// </summary>
-        public static string TestCommandFormat {
-            get {
-                return ResourceManager.GetString("TestCommandFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Stop {0}.
-        /// </summary>
-        public static string StopCommandFormat {
-            get {
-                return ResourceManager.GetString("StopCommandFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Edit {0}.
-        /// </summary>
-        public static string EditCommandFormat {
-            get {
-                return ResourceManager.GetString("EditCommandFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Delete {0}.
-        /// </summary>
-        public static string DeleteCommandFormat {
-            get {
-                return ResourceManager.GetString("DeleteCommandFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enable/Disable {0}.
-        /// </summary>
-        public static string EnableDisableCommandFormat {
-            get {
-                return ResourceManager.GetString("EnableDisableCommandFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Copy {0}.
-        /// </summary>
-        public static string CopyFormat {
-            get {
-                return ResourceManager.GetString("CopyFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Move {0} Up.
-        /// </summary>
-        public static string MoveUpFormat {
-            get {
-                return ResourceManager.GetString("MoveUpFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Move {0} Down.
-        /// </summary>
-        public static string MoveDownFormat {
-            get {
-                return ResourceManager.GetString("MoveDownFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Remove {0}.
-        /// </summary>
-        public static string RemoveFormat {
-            get {
-                return ResourceManager.GetString("RemoveFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Open {0}.
-        /// </summary>
-        public static string OpenFormat {
-            get {
-                return ResourceManager.GetString("OpenFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Raid {0}.
-        /// </summary>
-        public static string RaidFormat {
-            get {
-                return ResourceManager.GetString("RaidFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Cancel {0}.
-        /// </summary>
-        public static string CancelFormat {
-            get {
-                return ResourceManager.GetString("CancelFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Replay {0}.
-        /// </summary>
-        public static string ReplayFormat {
-            get {
-                return ResourceManager.GetString("ReplayFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select {0}.
-        /// </summary>
-        public static string SelectFormat {
-            get {
-                return ResourceManager.GetString("SelectFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Refund {0}.
-        /// </summary>
-        public static string RefundFormat {
-            get {
-                return ResourceManager.GetString("RefundFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Manually Redeem {0}.
-        /// </summary>
-        public static string ManualRedeemFormat {
-            get {
-                return ResourceManager.GetString("ManualRedeemFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Reset {0}.
-        /// </summary>
-        public static string ResetFormat {
-            get {
-                return ResourceManager.GetString("ResetFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Copy Link For {0}.
-        /// </summary>
-        public static string CopyLinkFormat {
-            get {
-                return ResourceManager.GetString("CopyLinkFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to See More {0} Commands.
-        /// </summary>
-        public static string SeeMoreCategoryFormat {
-            get {
-                return ResourceManager.GetString("SeeMoreCategoryFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Launch {0}.
-        /// </summary>
-        public static string LaunchFormat {
-            get {
-                return ResourceManager.GetString("LaunchFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Edit Date For {0}.
-        /// </summary>
-        public static string EditDateFormat {
-            get {
-                return ResourceManager.GetString("EditDateFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Edit Time For {0}.
-        /// </summary>
-        public static string EditTimeFormat {
-            get {
-                return ResourceManager.GetString("EditTimeFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to {0} Optional.
-        /// </summary>
-        public static string OptionalArgumentFormat {
-            get {
-                return ResourceManager.GetString("OptionalArgumentFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Any Order For {0}.
-        /// </summary>
-        public static string AnyOrderFormat {
-            get {
-                return ResourceManager.GetString("AnyOrderFormat", resourceCulture);
-            }
-        }        
-        /// <summary>
-        ///   Looks up a localized string similar to veadotube.
-        /// </summary>
-        public static string Veadotube {
-            get {
-                return ResourceManager.GetString("Veadotube", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to veadotube is a PNGtuber app that swaps between still images of your character as you talk. Connecting it lets your commands change the avatar state, and lets a state change run a command. Mix It Up finds veadotube on its own, so there is nothing to type in..
-        /// </summary>
-        public static string VeadotubeInfo {
-            get {
-                return ResourceManager.GetString("VeadotubeInfo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Turn on the WebSocket server in veadotube's program settings before connecting. Its address changes every time veadotube starts, which is why Mix It Up reads it for you..
-        /// </summary>
-        public static string VeadotubeWebSocketServerRequired {
-            get {
-                return ResourceManager.GetString("VeadotubeWebSocketServerRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The push-to-talk action needs "use websocket" turned on under push-to-talk in veadotube's microphone settings. Remove any push-to-talk keyboard shortcut as well, because a shortcut overrides anything Mix It Up sends..
-        /// </summary>
-        public static string VeadotubePushToTalkRequiresWebSocket {
-            get {
-                return ResourceManager.GetString("VeadotubePushToTalkRequiresWebSocket", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This copy of veadotube is older than version 2.1. Toggling avatar states and every push-to-talk action will do nothing until you update..
-        /// </summary>
-        public static string VeadotubeVersionTooOldWarning {
-            get {
-                return ResourceManager.GetString("VeadotubeVersionTooOldWarning", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Mix It Up could not find a running copy of veadotube. Open veadotube, turn on the WebSocket server in its program settings, then try connecting again..
-        /// </summary>
-        public static string VeadotubeInstanceNotFound {
-            get {
-                return ResourceManager.GetString("VeadotubeInstanceNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to connect to veadotube. Make sure it is running with its WebSocket server turned on..
-        /// </summary>
-        public static string VeadotubeConnectionFailed {
-            get {
-                return ResourceManager.GetString("VeadotubeConnectionFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Mix It Up could not connect to veadotube at {0}. Make sure veadotube is running with the WebSocket server turned on in its program settings. If you typed an address in below, clear it out and try again so Mix It Up can find veadotube itself..
-        /// </summary>
-        public static string VeadotubeConnectionFailedToAddress {
-            get {
-                return ResourceManager.GetString("VeadotubeConnectionFailedToAddress", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The address you entered is not a valid address and port. Use the one veadotube shows next to &quot;serving at&quot;, such as 127.0.0.1:2424, or clear the box so Mix It Up can find veadotube itself..
-        /// </summary>
-        public static string VeadotubeManualAddressInvalid {
-            get {
-                return ResourceManager.GetString("VeadotubeManualAddressInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Connected to {0} at {1}.
-        /// </summary>
-        public static string VeadotubeConnectedTo {
-            get {
-                return ResourceManager.GetString("VeadotubeConnectedTo", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to veadotube is not connected.
-        /// </summary>
-        public static string VeadotubeNotConnected {
-            get {
-                return ResourceManager.GetString("VeadotubeNotConnected", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Address (Optional).
-        /// </summary>
-        public static string VeadotubeManualAddress {
-            get {
-                return ResourceManager.GetString("VeadotubeManualAddress", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Avatar State.
-        /// </summary>
-        public static string VeadotubeAvatarState {
-            get {
-                return ResourceManager.GetString("VeadotubeAvatarState", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Push-To-Talk.
-        /// </summary>
-        public static string VeadotubePushToTalk {
-            get {
-                return ResourceManager.GetString("VeadotubePushToTalk", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to An avatar state must be selected.
-        /// </summary>
-        public static string VeadotubeActionMissingState {
-            get {
-                return ResourceManager.GetString("VeadotubeActionMissingState", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Avatar State Changed.
-        /// </summary>
-        public static string VeadotubeAvatarStateChanged {
-            get {
-                return ResourceManager.GetString("VeadotubeAvatarStateChanged", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Push-To-Talk Changed.
-        /// </summary>
-        public static string VeadotubePushToTalkChanged {
-            get {
-                return ResourceManager.GetString("VeadotubePushToTalkChanged", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Set Avatar State.
-        /// </summary>
-        public static string SetAvatarState {
-            get {
-                return ResourceManager.GetString("SetAvatarState", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Push Avatar State.
-        /// </summary>
-        public static string PushAvatarState {
-            get {
-                return ResourceManager.GetString("PushAvatarState", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Pop Avatar State.
-        /// </summary>
-        public static string PopAvatarState {
-            get {
-                return ResourceManager.GetString("PopAvatarState", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Toggle Avatar State.
-        /// </summary>
-        public static string ToggleAvatarState {
-            get {
-                return ResourceManager.GetString("ToggleAvatarState", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Set Random Avatar State.
-        /// </summary>
-        public static string SetRandomAvatarState {
-            get {
-                return ResourceManager.GetString("SetRandomAvatarState", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Set Push-To-Talk.
-        /// </summary>
-        public static string SetPushToTalk {
-            get {
-                return ResourceManager.GetString("SetPushToTalk", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to VIPs.
-        /// </summary>
-        public static string VIPs {
-            get {
-                return ResourceManager.GetString("VIPs", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Regulars.
-        /// </summary>
-        public static string Regulars {
-            get {
-                return ResourceManager.GetString("Regulars", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to First-Time Chatters.
-        /// </summary>
-        public static string FirstTimeChatters {
-            get {
-                return ResourceManager.GetString("FirstTimeChatters", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to YouTube Jewels.
-        /// </summary>
-        public static string YouTubeJewels {
-            get {
-                return ResourceManager.GetString("YouTubeJewels", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Patreon Members List.
-        /// </summary>
-        public static string PatreonMembers {
-            get {
-                return ResourceManager.GetString("PatreonMembers", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VConnect.
-        /// </summary>
-        public static string VConnect {
-            get {
-                return ResourceManager.GetString("VConnect", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VConnect is a streaming overlay and automation tool built around a visual node editor. Connecting it lets your commands fire VConnect triggers and send custom messages into a graph, and lets anything happening in VConnect run a command here..
-        /// </summary>
-        public static string VConnectInfo {
-            get {
-                return ResourceManager.GetString("VConnectInfo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Turn on the WebSocket server in VConnect's WebSocket settings before connecting, then enter the port it is serving on below..
-        /// </summary>
-        public static string VConnectWebSocketServerRequired {
-            get {
-                return ResourceManager.GetString("VConnectWebSocketServerRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Connected to {0}.
-        /// </summary>
-        public static string VConnectConnectedTo {
-            get {
-                return ResourceManager.GetString("VConnectConnectedTo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to connect to VConnect. Make sure it is running with its WebSocket server turned on..
-        /// </summary>
-        public static string VConnectConnectionFailed {
-            get {
-                return ResourceManager.GetString("VConnectConnectionFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Mix It Up could not connect to VConnect on port {0}. Make sure VConnect is running, that its WebSocket server is turned on, and that this port matches the one VConnect is serving on..
-        /// </summary>
-        public static string VConnectConnectionFailedToPort {
-            get {
-                return ResourceManager.GetString("VConnectConnectionFailedToPort", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enter the port number VConnect is serving on, between 1 and 65535..
-        /// </summary>
-        public static string VConnectPortNumberInvalid {
-            get {
-                return ResourceManager.GetString("VConnectPortNumberInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VConnect did not answer in time..
-        /// </summary>
-        public static string VConnectRequestTimedOut {
-            get {
-                return ResourceManager.GetString("VConnectRequestTimedOut", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VConnect is not connected.
-        /// </summary>
-        public static string VConnectNotConnected {
-            get {
-                return ResourceManager.GetString("VConnectNotConnected", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Trigger.
-        /// </summary>
-        public static string VConnectTrigger {
-            get {
-                return ResourceManager.GetString("VConnectTrigger", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Asset.
-        /// </summary>
-        public static string VConnectAsset {
-            get {
-                return ResourceManager.GetString("VConnectAsset", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Channel.
-        /// </summary>
-        public static string VConnectMessageChannel {
-            get {
-                return ResourceManager.GetString("VConnectMessageChannel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Arguments.
-        /// </summary>
-        public static string VConnectMessageArguments {
-            get {
-                return ResourceManager.GetString("VConnectMessageArguments", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to One argument per line, sent to the On WebSocket Receive nodes listening on this channel. A line that is valid JSON on its own is sent as that value, so 42 arrives as a number and true as a flag. Everything else is sent as text..
-        /// </summary>
-        public static string VConnectMessageArgumentsInfo {
-            get {
-                return ResourceManager.GetString("VConnectMessageArgumentsInfo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Screenshot File Path (Optional).
-        /// </summary>
-        public static string VConnectScreenshotFilePath {
-            get {
-                return ResourceManager.GetString("VConnectScreenshotFilePath", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Leave this empty to look the asset up without its preview image. With a path set, the preview is saved there as a PNG. VConnect only renders previews for 3D, VRM and PNG assets..
-        /// </summary>
-        public static string VConnectScreenshotFilePathInfo {
-            get {
-                return ResourceManager.GetString("VConnectScreenshotFilePathInfo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A trigger must be selected.
-        /// </summary>
-        public static string VConnectActionMissingTrigger {
-            get {
-                return ResourceManager.GetString("VConnectActionMissingTrigger", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A channel must be entered.
-        /// </summary>
-        public static string VConnectActionMissingChannel {
-            get {
-                return ResourceManager.GetString("VConnectActionMissingChannel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to An asset must be selected.
-        /// </summary>
-        public static string VConnectActionMissingAsset {
-            get {
-                return ResourceManager.GetString("VConnectActionMissingAsset", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Send Custom Message.
-        /// </summary>
-        public static string SendCustomMessage {
-            get {
-                return ResourceManager.GetString("SendCustomMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Look Up Asset.
-        /// </summary>
-        public static string LookupAsset {
-            get {
-                return ResourceManager.GetString("LookupAsset", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Trigger Activated.
-        /// </summary>
-        public static string VConnectTriggerActivated {
-            get {
-                return ResourceManager.GetString("VConnectTriggerActivated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Trigger Ended.
-        /// </summary>
-        public static string VConnectTriggerEnded {
-            get {
-                return ResourceManager.GetString("VConnectTriggerEnded", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Asset Spawned.
-        /// </summary>
-        public static string VConnectAssetSpawned {
-            get {
-                return ResourceManager.GetString("VConnectAssetSpawned", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Asset Hit.
-        /// </summary>
-        public static string VConnectAssetHit {
-            get {
-                return ResourceManager.GetString("VConnectAssetHit", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Asset Despawned.
-        /// </summary>
-        public static string VConnectAssetDespawned {
-            get {
-                return ResourceManager.GetString("VConnectAssetDespawned", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Custom Message Received.
-        /// </summary>
-        public static string VConnectMessageReceived {
-            get {
-                return ResourceManager.GetString("VConnectMessageReceived", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to RahiTuber.
-        /// </summary>
-        public static string RahiTuber {
-            get {
-                return ResourceManager.GetString("RahiTuber", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to RahiTuber is a PNGTuber app that animates a layered avatar from your microphone. Connecting it lets your commands trigger the states you have set up in RahiTuber, the same as pressing their hotkeys..
-        /// </summary>
-        public static string RahiTuberInfo {
-            get {
-                return ResourceManager.GetString("RahiTuberInfo", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Turn on Control States via HTTP in RahiTuber&apos;s Preferences, on the Integration tab, then enter the port it is listening on below..
-        /// </summary>
-        public static string RahiTuberHTTPControlRequired {
-            get {
-                return ResourceManager.GetString("RahiTuberHTTPControlRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Connected to {0}.
-        /// </summary>
-        public static string RahiTuberConnectedTo {
-            get {
-                return ResourceManager.GetString("RahiTuberConnectedTo", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Mix It Up could not connect to RahiTuber on port {0}. Make sure RahiTuber is running, that Control States via HTTP is turned on, and that this port matches the one RahiTuber is listening on..
-        /// </summary>
-        public static string RahiTuberConnectionFailedToPort {
-            get {
-                return ResourceManager.GetString("RahiTuberConnectionFailedToPort", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter the port number RahiTuber is listening on, between 1 and 65535..
-        /// </summary>
-        public static string RahiTuberPortNumberInvalid {
-            get {
-                return ResourceManager.GetString("RahiTuberPortNumberInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to RahiTuber is not connected.
-        /// </summary>
-        public static string RahiTuberNotConnected {
-            get {
-                return ResourceManager.GetString("RahiTuberNotConnected", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to RahiTuber did not accept the state change..
-        /// </summary>
-        public static string RahiTuberStateRequestFailed {
-            get {
-                return ResourceManager.GetString("RahiTuberStateRequestFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to State Name or Index.
-        /// </summary>
-        public static string RahiTuberState {
-            get {
-                return ResourceManager.GetString("RahiTuberState", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter the state&apos;s name exactly as it appears in RahiTuber, or its position in the states list counting from 0. Triggering is all a Toggle or Permanent state needs. A state set to While Held stays on until a Stop State action for it runs..
-        /// </summary>
-        public static string RahiTuberStateInfo {
-            get {
-                return ResourceManager.GetString("RahiTuberStateInfo", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to A state name or index must be entered.
-        /// </summary>
-        public static string RahiTuberActionMissingState {
-            get {
-                return ResourceManager.GetString("RahiTuberActionMissingState", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Trigger State.
-        /// </summary>
-        public static string TriggerState {
-            get {
-                return ResourceManager.GetString("TriggerState", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Stop State.
-        /// </summary>
-        public static string StopState {
-            get {
-                return ResourceManager.GetString("StopState", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} Redeemed {1}.
-        /// </summary>
-        public static string AlertVPZoneChannelPointRedeemed {
-            get {
-                return ResourceManager.GetString("AlertVPZoneChannelPointRedeemed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} Cheered {1} Pixels.
-        /// </summary>
-        public static string AlertVPZoneCheered {
-            get {
-                return ResourceManager.GetString("AlertVPZoneCheered", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Log in with VPZone.
-        /// </summary>
-        public static string LogInWithVPZone {
-            get {
-                return ResourceManager.GetString("LogInWithVPZone", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Log out of VPZone.
-        /// </summary>
-        public static string LogOutOfVPZone {
-            get {
-                return ResourceManager.GetString("LogOutOfVPZone", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show VPZone Channel Points.
-        /// </summary>
-        public static string ShowVPZoneChannelPoints {
-            get {
-                return ResourceManager.GetString("ShowVPZoneChannelPoints", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show VPZone Cheered.
-        /// </summary>
-        public static string ShowVPZoneCheered {
-            get {
-                return ResourceManager.GetString("ShowVPZoneCheered", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone.
-        /// </summary>
-        public static string VPZone {
-            get {
-                return ResourceManager.GetString("VPZone", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Ambassador.
-        /// </summary>
-        public static string VPZoneAmbassador {
-            get {
-                return ResourceManager.GetString("VPZoneAmbassador", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Cheered.
-        /// </summary>
-        public static string VPZoneChannelCheered {
-            get {
-                return ResourceManager.GetString("VPZoneChannelCheered", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Clip Created.
-        /// </summary>
-        public static string VPZoneChannelClipCreated {
-            get {
-                return ResourceManager.GetString("VPZoneChannelClipCreated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Followed.
-        /// </summary>
-        public static string VPZoneChannelFollowed {
-            get {
-                return ResourceManager.GetString("VPZoneChannelFollowed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Mass Subscription Gifted.
-        /// </summary>
-        public static string VPZoneChannelMassSubscriptionsGifted {
-            get {
-                return ResourceManager.GetString("VPZoneChannelMassSubscriptionsGifted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to delete the VPZone channel point reward.
-        /// </summary>
-        public static string VPZoneChannelPointRewardDeleteFailed {
-            get {
-                return ResourceManager.GetString("VPZoneChannelPointRewardDeleteFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Points.
-        /// </summary>
-        public static string VPZoneChannelPoints {
-            get {
-                return ResourceManager.GetString("VPZoneChannelPoints", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Points Command.
-        /// </summary>
-        public static string VPZoneChannelPointsCommand {
-            get {
-                return ResourceManager.GetString("VPZoneChannelPointsCommand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to grant VPZone channel points. A channel-bound API key with the grant scope is required..
-        /// </summary>
-        public static string VPZoneChannelPointsGrantFailed {
-            get {
-                return ResourceManager.GetString("VPZoneChannelPointsGrantFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to That user has no VPZone account on record.
-        /// </summary>
-        public static string VPZoneChannelPointsGrantNoUser {
-            get {
-                return ResourceManager.GetString("VPZoneChannelPointsGrantNoUser", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Points Redeemed.
-        /// </summary>
-        public static string VPZoneChannelPointsRedeemed {
-            get {
-                return ResourceManager.GetString("VPZoneChannelPointsRedeemed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Raided.
-        /// </summary>
-        public static string VPZoneChannelRaided {
-            get {
-                return ResourceManager.GetString("VPZoneChannelRaided", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Resubscribed.
-        /// </summary>
-        public static string VPZoneChannelResubscribed {
-            get {
-                return ResourceManager.GetString("VPZoneChannelResubscribed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Shoutout.
-        /// </summary>
-        public static string VPZoneChannelShoutout {
-            get {
-                return ResourceManager.GetString("VPZoneChannelShoutout", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Stream Start.
-        /// </summary>
-        public static string VPZoneChannelStreamStart {
-            get {
-                return ResourceManager.GetString("VPZoneChannelStreamStart", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Stream Stop.
-        /// </summary>
-        public static string VPZoneChannelStreamStop {
-            get {
-                return ResourceManager.GetString("VPZoneChannelStreamStop", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Subscribed.
-        /// </summary>
-        public static string VPZoneChannelSubscribed {
-            get {
-                return ResourceManager.GetString("VPZoneChannelSubscribed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Subscription Gifted.
-        /// </summary>
-        public static string VPZoneChannelSubscriptionGifted {
-            get {
-                return ResourceManager.GetString("VPZoneChannelSubscriptionGifted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Channel Updated.
-        /// </summary>
-        public static string VPZoneChannelUpdated {
-            get {
-                return ResourceManager.GetString("VPZoneChannelUpdated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to connect to the VPZone chat gateway.
-        /// </summary>
-        public static string VPZoneChatSocketConnectFailed {
-            get {
-                return ResourceManager.GetString("VPZoneChatSocketConnectFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No VPZone channel is available for the chat connection.
-        /// </summary>
-        public static string VPZoneChatSocketNoChannel {
-            get {
-                return ResourceManager.GetString("VPZoneChatSocketNoChannel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Cheered.
-        /// </summary>
-        public static string VPZoneCheered {
-            get {
-                return ResourceManager.GetString("VPZoneCheered", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Founder.
-        /// </summary>
-        public static string VPZoneFounder {
-            get {
-                return ResourceManager.GetString("VPZoneFounder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone rejected the message: {0}.
-        /// </summary>
-        public static string VPZoneMessageRejected {
-            get {
-                return ResourceManager.GetString("VPZoneMessageRejected", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone does not support changing moderators from an app. Use the VPZone website instead..
-        /// </summary>
-        public static string VPZoneModUserUnsupported {
-            get {
-                return ResourceManager.GetString("VPZoneModUserUnsupported", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone rejected the chat announcement. Check the log for details..
-        /// </summary>
-        public static string VPZoneAnnouncementFailed {
-            get {
-                return ResourceManager.GetString("VPZoneAnnouncementFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The VPZone {0} action failed. Check the log for details..
-        /// </summary>
-        public static string VPZoneModerationActionFailed {
-            get {
-                return ResourceManager.GetString("VPZoneModerationActionFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Pixels.
-        /// </summary>
-        public static string VPZonePixels {
-            get {
-                return ResourceManager.GetString("VPZonePixels", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZ+ Member.
-        /// </summary>
-        public static string VPZonePlus {
-            get {
-                return ResourceManager.GetString("VPZonePlus", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to the connection is not signed in.
-        /// </summary>
-        public static string VPZoneSendErrorAuthRequired {
-            get {
-                return ResourceManager.GetString("VPZoneSendErrorAuthRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to this account is banned from the channel.
-        /// </summary>
-        public static string VPZoneSendErrorBanned {
-            get {
-                return ResourceManager.GetString("VPZoneSendErrorBanned", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to the message contained a blocked word.
-        /// </summary>
-        public static string VPZoneSendErrorBannedWord {
-            get {
-                return ResourceManager.GetString("VPZoneSendErrorBannedWord", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to the message was held by the channel's content filter.
-        /// </summary>
-        public static string VPZoneSendErrorCozyFiltered {
-            get {
-                return ResourceManager.GetString("VPZoneSendErrorCozyFiltered", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to the channel is in emote-only mode.
-        /// </summary>
-        public static string VPZoneSendErrorEmoteOnly {
-            get {
-                return ResourceManager.GetString("VPZoneSendErrorEmoteOnly", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to the channel is in followers-only mode.
-        /// </summary>
-        public static string VPZoneSendErrorFollowersOnly {
-            get {
-                return ResourceManager.GetString("VPZoneSendErrorFollowersOnly", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to messages are being sent too quickly.
-        /// </summary>
-        public static string VPZoneSendErrorRateLimited {
-            get {
-                return ResourceManager.GetString("VPZoneSendErrorRateLimited", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to slow mode is on, try again in {0} seconds.
-        /// </summary>
-        public static string VPZoneSendErrorSlowMode {
-            get {
-                return ResourceManager.GetString("VPZoneSendErrorSlowMode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to the channel is in subscribers-only mode.
-        /// </summary>
-        public static string VPZoneSendErrorSubsOnly {
-            get {
-                return ResourceManager.GetString("VPZoneSendErrorSubsOnly", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VPZone Subscriptions.
-        /// </summary>
-        public static string VPZoneSubscriptions {
-            get {
-                return ResourceManager.GetString("VPZoneSubscriptions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The VPZone event callback address is unavailable.
-        /// </summary>
-        public static string VPZoneWebhookCallbackUnavailable {
-            get {
-                return ResourceManager.GetString("VPZoneWebhookCallbackUnavailable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to remove the VPZone event callback.
-        /// </summary>
-        public static string VPZoneWebhookDeleteFailed {
-            get {
-                return ResourceManager.GetString("VPZoneWebhookDeleteFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to register the VPZone event callback.
-        /// </summary>
-        public static string VPZoneWebhookRegistrationFailed {
-            get {
-                return ResourceManager.GetString("VPZoneWebhookRegistrationFailed", resourceCulture);
             }
         }
     }

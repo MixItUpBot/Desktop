@@ -1,4 +1,4 @@
-﻿using MixItUp.Base.Model.Actions;
+using MixItUp.Base.Model.Actions;
 using MixItUp.Base.Model.Requirements;
 using MixItUp.Base.Services;
 using MixItUp.Base.Util;
@@ -33,6 +33,7 @@ namespace MixItUp.Base.Model.Commands
         TwitchCustomPowerUp = 16,
         VeloraChannelPoints = 17,
         VPZoneChannelPoints = 18,
+        AltStreamChannelPoints = 19,
 
         // Specialty Command Types
         UserOnlyChat = 1000,
@@ -59,6 +60,7 @@ namespace MixItUp.Base.Model.Commands
     public abstract class CommandModelBase : IEquatable<CommandModelBase>, IComparable<CommandModelBase>
     {
         public const string CommandNameSpecialIdentifier = "commandname";
+        public const string CommandIDSpecialIdentifier = "commandid";
 
         public static IEnumerable<CommandTypeEnum> GetSelectableCommandTypes()
         {

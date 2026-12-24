@@ -1,4 +1,4 @@
-﻿using MixItUp.Base.Model;
+using MixItUp.Base.Model;
 using MixItUp.Base.Model.Twitch.Clients.Chat;
 using MixItUp.Base.Model.Twitch.Clients.PubSub.Messages;
 using MixItUp.Base.Model.Twitch.EventSub;
@@ -18,11 +18,17 @@ namespace MixItUp.Base.ViewModel.Chat.Twitch
         private const char SOHCharacter = (char)1;
         private static readonly string SlashMeAction = SOHCharacter.ToString() + "ACTION ";
 
+        internal static bool IsActionMessage(string text) => text != null && text.Length > SlashMeAction.Length &&
+            text.StartsWith(SlashMeAction, StringComparison.Ordinal) && text[text.Length - 1] == SOHCharacter;
+
         private const string TagMessageID = "msg-id";
         private const string MessageIDHighlightedMessage = "highlighted-message";
 
         private static HashSet<string> messageEmotesHashSet = new HashSet<string>();
         private static Dictionary<string, TwitchChatEmoteViewModel> messageEmotesCache = new Dictionary<string, TwitchChatEmoteViewModel>();
+
+        public bool IsCustomRewardInput { get; }
+        public Dictionary<int, string> GifUrlsByPart { get; private set; }
 
         public bool IsSlashMe { get; set; }
 
@@ -38,6 +44,8 @@ namespace MixItUp.Base.ViewModel.Chat.Twitch
         public UserV2ViewModel WhisperRecipient { get; set; }
 
         public string ReplyThreadID { get; set; }
+        public string SourceChannelID { get; private set; }
+        public string SourceChannelName { get; private set; }
 
         public string PlainTextMessageNoCheermotes { get; set; }
 
@@ -67,17 +75,17 @@ namespace MixItUp.Base.ViewModel.Chat.Twitch
                 }
             }
 
+            this.IsCustomRewardInput = message.RawPacket.Tags.TryGetValue("custom-reward-id", out string rewardID) && !string.IsNullOrEmpty(rewardID);
             this.UserBadges = message.UserBadges;
             this.UserBadgeInfo = message.UserBadgeInfo;
 
             this.HasBits = (int.TryParse(message.Bits, out int bits) && bits > 0);
             this.IsHighlightedMessage = message.RawPacket.Tags.ContainsKey(TagMessageID) && message.RawPacket.Tags[TagMessageID].Equals(MessageIDHighlightedMessage);
 
-            if (message.Message.StartsWith(SlashMeAction) && message.Message.Last() == SOHCharacter)
+            if (IsActionMessage(message.Message))
             {
                 this.IsSlashMe = true;
-                string text = message.Message.Replace(SlashMeAction, string.Empty);
-                this.ProcessMessageContents(text.Substring(0, text.Length - 1));
+                this.ProcessMessageContents(message.Message.Substring(SlashMeAction.Length, message.Message.Length - SlashMeAction.Length - 1));
             }
             else
             {
@@ -135,9 +143,13 @@ namespace MixItUp.Base.ViewModel.Chat.Twitch
             : base(notification.message_id, StreamingPlatformTypeEnum.Twitch, user)
         {
             this.IsInUsersChannel = string.IsNullOrEmpty(notification.source_broadcaster_user_id) || string.Equals(ServiceManager.Get<TwitchSession>().ChannelID, notification.source_broadcaster_user_id);
+            this.SourceChannelID = notification.source_broadcaster_user_id ?? notification.broadcaster_user_id;
+            this.SourceChannelName = notification.source_broadcaster_user_login ?? notification.broadcaster_user_login;
 
+            this.IsCustomRewardInput = !string.IsNullOrEmpty(notification.channel_points_custom_reward_id);
             this.HasBits = notification.cheer?.bits > 0;
             this.BitsAmount = notification.cheer?.bits ?? 0;
+            this.IsSlashMe = IsActionMessage(notification.message?.text);
             this.MessageType = notification.MessageType;
             this.IsHighlightedMessage =
                 notification.MessageType == ChatNotificationMessageType.power_ups_message_effect ||
@@ -153,6 +165,8 @@ namespace MixItUp.Base.ViewModel.Chat.Twitch
             : base(notification.message_id, StreamingPlatformTypeEnum.Twitch, user)
         {
             this.IsInUsersChannel = string.IsNullOrEmpty(notification.source_broadcaster_user_id) || string.Equals(ServiceManager.Get<TwitchSession>().ChannelID, notification.source_broadcaster_user_id);
+            this.SourceChannelID = notification.source_broadcaster_user_id ?? notification.broadcaster_user_id;
+            this.SourceChannelName = notification.source_broadcaster_user_login ?? notification.broadcaster_user_login;
 
             this.IsHighlightedMessage =
                 notification.NoticeType == ChatNotificationType.announcement ||
@@ -277,6 +291,16 @@ namespace MixItUp.Base.ViewModel.Chat.Twitch
                             this.MessageParts[this.MessageParts.Count - 1] = bitCheermote;
                         }
                     }
+                }
+                else if (fragment.Type == ChatNotificationMessageFragmentType.gif)
+                {
+                    if (Uri.TryCreate(fragment.gif?.url, UriKind.Absolute, out Uri url) && url.Scheme == Uri.UriSchemeHttps)
+                    {
+                        this.GifUrlsByPart ??= new Dictionary<int, string>();
+                        this.GifUrlsByPart[this.MessageParts.Count] = fragment.gif.url;
+                    }
+                    this.AddStringMessagePart(fragment.text);
+                    messageNoCheermotes.Add(fragment.text);
                 }
                 else if (fragment.Type == ChatNotificationMessageFragmentType.mention)
                 {

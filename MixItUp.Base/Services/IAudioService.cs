@@ -26,6 +26,8 @@ namespace MixItUp.Base.Services
 
         void OverlaySoundFinished(Guid id);
 
+        void OverlaySoundsDisconnected(OverlayEndpointV3Service endpoint) { }
+
         /// <summary>
         /// Gets the audio devices that can be picked in the UI. Pass the currently saved device as
         /// <paramref name="retainedDevice"/> so that a device which is not present right now (unplugged,

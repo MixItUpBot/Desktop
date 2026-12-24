@@ -1,0 +1,34 @@
+<local:ActionEditorControlBase x:Class="MixItUp.WPF.Controls.Actions.VelumAvatarsActionEditorControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:resx="clr-namespace:MixItUp.Base;assembly=MixItUp.Base"
+             xmlns:System="clr-namespace:System;assembly=System.Runtime"
+             xmlns:local="clr-namespace:MixItUp.WPF.Controls.Actions"
+             xmlns:Util="clr-namespace:MixItUp.WPF.Util"
+             xmlns:MaterialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <local:ActionEditorControlBase.Resources>
+        <Util:LocalizationConverter x:Key="LocalizationConverter"/>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </local:ActionEditorControlBase.Resources>
+
+        <StackPanel>
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Margin="10,0,0,0" Command="{Binding RefreshAvatarsCommand}" Content="{x:Static resx:Resources.Refresh}" />
+                <ComboBox ItemsSource="{Binding AvatarSources}" SelectedItem="{Binding SelectedAvatar}" DisplayMemberPath="Name"
+                          MaterialDesign:HintAssist.Hint="{x:Static resx:Resources.SourceName}" Style="{StaticResource MaterialDesignFloatingHintComboBox}" />
+            </DockPanel>
+            <ComboBox ItemsSource="{Binding AvatarSettings}" SelectedItem="{Binding SelectedAvatarSetting}" DisplayMemberPath="Label"
+                      MaterialDesign:HintAssist.Hint="{x:Static resx:Resources.Settings}" Style="{StaticResource MaterialDesignFloatingHintComboBox}" />
+            <ComboBox ItemsSource="{Binding AvatarOptions}" SelectedValue="{Binding AvatarInput}" SelectedValuePath="Value" DisplayMemberPath="Label"
+                      Visibility="{Binding ShowAvatarOptions, Converter={StaticResource BooleanToVisibilityConverter}}"
+                      MaterialDesign:HintAssist.Hint="{x:Static resx:Resources.Value}" Style="{StaticResource MaterialDesignFloatingHintComboBox}" />
+            <TextBox Text="{Binding AvatarInput, UpdateSourceTrigger=PropertyChanged}"
+                     Visibility="{Binding ShowAvatarText, Converter={StaticResource BooleanToVisibilityConverter}}"
+                     MaterialDesign:HintAssist.Hint="{x:Static resx:Resources.Value}" Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
+            <TextBlock Margin="0,8,0,0" Text="{Binding AvatarStatus}" TextWrapping="Wrap" />
+        </StackPanel>
+</local:ActionEditorControlBase>

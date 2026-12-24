@@ -1,7 +1,8 @@
-﻿using MixItUp.Base.Model.Actions;
+using MixItUp.Base.Model.Actions;
 using MixItUp.Base.Model.Commands;
 using MixItUp.Base.Util;
 using MixItUp.Base.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -25,6 +26,9 @@ namespace MixItUp.Base.ViewModel.Actions
         private ActionTypeEnum selectedActionType;
 
         public ICommand AddCommand { get; private set; }
+        public ICommand PasteCommand { get; private set; }
+
+        private static string copiedAction;
 
         public BulkObservableCollection<ActionEditorControlViewModelBase> Actions { get; set; } = new BulkObservableCollection<ActionEditorControlViewModelBase>();
 
@@ -34,6 +38,7 @@ namespace MixItUp.Base.ViewModel.Actions
         {
             List<ActionTypeEnum> actionTypes = new List<ActionTypeEnum>(EnumHelper.GetEnumList<ActionTypeEnum>());
             actionTypes.Remove(ActionTypeEnum.Custom);
+            actionTypes.RemoveAll(action => ChannelSession.Settings.PlatformsToHide.Any(platform => platform.ToString() == action.ToString()));
             foreach (ActionTypeEnum hiddenActions in ChannelSession.Settings.ActionsToHide)
             {
                 actionTypes.Remove(hiddenActions);
@@ -41,6 +46,7 @@ namespace MixItUp.Base.ViewModel.Actions
 
             this.ActionTypes.AddRange(actionTypes.OrderBy(a => a.ToString()));
 
+            this.PasteCommand = this.CreateCommand(this.PasteAction);
             this.AddCommand = this.CreateCommand(async () =>
             {
                 if (this.ActionTypes.Contains(this.SelectedActionType))
@@ -71,6 +77,7 @@ namespace MixItUp.Base.ViewModel.Actions
                         case ActionTypeEnum.PixelChat: editorViewModel = new PixelChatActionEditorControlViewModel(); break;
                         case ActionTypeEnum.PolyPop: editorViewModel = new PolyPopActionEditorControlViewModel(); break;
                         case ActionTypeEnum.RahiTuber: editorViewModel = new RahiTuberActionEditorControlViewModel(); break;
+                        case ActionTypeEnum.RearSilver: editorViewModel = new RearSilverActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Random: editorViewModel = new RandomActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Repeat: editorViewModel = new RepeatActionEditorControlViewModel(); break;
                         case ActionTypeEnum.SAMMI: editorViewModel = new SAMMIActionEditorControlViewModel(); break;
@@ -85,8 +92,13 @@ namespace MixItUp.Base.ViewModel.Actions
                         case ActionTypeEnum.Twitch: editorViewModel = new TwitchActionEditorControlViewModel(); break;
                         case ActionTypeEnum.UserLookup: editorViewModel = new UserLookupActionEditorControlViewModel(); break;
                         case ActionTypeEnum.VConnect: editorViewModel = new VConnectActionEditorControlViewModel(); break;
+                        case ActionTypeEnum.Aitum: editorViewModel = new AitumActionEditorControlViewModel(); break;
+                        case ActionTypeEnum.VelumAvatars: editorViewModel = new VelumAvatarsActionEditorControlViewModel(); break;
+                        case ActionTypeEnum.Streamfog: editorViewModel = new StreamfogActionEditorControlViewModel(); break;
+                        case ActionTypeEnum.Warudo: editorViewModel = new WarudoActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Veadotube: editorViewModel = new VeadotubeActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Velora: editorViewModel = new VeloraActionEditorControlViewModel(); break;
+                        case ActionTypeEnum.AltStream: editorViewModel = new AltStreamActionEditorControlViewModel(); break;
                         case ActionTypeEnum.VPZone: editorViewModel = new VPZoneActionEditorControlViewModel(); break;
                         case ActionTypeEnum.Voicemod: editorViewModel = new VoicemodActionEditorControlViewModel(); break;
                         case ActionTypeEnum.VTSPog: editorViewModel = new VTSPogActionEditorControlViewModel(); break;
@@ -132,6 +144,40 @@ namespace MixItUp.Base.ViewModel.Actions
             if (action != null)
             {
                 await this.AddAction(action);
+            }
+        }
+
+        public async Task CopyAction(ActionEditorControlViewModelBase actionViewModel)
+        {
+            ActionModelBase action = await actionViewModel.ValidateAndGetAction();
+            if (action != null)
+            {
+                copiedAction = JSONSerializerHelper.SerializeToString(action);
+            }
+        }
+
+        public async Task PasteAction()
+        {
+            if (copiedAction == null)
+            {
+                await DialogHelper.ShowMessage(Resources.CopyActionFirst);
+                return;
+            }
+
+            ActionModelBase action = JSONSerializerHelper.DeserializeFromString<ActionModelBase>(copiedAction);
+            AssignNewIDs(action);
+            await this.AddAction(action);
+        }
+
+        private static void AssignNewIDs(ActionModelBase action)
+        {
+            action.ID = Guid.NewGuid();
+            if (action is GroupActionModel group)
+            {
+                foreach (ActionModelBase child in group.Actions)
+                {
+                    AssignNewIDs(child);
+                }
             }
         }
 
@@ -259,6 +305,7 @@ namespace MixItUp.Base.ViewModel.Actions
                 case ActionTypeEnum.PixelChat: return new PixelChatActionEditorControlViewModel((PixelChatActionModel)action);
                 case ActionTypeEnum.PolyPop: return new PolyPopActionEditorControlViewModel((PolyPopActionModel)action);
                 case ActionTypeEnum.RahiTuber: return new RahiTuberActionEditorControlViewModel((RahiTuberActionModel)action);
+                case ActionTypeEnum.RearSilver: return new RearSilverActionEditorControlViewModel((RearSilverActionModel)action);
                 case ActionTypeEnum.Random: return new RandomActionEditorControlViewModel((RandomActionModel)action);
                 case ActionTypeEnum.Repeat: return new RepeatActionEditorControlViewModel((RepeatActionModel)action);
                 case ActionTypeEnum.SAMMI: return new SAMMIActionEditorControlViewModel((SAMMIActionModel)action);
@@ -266,15 +313,30 @@ namespace MixItUp.Base.ViewModel.Actions
                 case ActionTypeEnum.Serial: return new SerialActionEditorControlViewModel((SerialActionModel)action);
                 case ActionTypeEnum.Sound: return new SoundActionEditorControlViewModel((SoundActionModel)action);
                 case ActionTypeEnum.SpecialIdentifier: return new SpecialIdentifierActionEditorControlViewModel((SpecialIdentifierActionModel)action);
-                case ActionTypeEnum.StreamingSoftware: return new StreamingSoftwareActionEditorControlViewModel((StreamingSoftwareActionModel)action);
+                case ActionTypeEnum.StreamingSoftware:
+                    var streaming = (StreamingSoftwareActionModel)action;
+                    if (streaming.ActionType == StreamingSoftwareActionTypeEnum.VelumAvatarControl
+                        && streaming.StreamingSoftwareType == StreamingSoftwareTypeEnum.VelumStudio)
+                    {
+                        return new VelumAvatarsActionEditorControlViewModel(new VelumAvatarsActionModel(streaming.ItemName, streaming.ParentName, streaming.SourceText)
+                        {
+                            ID = streaming.ID, Name = streaming.Name, Enabled = streaming.Enabled,
+                        });
+                    }
+                    return new StreamingSoftwareActionEditorControlViewModel(streaming);
+                case ActionTypeEnum.VelumAvatars: return new VelumAvatarsActionEditorControlViewModel((VelumAvatarsActionModel)action);
                 case ActionTypeEnum.Streamlabs: return new StreamlabsActionEditorControlViewModel((StreamlabsActionModel)action);
                 case ActionTypeEnum.TextToSpeech: return new TextToSpeechActionEditorControlViewModel((TextToSpeechActionModel)action);
                 case ActionTypeEnum.TITS: return new TITSActionEditorControlViewModel((TITSActionModel)action);
                 case ActionTypeEnum.Twitch: return new TwitchActionEditorControlViewModel((TwitchActionModel)action);
                 case ActionTypeEnum.UserLookup: return new UserLookupActionEditorControlViewModel((UserLookupActionModel)action);
                 case ActionTypeEnum.VConnect: return new VConnectActionEditorControlViewModel((VConnectActionModel)action);
+                case ActionTypeEnum.Aitum: return new AitumActionEditorControlViewModel((AitumActionModel)action);
+                case ActionTypeEnum.Streamfog: return new StreamfogActionEditorControlViewModel((StreamfogActionModel)action);
+                case ActionTypeEnum.Warudo: return new WarudoActionEditorControlViewModel((WarudoActionModel)action);
                 case ActionTypeEnum.Veadotube: return new VeadotubeActionEditorControlViewModel((VeadotubeActionModel)action);
                 case ActionTypeEnum.Velora: return new VeloraActionEditorControlViewModel((VeloraActionModel)action);
+                case ActionTypeEnum.AltStream: return new AltStreamActionEditorControlViewModel((AltStreamActionModel)action);
                 case ActionTypeEnum.VPZone: return new VPZoneActionEditorControlViewModel((VPZoneActionModel)action);
                 case ActionTypeEnum.Voicemod: return new VoicemodActionEditorControlViewModel((VoicemodActionModel)action);
                 case ActionTypeEnum.VTSPog: return new VTSPogActionEditorControlViewModel((VTSPogActionModel)action);

@@ -1,4 +1,6 @@
-﻿using MixItUp.Base.Model.Commands;
+﻿using MixItUp.Base.Model.Joystick;
+using MixItUp.Base.Model.Razo;
+using MixItUp.Base.Model.Commands;
 using MixItUp.Base.Model.Kick.Kicks;
 using MixItUp.Base.Model.Velora;
 using MixItUp.Base.Model.VPZone;
@@ -52,6 +54,8 @@ namespace MixItUp.Base.Model.Overlay
 
         VeloraCheered = 70,
         VPZoneCheered = 71,
+        JoystickTipped = 72,
+        RazoGift = 73,
 
         Donations = 200,
 
@@ -179,7 +183,7 @@ namespace MixItUp.Base.Model.Overlay
 
             if (this.Type == OverlayEndCreditsSectionV3Type.HTML)
             {
-                items.Add(await SpecialIdentifierStringBuilder.ProcessSpecialIdentifiers(this.ItemTemplate, new CommandParametersModel()));
+                items.Add(await OverlayHTMLHelper.ProcessSpecialIdentifiers(this.ItemTemplate, new CommandParametersModel()));
                 return items;
             }
             else if (this.Type == OverlayEndCreditsSectionV3Type.PatreonMembers)
@@ -190,11 +194,8 @@ namespace MixItUp.Base.Model.Overlay
             {
                 foreach (var item in this.customTracking.ToList())
                 {
-                    string text = OverlayV3Service.ReplaceProperty(this.ItemTemplate, TextPropertyName, item.Item2);
-                    if (SpecialIdentifierStringBuilder.ContainsSpecialIdentifiers(text))
-                    {
-                        await SpecialIdentifierStringBuilder.ProcessSpecialIdentifiers(text, new CommandParametersModel(item.Item1));
-                    }
+                    string text = await OverlayHTMLHelper.ProcessSpecialIdentifiers(this.ItemTemplate, new CommandParametersModel(item.Item1),
+                        properties: new Dictionary<string, object> { [TextPropertyName] = item.Item2 });
                     items.Add(text);
                 }
                 return items;
@@ -202,7 +203,7 @@ namespace MixItUp.Base.Model.Overlay
 
             foreach (var item in this.itemTracking.ToList())
             {
-                string text = OverlayV3Service.ReplaceProperty(this.ItemTemplate, UsernamePropertyName, item.Key.DisplayName);
+                Dictionary<string, object> replacements = new Dictionary<string, object> { [UsernamePropertyName] = item.Key.DisplayName };
                 switch (this.Type)
                 {
                     case OverlayEndCreditsSectionV3Type.Raids:
@@ -217,15 +218,11 @@ namespace MixItUp.Base.Model.Overlay
                     case OverlayEndCreditsSectionV3Type.ChannelPoints:
                     case OverlayEndCreditsSectionV3Type.YouTubeJewels:
                     case OverlayEndCreditsSectionV3Type.Streamloots:
-                        text = OverlayV3Service.ReplaceProperty(text, AmountPropertyName, item.Value.ToNumberDisplayString());
+                        replacements[AmountPropertyName] = item.Value.ToNumberDisplayString();
                         break;
                 }
 
-                if (SpecialIdentifierStringBuilder.ContainsSpecialIdentifiers(text))
-                {
-                    text = await SpecialIdentifierStringBuilder.ProcessSpecialIdentifiers(text, new CommandParametersModel(item.Key));
-                }
-
+                string text = await OverlayHTMLHelper.ProcessSpecialIdentifiers(this.ItemTemplate, new CommandParametersModel(item.Key), properties: replacements);
                 items.Add(text);
             }
             return items.OrderBy(i => i);
@@ -260,13 +257,12 @@ namespace MixItUp.Base.Model.Overlay
                     continue;
                 }
 
-                string text = OverlayV3Service.ReplaceProperty(this.ItemTemplate, UsernamePropertyName, name);
-                text = OverlayV3Service.ReplaceProperty(text, AmountPropertyName, CurrencyHelper.ToCurrencyString(member.Amount));
-
-                if (SpecialIdentifierStringBuilder.ContainsSpecialIdentifiers(text))
-                {
-                    text = await SpecialIdentifierStringBuilder.ProcessSpecialIdentifiers(text, new CommandParametersModel());
-                }
+                string text = await OverlayHTMLHelper.ProcessSpecialIdentifiers(this.ItemTemplate, new CommandParametersModel(),
+                    properties: new Dictionary<string, object>
+                    {
+                        [UsernamePropertyName] = name,
+                        [AmountPropertyName] = CurrencyHelper.ToCurrencyString(member.Amount)
+                    });
 
                 items.Add(text);
             }
@@ -377,6 +373,8 @@ namespace MixItUp.Base.Model.Overlay
         public override bool VPZoneSubscriptions { get { return this.Sections.Any(s => OverlayEndCreditsV3Model.AllSubscriberSectionTypes.Contains(s.Type)); } set { } }
 
         public override bool VPZoneCheered { get { return this.Sections.Any(s => s.Type == OverlayEndCreditsSectionV3Type.VPZoneCheered); } set { } }
+        public override bool JoystickTipped { get { return this.Sections.Any(s => s.Type == OverlayEndCreditsSectionV3Type.JoystickTipped); } set { } }
+        public override bool RazoGift { get { return this.Sections.Any(s => s.Type == OverlayEndCreditsSectionV3Type.RazoGift); } set { } }
 
         [DataMember]
         public override bool Donations { get { return this.Sections.Any(s => s.Type == OverlayEndCreditsSectionV3Type.Donations); } set { } }
@@ -555,6 +553,12 @@ namespace MixItUp.Base.Model.Overlay
             }
         }
 
+        public override void OnSubscriptionsGiftedWithoutRecipients(UserV2ViewModel gifter, int count)
+        {
+            foreach (var section in this.Sections.Where(s => s.Type == OverlayEndCreditsSectionV3Type.GiftedSubscriptions))
+                section.Track(gifter, count);
+        }
+
         public override void OnMassSubscription(object sender, IEnumerable<SubscriptionDetailsModel> subscriptions)
         {
             foreach (OverlayEndCreditsSectionV3Model section in this.Sections)
@@ -671,6 +675,30 @@ namespace MixItUp.Base.Model.Overlay
                 switch (section.Type)
                 {
                     case OverlayEndCreditsSectionV3Type.VPZoneCheered:
+                        section.Track(cheered.User, cheered.Amount);
+                        break;
+                }
+            }
+        }
+        public override void OnJoystickTipped(object sender, JoystickTippedEventModel cheered)
+        {
+            foreach (OverlayEndCreditsSectionV3Model section in this.Sections)
+            {
+                switch (section.Type)
+                {
+                    case OverlayEndCreditsSectionV3Type.JoystickTipped:
+                        section.Track(cheered.User, cheered.Amount);
+                        break;
+                }
+            }
+        }
+        public override void OnRazoGift(object sender, RazoGiftEventModel cheered)
+        {
+            foreach (OverlayEndCreditsSectionV3Model section in this.Sections)
+            {
+                switch (section.Type)
+                {
+                    case OverlayEndCreditsSectionV3Type.RazoGift:
                         section.Track(cheered.User, cheered.Amount);
                         break;
                 }

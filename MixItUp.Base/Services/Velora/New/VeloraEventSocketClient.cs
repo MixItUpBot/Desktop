@@ -66,6 +66,8 @@ namespace MixItUp.Base.Services.Velora.New
                     ReconnectionDelayMax = 15000,
                 });
 
+                newSocket.ClientWebSocketProvider = () => new MixItUp.Base.Web.SocketIOWebSocket(newSocket.Options.RemoteCertificateValidationCallback);
+
                 this.connectedSignal = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
 
                 newSocket.OnConnected += this.Socket_OnConnected;
@@ -185,7 +187,10 @@ namespace MixItUp.Base.Services.Velora.New
             // case matches (or an unexpected shape) otherwise falls through invisibly. This is the pipe to
             // watch to confirm whether Velora emits channel-point redemptions here at all, and under what
             // name. Mirrors the Chat WS newMessage raw-frame log.
-            Logger.Log(LogLevel.Debug, $"Velora event: {envelope.ToString(Newtonsoft.Json.Formatting.None)}");
+            if (Logger.Level == LogLevel.Debug)
+            {
+                Logger.Log(LogLevel.Debug, $"Velora event: {envelope.ToString(Newtonsoft.Json.Formatting.None)}");
+            }
 
             // Envelope: { event, timestamp, data }.
             string eventType = envelope.GetValueOrDefault<string>("event", null);

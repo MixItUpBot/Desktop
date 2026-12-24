@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -158,7 +158,7 @@
     <comment>Manual</comment>
   </data>
   <data name="AccountsDetails" xml:space="preserve">
-    <value>Streamer-accounts zijn jouw werkelijke accounts waarmee je streamt. Bot-accounts zijn afzonderlijke, optionele accounts die je gebruikt om berichten te verzenden vanuit je kanaal. Bots-accounts moet je zelf handmatig maken en moet je er in aangemeld zijn voordat je deze probeert te verbinden met Mix It Up.</value>
+    <value>Voor AltStream of Razo is één botaccount genoeg. Meld je op andere platforms aan met je streameraccount. Gebruik je ook een apart botaccount, meld je dan met dat account aan wanneer je de bot verbindt.</value>
     <comment>Manual</comment>
   </data>
   <data name="AccountsWizardInstructions" xml:space="preserve">
@@ -3931,7 +3931,7 @@ Als deze optie bijvoorbeeld is ingeschakeld en het bedrag is ingesteld op 5, wor
     <comment>Manual</comment>
   </data>
   <data name="GameCommandHotPotatoDescription" xml:space="preserve">
-    <value>Het Hot Potato-spel geeft een tikkende aardappelbom aan een speler, die deze vervolgens aan iemand anders moet doorgeven voordat deze ontploft. De gebruiker die als laatste de aardappelbom passeerde, wordt de winnaar ($gebruikersnaam) genoemd en de gebruiker die de aardappelbom had toen deze ontplofte, wordt de verliezer ($targetusername) genoemd. Standaard wordt het doorgeven van de aardappelbom willekeurig aan een nieuwe gebruiker gedaan, maar je kunt desgewenst de voorbijganger toestaan ​​te specificeren naar wie de aardappelbom wordt gegooid. Je kunt ook instellen of de tijdslimiet voor de hete aardappel bij elke worp wordt gereset.</value>
+    <value>Het Hot Potato-spel geeft een tikkende aardappelbom aan een speler, die deze vervolgens aan iemand anders moet doorgeven voordat deze ontploft. De gebruiker die als laatste de aardappelbom passeerde, wordt de winnaar ($username) genoemd en de gebruiker die de aardappelbom had toen deze ontplofte, wordt de verliezer ($targetusername) genoemd. Standaard wordt het doorgeven van de aardappelbom willekeurig aan een nieuwe gebruiker gedaan, maar je kunt desgewenst de voorbijganger toestaan ​​te specificeren naar wie de aardappelbom wordt gegooid. Je kunt ook instellen of de tijdslimiet voor de hete aardappel bij elke worp wordt gereset.</value>
     <comment>Manual</comment>
   </data>
   <data name="LockBox" xml:space="preserve">
@@ -4354,11 +4354,11 @@ Zodra de vulkaan fase 3 bereikt, heeft elke volgende afzetting de kans een uitba
     <comment>Manual</comment>
   </data>
   <data name="GameCommandHangmanGameLostExample" xml:space="preserve">
-    <value>Het spel is verloren als er te veel mislukte gissingen zijn; het juiste antwoord was "$gamehangmanantwoord". Daar gaat $gametotalmount {0}!</value>
+    <value>Het spel is verloren als er te veel mislukte gissingen zijn; het juiste antwoord was "$gamehangmananswer". Daar gaat $gametotalamount {0}!</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandHangmanGameWonExample" xml:space="preserve">
-    <value>@$username heeft het geheime woord "$gamehangmanantwoord" en wint de hele pot van $gamepayout {0}!</value>
+    <value>@$username heeft het geheime woord "$gamehangmananswer" en wint de hele pot van $gamepayout {0}!</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandHangmanMaxFailures" xml:space="preserve">
@@ -4370,7 +4370,7 @@ Zodra de vulkaan fase 3 bereikt, heeft elke volgende afzetting de kans een uitba
     <comment>Manual</comment>
   </data>
   <data name="GameCommandHangmanStatusExample" xml:space="preserve">
-    <value>Tot nu toe heb je $gamehangmancurrent correct gekregen en heb je $gamehangmanfailedgisses verkeerd geraden. Als je in de pot kijkt, zie je $gametotalamount {0} erin.</value>
+    <value>Tot nu toe heb je $gamehangmancurrent correct gekregen en heb je $gamehangmanfailedguesses verkeerd geraden. Als je in de pot kijkt, zie je $gametotalamount {0} erin.</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandHangmanSuccessfulGuess" xml:space="preserve">
@@ -4707,7 +4707,7 @@ Zodra de vulkaan fase 3 bereikt, heeft elke volgende afzetting de kans een uitba
     <comment>Manual</comment>
   </data>
   <data name="GameCommandVolcanoStage1StatusExample" xml:space="preserve">
-    <value>Als je naar binnen tuurt, zie je nauwelijks iets van binnen. Totaalbedrag: $gametotalmount</value>
+    <value>Als je naar binnen tuurt, zie je nauwelijks iets van binnen. Totaalbedrag: $gametotalamount</value>
   </data>
   <data name="GameCommandVolcanoStage2" xml:space="preserve">
     <value>Fase 2</value>
@@ -4717,7 +4717,7 @@ Zodra de vulkaan fase 3 bereikt, heeft elke volgende afzetting de kans een uitba
     <comment>Manual</comment>
   </data>
   <data name="GameCommandVolcanoStage2StatusExample" xml:space="preserve">
-    <value>Als je naar binnen tuurt, zie je dat de opening tot halverwege de vulkaan is opgevuld. Totaalbedrag: $gametotalmount</value>
+    <value>Als je naar binnen tuurt, zie je dat de opening tot halverwege de vulkaan is opgevuld. Totaalbedrag: $gametotalamount</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandVolcanoStage3" xml:space="preserve">
@@ -4728,7 +4728,7 @@ Zodra de vulkaan fase 3 bereikt, heeft elke volgende afzetting de kans een uitba
     <comment>Manual</comment>
   </data>
   <data name="GameCommandVolcanoStage3StatusExample" xml:space="preserve">
-    <value>Vanaf de top van de vulkaan beginnen de dingen over te stromen. Totaalbedrag: $gametotalmount</value>
+    <value>Vanaf de top van de vulkaan beginnen de dingen over te stromen. Totaalbedrag: $gametotalamount</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandVolcanoStageMinimumAmountsMustBePositiveNumbers" xml:space="preserve">
@@ -4758,7 +4758,7 @@ Zodra de vulkaan fase 3 bereikt, heeft elke volgende afzetting de kans een uitba
     <comment>Manual</comment>
   </data>
   <data name="ModerationStrikeExample" xml:space="preserve">
-    <value>$moderatiereden. Je hebt een moderatiewaarschuwing ontvangen en momenteel $usermoderationstrikes waarschuwing(en)</value>
+    <value>$moderationreason. Je hebt een moderatiewaarschuwing ontvangen en momenteel $usermoderationstrikes waarschuwing(en)</value>
     <comment>Manual</comment>
   </data>
   <data name="RedemptionStoreDefaultRedemptionExample" xml:space="preserve">
@@ -5152,11 +5152,11 @@ Deze instelling zorgt ervoor dat alle rolvereisten expliciet zijn en vereisen da
     <comment>Manual</comment>
   </data>
   <data name="GameCommandTriviaCorrectAnswerExample" xml:space="preserve">
-    <value>Het juiste antwoord was $gamecorrectantwoord! Iedereen die het geraden heeft, heeft $gamepayout {0} gewonnen!</value>
+    <value>Het juiste antwoord was $gamecorrectanswer! Iedereen die het geraden heeft, heeft $gamepayout {0} gewonnen!</value>
     <comment>Manual</comment>
   </data>
   <data name="GameCommandTriviaStartedExample" xml:space="preserve">
-    <value>@$username is een trivia-spel begonnen! Typ het nummer van het antwoord op de volgende vraag: $gamequest: $gameantwoords</value>
+    <value>@$username is een trivia-spel begonnen! Typ het nummer van het antwoord op de volgende vraag: $gamequestion: $gameanswers</value>
     <comment>Manual</comment>
   </data>
   <data name="CreateNewCommand" xml:space="preserve">
@@ -5666,7 +5666,7 @@ ingeschakeld. Je kunt het zien als vergelijkbaar met het omschakelen van de opti
     <value>Met de OBS Studio-service kunt u rechtstreeks communiceren met uw exemplaar van OBS Studio om wijzigingen in scènes en bronnen aan te brengen.</value>
   </data>
   <data name="OBSStudioInfo2" xml:space="preserve">
-    <value>OBS Studio-connectiviteit kan worden ingeschakeld door naar Extra -&gt; obs-websocket in OBS Studio te gaan en op "WebSocket-server inschakelen" te klikken. Zorg ervoor dat "Verificatie inschakelen" is uitgeschakeld of dat u een wachtwoord hebt ingesteld in zowel OBS Studio als Mix It Up.</value>
+    <value>OBS Studio-connectiviteit kan worden ingeschakeld door naar Extra -&gt; obs-websocket in OBS Studio te gaan en op "WebSocket-server inschakelen" te klikken. Zorg ervoor dat "Verificatie inschakelen" is uitgeschakeld of dat u een wachtwoord hebt ingesteld in zowel OBS Studio als Mix It Up. Gebruik op deze computer ws://127.0.0.1:4455. Gebruik voor een andere computer ws:// gevolgd door de hostnaam en de ingestelde poort.</value>
   </data>
   <data name="OBSStudioSuccess" xml:space="preserve">
     <value>OBS Studio-verbindingstest succesvol!</value>
@@ -6437,6 +6437,9 @@ Zie de Wiki-pagina op OBS Studio voor verdere stappen voor probleemoplossing doo
   </data>
   <data name="StreamlabsOBSFailed" xml:space="preserve">
     <value>Streamlabs OBS kon niet worden bereikt</value>
+  </data>
+  <data name="StreamlabsEventServerConnectionFailed" xml:space="preserve">
+    <value>Kan geen verbinding maken met de gebeurtenisserver van Streamlabs (sockets.streamlabs.com). Controleer je netwerkverbinding en probeer het opnieuw.</value>
   </data>
   <data name="StreamlabsWebSocketTokenFailed" xml:space="preserve">
     <value>Kan websocket-token niet ophalen</value>
@@ -8597,7 +8600,7 @@ We zullen proberen indien mogelijk opnieuw verbinding te maken met de service. A
     <comment>{0} is the list of failed services</comment>
   </data>
   <data name="ConsumablesCurrencyCommandDefault" xml:space="preserve">
-    <value>@$gebruikersnaam heeft ${0} {1}</value>
+    <value>@$username heeft ${0} {1}</value>
     <comment>{0} is the amount of currency
 {1} is the name of the currency</comment>
   </data>
@@ -8614,7 +8617,7 @@ We zullen proberen indien mogelijk opnieuw verbinding te maken met de service. A
     <comment>{0} is the name of the currency/rank</comment>
   </data>
   <data name="ConsumablesRankCommandDefault" xml:space="preserve">
-    <value>@$gebruikersnaam is een ${0} met ${1} {2}</value>
+    <value>@$username is een ${0} met ${1} {2}</value>
     <comment>{0} is rank name
 {1} is the amount of rank points
 {2} is the name of the rank</comment>
@@ -8654,7 +8657,7 @@ We zullen proberen indien mogelijk opnieuw verbinding te maken met de service. A
     <value>@$username heeft $itemtotal $itemname geruild voor @$targetusername voor $targetitemtotal $targetitemname</value>
   </data>
   <data name="NewUserWizardAtLeastOneAccountMustBeSignedIn" xml:space="preserve">
-    <value>Er moet minimaal één Streamer-account zijn aangemeld</value>
+    <value>Verbind een streameraccount of een botaccount van AltStream of Razo om door te gaan.</value>
   </data>
   <data name="SettingsAlreadyExistForAccount" xml:space="preserve">
     <value>Er bestaan ​​al instellingen met hetzelfde account voor {0}. Meld u aan met een ander account of start Mix It Up opnieuw om die instellingen in de vervolgkeuzelijst te selecteren.</value>
@@ -8877,7 +8880,7 @@ via Twitch is het een situatie van ‘uw kilometerstand kan variëren’.</value
     <value>Mix It Up Command|*.miucommand|Alle bestanden (*.*)|*.*</value>
   </data>
   <data name="SoundFileFormatFilter" xml:space="preserve">
-    <value>Geluidsbestanden|*.mp3;*.wav;*.flac;*.mp4;*.m4a;*.aac;*.wma|Alle bestanden (*.*)|*.*</value>
+    <value>Geluidsbestanden|*.mp3;*.wav;*.flac;*.mp4;*.m4a;*.aac;*.wma;*.ogg|Alle bestanden (*.*)|*.*</value>
   </data>
   <data name="TextFileFormatFilter" xml:space="preserve">
     <value>Tekstbestanden|*.txt|Alle bestanden (*.*)|*.*</value>
@@ -10663,16 +10666,16 @@ Alleen inschakelen als je weet wat je doet. Doorgaan?</value>
     <value>Het gebruik van Amazon Polly voor tekst-naar-spraak-functionaliteit is een betaalde dienst met AWS die Mix It Up rechtstreeks dekt, maar er zijn grenzen aan hoeveel we financieel kunnen dekken voor het gebruik van de dienst door alle gebruikers. Om dat in evenwicht te brengen, beperken we het gebruik van tekst-naar-spraak van Amazon Polly tot één verzoek per vijf minuten. Gebruikers kunnen hun eigen AWS-accounts koppelen om deze beperking op te heffen, maar alle kosten voor het gebruik van Amazon Polly worden dan gefactureerd op het eigen AWS-account van de gebruiker. Voor informatie over het instellen hiervan kunt u de onderstaande link raadplegen:</value>
   </data>
   <data name="MicrosoftAzureSpeechInfo1" xml:space="preserve">
-    <value>Met de connectiviteit van de Microsoft Azure Speech-service kunt u uw eigen Microsoft Azure-account verbinden om de snelheidsbeperking van het standaardgebruik van Microsoft Azure Speech te omzeilen met de Tekst-naar-spraakactie.</value>
+    <value>Microsoft Azure Speech vereist je eigen Azure Speech-resource, abonnementssleutel en regio.</value>
   </data>
   <data name="MicrosoftAzureSpeechInfo2" xml:space="preserve">
-    <value>Het gebruik van Microsoft Azure Speech voor tekst-naar-spraak-functionaliteit is een betaalde service van Microsoft Azure die rechtstreeks door Mix It Up wordt gedekt, maar er zijn grenzen aan hoeveel we financieel kunnen dekken voor het gebruik van de service door alle gebruikers. Om dat in evenwicht te brengen, beperken we het gebruik van Microsoft Azure Speech tekst-naar-spraak tot één verzoek per 5 minuten. Gebruikers kunnen hun eigen Microsoft Azure-accounts verbinden om deze beperking op te heffen, maar alle kosten voor Microsoft Azure Speech-gebruik worden dan gefactureerd op het eigen Microsoft Azure-account van de gebruiker. Voor informatie over het instellen hiervan kunt u de onderstaande link raadplegen:</value>
+    <value>Mix It Up biedt geen gedeelde toegang tot Azure Speech. Gebruik wordt volgens de tarieven van Microsoft aan je Azure-account gefactureerd. Volg de onderstaande handleiding om je resource te verbinden.</value>
   </data>
   <data name="NoCustomAmazonPollyAccount" xml:space="preserve">
     <value>Er is geen Amazon Polly-account gekoppeld, daarom is het gebruik beperkt tot 1 actie per 5 minuten. Om deze tarieflimiet te verwijderen, gaat u naar het Amazon Polly-gedeelte op de Services-pagina om uw eigen Amazon Polly-account te koppelen.</value>
   </data>
   <data name="NoCustomMicrosoftAzureSpeechAccount" xml:space="preserve">
-    <value>Er is geen Microsoft Azure Speech-account gekoppeld, daarom is het gebruik beperkt tot 1 actie per 5 minuten. Als u deze tarieflimiet wilt verwijderen, gaat u naar de sectie Microsoft Azure Speech op de pagina Services om uw eigen Microsoft Azure Speech-account te koppelen.</value>
+    <value>Verbind je eigen resource onder Services &gt; Microsoft Azure Speech voordat je deze stem gebruikt.</value>
   </data>
   <data name="TextToSpeechActionResponsiveVoicePitch" xml:space="preserve">
     <value>Toonhoogte (0% - 200%)</value>
@@ -11348,11 +11351,7 @@ We hebben gedetecteerd dat u meer dan één overlay-eindpunt heeft gemaakt, wat 
     <value>Citaat toegevoegd</value>
   </data>
   <data name="NoStreamerAccountsConnected" xml:space="preserve">
-    <value>Er zijn momenteel geen streameraccounts verbonden.
-
-Om Mix It Up te gebruiken, moet je ten minste één streamingplatformaccount verbinden.
-
-Ga naar de pagina Accounts in het hoofdmenu om je streamingaccount aan te sluiten en start Mix It Up vervolgens opnieuw.</value>
+    <value>Er zijn geen accounts verbonden. Open Accounts om een streameraccount of een bot van AltStream of Razo te verbinden.</value>
   </data>
   <data name="DisableHardwareAcceleration" xml:space="preserve">
     <value>Hardwareversnelling uitschakelen</value>
@@ -11482,6 +11481,9 @@ Ga naar de pagina Accounts in het hoofdmenu om je streamingaccount aan te sluite
   </data>
   <data name="KickKicks" xml:space="preserve">
     <value>Kick Kicks</value>
+  </data>
+  <data name="KickKicksGifted" xml:space="preserve">
+    <value>Geschonken Kicks op Kick</value>
   </data>
   <data name="KickKicksCommandsAlreadyExistsDuplicateAmount" xml:space="preserve">
     <value>Er bestaat al een ander Kick Kicks-commando met hetzelfde aantal/bereik als dit commando.</value>
@@ -12097,6 +12099,430 @@ Dit kun je doen door op Kanaalpuntbeloning maken te klikken op de Kanaalpuntenpa
     <value>Hiermee worden het kleurenschema, de achtergrond, de voorgrond, het volledige thema, het UI-lettertype, de algemene lettergrootte en de lettergrootte van het chatvenster hersteld naar de standaardwaarden. Weet je het zeker?</value>
     <comment>Confirmation prompt shown before resetting the Theme settings page</comment>
   </data>
+  <data name="ChatUserList" xml:space="preserve">
+    <value>Gebruikerslijst van de chat</value>
+    <comment>Screen reader label for the user list beside the chat window</comment>
+  </data>
+  <data name="ResizeChatUserList" xml:space="preserve">
+    <value>Grootte van de gebruikerslijst aanpassen</value>
+    <comment>Screen reader label for the splitter between the chat window and the user list</comment>
+  </data>
+  <data name="ShowHideChatActionButtons" xml:space="preserve">
+    <value>Chatknoppen tonen of verbergen</value>
+    <comment>Screen reader label for the small toggle that collapses the row of buttons above chat</comment>
+  </data>
+  <data name="UsernameSuggestions" xml:space="preserve">
+    <value>Suggesties voor gebruikersnamen</value>
+    <comment>Screen reader label for the username suggestion list that opens while typing in chat</comment>
+  </data>
+  <data name="EmoteSuggestions" xml:space="preserve">
+    <value>Suggesties voor emotes</value>
+    <comment>Screen reader label for the emote suggestion list that opens while typing in chat</comment>
+  </data>
+  <data name="NavigationMenu" xml:space="preserve">
+    <value>Navigatiemenu</value>
+    <comment>Screen reader label for the main navigation menu and the button that opens it</comment>
+  </data>
+  <data name="CloseNavigationMenu" xml:space="preserve">
+    <value>Navigatiemenu sluiten</value>
+    <comment>Screen reader label for the button that closes the navigation drawer</comment>
+  </data>
+  <data name="EditNavigationMenu" xml:space="preserve">
+    <value>Navigatiemenu bewerken</value>
+    <comment>Screen reader label for the toggle that switches the navigation menu into reorder and hide mode</comment>
+  </data>
+  <data name="ShowMenuItemFormat" xml:space="preserve">
+    <value>{0} tonen</value>
+    <comment>Format for the screen reader label on each navigation menu visibility checkbox, filled with the menu entry name</comment>
+  </data>
+  <data name="ConnectionLost" xml:space="preserve">
+    <value>Verbinding verbroken</value>
+    <comment>Screen reader label for the alert button shown when a platform connection drops</comment>
+  </data>
+  <data name="SourceCode" xml:space="preserve">
+    <value>Broncode</value>
+    <comment>Screen reader label for links and buttons that open the project's source repository</comment>
+  </data>
+  <data name="Wiki" xml:space="preserve">
+    <value>Wiki</value>
+    <comment>Screen reader label for the button that opens the help wiki</comment>
+  </data>
+  <data name="EnableDisableFormat" xml:space="preserve">
+    <value>{0} in- of uitschakelen</value>
+    <comment>Format for the screen reader label on a per-item enable switch, filled with the item name</comment>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Alles selecteren</value>
+    <comment>Screen reader label for the checkbox in a table header that selects every row</comment>
+  </data>
+  <data name="OpenStream" xml:space="preserve">
+    <value>Stream openen</value>
+    <comment>Screen reader label for the button that opens a broadcast in the browser</comment>
+  </data>
+  <data name="GiveawayRequireClaim" xml:space="preserve">
+    <value>Winnaar moet de prijs claimen</value>
+    <comment>Screen reader label for the giveaway option that makes winners claim their prize in chat</comment>
+  </data>
+  <data name="GiveawayAllowPastWinners" xml:space="preserve">
+    <value>Eerdere winnaars toelaten</value>
+    <comment>Screen reader label for the giveaway option that lets previous winners enter again</comment>
+  </data>
+  <data name="UseCommunityBannedWordsList" xml:space="preserve">
+    <value>Woordenlijst met door de community verboden woorden gebruiken</value>
+    <comment>Screen reader label for the moderation toggle that adopts the shared community banned word list</comment>
+  </data>
+  <data name="FilteredWords" xml:space="preserve">
+    <value>Gefilterde woorden</value>
+    <comment>Screen reader label for the moderation box listing words to filter, one per line</comment>
+  </data>
+  <data name="MaxCapsType" xml:space="preserve">
+    <value>Telmethode voor de hoofdletterlimiet</value>
+    <comment>Screen reader label for the selector that chooses how the max caps limit is counted</comment>
+  </data>
+  <data name="MaxPunctuationSymbolsEmotes" xml:space="preserve">
+    <value>Limiet voor leestekens, symbolen en emotes</value>
+    <comment>Screen reader label for the moderation limit on punctuation, symbols and emotes</comment>
+  </data>
+  <data name="MaxPunctuationSymbolsEmotesType" xml:space="preserve">
+    <value>Telmethode voor de limiet op leestekens, symbolen en emotes</value>
+    <comment>Screen reader label for the selector that chooses how the punctuation, symbols and emotes limit is counted</comment>
+  </data>
+  <data name="BlockLinks" xml:space="preserve">
+    <value>Links blokkeren</value>
+    <comment>Screen reader label for the moderation toggle that blocks links in chat</comment>
+  </data>
+  <data name="MusicPlayerTrackPosition" xml:space="preserve">
+    <value>Afspeelpositie</value>
+    <comment>Screen reader label for the music player scrubber</comment>
+  </data>
+  <data name="MusicPlayerPreviousTrack" xml:space="preserve">
+    <value>Vorig nummer</value>
+    <comment>Screen reader label for the music player previous track button</comment>
+  </data>
+  <data name="MusicPlayerPlayPause" xml:space="preserve">
+    <value>Afspelen/pauzeren</value>
+    <comment>Screen reader label for the music player play and pause button</comment>
+  </data>
+  <data name="MusicPlayerNextTrack" xml:space="preserve">
+    <value>Volgend nummer</value>
+    <comment>Screen reader label for the music player next track button</comment>
+  </data>
+  <data name="EnableQuotes" xml:space="preserve">
+    <value>Citaten inschakelen</value>
+    <comment>Screen reader label for the toggle that turns the quote system on</comment>
+  </data>
+  <data name="QuotesLatestAtTop" xml:space="preserve">
+    <value>Nieuwste citaten eerst tonen</value>
+    <comment>Screen reader label for the button that flips the quote list sort order</comment>
+  </data>
+  <data name="EnableRedemptionStore" xml:space="preserve">
+    <value>Inwisselwinkel inschakelen</value>
+    <comment>Screen reader label for the toggle that turns the redemption store on</comment>
+  </data>
+  <data name="TimersRandomize" xml:space="preserve">
+    <value>Timers in willekeurige volgorde afspelen</value>
+    <comment>Screen reader label for the toggle that randomises timer order</comment>
+  </data>
+  <data name="TimersDisableAll" xml:space="preserve">
+    <value>Alle timers uitschakelen</value>
+    <comment>Screen reader label for the toggle that disables every timer</comment>
+  </data>
+  <data name="CommunityCommandsSeeMore" xml:space="preserve">
+    <value>Meer opdrachten in deze categorie bekijken</value>
+    <comment>Screen reader label for the arrow that opens a full community command category</comment>
+  </data>
+  <data name="SearchResults" xml:space="preserve">
+    <value>Zoekresultaten</value>
+    <comment>Screen reader label for a list of search results</comment>
+  </data>
+  <data name="CommunityCommandsRatingsAndReviews" xml:space="preserve">
+    <value>Beoordelingen en recensies</value>
+    <comment>Screen reader label for the review list on a community command's detail page</comment>
+  </data>
+  <data name="ConditionalClauses" xml:space="preserve">
+    <value>Voorwaarden</value>
+    <comment>Screen reader label for the list of clauses in a conditional action</comment>
+  </data>
+  <data name="OverlayHtml" xml:space="preserve">
+    <value>HTML van de overlay</value>
+    <comment>Screen reader label for the HTML editor on a custom overlay item</comment>
+  </data>
+  <data name="OverlayCss" xml:space="preserve">
+    <value>CSS van de overlay</value>
+    <comment>Screen reader label for the CSS editor on a custom overlay item</comment>
+  </data>
+  <data name="OverlayJavascript" xml:space="preserve">
+    <value>JavaScript van de overlay</value>
+    <comment>Screen reader label for the Javascript editor on a custom overlay item</comment>
+  </data>
+  <data name="Parameters" xml:space="preserve">
+    <value>Parameters</value>
+    <comment>Screen reader label for a list of parameters</comment>
+  </data>
+  <data name="Variables" xml:space="preserve">
+    <value>Variabelen</value>
+    <comment>Screen reader label for a list of variables</comment>
+  </data>
+  <data name="RequestHeaders" xml:space="preserve">
+    <value>Aanvraagheaders</value>
+    <comment>Screen reader label for the header list on a web request action</comment>
+  </data>
+  <data name="JSONValues" xml:space="preserve">
+    <value>JSON-waarden</value>
+    <comment>Screen reader label for the list mapping JSON values to special identifiers</comment>
+  </data>
+  <data name="Bold" xml:space="preserve">
+    <value>Vet</value>
+    <comment>Screen reader label for the bold text style toggle</comment>
+  </data>
+  <data name="Italics" xml:space="preserve">
+    <value>Cursief</value>
+    <comment>Screen reader label for the italic text style toggle</comment>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>Onderstrepen</value>
+    <comment>Screen reader label for the underline text style toggle</comment>
+  </data>
+  <data name="LeftAlignment" xml:space="preserve">
+    <value>Links uitlijnen</value>
+    <comment>Screen reader label for the left text alignment toggle</comment>
+  </data>
+  <data name="CenterAlignment" xml:space="preserve">
+    <value>Centreren</value>
+    <comment>Screen reader label for the center text alignment toggle</comment>
+  </data>
+  <data name="RightAlignment" xml:space="preserve">
+    <value>Rechts uitlijnen</value>
+    <comment>Screen reader label for the right text alignment toggle</comment>
+  </data>
+  <data name="JustifyAlignment" xml:space="preserve">
+    <value>Uitvullen</value>
+    <comment>Screen reader label for the justified text alignment toggle</comment>
+  </data>
+  <data name="FontStyle" xml:space="preserve">
+    <value>Tekenstijl</value>
+    <comment>Screen reader label for the group of bold, italic and underline toggles</comment>
+  </data>
+  <data name="TextAlignment" xml:space="preserve">
+    <value>Tekstuitlijning</value>
+    <comment>Screen reader label for the group of text alignment toggles</comment>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>Beoordeling</value>
+    <comment>Screen reader label for a star rating control</comment>
+  </data>
+  <data name="ResizePanels" xml:space="preserve">
+    <value>Paneelgrootte aanpassen</value>
+    <comment>Screen reader label for the splitter between two resizable panels</comment>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>Tags</value>
+    <comment>Screen reader label for a list of channel tags</comment>
+  </data>
+  <data name="Answers" xml:space="preserve">
+    <value>Antwoorden</value>
+    <comment>Screen reader label for the list of answers on a trivia game</comment>
+  </data>
+  <data name="WordWrap" xml:space="preserve">
+    <value>Regelterugloop</value>
+    <comment>Screen reader label for the word wrap toggle in a code editor</comment>
+  </data>
+  <data name="ShowWhitespace" xml:space="preserve">
+    <value>Witruimte weergeven</value>
+    <comment>Screen reader label for the whitespace toggle in a code editor</comment>
+  </data>
+  <data name="Metrics" xml:space="preserve">
+    <value>Meetwaarden</value>
+    <comment>Screen reader label for a list of user metrics</comment>
+  </data>
+  <data name="ColorHexValue" xml:space="preserve">
+    <value>Hexadecimale waarde</value>
+    <comment>Screen reader label for the hex entry in the color picker</comment>
+  </data>
+  <data name="ScanForMissingFiles" xml:space="preserve">
+    <value>Naar ontbrekende bestanden zoeken</value>
+    <comment>Screen reader label for the button that starts the missing file scan</comment>
+  </data>
+  <data name="MissingFiles" xml:space="preserve">
+    <value>Ontbrekende bestanden</value>
+    <comment>Screen reader label for the table of missing files</comment>
+  </data>
+  <data name="Ranks" xml:space="preserve">
+    <value>Rangen</value>
+    <comment>Screen reader label for the list of ranks on a currency</comment>
+  </data>
+  <data name="InventoryItems" xml:space="preserve">
+    <value>Inventarisitems</value>
+    <comment>Screen reader label for the list of items in an inventory</comment>
+  </data>
+  <data name="Prizes" xml:space="preserve">
+    <value>Prijzen</value>
+    <comment>Screen reader label for the list of prizes on a wheel</comment>
+  </data>
+  <data name="ContentClassificationLabels" xml:space="preserve">
+    <value>Labels voor inhoudsclassificatie</value>
+    <comment>Screen reader label for the list of Twitch content classification labels</comment>
+  </data>
+  <data name="ColorSpectrum" xml:space="preserve">
+    <value>Kleurenspectrum</value>
+    <comment>Screen reader label for the two-dimensional color picker</comment>
+  </data>
+  <data name="PickColor" xml:space="preserve">
+    <value>Kleur kiezen</value>
+    <comment>Screen reader label for the button that opens the color picker</comment>
+  </data>
+  <data name="ChatCommandTriggers" xml:space="preserve">
+    <value>Opdrachttriggers</value>
+    <comment>Screen reader label for the box listing a chat command's triggers</comment>
+  </data>
+  <data name="GoalSegments" xml:space="preserve">
+    <value>Doelsegmenten</value>
+    <comment>Screen reader label for the list of segments on a goal widget</comment>
+  </data>
+  <data name="EndCreditsSections" xml:space="preserve">
+    <value>Onderdelen van de aftiteling</value>
+    <comment>Screen reader label for the list of sections in the end credits widget</comment>
+  </data>
+  <data name="EventTypes" xml:space="preserve">
+    <value>Gebeurtenistypen</value>
+    <comment>Screen reader label for the list of event types a widget reacts to</comment>
+  </data>
+  <data name="SimplePosition" xml:space="preserve">
+    <value>Eenvoudige positionering</value>
+    <comment>Screen reader label for the grid of nine preset position buttons</comment>
+  </data>
+  <data name="TestParameterValue" xml:space="preserve">
+    <value>Testwaarde voor parameter</value>
+    <comment>Screen reader label for a value entered when testing a command</comment>
+  </data>
+  <data name="ModifierShift" xml:space="preserve">
+    <value>Shift</value>
+    <comment>Screen reader label for the Shift modifier checkbox in the hotkey editor</comment>
+  </data>
+  <data name="ModifierControl" xml:space="preserve">
+    <value>Ctrl</value>
+    <comment>Screen reader label for the Ctrl modifier checkbox in the hotkey editor</comment>
+  </data>
+  <data name="ModifierAlt" xml:space="preserve">
+    <value>Alt</value>
+    <comment>Screen reader label for the Alt modifier checkbox in the hotkey editor</comment>
+  </data>
+  <data name="CommandGroups" xml:space="preserve">
+    <value>Opdrachtgroepen</value>
+    <comment>Screen reader label for the list of command groups on a commands screen</comment>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Categorieën</value>
+    <comment>Screen reader label for a list of categories</comment>
+  </data>
+  <data name="Icons" xml:space="preserve">
+    <value>Pictogrammen</value>
+    <comment>Screen reader label for the icon list on the icon map screen</comment>
+  </data>
+  <data name="IconAlternates" xml:space="preserve">
+    <value>Alternatieve pictogramnamen</value>
+    <comment>Screen reader label for the alternate icon names shown beside an icon</comment>
+  </data>
+  <data name="CurrenciesRanksAndInventories" xml:space="preserve">
+    <value>Valuta’s, rangen en inventarissen</value>
+    <comment>Screen reader label for the table listing every currency, rank and inventory</comment>
+  </data>
+  <data name="TestCommandFormat" xml:space="preserve">
+    <value>{0} testen</value>
+    <comment>Format for the screen reader label on a row's test button, filled with the command name</comment>
+  </data>
+  <data name="StopCommandFormat" xml:space="preserve">
+    <value>{0} stoppen</value>
+    <comment>Format for the screen reader label on a row's stop button, filled with the command name</comment>
+  </data>
+  <data name="EditCommandFormat" xml:space="preserve">
+    <value>{0} bewerken</value>
+    <comment>Format for the screen reader label on a row's edit button, filled with the item name</comment>
+  </data>
+  <data name="DeleteCommandFormat" xml:space="preserve">
+    <value>{0} verwijderen</value>
+    <comment>Format for the screen reader label on a row's delete button, filled with the item name</comment>
+  </data>
+  <data name="EnableDisableCommandFormat" xml:space="preserve">
+    <value>{0} in- of uitschakelen</value>
+    <comment>Format for the screen reader label on a row's enable switch, filled with the command name</comment>
+  </data>
+  <data name="CopyFormat" xml:space="preserve">
+    <value>{0} kopiëren</value>
+    <comment>Format for the screen reader label on a row's copy button, filled with the item name</comment>
+  </data>
+  <data name="MoveUpFormat" xml:space="preserve">
+    <value>{0} omhoog verplaatsen</value>
+    <comment>Format for the screen reader label on a row's move up button, filled with the item name</comment>
+  </data>
+  <data name="MoveDownFormat" xml:space="preserve">
+    <value>{0} omlaag verplaatsen</value>
+    <comment>Format for the screen reader label on a row's move down button, filled with the item name</comment>
+  </data>
+  <data name="RemoveFormat" xml:space="preserve">
+    <value>{0} weghalen</value>
+    <comment>Format for the screen reader label on a row's remove button, filled with the item name</comment>
+  </data>
+  <data name="OpenFormat" xml:space="preserve">
+    <value>{0} openen</value>
+    <comment>Format for the screen reader label on a row's open button, filled with the item name</comment>
+  </data>
+  <data name="RaidFormat" xml:space="preserve">
+    <value>{0} raiden</value>
+    <comment>Format for the screen reader label on a row's raid button, filled with the channel name</comment>
+  </data>
+  <data name="CancelFormat" xml:space="preserve">
+    <value>{0} annuleren</value>
+    <comment>Format for the screen reader label on a row's cancel button, filled with the command name</comment>
+  </data>
+  <data name="ReplayFormat" xml:space="preserve">
+    <value>{0} opnieuw afspelen</value>
+    <comment>Format for the screen reader label on a row's replay button, filled with the command name</comment>
+  </data>
+  <data name="SelectFormat" xml:space="preserve">
+    <value>{0} selecteren</value>
+    <comment>Format for the screen reader label on a row's selection checkbox, filled with the item name</comment>
+  </data>
+  <data name="RefundFormat" xml:space="preserve">
+    <value>{0} terugbetalen</value>
+    <comment>Format for the screen reader label on a row's refund button, filled with the product name</comment>
+  </data>
+  <data name="ManualRedeemFormat" xml:space="preserve">
+    <value>{0} handmatig inwisselen</value>
+    <comment>Format for the screen reader label on a row's manual redeem button, filled with the product name</comment>
+  </data>
+  <data name="ResetFormat" xml:space="preserve">
+    <value>{0} resetten</value>
+    <comment>Format for the screen reader label on a row's reset button, filled with the widget name</comment>
+  </data>
+  <data name="CopyLinkFormat" xml:space="preserve">
+    <value>Link voor {0} kopiëren</value>
+    <comment>Format for the screen reader label on a row's copy link button, filled with the widget name</comment>
+  </data>
+  <data name="SeeMoreCategoryFormat" xml:space="preserve">
+    <value>Meer opdrachten in {0} bekijken</value>
+    <comment>Format for the screen reader label on a category's see more arrow, filled with the category name</comment>
+  </data>
+  <data name="LaunchFormat" xml:space="preserve">
+    <value>{0} starten</value>
+    <comment>Format for the screen reader label on a row's launch button, filled with the endpoint name</comment>
+  </data>
+  <data name="EditDateFormat" xml:space="preserve">
+    <value>Datum voor {0} bewerken</value>
+    <comment>Format for the screen reader label on a row's date button, filled with the quote text</comment>
+  </data>
+  <data name="EditTimeFormat" xml:space="preserve">
+    <value>Tijd voor {0} bewerken</value>
+    <comment>Format for the screen reader label on a row's time button, filled with the quote text</comment>
+  </data>
+  <data name="OptionalArgumentFormat" xml:space="preserve">
+    <value>{0} is optioneel</value>
+    <comment>Format for the screen reader label on an argument row's optional checkbox, filled with the argument name</comment>
+  </data>
+  <data name="AnyOrderFormat" xml:space="preserve">
+    <value>Willekeurige volgorde voor {0}</value>
+    <comment>Format for the screen reader label on a slot outcome's any order toggle, filled with the first symbol</comment>
+  </data>
   <data name="Veadotube" xml:space="preserve">
     <value>veadotube</value>
   </data>
@@ -12515,5 +12941,839 @@ Dit kun je doen door op Kanaalpuntbeloning maken te klikken op de Kanaalpuntenpa
   </data>
   <data name="VPZoneChannelPointsGrantFailed" xml:space="preserve">
     <value>Toekennen van VPZone-kanaalpunten is mislukt. Er is een kanaalgebonden API-sleutel met de grant-scope vereist.</value>
+  </data>
+  <data name="NotYetRated" xml:space="preserve">
+    <value>Nog niet beoordeeld</value>
+  </data>
+  <data name="OBSStudioAutoStartReplayBuffer" xml:space="preserve">
+    <value>Replaybuffer automatisch starten</value>
+  </data>
+  <data name="ToggleSourceVisibility" xml:space="preserve">
+    <value>Zichtbaarheid van bron omschakelen</value>
+  </data>
+  <data name="SearchFirstOccurrenceInFile" xml:space="preserve">
+    <value>Eerste overeenkomst in bestand zoeken</value>
+  </data>
+  <data name="SearchAndLoopInFile" xml:space="preserve">
+    <value>Bestand doorzoeken en overeenkomsten doorlopen</value>
+  </data>
+  <data name="FileSearchLineNumberHint" xml:space="preserve">
+    <value>Het resultaat bevat de overeenkomende regel. Voeg linenumber toe aan de naam van je speciale identificatie voor het regelnummer (0 indien niet gevonden).</value>
+  </data>
+  <data name="ChangeChannelName" xml:space="preserve">
+    <value>Kanaalnaam wijzigen</value>
+  </data>
+  <data name="DiscordChannelNameInvalid" xml:space="preserve">
+    <value>Kanaalnamen moeten 1 tot 100 tekens bevatten.</value>
+  </data>
+  <data name="DiscordManageChannelsRequired" xml:space="preserve">
+    <value>De Discord-bot heeft de machtiging Kanalen beheren nodig. Verbind Discord opnieuw of verleen deze machtiging aan zijn rol en kanaal.</value>
+  </data>
+  <data name="DiscardUnsavedCommandChanges" xml:space="preserve">
+    <value>Er zijn niet-opgeslagen opdrachtwijzigingen. Verwerpen en sluiten?</value>
+  </data>
+  <data name="HidePlatformActionsAndEvents" xml:space="preserve">
+    <value>Platformacties en gebeurtenissen verbergen</value>
+  </data>
+  <data name="EndPoll" xml:space="preserve">
+    <value>Peiling beëindigen</value>
+  </data>
+  <data name="GetActivePoll" xml:space="preserve">
+    <value>Actieve peiling ophalen</value>
+  </data>
+  <data name="PollIdentifier" xml:space="preserve">
+    <value>Peiling-ID</value>
+  </data>
+  <data name="AllowMultipleSelections" xml:space="preserve">
+    <value>Meerdere keuzes toestaan</value>
+  </data>
+  <data name="VeloraPollSettingsHint" xml:space="preserve">
+    <value>Voer 2–6 opties in, één per regel, en een duur van 15–3600 seconden. Resultaten: $velorapoll en $velorapollid.</value>
+  </data>
+  <data name="CollectDiagnostics" xml:space="preserve">
+    <value>Diagnostische gegevens verzamelen en uploaden</value>
+  </data>
+  <data name="DiagnosticsAccessCode" xml:space="preserve">
+    <value>Voer de supportcode van zes tekens in.</value>
+  </data>
+  <data name="DiagnosticsSuccess" xml:space="preserve">
+    <value>Diagnostische gegevens zijn aan je supportverzoek toegevoegd.</value>
+  </data>
+  <data name="DiagnosticsFailure" xml:space="preserve">
+    <value>De diagnostische gegevens zijn niet volledig geüpload. Probeer dezelfde voorbereide bestanden opnieuw te verzenden of neem contact op met support.</value>
+  </data>
+  <data name="DiagnosticsPartialConsent" xml:space="preserve">
+    <value>Voor sommige Windows-controles zijn beheerdersrechten nodig. Beschikbare diagnostische gegevens uploaden?</value>
+  </data>
+  <data name="DiagnosticsConsent" xml:space="preserve">
+    <value>Originele opgeslagen instellingen, de database, zeven logbestanden, installatieoverzicht, Windows- en netwerkgegevens en integratiecontroles naar het Mix It Up-team sturen voor dit supportverzoek? Bestanden worden niet bewerkt en kunnen inloggegevens en persoonlijke informatie bevatten.</value>
+  </data>
+  <data name="IUnderstand" xml:space="preserve">
+    <value>Ik begrijp het en geef toestemming</value>
+  </data>
+  <data name="TwitchChannelSharedChatStarted" xml:space="preserve">
+    <value>Gedeelde Twitch-chat gestart</value>
+  </data>
+  <data name="TwitchChannelSharedChatEnded" xml:space="preserve">
+    <value>Gedeelde Twitch-chat beëindigd</value>
+  </data>
+  <data name="ReconnectServices" xml:space="preserve">
+    <value>Services opnieuw verbinden</value>
+  </data>
+  <data name="RepeatCurrentSong" xml:space="preserve">
+    <value>Huidig nummer herhalen</value>
+  </data>
+  <data name="LaunchAtLogin" xml:space="preserve">
+    <value>Mix It Up starten bij aanmelden bij Windows</value>
+  </data>
+  <data name="TwitchMigrationFailed" xml:space="preserve">
+    <value>Het bijwerken van de Twitch-verbinding is niet voltooid. Probeer het opnieuw om te hervatten. Als het opnieuw mislukt, neem dan contact op met de ondersteuning en stuur het toepassingslogboek mee.</value>
+  </data>
+  <data name="TwitchMigrationRewardPromptRejected" xml:space="preserve">
+    <value>Twitch heeft de beschrijving voor de kanaalpuntenbeloning "{0}" afgewezen. Bewerk of wis de onderstaande beschrijving om door te gaan (maximaal 200 tekens). Je kunt annuleren en later doorgaan.</value>
+  </data>
+  <data name="TwitchMigrationRewardPaused" xml:space="preserve">
+    <value>Het bijwerken van de Twitch-verbinding is gestopt omdat Twitch de beschrijving voor "{0}" heeft afgewezen. Probeer het opnieuw om de beschrijving te bewerken en te hervatten. Het terugzetten van een oudere back-up herstelt geen verwijderde Twitch-beloningen.</value>
+  </data>
+  <data name="TwitchMigrationRewardFailed" xml:space="preserve">
+    <value>Het bijwerken van de Twitch-verbinding is gestopt tijdens het bijwerken van de kanaalpuntenbeloning "{0}". Probeer het opnieuw om te hervatten. Als het opnieuw mislukt, neem dan contact op met de ondersteuning en stuur het toepassingslogboek mee voordat je een back-up terugzet.</value>
+  </data>
+  <data name="TwitchMigrationAccountMismatch" xml:space="preserve">
+    <value>Deze Twitch-aanmelding komt niet overeen met het verwachte account of de verwachte applicatie. Log in met hetzelfde Twitch-account en probeer het opnieuw.</value>
+  </data>
+  <data name="TwitchMigrationTitle" xml:space="preserve">
+    <value>Opnieuw verbinden met Twitch</value>
+  </data>
+  <data name="TwitchMigrationPrompt" xml:space="preserve">
+    <value>Log in met hetzelfde Twitch-streameraccount om de verbinding bij te werken. Mix It Up zet zijn kanaalpuntenbeloningen over en werkt gekoppelde commando’s bij. Aangepaste beloningsafbeeldingen moeten opnieuw in Twitch worden geüpload.</value>
+  </data>
+  <data name="TwitchMigrationBotOptional" xml:space="preserve">
+    <value>Inloggen met de bot is optioneel. Als je dit overslaat, wordt de bot losgekoppeld totdat je er opnieuw mee inlogt.</value>
+  </data>
+  <data name="TwitchMigrationSignedIn" xml:space="preserve">
+    <value>Ingelogd</value>
+  </data>
+  <data name="MuteAudioSource" xml:space="preserve">
+    <value>Audiobron dempen</value>
+  </data>
+  <data name="UnmuteAudioSource" xml:space="preserve">
+    <value>Dempen van audiobron opheffen</value>
+  </data>
+  <data name="ToggleAudioMute" xml:space="preserve">
+    <value>Audio dempen omschakelen</value>
+  </data>
+  <data name="VelumStudio" xml:space="preserve"><value>Velum Studio</value></data>
+  <data name="VelumStudioInfo" xml:space="preserve"><value>Externe verbindingen vereisen een authenticatietoken. Lokale verbindingen vinden het token automatisch. Laat het adres leeg om een lokale instantie te vinden.</value></data>
+  <data name="VelumStudioToken" xml:space="preserve"><value>Authenticatietoken (alleen extern)</value></data>
+  <data name="VelumStudioFingerprint" xml:space="preserve"><value>Certificaatvingerafdruk (optioneel)</value></data>
+  <data name="VelumStudioInvalidConnection" xml:space="preserve"><value>Gebruik een ws://- of wss://-adres. Een opgegeven certificaatvingerafdruk moet 64 hexadecimale tekens bevatten.</value></data>
+  <data name="RunHotKeyByName" xml:space="preserve">
+    <value>Sneltoets op naam uitvoeren</value>
+  </data>
+  <data name="HotKeyPress" xml:space="preserve">
+    <value>Toetsaanslag</value>
+  </data>
+  <data name="HotKeyDown" xml:space="preserve">
+    <value>Bij indrukken</value>
+  </data>
+  <data name="HotKeyUp" xml:space="preserve">
+    <value>Bij loslaten</value>
+  </data>
+  <data name="HotKeyTriggerMode" xml:space="preserve">
+    <value>Activeringsmodus</value>
+  </data>
+  <data name="HotKeyUnavailable" xml:space="preserve">
+    <value>Deze sneltoets is niet beschikbaar.</value>
+  </data>
+  <data name="Joystick" xml:space="preserve">
+    <value>Joystick.tv</value>
+  </data>
+  <data name="LogInWithJoystick" xml:space="preserve">
+    <value>Log in met Joystick.tv</value>
+  </data>
+  <data name="LogOutOfJoystick" xml:space="preserve">
+    <value>Afmelden bij Joystick.tv</value>
+  </data>
+  <data name="JoystickChannelStreamStart" xml:space="preserve">
+    <value>Joystick.tv Kanaal Stream Start</value>
+  </data>
+  <data name="JoystickChannelStreamStop" xml:space="preserve">
+    <value>Joystick.tv Kanaal Stroom Stop</value>
+  </data>
+  <data name="JoystickChannelFollowed" xml:space="preserve">
+    <value>Joystick.tv Kanaal Gevolgd</value>
+  </data>
+  <data name="JoystickChannelSubscribed" xml:space="preserve">
+    <value>Joystick.tv-kanaal geabonneerd</value>
+  </data>
+  <data name="JoystickChannelResubscribed" xml:space="preserve">
+    <value>Joystick.tv-kanaal opnieuw ingeschreven</value>
+  </data>
+  <data name="JoystickChannelSubscriptionGifted" xml:space="preserve">
+    <value>Joystick.tv Channel Abonnement Geschonken</value>
+  </data>
+  <data name="JoystickChannelMassSubscriptionsGifted" xml:space="preserve">
+    <value>Joystick.tv Channel Massabonnement Geschonken</value>
+  </data>
+  <data name="JoystickChannelTipped" xml:space="preserve">
+    <value>Fooi in tokens op Joystick.tv</value>
+  </data>
+  <data name="JoystickTipped" xml:space="preserve">
+    <value>Fooi in tokens op Joystick.tv</value>
+  </data>
+  <data name="LatestJoystickTipped" xml:space="preserve">
+    <value>Laatste fooi in tokens op Joystick.tv</value>
+  </data>
+  <data name="AltStreamChannelStreamStart" xml:space="preserve">
+    <value>AltStream Kanaal Stream Start</value>
+  </data>
+  <data name="AltStreamChannelStreamStop" xml:space="preserve">
+    <value>AltStream Kanaal Stroom Stop</value>
+  </data>
+  <data name="AltStreamChannelRaided" xml:space="preserve">
+    <value>AltStream-kanaal overvallen</value>
+  </data>
+  <data name="AltStreamChannelPointsRedeemed" xml:space="preserve">
+    <value>AltStream Kanaal Punten Ingewisseld</value>
+  </data>
+  <data name="AltStreamChannelPoints" xml:space="preserve">
+    <value>AltStream Channel-punten</value>
+  </data>
+  <data name="RazoChannelStreamStart" xml:space="preserve">
+    <value>Razo Kanaal Stream Start</value>
+  </data>
+  <data name="RazoChannelStreamStop" xml:space="preserve">
+    <value>Razo Kanaal Stroom Stop</value>
+  </data>
+  <data name="RazoChannelFollowed" xml:space="preserve">
+    <value>Razo Kanaal Gevolgd</value>
+  </data>
+  <data name="RazoChannelSubscribed" xml:space="preserve">
+    <value>Razo-kanaal geabonneerd</value>
+  </data>
+  <data name="RazoChannelResubscribed" xml:space="preserve">
+    <value>Razo-kanaal opnieuw ingeschreven</value>
+  </data>
+  <data name="RazoChannelMassSubscriptionsGifted" xml:space="preserve">
+    <value>Razo Channel Massabonnement Geschonken</value>
+  </data>
+  <data name="RazoChannelRaided" xml:space="preserve">
+    <value>Razo-kanaal overvallen</value>
+  </data>
+  <data name="RazoChannelClipCreated" xml:space="preserve">
+    <value>Razo-kanaalclip gemaakt</value>
+  </data>
+  <data name="Razo" xml:space="preserve">
+    <value>Razo</value>
+  </data>
+  <data name="AltStream" xml:space="preserve">
+    <value>AltStream</value>
+  </data>
+  <data name="RazoChannelGift" xml:space="preserve">
+    <value>Razos-cadeau</value>
+  </data>
+  <data name="RazoGift" xml:space="preserve">
+    <value>Razos-cadeau</value>
+  </data>
+  <data name="LatestRazoGift" xml:space="preserve">
+    <value>Laatste Razos-cadeau</value>
+  </data>
+  <data name="RazoChannelClipFeatured" xml:space="preserve">
+    <value>Razo · Uitgelichte clip</value>
+  </data>
+  <data name="RazoChannelBoost" xml:space="preserve">
+    <value>Razo · Kanaalboost</value>
+  </data>
+  <data name="RazoChannelJumpscare" xml:space="preserve">
+    <value>Razo · Schrikmoment</value>
+  </data>
+  <data name="RazoPrivateCode" xml:space="preserve">
+    <value>Privécode</value>
+  </data>
+  <data name="RazoGiftedSubscriptions" xml:space="preserve">
+    <value>Razo · Geschonken abonnementen</value>
+  </data>
+  <data name="FulfillRedemption" xml:space="preserve">
+    <value>Inwisseling voltooien</value>
+  </data>
+  <data name="RefundRedemption" xml:space="preserve">
+    <value>Inwisseling terugbetalen</value>
+  </data>
+  <data name="RedemptionIdentifier" xml:space="preserve">
+    <value>Inwisselings-ID</value>
+  </data>
+  <data name="RestartToUpdate" xml:space="preserve">
+    <value>Opnieuw starten om de update toe te passen</value>
+  </data>
+  <data name="ShowAltStreamChannelPoints" xml:space="preserve">
+    <value>AltStream kanaalpunten tonen</value>
+  </data>
+  <data name="AlertAltStreamChannelPointRedeemed" xml:space="preserve">
+    <value>{0} heeft {1} ingewisseld</value>
+    <comment>{0} is the name of the user, {1} is the name of the reward</comment>
+  </data>
+  <data name="AltStreamChannelFollowed" xml:space="preserve">
+    <value>Nieuwe AltStream-volger</value>
+  </data>
+  <data name="AltStreamMessagePinned" xml:space="preserve">
+    <value>AltStream-bericht vastgezet</value>
+  </data>
+  <data name="AltStreamMessageUnpinned" xml:space="preserve">
+    <value>AltStream-bericht losgemaakt</value>
+  </data>
+  <data name="AltStreamOutgoingRaidStarted" xml:space="preserve">
+    <value>Uitgaande AltStream-raid gestart</value>
+  </data>
+  <data name="AltStreamOutgoingRaidCancelled" xml:space="preserve">
+    <value>Uitgaande AltStream-raid geannuleerd</value>
+  </data>
+  <data name="AltStreamShoutout" xml:space="preserve">
+    <value>AltStream-shoutout</value>
+  </data>
+  <data name="AltStreamSystemMessage" xml:space="preserve">
+    <value>AltStream-systeembericht</value>
+  </data>
+  <data name="GetChannelInfo" xml:space="preserve">
+    <value>Kanaalinformatie ophalen</value>
+  </data>
+  <data name="GetChannelPanels" xml:space="preserve">
+    <value>Kanaalpanelen ophalen</value>
+  </data>
+  <data name="GetChannelRewards" xml:space="preserve">
+    <value>Kanaalbeloningen ophalen</value>
+  </data>
+  <data name="GetChannelEmotes" xml:space="preserve">
+    <value>Kanaalemotes ophalen</value>
+  </data>
+  <data name="GetChannelTags" xml:space="preserve">
+    <value>Kanaaltags ophalen</value>
+  </data>
+  <data name="GetUserProfile" xml:space="preserve">
+    <value>Gebruikersprofiel ophalen</value>
+  </data>
+  <data name="GetUserSettings" xml:space="preserve">
+    <value>Openbare gebruikersinstellingen ophalen</value>
+  </data>
+  <data name="GetUserAchievements" xml:space="preserve">
+    <value>Gebruikersprestaties ophalen</value>
+  </data>
+  <data name="GetStickers" xml:space="preserve">
+    <value>Stickers ophalen</value>
+  </data>
+  <data name="GetModerators" xml:space="preserve">
+    <value>Moderators ophalen</value>
+  </data>
+  <data name="GetRedemptions" xml:space="preserve">
+    <value>Ingewisselde beloningen ophalen</value>
+  </data>
+  <data name="JoystickChatSendUnconfirmed" xml:space="preserve">
+    <value>Joystick.tv heeft de bezorging van het chatbericht niet bevestigd.</value>
+  </data>
+  <data name="TwitchIgnoreRewardInputCommands" xml:space="preserve">
+    <value>Chatopdrachten in het invoerveld voor Twitch-kanaalpuntbeloningen negeren</value>
+  </data>
+  <data name="PasteAction" xml:space="preserve">
+    <value>Actie plakken</value>
+  </data>
+  <data name="OverlayChatTestMessage" xml:space="preserve">
+    <value>Hallo wereld! Dit is een testbericht van {0}.</value>
+  </data>
+  <data name="CopyActionFirst" xml:space="preserve">
+    <value>Kopieer eerst een actie uit een opdrachteditor.</value>
+  </data>
+  <data name="ExtendVIPRemoval" xml:space="preserve">
+    <value>Bestaande VIP-duur verlengen</value>
+  </data>
+  <data name="VIPTimeRemainingHelp" xml:space="preserve">
+    <value>$uservipremainingseconds geeft het aantal seconden tot de geplande intrekking van de Twitch-VIP-status, of 0 als er geen intrekking is gepland.</value>
+  </data>
+  <data name="JoystickSubscriptions" xml:space="preserve">
+    <value>Joystick-abonnementen</value>
+  </data>
+  <data name="RazoSubscriptions" xml:space="preserve">
+    <value>Razo-abonnementen</value>
+  </data>
+  <data name="Aitum" xml:space="preserve">
+    <value>Aitum Vertical + Multistream</value>
+  </data>
+  <data name="AitumVertical" xml:space="preserve">
+    <value>Aitum Vertical</value>
+  </data>
+  <data name="AitumMultistream" xml:space="preserve">
+    <value>Aitum Multistream</value>
+  </data>
+  <data name="AitumGetScenes" xml:space="preserve">
+    <value>Scènes ophalen</value>
+  </data>
+  <data name="AitumGetCurrentScene" xml:space="preserve">
+    <value>Huidige scène ophalen</value>
+  </data>
+  <data name="AitumSwitchScene" xml:space="preserve">
+    <value>Scène wisselen</value>
+  </data>
+  <data name="AitumGetStatus" xml:space="preserve">
+    <value>Canvasstatus ophalen</value>
+  </data>
+  <data name="AitumStartStreaming" xml:space="preserve">
+    <value>Stream starten</value>
+  </data>
+  <data name="AitumStopStreaming" xml:space="preserve">
+    <value>Stream stoppen</value>
+  </data>
+  <data name="AitumToggleStreaming" xml:space="preserve">
+    <value>Stream in- of uitschakelen</value>
+  </data>
+  <data name="AitumStartRecording" xml:space="preserve">
+    <value>Opname starten</value>
+  </data>
+  <data name="AitumStopRecording" xml:space="preserve">
+    <value>Opname stoppen</value>
+  </data>
+  <data name="AitumToggleRecording" xml:space="preserve">
+    <value>Opname in- of uitschakelen</value>
+  </data>
+  <data name="AitumPauseRecording" xml:space="preserve">
+    <value>Opname pauzeren</value>
+  </data>
+  <data name="AitumResumeRecording" xml:space="preserve">
+    <value>Opname hervatten</value>
+  </data>
+  <data name="AitumAddChapter" xml:space="preserve">
+    <value>Hoofdstuk toevoegen</value>
+  </data>
+  <data name="AitumStartBacktrack" xml:space="preserve">
+    <value>Backtrack starten</value>
+  </data>
+  <data name="AitumStopBacktrack" xml:space="preserve">
+    <value>Backtrack stoppen</value>
+  </data>
+  <data name="AitumSaveBacktrack" xml:space="preserve">
+    <value>Backtrack opslaan</value>
+  </data>
+  <data name="AitumStartVirtualCamera" xml:space="preserve">
+    <value>Virtuele camera starten</value>
+  </data>
+  <data name="AitumStopVirtualCamera" xml:space="preserve">
+    <value>Virtuele camera stoppen</value>
+  </data>
+  <data name="AitumUpdateStreamServer" xml:space="preserve">
+    <value>Streamserver wijzigen</value>
+  </data>
+  <data name="AitumUpdateStreamKey" xml:space="preserve">
+    <value>Streamsleutel wijzigen</value>
+  </data>
+  <data name="AitumGetOutputs" xml:space="preserve">
+    <value>Uitgangen ophalen</value>
+  </data>
+  <data name="AitumStartOutput" xml:space="preserve">
+    <value>Uitgang starten</value>
+  </data>
+  <data name="AitumStopOutput" xml:space="preserve">
+    <value>Uitgang stoppen</value>
+  </data>
+  <data name="AitumGetOutputStatus" xml:space="preserve">
+    <value>Uitgangsstatus ophalen</value>
+  </data>
+  <data name="AitumInfo" xml:space="preserve">
+    <value>Verbind OBS Studio en installeer minstens één zelfstandige plug-in in OBS. Aitum Stream Suite kan voorkomen dat deze plug-ins worden geladen.</value>
+  </data>
+  <data name="AitumUndetected" xml:space="preserve">
+    <value>Niet gedetecteerd</value>
+  </data>
+  <data name="AitumConnectOBS" xml:space="preserve">
+    <value>Verbind eerst OBS Studio.</value>
+  </data>
+  <data name="AitumNoResponse" xml:space="preserve">
+    <value>OBS heeft niet gereageerd op het verzoek.</value>
+  </data>
+  <data name="AitumInvalidResponse" xml:space="preserve">
+    <value>Het antwoord was onvolledig of ongeldig.</value>
+  </data>
+  <data name="AitumNotConnected" xml:space="preserve">
+    <value>Verbind eerst Aitum onder Diensten.</value>
+  </data>
+  <data name="AitumUnsupportedAction" xml:space="preserve">
+    <value>Deze plug-in ondersteunt de gekozen actie niet.</value>
+  </data>
+  <data name="AitumPluginUnavailable" xml:space="preserve">
+    <value>OBS kon de plug-in {0} niet vinden.</value>
+  </data>
+  <data name="AitumRequestFailed" xml:space="preserve">
+    <value>De plug-in heeft het verzoek geweigerd.</value>
+  </data>
+  <data name="AitumOutputNotFound" xml:space="preserve">
+    <value>De naam van de bestemming is niet gevonden.</value>
+  </data>
+  <data name="AitumOutputNotCreated" xml:space="preserve">
+    <value>OBS heeft deze uitgang nog niet aangemaakt. De activiteit is onbekend.</value>
+  </data>
+  <data name="AitumValueRequired" xml:space="preserve">
+    <value>Voer een waarde voor deze actie in.</value>
+  </data>
+  <data name="AitumInvalidNumber" xml:space="preserve">
+    <value>Voer een geheel getal van nul of hoger in.</value>
+  </data>
+  <data name="AitumReplayFilename" xml:space="preserve">
+    <value>Bestandsnaam voor de replay (optioneel)</value>
+  </data>
+  <data name="AitumChapterName" xml:space="preserve">
+    <value>Hoofdstuknaam</value>
+  </data>
+  <data name="AitumStreamServer" xml:space="preserve">
+    <value>URL van de streamserver</value>
+  </data>
+  <data name="AitumStreamKey" xml:space="preserve">
+    <value>Streamsleutel</value>
+  </data>
+  <data name="AitumCanvasSizeHint" xml:space="preserve">
+    <value>Laat een afmeting leeg of stel deze in op nul om alle maten op die as te accepteren.</value>
+  </data>
+  <data name="AitumOutputIndex" xml:space="preserve">
+    <value>Bestemmingsindex (begint bij 0)</value>
+  </data>
+  <data name="AitumVerticalSceneChanged" xml:space="preserve">
+    <value>Vertical · Scène gewijzigd</value>
+  </data>
+  <data name="AitumVerticalStreamingStarting" xml:space="preserve">
+    <value>Vertical · Stream · Bezig met starten</value>
+  </data>
+  <data name="AitumVerticalStreamingStarted" xml:space="preserve">
+    <value>Vertical · Stream · Gestart</value>
+  </data>
+  <data name="AitumVerticalStreamingStopping" xml:space="preserve">
+    <value>Vertical · Stream · Bezig met stoppen</value>
+  </data>
+  <data name="AitumVerticalStreamingStopped" xml:space="preserve">
+    <value>Vertical · Stream · Gestopt</value>
+  </data>
+  <data name="AitumVerticalRecordingStarting" xml:space="preserve">
+    <value>Vertical · Opname · Bezig met starten</value>
+  </data>
+  <data name="AitumVerticalRecordingStarted" xml:space="preserve">
+    <value>Vertical · Opname · Gestart</value>
+  </data>
+  <data name="AitumVerticalRecordingStopping" xml:space="preserve">
+    <value>Vertical · Opname · Bezig met stoppen</value>
+  </data>
+  <data name="AitumVerticalRecordingStopped" xml:space="preserve">
+    <value>Vertical · Opname · Gestopt</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarting" xml:space="preserve">
+    <value>Vertical · Backtrack · Bezig met starten</value>
+  </data>
+  <data name="AitumVerticalBacktrackStarted" xml:space="preserve">
+    <value>Vertical · Backtrack · Gestart</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopping" xml:space="preserve">
+    <value>Vertical · Backtrack · Bezig met stoppen</value>
+  </data>
+  <data name="AitumVerticalBacktrackStopped" xml:space="preserve">
+    <value>Vertical · Backtrack · Gestopt</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaving" xml:space="preserve">
+    <value>Vertical · Backtrack · Bezig met opslaan</value>
+  </data>
+  <data name="AitumVerticalBacktrackSaved" xml:space="preserve">
+    <value>Vertical · Backtrack · Opgeslagen</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarting" xml:space="preserve">
+    <value>Vertical · Virtuele camera · Bezig met starten</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStarted" xml:space="preserve">
+    <value>Vertical · Virtuele camera · Gestart</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopping" xml:space="preserve">
+    <value>Vertical · Virtuele camera · Bezig met stoppen</value>
+  </data>
+  <data name="AitumVerticalVirtualCameraStopped" xml:space="preserve">
+    <value>Vertical · Virtuele camera · Gestopt</value>
+  </data>
+  <data name="AitumMultistreamOutputStarted" xml:space="preserve">
+    <value>Multistream · Uitgang · Gestart</value>
+  </data>
+  <data name="AitumMultistreamOutputStopped" xml:space="preserve">
+    <value>Multistream · Uitgang · Gestopt</value>
+  </data>
+  <data name="Warudo" xml:space="preserve">
+    <value>Warudo</value>
+  </data>
+  <data name="WarudoInfo" xml:space="preserve">
+    <value>Start Warudo op deze pc en kies Verbinden. Mix It Up installeert de scènebediening en leest de geopende scène.</value>
+  </data>
+  <data name="WarudoJsonMessage" xml:space="preserve">
+    <value>JSON-bericht</value>
+  </data>
+  <data name="WarudoMessageHelp" xml:space="preserve">
+    <value>Plaats speciale identificatoren binnen JSON-tekenreeksen.</value>
+  </data>
+  <data name="WarudoInvalidMessage" xml:space="preserve">
+    <value>Voer een geldig JSON-bericht in.</value>
+  </data>
+  <data name="WarudoInvalidAddress" xml:space="preserve">
+    <value>Voer een WebSocket-adres in dat begint met ws:// of wss://.</value>
+  </data>
+  <data name="ChatScrollbackLimit" xml:space="preserve">
+    <value>Aantal berichten in de chatgeschiedenis</value>
+  </data>
+  <data name="ChatScrollbackRange" xml:space="preserve">
+    <value>Bewaar tussen {0} en {1} berichten.</value>
+  </data>
+  <data name="StreamlootsSubscription" xml:space="preserve">
+    <value>Abonnementsmelding</value>
+  </data>
+  <data name="Streamfog" xml:space="preserve">
+    <value>Streamfog</value>
+  </data>
+  <data name="StreamfogInfo" xml:space="preserve">
+    <value>Open Streamfog op deze pc. Kies Streamer.bot onder Integrations om de UDP-poort te bekijken en een actie voor een lens of outfit te kopiëren. Streamfog toont de resultaten van acties in zijn eigen venster.</value>
+  </data>
+  <data name="StreamfogUnavailable" xml:space="preserve">
+    <value>Streamfog luistert niet op UDP-poort {0}. Open Streamfog en controleer de poort onder Integrations.</value>
+  </data>
+  <data name="StreamfogApplyLens" xml:space="preserve">
+    <value>Lens toepassen</value>
+  </data>
+  <data name="StreamfogRemoveLens" xml:space="preserve">
+    <value>Lens verwijderen</value>
+  </data>
+  <data name="StreamfogLensAction" xml:space="preserve">
+    <value>Lensactie uitvoeren</value>
+  </data>
+  <data name="StreamfogActivateOutfit" xml:space="preserve">
+    <value>Outfit activeren</value>
+  </data>
+  <data name="StreamfogLensID" xml:space="preserve">
+    <value>Lens-ID</value>
+  </data>
+  <data name="StreamfogGroupID" xml:space="preserve">
+    <value>Groeps-ID (optioneel)</value>
+  </data>
+  <data name="StreamfogActionIndex" xml:space="preserve">
+    <value>Index van de lensactie</value>
+  </data>
+  <data name="StreamfogOutfitIndex" xml:space="preserve">
+    <value>Outfitindex</value>
+  </data>
+  <data name="StreamfogPastePayload" xml:space="preserve">
+    <value>Plakken vanuit Streamfog</value>
+  </data>
+  <data name="StreamfogInvalidPayload" xml:space="preserve">
+    <value>Kopieer een actie uit de UDP-berichtgenerator in Streamfog.</value>
+  </data>
+  <data name="StreamfogInvalidIndex" xml:space="preserve">
+    <value>Voer voor de index een geheel getal van nul of hoger in.</value>
+  </data>
+  <data name="GetStateStatus" xml:space="preserve">
+    <value>Status van state opvragen</value>
+  </data>
+  <data name="RahiTuberNamedState" xml:space="preserve">
+    <value>Statenaam</value>
+  </data>
+  <data name="RahiTuberAllStates" xml:space="preserve">
+    <value>Alle states</value>
+  </data>
+  <data name="RahiTuberStateStatusInfo" xml:space="preserve">
+    <value>Volgende acties kunnen $rahituberstatestatus gebruiken. Een afzonderlijke state geeft 1 terug als deze actief is en anders 0. De optie voor alle states geeft een JSON-object terug met de statenamen als sleutels.</value>
+  </data>
+  <data name="RahiTuberStateStatusFailed" xml:space="preserve">
+    <value>RahiTuber kon de gevraagde status niet teruggeven. Controleer of je versie statusaanvragen ondersteunt en of de statenaam bestaat.</value>
+  </data>
+  <data name="RearSilver" xml:space="preserve">
+    <value>RearSilver Avatar Suite</value>
+  </data>
+  <data name="RearSilverInfo" xml:space="preserve">
+    <value>Start RearSilver Avatar Suite op deze computer om opgeslagen acties, voorinstellingen, lagen, groepen en effecten te bedienen.</value>
+  </data>
+  <data name="RearSilverRunSavedAction" xml:space="preserve">
+    <value>Opgeslagen actie uitvoeren</value>
+  </data>
+  <data name="RearSilverActivatePreset" xml:space="preserve">
+    <value>Voorinstelling activeren</value>
+  </data>
+  <data name="RearSilverLayerVisibility" xml:space="preserve">
+    <value>Zichtbaarheid van laag</value>
+  </data>
+  <data name="RearSilverGroupVisibility" xml:space="preserve">
+    <value>Zichtbaarheid van groep</value>
+  </data>
+  <data name="RearSilverEffectEnabled" xml:space="preserve">
+    <value>Effect in- of uitschakelen</value>
+  </data>
+  <data name="RearSilverEffectSetting" xml:space="preserve">
+    <value>Effectinstelling wijzigen</value>
+  </data>
+  <data name="RearSilverEffectRestore" xml:space="preserve">
+    <value>Effectinstellingen herstellen</value>
+  </data>
+  <data name="RearSilverRunSequence" xml:space="preserve">
+    <value>Eigen reeks uitvoeren</value>
+  </data>
+  <data name="RearSilverSavedAction" xml:space="preserve">
+    <value>Opgeslagen actie</value>
+  </data>
+  <data name="RearSilverPreset" xml:space="preserve">
+    <value>Voorinstelling</value>
+  </data>
+  <data name="RearSilverShared" xml:space="preserve">
+    <value>Gedeeld</value>
+  </data>
+  <data name="RearSilverShow" xml:space="preserve">
+    <value>Tonen</value>
+  </data>
+  <data name="RearSilverEditorOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite is offline. Maak verbinding via Diensten om de catalogus te bekijken.</value>
+  </data>
+  <data name="RearSilverMissingSelection" xml:space="preserve">
+    <value>Deze selectie ontbreekt in de huidige catalogus.</value>
+  </data>
+  <data name="RearSilverSelectTarget" xml:space="preserve">
+    <value>Kies voor elk verplicht veld een item uit de catalogus.</value>
+  </data>
+  <data name="RearSilverSequenceLength" xml:space="preserve">
+    <value>Een reeks moet 1 tot 32 stappen bevatten.</value>
+  </data>
+  <data name="RearSilverWaitDuration" xml:space="preserve">
+    <value>Wachttijd (milliseconden)</value>
+  </data>
+  <data name="RearSilverInvalidWait" xml:space="preserve">
+    <value>Voer een wachttijd van minstens 100 milliseconden in.</value>
+  </data>
+  <data name="RearSilverInvalidSettingValue" xml:space="preserve">
+    <value>Kies een beschikbare optie of een getal dat binnen het bereik en de stapgrootte van de instelling past.</value>
+  </data>
+  <data name="RearSilverSettingRange" xml:space="preserve">
+    <value>Bereik van {0} tot {1}, stapgrootte {2}</value>
+  </data>
+  <data name="RearSilverSequenceStep" xml:space="preserve">
+    <value>Stap in de reeks</value>
+  </data>
+  <data name="RearSilverOffline" xml:space="preserve">
+    <value>RearSilver Avatar Suite is offline. Open het programma op deze computer om verbinding te maken.</value>
+  </data>
+  <data name="RearSilverInvalidReply" xml:space="preserve">
+    <value>Avatar Suite heeft een ongeldig antwoord gegeven.</value>
+  </data>
+  <data name="RearSilverUnsupportedProtocol" xml:space="preserve">
+    <value>Deze versie van Avatar Suite gebruikt een niet-ondersteund protocol.</value>
+  </data>
+  <data name="RearSilverUnsupportedOperation" xml:space="preserve">
+    <value>Deze versie van Avatar Suite ondersteunt deze bewerking niet.</value>
+  </data>
+  <data name="RearSilverInvalidSequence" xml:space="preserve">
+    <value>Kies 1–32 geldige stappen. Elke wachttijd moet minstens 100 ms zijn.</value>
+  </data>
+  <data name="RearSilverStaleSelection" xml:space="preserve">
+    <value>Het geselecteerde item staat niet meer in de catalogus. Kies het opnieuw.</value>
+  </data>
+  <data name="RearSilverInvalidSetting" xml:space="preserve">
+    <value>Kies een beschikbare optie of een getal dat binnen het bereik en de stapgrootte van de instelling valt.</value>
+  </data>
+  <data name="RearSilverQueueFull" xml:space="preserve">
+    <value>Avatar Suite heeft te veel verzoeken in de wachtrij. Probeer het opnieuw nadat de huidige acties zijn voltooid.</value>
+  </data>
+  <data name="RearSilverNoReply" xml:space="preserve">
+    <value>Avatar Suite heeft het verzoek niet bevestigd. Mogelijk zijn er al stappen uitgevoerd.</value>
+  </data>
+  <data name="RearSilverLicenseRequired" xml:space="preserve">
+    <value>Activeer je Avatar Suite-licentie om automatisering te gebruiken.</value>
+  </data>
+  <data name="RearSilverBuildExpired" xml:space="preserve">
+    <value>Installeer een actuele testversie van Avatar Suite om automatisering te gebruiken.</value>
+  </data>
+  <data name="RearSilverRequestTooLarge" xml:space="preserve">
+    <value>Het verzoek overschrijdt de limiet van 65.535 bytes van Avatar Suite.</value>
+  </data>
+  <data name="WarudoActionSendJson" xml:space="preserve"><value>Aangepaste JSON verzenden (geavanceerd)</value></data>
+  <data name="WarudoActionGetAssetState" xml:space="preserve"><value>Objectstatus ophalen</value></data>
+  <data name="WarudoActionShowAsset" xml:space="preserve"><value>Object tonen</value></data>
+  <data name="WarudoActionHideAsset" xml:space="preserve"><value>Object verbergen</value></data>
+  <data name="WarudoActionToggleVisibility" xml:space="preserve"><value>Zichtbaarheid wisselen</value></data>
+  <data name="WarudoActionSetPosition" xml:space="preserve"><value>Positie instellen</value></data>
+  <data name="WarudoActionSetRotation" xml:space="preserve"><value>Rotatie instellen</value></data>
+  <data name="WarudoActionSetScale" xml:space="preserve"><value>Schaal instellen</value></data>
+  <data name="WarudoActionEnableExpression" xml:space="preserve"><value>Expressie inschakelen</value></data>
+  <data name="WarudoActionDisableExpression" xml:space="preserve"><value>Expressie uitschakelen</value></data>
+  <data name="WarudoActionToggleExpression" xml:space="preserve"><value>Expressie wisselen</value></data>
+  <data name="WarudoActionGetExpressionState" xml:space="preserve"><value>Expressiestatus ophalen</value></data>
+  <data name="WarudoActionRunBlueprintTrigger" xml:space="preserve"><value>Blueprint-trigger uitvoeren</value></data>
+  <data name="WarudoAssetLabel" xml:space="preserve"><value>Scèneobject</value></data>
+  <data name="WarudoCharacterLabel" xml:space="preserve"><value>Personage</value></data>
+  <data name="WarudoExpressionLabel" xml:space="preserve"><value>Expressie</value></data>
+  <data name="WarudoTriggerLabel" xml:space="preserve"><value>Blueprint-trigger</value></data>
+  <data name="WarudoStartLocal" xml:space="preserve"><value>Start Warudo op deze pc en gebruik het localhost-adres.</value></data>
+  <data name="WarudoSetupNeeded" xml:space="preserve"><value>Maak bij Diensten verbinding met Warudo om de scène te laden.</value></data>
+  <data name="WarudoSceneTimeout" xml:space="preserve"><value>Warudo reageert niet. Wacht tot Playground klaar is en vernieuw de lijst.</value></data>
+  <data name="WarudoReadingScene" xml:space="preserve"><value>Warudo-scène lezen…</value></data>
+  <data name="WarudoSceneSummary" xml:space="preserve"><value>{0} ({1} objecten, {2} triggers)</value></data>
+  <data name="WarudoInvalidSelection" xml:space="preserve"><value>Kies een doel en vul de velden in.</value></data>
+  <data name="WarudoAssetHelp" xml:space="preserve"><value>Gebruik $warudoassetname en $warudovisible in volgende acties.</value></data>
+  <data name="WarudoExpressionHelp" xml:space="preserve"><value>Controleer de expressie met $warudoexpressionactive in een volgende actie.</value></data>
+  <data name="WarudoVectorHelp" xml:space="preserve"><value>Voer absolute lokale waarden voor X, Y en Z in. Rotatie is in graden.</value></data>
+  <data name="WarudoTriggerHelp" xml:space="preserve"><value>Kies een WebSocket-actieknooppunt zonder gegevens in een ingeschakelde blueprint.</value></data>
+  <data name="WarudoRemoteMode" xml:space="preserve"><value>Externe verbindingen ondersteunen aangepaste JSON. Scèneselectie vereist Warudo op deze pc.</value></data>
+  <data name="WarudoConnectedScene" xml:space="preserve"><value>Verbonden met {0}. Gevonden: {1} objecten, {2} expressies en {3} blueprint-triggers.</value></data>
+  <data name="StreamfogPartnerSetup" xml:space="preserve"><value>Open in Streamfog Automation → Stream Deck &amp; tools → Elgato. Kopieer je Remote Key en plak deze hier.</value></data>
+  <data name="StreamfogRemoteKey" xml:space="preserve"><value>Remote Key</value></data>
+  <data name="StreamfogRandomLens" xml:space="preserve"><value>Willekeurige lens</value></data>
+  <data name="StreamfogPlayAnimation" xml:space="preserve"><value>Animatie afspelen</value></data>
+  <data name="StreamfogStopAnimation" xml:space="preserve"><value>Animatie stoppen</value></data>
+  <data name="StreamfogBeautyOn" xml:space="preserve"><value>Beauty aanzetten</value></data>
+  <data name="StreamfogBeautyOff" xml:space="preserve"><value>Beauty uitzetten</value></data>
+  <data name="StreamfogCameraStatus" xml:space="preserve"><value>Camerastatus</value></data>
+  <data name="StreamfogOutfitID" xml:space="preserve"><value>Outfit-ID</value></data>
+  <data name="StreamfogDuration" xml:space="preserve"><value>Duur (ms, optioneel)</value></data>
+  <data name="StreamfogOwnedOnly" xml:space="preserve"><value>Alleen mijn lenzen</value></data>
+  <data name="StreamfogCameraOffline" xml:space="preserve"><value>Streamfog heeft de opdracht in de wachtrij gezet. De camera is offline.</value></data>
+  <data name="StreamfogStatusIdentifiers" xml:space="preserve"><value>$streamfogconnected, $streamfogsource, $streamfogactivelensid, $streamfogbeautyon, $streamfogplayinganim</value></data>
+  <data name="AlertRaidWithoutViewerCount" xml:space="preserve">
+    <value>{0} heeft het kanaal geraid!</value>
+  </data>
+  <data name="ShowUpdateHighlights" xml:space="preserve">
+    <value>Hoogtepunten van updates tonen</value>
+  </data>
+  <data name="ShowUpdateHighlightsTooltip" xml:space="preserve">
+    <value>Toon na het inloggen de hoogtepunten als een nieuwe versie die bevat.</value>
+  </data>
+  <data name="UpdateHighlights" xml:space="preserve">
+    <value>Hoogtepunten van de update</value>
+  </data>
+  <data name="UpdateHighlightsDontShowAgain" xml:space="preserve">
+    <value>Niet meer tonen</value>
+  </data>
+  <data name="UpdateHighlightsFinish" xml:space="preserve">
+    <value>Voltooien</value>
+  </data>
+  <data name="UpdateHighlightsFullChangelogBody" xml:space="preserve">
+    <value>We kunnen hier niet ALLES kwijt!&#10;Bekijk elke wijziging, functie en oplossing waarmee we Mix It Up steeds beter maken.</value>
+  </data>
+  <data name="UpdateHighlightsPatreonCredit" xml:space="preserve">
+    <value>Deze update is mogelijk gemaakt door onze Patreon-leden. Met speciale dank aan</value>
+  </data>
+  <data name="UpdateHighlightsPosition" xml:space="preserve">
+    <value>{0} van {1}</value>
+  </data>
+  <data name="UpdateHighlightsSupportBody" xml:space="preserve">
+    <value>Mix It Up bestaat alleen dankzij onze Patreon-leden. Heeft Mix It Up een verschil gemaakt voor je stream? Overweeg dan om lid te worden vanaf 1 USD.</value>
+  </data>
+  <data name="UpdateHighlightsSupportOnPatreon" xml:space="preserve">
+    <value>Steun Mix It Up op Patreon</value>
+  </data>
+  <data name="UpdateHighlightsSupportTitle" xml:space="preserve">
+    <value>Steun Mix It Up</value>
+  </data>
+  <data name="UpdateHighlightsVersion" xml:space="preserve">
+    <value>Versie {0}</value>
+  </data>
+  <data name="UpdateHighlightsViewFullChangelog" xml:space="preserve">
+    <value>Bekijk het volledige wijzigingsoverzicht</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Update gereed</value>
+  </data>
+  <data name="VelumAvatars" xml:space="preserve">
+    <value>Velum Avatars</value>
+  </data>
+  <data name="VelumAvatarsInfo" xml:space="preserve">
+    <value>Velum Avatars maakt verbinding met de WebSocket-server in Velum Studio. Installeer Velum Avatars via de Studio-galerij en voeg een avatarlaag toe om deze in een opdracht te gebruiken.</value>
   </data>
 </root>

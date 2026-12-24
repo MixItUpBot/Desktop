@@ -20,6 +20,7 @@
             <Separator Margin="10" />
 
             <GenericSettingsControls:GenericToggleSettingsOptionControl DataContext="{Binding ShowLatestChatMessagesAtTop}" />
+            <GenericSettingsControls:GenericNumberSettingsOptionControl DataContext="{Binding ChatScrollbackLimit}" />
             <GenericSettingsControls:GenericToggleSettingsOptionControl DataContext="{Binding ShowMessageTimestamp}" />
             <GenericSettingsControls:GenericToggleSettingsOptionControl DataContext="{Binding TrackWhisperNumbers}" />
 

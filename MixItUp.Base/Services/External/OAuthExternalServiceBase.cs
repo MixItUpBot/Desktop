@@ -41,7 +41,7 @@ namespace MixItUp.Base.Services.External
                 <meta charset=""utf-8"">
                 <meta name=""viewport"" content=""width=device-width,initial-scale=1"">
                 <title>Mix It Up - Logged In</title>
-                <link rel=""shortcut icon"" href=""https://files.mixitup.bot/static/branding/mixitup.ico"">
+                <link rel=""shortcut icon"" type=""image/png"" href=""https://files.mixitup.bot/static/brands/mix-it-up_color-light_xs.png"">
                 <style>
                 *{margin:0;padding:0;box-sizing:border-box}
                 body{font-family:system-ui,-apple-system,sans-serif;background:#12053a;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;position:relative}

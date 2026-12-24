@@ -530,6 +530,14 @@ namespace MixItUp.Base.ViewModel.Overlay
                     string fileName = ServiceManager.Get<IFileService>().ShowSaveFileDialog(widget.Name + MixItUpOverlayWidgetFileExtension, MixItUp.Base.Resources.MixItUpOverlayFileFormatFilter);
                     if (!string.IsNullOrEmpty(fileName))
                     {
+                        if (widget.Item is OverlayLabelV3Model label)
+                        {
+                            foreach (OverlayLabelDisplayV3Model display in label.Displays.Values)
+                            {
+                                display.ResetData();
+                            }
+                        }
+
                         await FileSerializerHelper.SerializeToFile(fileName, widget);
                     }
                 }

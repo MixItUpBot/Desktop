@@ -55,6 +55,7 @@ dlldata.c
 *.tlh
 *.tmp
 *.tmp_proj
+*[gG][eE][nN]*
 *.log
 *.vspscc
 *.vssscc
@@ -206,13 +207,19 @@ FakesAssemblies/
 # Mix It Up Output Files
 MixItUp.WPF/ApplicationSettings.json
 MixItUp.WPF/Logs/*.txt
-MixItUp.WPF/Settings/*.miu3*
+MixItUp.WPF/Settings/*
+MixItUp.WPF/Counters
 MixItUp.WPF/*.db
 MixItUp.WPF/*.db3
-MixItUp.WPF/Settings/*.db*
-MixItUp.WPF/Counters
+MixItUp.WPF/*.miu3
 
 # SignTool - ignore everything except zip files
 Util/SignTool/*
 !Util/SignTool/*.zip
 /ResXManager.config.xml
+
+.DS_Store
+
+# Vendored Velum Studio SDK sources are required to compile.
+!/MixItUp.Base/Services/External/VelumStudioSDK/Generated/
+!/MixItUp.Base/Services/External/VelumStudioSDK/Generated/*.g.cs

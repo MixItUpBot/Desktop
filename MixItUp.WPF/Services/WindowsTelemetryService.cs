@@ -5,6 +5,7 @@ using MixItUp.Base.Model.Commands;
 using MixItUp.Base.Model.Settings;
 using MixItUp.Base.Services;
 using MixItUp.Base.Util;
+using MixItUp.Base.Web;
 using OpenTelemetry;
 using OpenTelemetry.Exporter;
 using OpenTelemetry.Logs;
@@ -84,7 +85,7 @@ namespace MixItUp.WPF.Services
                     .AddAttributes(new Dictionary<string, object>
                     {
                         ["deployment.environment"] = ChannelSession.IsDebug() ? "development" : "production",
-                        ["app.release_channel"] = ChannelSession.AppSettings.PreviewProgram ? "preview" : "public",
+                        ["app.release_channel"] = BuildChannelHelper.GetUpdateChannel(ChannelSession.AppSettings.UpdateChannel, ChannelSession.AppSettings.PreviewProgram, false),
                         ["app.language"] = Languages.GetLangauge().ToString(),
                         ["os.version"] = Environment.OSVersion.Version.ToString(),
                         ["os.locale"] = CultureInfo.CurrentUICulture.Name
@@ -97,6 +98,12 @@ namespace MixItUp.WPF.Services
                     {
                         o.Endpoint = new Uri(endpoint + "v1/traces");
                         o.Protocol = OtlpExportProtocol.HttpProtobuf;
+                        o.HttpClientFactory = () =>
+                        {
+                            var client = HttpConnectionFactory.CreateClient();
+                            client.Timeout = TimeSpan.FromMilliseconds(o.TimeoutMilliseconds);
+                            return client;
+                        };
                         if (!string.IsNullOrEmpty(headers))
                         {
                             o.Headers = headers;
@@ -112,6 +119,12 @@ namespace MixItUp.WPF.Services
                     {
                         o.Endpoint = new Uri(endpoint + "v1/metrics");
                         o.Protocol = OtlpExportProtocol.HttpProtobuf;
+                        o.HttpClientFactory = () =>
+                        {
+                            var client = HttpConnectionFactory.CreateClient();
+                            client.Timeout = TimeSpan.FromMilliseconds(o.TimeoutMilliseconds);
+                            return client;
+                        };
                         if (!string.IsNullOrEmpty(headers))
                         {
                             o.Headers = headers;
@@ -187,7 +200,7 @@ namespace MixItUp.WPF.Services
                 var appVersion = Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "0.0.0.0";
                 var appLanguage = Languages.GetLangauge().ToString();
                 var osVersion = Environment.OSVersion.Version.ToString();
-                var releaseChannel = ChannelSession.AppSettings.PreviewProgram ? "preview" : "public";
+                var releaseChannel = BuildChannelHelper.GetUpdateChannel(ChannelSession.AppSettings.UpdateChannel, ChannelSession.AppSettings.PreviewProgram, false);
 
                 using var activity = ActivitySource.StartActivity("Login", ActivityKind.Internal);
                 if (activity != null)

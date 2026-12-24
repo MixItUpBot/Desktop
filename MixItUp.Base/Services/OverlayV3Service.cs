@@ -1,4 +1,4 @@
-﻿using MixItUp.Base.Model.Commands;
+using MixItUp.Base.Model.Commands;
 using MixItUp.Base.Model.Overlay;
 using MixItUp.Base.Model.Overlay.Widgets;
 using MixItUp.Base.Services.External;
@@ -137,16 +137,11 @@ namespace MixItUp.Base.Services
             string iframeHTML = endpoint.GetItemIFrameHTML();
             iframeHTML = OverlayV3Service.ReplaceProperty(iframeHTML, nameof(item.HTML), item.HTML);
             iframeHTML = OverlayV3Service.ReplaceProperty(iframeHTML, nameof(item.CSS), item.CSS);
-            iframeHTML = OverlayV3Service.ReplaceProperty(iframeHTML, nameof(item.Javascript), item.Javascript);
+            iframeHTML = OverlayV3Service.ReplaceProperty(iframeHTML, nameof(item.Javascript), item.GetJavascript());
 
             Dictionary<string, object> properties = item.GetGenerationProperties();
-            await item.ProcessGenerationProperties(properties, new CommandParametersModel());
-            foreach (var property in properties)
-            {
-                iframeHTML = OverlayV3Service.ReplaceProperty(iframeHTML, property.Key, property.Value);
-            }
-
-            return iframeHTML;
+            await item.ProcessAllGenerationProperties(properties, new CommandParametersModel());
+            return await item.ProcessHTML(iframeHTML, properties, new CommandParametersModel());
         }
 
         public string Name { get { return Resources.Overlay; } }
@@ -462,7 +457,7 @@ namespace MixItUp.Base.Services
         public int ConnectedClients { get { return this.webSocketServers.Count; } }
 
         private List<OverlayV3Packet> batchPackets = new List<OverlayV3Packet>();
-        private bool isBatching = false;
+        public bool IsBatching { get; private set; }
 
         private string mainHTML;
         private string itemIFrameHTML;
@@ -497,16 +492,18 @@ namespace MixItUp.Base.Services
             foreach (OverlayV3WebSocketServer server in this.webSocketServers)
             {
                 await server.Disconnect();
+                this.RemoveWebsocketServer(server);
             }
-            this.webSocketServers.Clear();
         }
 
         public void AddWebsocketServer(OverlayV3WebSocketServer webSocketServer)
         {
-            this.webSocketServers.Add(webSocketServer);
-
-            webSocketServer.OnPacketReceived += WebSocketServer_OnPacketReceived;
-            webSocketServer.OnDisconnectOccurred += WebSocketServer_OnDisconnectOccurred;
+            lock (this.webSocketServers)
+            {
+                webSocketServer.OnPacketReceived += WebSocketServer_OnPacketReceived;
+                webSocketServer.OnDisconnectOccurred += WebSocketServer_OnDisconnectOccurred;
+                this.webSocketServers.Add(webSocketServer);
+            }
         }
 
         public string GetMainHTML() { return this.mainHTML; }
@@ -592,9 +589,9 @@ namespace MixItUp.Base.Services
             }
         }
 
-        public async Task<Guid> PlayAudio(string filePath, double volume)
+        public async Task<Guid> PlayAudio(string filePath, double volume, Guid? requestedID = null)
         {
-            Guid id = Guid.NewGuid();
+            Guid id = requestedID ?? Guid.NewGuid();
             OverlaySoundV3Model overlayItem = new OverlaySoundV3Model(filePath, volume)
             {
                 ID = id
@@ -605,7 +602,7 @@ namespace MixItUp.Base.Services
 
         public void StartBatching()
         {
-            this.isBatching = true;
+            this.IsBatching = true;
         }
 
         public async Task EndBatching()
@@ -614,7 +611,7 @@ namespace MixItUp.Base.Services
 
             IEnumerable<OverlayV3Packet> packets = this.batchPackets.ToList();
             this.batchPackets.Clear();
-            this.isBatching = false;
+            this.IsBatching = false;
 
             this.semaphore.Release();
 
@@ -660,7 +657,7 @@ namespace MixItUp.Base.Services
 
         private async Task Send(OverlayV3Packet packet)
         {
-            if (this.isBatching)
+            if (this.IsBatching)
             {
                 await this.semaphore.WaitAsync();
 
@@ -729,14 +726,20 @@ namespace MixItUp.Base.Services
 
         private void WebSocketServer_OnDisconnectOccurred(object sender, WebSocketCloseStatus e)
         {
-            if (sender is OverlayV3WebSocketServer)
+            if (sender is OverlayV3WebSocketServer server) { this.RemoveWebsocketServer(server); }
+        }
+
+        private void RemoveWebsocketServer(OverlayV3WebSocketServer server)
+        {
+            lock (this.webSocketServers)
             {
-                OverlayV3WebSocketServer webSocketServer = (OverlayV3WebSocketServer)sender;
-
-                webSocketServer.OnPacketReceived -= WebSocketServer_OnPacketReceived;
-                webSocketServer.OnDisconnectOccurred -= WebSocketServer_OnDisconnectOccurred;
-
-                this.webSocketServers.Remove(webSocketServer);
+                if (!this.webSocketServers.Remove(server)) { return; }
+                server.OnPacketReceived -= WebSocketServer_OnPacketReceived;
+                server.OnDisconnectOccurred -= WebSocketServer_OnDisconnectOccurred;
+                if (this.webSocketServers.Count == 0)
+                {
+                    ServiceManager.Get<IAudioService>()?.OverlaySoundsDisconnected(this);
+                }
             }
         }
     }

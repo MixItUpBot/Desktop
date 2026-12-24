@@ -10,7 +10,9 @@
     </UserControl.Resources>
 
     <StackPanel>
-        <WrapPanel x:Name="MessageWrapPanel" Orientation="Horizontal" />
+        <StackPanel x:Name="MessageLines">
+            <WrapPanel x:Name="FirstLine" />
+        </StackPanel>
 
         <Separator x:Name="Separator" Margin="0,10,0,0" Visibility="Collapsed" />
     </StackPanel>

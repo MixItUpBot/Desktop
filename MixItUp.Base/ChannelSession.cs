@@ -1,4 +1,4 @@
-﻿using MixItUp.Base.Model;
+using MixItUp.Base.Model;
 using MixItUp.Base.Model.Commands;
 using MixItUp.Base.Model.Currency;
 using MixItUp.Base.Model.Settings;
@@ -10,6 +10,9 @@ using MixItUp.Base.Services.Kick.New;
 using MixItUp.Base.Services.Twitch.New;
 using MixItUp.Base.Services.Velora.New;
 using MixItUp.Base.Services.VPZone.New;
+using MixItUp.Base.Services.Joystick;
+using MixItUp.Base.Services.AltStream;
+using MixItUp.Base.Services.Razo;
 using MixItUp.Base.Services.YouTube.New;
 using MixItUp.Base.Util;
 using MixItUp.Base.ViewModel.User;
@@ -29,26 +32,25 @@ namespace MixItUp.Base
 
         public static ApplicationSettingsV2Model AppSettings { get; private set; }
         public static SettingsV3Model Settings { get; private set; }
+
+        private static StreamingPlatformSessionBase GetProfileSession()
+        {
+            var selected = StreamingPlatforms.GetPlatformSession(Settings.DefaultStreamingPlatform);
+            if (selected?.IsConnected == true) { return selected; }
+            var sessions = StreamingPlatforms.GetPlatformSessions();
+            var connected = sessions.FirstOrDefault(s => s?.IsConnected == true);
+            if (connected != null) { return connected; }
+            // Bot channels reconnect after the command and event services are initialized.
+            if (selected is ChannelChatSessionBase channel && !string.IsNullOrWhiteSpace(channel.ProfileChannelName)) { return channel; }
+            return sessions.OfType<ChannelChatSessionBase>().FirstOrDefault(s => !string.IsNullOrWhiteSpace(s.ProfileChannelName));
+        }
+
         public static UserV2ViewModel User
         {
             get
             {
-                StreamingPlatformSessionBase session = StreamingPlatforms.GetPlatformSession(ChannelSession.Settings.DefaultStreamingPlatform);
-                if (session != null && session.IsConnected)
-                {
-                    return session.Streamer;
-                }
-
-                foreach (StreamingPlatformTypeEnum platform in StreamingPlatforms.SupportedPlatforms)
-                {
-                    session = StreamingPlatforms.GetPlatformSession(platform);
-                    if (session != null && session.IsConnected)
-                    {
-                        return session.Streamer;
-                    }
-                }
-
-                return UserV2ViewModel.CreateUnassociated(Resources.Anonymous);
+                var session = GetProfileSession();
+                return session?.Streamer ?? UserV2ViewModel.CreateUnassociated((session as ChannelChatSessionBase)?.ProfileChannelName);
             }
         }
 
@@ -98,6 +100,9 @@ namespace MixItUp.Base
             ServiceManager.Add(new KickSession());
             ServiceManager.Add(new VeloraSession());
             ServiceManager.Add(new VPZoneSession());
+            ServiceManager.Add(new JoystickSession());
+            ServiceManager.Add(new AltStreamSession());
+            ServiceManager.Add(new RazoSession());
             ServiceManager.Add(new MockSession());
 
             ServiceManager.Add(new CommandService());
@@ -135,7 +140,11 @@ namespace MixItUp.Base
             ServiceManager.Add(new VTubeStudioService());
             ServiceManager.Add(new VeadotubeService());
             ServiceManager.Add(new VConnectService());
+            ServiceManager.Add(new AitumService());
+            ServiceManager.Add(new StreamfogService());
+            ServiceManager.Add(new WarudoService());
             ServiceManager.Add(new RahiTuberService());
+            ServiceManager.Add(new RearSilverService());
             ServiceManager.Add(new CrowdControlService());
             ServiceManager.Add(new SAMMIService());
             ServiceManager.Add(new TITSService());
@@ -147,6 +156,8 @@ namespace MixItUp.Base
             ServiceManager.Add(new MtionStudioService());
             ServiceManager.Add(new TikTokTTSService());
             ServiceManager.Add(new MeldStudioService());
+            ServiceManager.Add(new VelumStudioService());
+            ServiceManager.Add(new VelumAvatarsService());
             ServiceManager.Add(new EdgeTTSService());
             ServiceManager.Add(new GoogleCloudTTSService());
 
@@ -173,9 +184,12 @@ namespace MixItUp.Base
             }
             catch (Exception ex) { Logger.Log(ex); }
 
+            Logger.ForceLog(LogLevel.Information, "Application startup: initializing SettingsService");
             ServiceManager.Get<SettingsService>().Initialize();
 
+            Logger.ForceLog(LogLevel.Information, "Application startup: loading application settings");
             ChannelSession.AppSettings = await ApplicationSettingsV2Model.Load();
+            Logger.ForceLog(LogLevel.Information, "Application startup: application settings loaded");
         }
 
         public static async Task Close()
@@ -188,17 +202,28 @@ namespace MixItUp.Base
 
             foreach (IExternalService service in ServiceManager.GetAll<IExternalService>())
             {
-                if (service.IsConnected)
+                if (service.IsConnected || service is RearSilverService)
                 {
                     await service.Disconnect();
                 }
+            }
+
+            // The Velum client owns a reconnect loop even while its socket is offline.
+            if (ServiceManager.Get<VelumStudioService>() is VelumStudioService velumStudio)
+            {
+                await velumStudio.Disconnect();
+            }
+            if (ServiceManager.Get<VelumAvatarsService>() is VelumAvatarsService velumAvatars)
+            {
+                await velumAvatars.Disconnect();
             }
 
             if (ChannelSession.Settings != null)
             {
                 await StreamingPlatforms.ForEachPlatform(async (p) =>
                 {
-                    if (ChannelSession.Settings.StreamingPlatformAuthentications.ContainsKey(p) && StreamingPlatforms.GetPlatformSession(p).IsConnected)
+                    if (StreamingPlatforms.GetPlatformSession(p) is ChannelChatSessionBase ||
+                        (ChannelSession.Settings.StreamingPlatformAuthentications.ContainsKey(p) && StreamingPlatforms.GetPlatformSession(p).IsConnected))
                     {
                         await StreamingPlatforms.GetPlatformSession(p).DisconnectBot();
                         await StreamingPlatforms.GetPlatformSession(p).DisconnectStreamer();
@@ -216,13 +241,19 @@ namespace MixItUp.Base
         {
             ChannelSession.Settings = settings;
 
+            Result twitchMigration = await TwitchAuthenticationMigrationService.Migrate(settings);
+            if (!twitchMigration.Success)
+            {
+                return twitchMigration;
+            }
+
             Dictionary<StreamingPlatformTypeEnum, Task<Result>> streamerTasks = new Dictionary<StreamingPlatformTypeEnum, Task<Result>>();
             Dictionary<StreamingPlatformTypeEnum, Task<Result>> botTasks = new Dictionary<StreamingPlatformTypeEnum, Task<Result>>();
 
             StreamingPlatforms.ForEachPlatform((p) =>
             {
                 StreamingPlatformSessionBase session = StreamingPlatforms.GetPlatformSession(p);
-                if (session.IsEnabled)
+                if (session is not ChannelChatSessionBase && session.IsEnabled)
                 {
                     streamerTasks[session.Platform] = session.AutomaticConnectStreamer();
                     if (session.IsBotEnabled)
@@ -278,6 +309,105 @@ namespace MixItUp.Base
             return new Result();
         }
 
+        private static Dictionary<IExternalService, OAuthTokenModel> GetConfiguredExternalServices()
+        {
+            Dictionary<IExternalService, OAuthTokenModel> externalServiceToConnect = new Dictionary<IExternalService, OAuthTokenModel>();
+            if (ChannelSession.Settings.StreamlabsOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<StreamlabsService>()] = ChannelSession.Settings.StreamlabsOAuthToken; }
+            if (ChannelSession.Settings.StreamElementsOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<StreamElementsService>()] = ChannelSession.Settings.StreamElementsOAuthToken; }
+            if (ChannelSession.Settings.RainMakerOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<RainmakerService>()] = ChannelSession.Settings.RainMakerOAuthToken; }
+            if (ChannelSession.Settings.TipeeeStreamOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<TipeeeStreamService>()] = ChannelSession.Settings.TipeeeStreamOAuthToken; }
+            if (ChannelSession.Settings.TreatStreamOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<TreatStreamService>()] = ChannelSession.Settings.TreatStreamOAuthToken; }
+            if (ChannelSession.Settings.StreamlootsOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<StreamlootsService>()] = ChannelSession.Settings.StreamlootsOAuthToken; }
+            if (ChannelSession.Settings.TiltifyOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<TiltifyService>()] = ChannelSession.Settings.TiltifyOAuthToken; }
+            if (ChannelSession.Settings.JustGivingPageShortName != null) { externalServiceToConnect[ServiceManager.Get<JustGivingService>()] = null; }
+            if (ChannelSession.Settings.IFTTTOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<IFTTTService>()] = ChannelSession.Settings.IFTTTOAuthToken; }
+            if (!string.IsNullOrEmpty(ChannelSession.Settings.DonorDriveParticipantID)) { externalServiceToConnect[ServiceManager.Get<DonorDriveService>()] = null; }
+            if (ChannelSession.Settings.PatreonOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<PatreonService>()] = ChannelSession.Settings.PatreonOAuthToken; }
+            if (ChannelSession.Settings.DiscordOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<DiscordService>()] = ChannelSession.Settings.DiscordOAuthToken; }
+            if (ChannelSession.Settings.PixelChatOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<PixelChatService>()] = ChannelSession.Settings.PixelChatOAuthToken; }
+            if (ChannelSession.Settings.VTubeStudioOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<VTubeStudioService>()] = ChannelSession.Settings.VTubeStudioOAuthToken; }
+            if (ChannelSession.Settings.TITSOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<TITSService>()] = ChannelSession.Settings.TITSOAuthToken; }
+            if (ChannelSession.Settings.LumiaStreamOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<LumiaStreamService>()] = ChannelSession.Settings.LumiaStreamOAuthToken; }
+            if (ChannelSession.Settings.PulsoidOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<PulsoidService>()] = ChannelSession.Settings.PulsoidOAuthToken; }
+            if (ChannelSession.Settings.PallyOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<PallyService>()] = ChannelSession.Settings.PallyOAuthToken; }
+            if (ChannelSession.Settings.EnableVoicemodStudio) { externalServiceToConnect[ServiceManager.Get<IVoicemodService>()] = null; }
+            if (ChannelSession.Settings.EnableCrowdControl) { externalServiceToConnect[ServiceManager.Get<CrowdControlService>()] = null; }
+            if (ChannelSession.Settings.EnableSAMMI) { externalServiceToConnect[ServiceManager.Get<SAMMIService>()] = null; }
+            if (ServiceManager.Get<IOBSStudioService>().IsEnabled) { externalServiceToConnect[ServiceManager.Get<IOBSStudioService>()] = null; }
+            if (ServiceManager.Get<StreamlabsDesktopService>().IsEnabled) { externalServiceToConnect[ServiceManager.Get<StreamlabsDesktopService>()] = null; }
+            if (ServiceManager.Get<XSplitService>().IsEnabled) { externalServiceToConnect[ServiceManager.Get<XSplitService>()] = null; }
+            if (ChannelSession.Settings.PolyPopPortNumber > 0) { externalServiceToConnect[ServiceManager.Get<PolyPopService>()] = null; }
+            if (ChannelSession.Settings.TTSMonsterOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<ITTSMonsterService>()] = ChannelSession.Settings.TTSMonsterOAuthToken; }
+            if (ChannelSession.Settings.TTSMonsterAPIOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<ITTSMonsterAPIService>()] = ChannelSession.Settings.TTSMonsterAPIOAuthToken; }
+            if (ChannelSession.Settings.VTSPogEnabled) { externalServiceToConnect[ServiceManager.Get<VTSPogService>()] = null; }
+            if (ChannelSession.Settings.EnableOverlay) { externalServiceToConnect[ServiceManager.Get<OverlayV3Service>()] = null; }
+            if (ChannelSession.Settings.MtionStudioEnabled) { externalServiceToConnect[ServiceManager.Get<MtionStudioService>()] = null; }
+            if (ChannelSession.Settings.VeadotubeEnabled) { externalServiceToConnect[ServiceManager.Get<VeadotubeService>()] = null; }
+            if (ChannelSession.Settings.VConnectEnabled) { externalServiceToConnect[ServiceManager.Get<VConnectService>()] = null; }
+            if (ChannelSession.Settings.StreamfogEnabled) { externalServiceToConnect[ServiceManager.Get<StreamfogService>()] = null; }
+            if (ChannelSession.Settings.WarudoEnabled) { externalServiceToConnect[ServiceManager.Get<WarudoService>()] = null; }
+            if (ChannelSession.Settings.RahiTuberEnabled) { externalServiceToConnect[ServiceManager.Get<RahiTuberService>()] = null; }
+            if (ChannelSession.Settings.RearSilverEnabled) { externalServiceToConnect[ServiceManager.Get<RearSilverService>()] = null; }
+            if (ChannelSession.Settings.EnableDeveloperAPI) { externalServiceToConnect[ServiceManager.Get<IDeveloperAPIService>()] = null; }
+            if (ChannelSession.Settings.EnableMCPServer) { externalServiceToConnect[ServiceManager.Get<IMCPService>()] = null; }
+            return externalServiceToConnect;
+        }
+
+        public static async Task<IReadOnlyList<string>> ReconnectServices()
+        {
+            List<string> failures = new List<string>();
+            foreach (ServiceBase service in ServiceManager.GetAll<ServiceBase>().Distinct())
+            {
+                if (!service.IsEnabled || service.IsConnected)
+                {
+                    continue;
+                }
+                try
+                {
+                    Result result = await service.AutomaticConnect();
+                    if (result == null || !result.Success)
+                    {
+                        failures.Add(service.Name);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.Log(ex);
+                    failures.Add(service.Name);
+                }
+            }
+            var configuredServices = GetConfiguredExternalServices();
+            // OBS probes its vendors on socket reconnect. Retry discovery here when the socket is already open.
+            if (ChannelSession.Settings.AitumEnabled && ServiceManager.Get<IOBSStudioService>().IsConnected)
+            {
+                configuredServices[ServiceManager.Get<AitumService>()] = null;
+            }
+            foreach (var service in configuredServices)
+            {
+                if (service.Key.IsConnected)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    Result result = service.Key is IOAuthExternalService oauth && service.Value != null
+                        ? await oauth.Connect(service.Value)
+                        : await service.Key.Connect();
+                    if (result == null || !result.Success)
+                    {
+                        failures.Add(service.Key.Name);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.Log(ex);
+                    failures.Add(service.Key.Name);
+                }
+            }
+            return failures;
+        }
+
         public static async Task<Result> InitializeSession()
         {
             if (ChannelSession.Settings == null)
@@ -289,29 +419,24 @@ namespace MixItUp.Base
             {
                 await ServiceManager.Get<SettingsService>().Initialize(ChannelSession.Settings);
 
-                await ServiceManager.Get<ITelemetryService>().Connect();
                 ServiceManager.Get<ITelemetryService>().SetUserID(ChannelSession.Settings.TelemetryUserID);
+                await ServiceManager.Get<ITelemetryService>().Connect();
 
                 foreach (StreamingPlatformSessionBase streamingPlatformSession in StreamingPlatforms.GetConnectedPlatformSessions())
                 {
                     streamingPlatformSession.SaveAuthenticationSettings();
                 }
 
-                if (!StreamingPlatforms.SupportedPlatforms.Contains(ChannelSession.Settings.DefaultStreamingPlatform))
+                var profileSession = GetProfileSession();
+                var defaultSession = StreamingPlatforms.GetPlatformSession(ChannelSession.Settings.DefaultStreamingPlatform);
+                if (defaultSession == null || (defaultSession is ChannelChatSessionBase botChannel && string.IsNullOrWhiteSpace(botChannel.ProfileChannelName)))
                 {
-                    ChannelSession.Settings.DefaultStreamingPlatform = StreamingPlatforms.GetConnectedPlatforms().FirstOrDefault();
+                    ChannelSession.Settings.DefaultStreamingPlatform = profileSession?.Platform ?? StreamingPlatformTypeEnum.None;
                 }
 
                 if (string.IsNullOrEmpty(ChannelSession.Settings.Name))
                 {
-                    if (StreamingPlatforms.GetPlatformSession(ChannelSession.Settings.DefaultStreamingPlatform).IsConnected)
-                    {
-                        ChannelSession.Settings.Name = StreamingPlatforms.GetPlatformSession(ChannelSession.Settings.DefaultStreamingPlatform).StreamerUsername;
-                    }
-                    else
-                    {
-                        ChannelSession.Settings.Name = "Test";
-                    }
+                    ChannelSession.Settings.Name = profileSession?.StreamerUsername ?? (profileSession as ChannelChatSessionBase)?.ProfileChannelName ?? "Test";
                 }
 
                 if (ChannelSession.User == null)
@@ -360,42 +485,7 @@ namespace MixItUp.Base
                 }
 
                 // Connect External Services
-                Dictionary<IExternalService, OAuthTokenModel> externalServiceToConnect = new Dictionary<IExternalService, OAuthTokenModel>();
-                if (ChannelSession.Settings.StreamlabsOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<StreamlabsService>()] = ChannelSession.Settings.StreamlabsOAuthToken; }
-                if (ChannelSession.Settings.StreamElementsOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<StreamElementsService>()] = ChannelSession.Settings.StreamElementsOAuthToken; }
-                if (ChannelSession.Settings.RainMakerOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<RainmakerService>()] = ChannelSession.Settings.RainMakerOAuthToken; }
-                if (ChannelSession.Settings.TipeeeStreamOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<TipeeeStreamService>()] = ChannelSession.Settings.TipeeeStreamOAuthToken; }
-                if (ChannelSession.Settings.TreatStreamOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<TreatStreamService>()] = ChannelSession.Settings.TreatStreamOAuthToken; }
-                if (ChannelSession.Settings.StreamlootsOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<StreamlootsService>()] = ChannelSession.Settings.StreamlootsOAuthToken; }
-                if (ChannelSession.Settings.TiltifyOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<TiltifyService>()] = ChannelSession.Settings.TiltifyOAuthToken; }
-                if (ChannelSession.Settings.JustGivingPageShortName != null) { externalServiceToConnect[ServiceManager.Get<JustGivingService>()] = null; }
-                if (ChannelSession.Settings.IFTTTOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<IFTTTService>()] = ChannelSession.Settings.IFTTTOAuthToken; }
-                if (!string.IsNullOrEmpty(ChannelSession.Settings.DonorDriveParticipantID)) { externalServiceToConnect[ServiceManager.Get<DonorDriveService>()] = null; }
-                if (ChannelSession.Settings.PatreonOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<PatreonService>()] = ChannelSession.Settings.PatreonOAuthToken; }
-                if (ChannelSession.Settings.DiscordOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<DiscordService>()] = ChannelSession.Settings.DiscordOAuthToken; }
-                if (ChannelSession.Settings.PixelChatOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<PixelChatService>()] = ChannelSession.Settings.PixelChatOAuthToken; }
-                if (ChannelSession.Settings.VTubeStudioOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<VTubeStudioService>()] = ChannelSession.Settings.VTubeStudioOAuthToken; }
-                if (ChannelSession.Settings.TITSOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<TITSService>()] = ChannelSession.Settings.TITSOAuthToken; }
-                if (ChannelSession.Settings.LumiaStreamOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<LumiaStreamService>()] = ChannelSession.Settings.LumiaStreamOAuthToken; }
-                if (ChannelSession.Settings.PulsoidOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<PulsoidService>()] = ChannelSession.Settings.PulsoidOAuthToken; }
-                if (ChannelSession.Settings.PallyOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<PallyService>()] = ChannelSession.Settings.PallyOAuthToken; }
-                if (ChannelSession.Settings.EnableVoicemodStudio) { externalServiceToConnect[ServiceManager.Get<IVoicemodService>()] = null; }
-                if (ChannelSession.Settings.EnableCrowdControl) { externalServiceToConnect[ServiceManager.Get<CrowdControlService>()] = null; }
-                if (ChannelSession.Settings.EnableSAMMI) { externalServiceToConnect[ServiceManager.Get<SAMMIService>()] = null; }
-                if (ServiceManager.Get<IOBSStudioService>().IsEnabled) { externalServiceToConnect[ServiceManager.Get<IOBSStudioService>()] = null; }
-                if (ServiceManager.Get<StreamlabsDesktopService>().IsEnabled) { externalServiceToConnect[ServiceManager.Get<StreamlabsDesktopService>()] = null; }
-                if (ServiceManager.Get<XSplitService>().IsEnabled) { externalServiceToConnect[ServiceManager.Get<XSplitService>()] = null; }
-                if (ChannelSession.Settings.PolyPopPortNumber > 0) { externalServiceToConnect[ServiceManager.Get<PolyPopService>()] = null; }
-                if (ChannelSession.Settings.TTSMonsterOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<ITTSMonsterService>()] = ChannelSession.Settings.TTSMonsterOAuthToken; }
-                if (ChannelSession.Settings.TTSMonsterAPIOAuthToken != null) { externalServiceToConnect[ServiceManager.Get<ITTSMonsterAPIService>()] = ChannelSession.Settings.TTSMonsterAPIOAuthToken; }
-                if (ChannelSession.Settings.VTSPogEnabled) { externalServiceToConnect[ServiceManager.Get<VTSPogService>()] = null; }
-                if (ChannelSession.Settings.EnableOverlay) { externalServiceToConnect[ServiceManager.Get<OverlayV3Service>()] = null; }
-                if (ChannelSession.Settings.MtionStudioEnabled) { externalServiceToConnect[ServiceManager.Get<MtionStudioService>()] = null; }
-                if (ChannelSession.Settings.VeadotubeEnabled) { externalServiceToConnect[ServiceManager.Get<VeadotubeService>()] = null; }
-                if (ChannelSession.Settings.VConnectEnabled) { externalServiceToConnect[ServiceManager.Get<VConnectService>()] = null; }
-                if (ChannelSession.Settings.RahiTuberEnabled) { externalServiceToConnect[ServiceManager.Get<RahiTuberService>()] = null; }
-                if (ChannelSession.Settings.EnableDeveloperAPI) { externalServiceToConnect[ServiceManager.Get<IDeveloperAPIService>()] = null; }
-                if (ChannelSession.Settings.EnableMCPServer) { externalServiceToConnect[ServiceManager.Get<IMCPService>()] = null; }
+                Dictionary<IExternalService, OAuthTokenModel> externalServiceToConnect = GetConfiguredExternalServices();
 
                 if (externalServiceToConnect.Count > 0)
                 {
@@ -488,7 +578,7 @@ namespace MixItUp.Base
                     }
                 }
 
-                if (!StreamingPlatforms.GetConnectedPlatformSessions().Any())
+                if (profileSession == null)
                 {
                     await DialogHelper.ShowMessage(MixItUp.Base.Resources.NoStreamerAccountsConnected);
                 }
@@ -508,6 +598,17 @@ namespace MixItUp.Base
                     await ServiceManager.Get<CommandService>().Initialize();
                     await ServiceManager.Get<TimerService>().Initialize();
                     await ServiceManager.Get<ModerationService>().Initialize();
+                    foreach (var channel in StreamingPlatforms.GetPlatformSessions().OfType<ChannelChatSessionBase>())
+                    {
+                        if (channel.IsConnected)
+                        {
+                            channel.StartReceiving();
+                            continue;
+                        }
+                        var account = channel.GetAuthenticationSettings();
+                        if (!string.IsNullOrWhiteSpace(account?.ChannelID))
+                            _ = channel.RestoreChannel(account);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -522,6 +623,7 @@ namespace MixItUp.Base
                 await ServiceManager.Get<ModerationService>().Initialize();
                 await ServiceManager.Get<StatisticsService>().Initialize();
 
+                ServiceManager.Get<IInputService>().HotKeyPressed -= InputService_HotKeyPressed;
                 ServiceManager.Get<IInputService>().HotKeyPressed += InputService_HotKeyPressed;
 
                 foreach (RedemptionStoreProductModel product in ChannelSession.Settings.RedemptionStoreProducts.Values)
@@ -624,9 +726,9 @@ namespace MixItUp.Base
 
         private static async void InputService_HotKeyPressed(object sender, HotKey hotKey)
         {
-            if (ChannelSession.Settings.HotKeys.ContainsKey(hotKey.ToString()))
+            var hotKeyConfiguration = ChannelSession.Settings?.HotKeys.Values.FirstOrDefault(key => key.Modifiers == hotKey.Modifiers && key.VirtualKey == hotKey.VirtualKey);
+            if (hotKeyConfiguration != null)
             {
-                HotKeyConfiguration hotKeyConfiguration = ChannelSession.Settings.HotKeys[hotKey.ToString()];
                 await ServiceManager.Get<CommandService>().Queue(hotKeyConfiguration.CommandID, new CommandParametersModel(platform: StreamingPlatformTypeEnum.All));
             }
         }

@@ -687,7 +687,10 @@ namespace MixItUp.Base.Services.YouTube.New
         {
             try
             {
-                Logger.Log(LogLevel.Debug, string.Format("YouTube Chat Packet Received: {0}", JSONSerializerHelper.SerializeToString(liveChatMessage)));
+                if (Logger.Level == LogLevel.Debug)
+                {
+                    Logger.Log(LogLevel.Debug, string.Format("YouTube Chat Packet Received: {0}", JSONSerializerHelper.SerializeToString(liveChatMessage)));
+                }
 
                 if (liveChatMessage.AuthorDetails?.ChannelId != null)
                 {
@@ -812,7 +815,7 @@ namespace MixItUp.Base.Services.YouTube.New
                             List<SubscriptionDetailsModel> subscriptions = new List<SubscriptionDetailsModel>();
                             for (int i = 0; i < membershipsGifted.Amount; i++)
                             {
-                                subscriptions.Add(new SubscriptionDetailsModel(StreamingPlatformTypeEnum.YouTube, user, youTubeMembershipTier: membershipsGifted.Tier));
+                                subscriptions.Add(new SubscriptionDetailsModel(StreamingPlatformTypeEnum.YouTube, user, membershipsGifted.Gifter, youTubeMembershipTier: membershipsGifted.Tier));
                             }
                             EventService.MassSubscriptionsGiftedOccurred(subscriptions);
                         }

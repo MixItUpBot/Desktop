@@ -27,6 +27,7 @@ namespace MixItUp.Base.ViewModel.Actions
         public ICommand PlayCommand { get; private set; }
         public ICommand MoveUpCommand { get; private set; }
         public ICommand MoveDownCommand { get; private set; }
+        public ICommand DuplicateCommand { get; private set; }
         public ICommand CopyCommand { get; private set; }
         public ICommand HelpCommand { get; private set; }
         public ICommand DeleteCommand { get; private set; }
@@ -214,6 +215,17 @@ namespace MixItUp.Base.ViewModel.Actions
                 {
                     if (this.actionEditorListControlViewModel != null)
                     {
+                        await this.actionEditorListControlViewModel.CopyAction(this);
+                    }
+                });
+            }
+
+            if (this.DuplicateCommand == null)
+            {
+                this.DuplicateCommand = this.CreateCommand(async () =>
+                {
+                    if (this.actionEditorListControlViewModel != null)
+                    {
                         await this.actionEditorListControlViewModel.DuplicateAction(this);
                     }
                 });
@@ -248,6 +260,9 @@ namespace MixItUp.Base.ViewModel.Actions
                         case ActionTypeEnum.PixelChat: actionPageName = "pixel-chat-action"; break;
                         case ActionTypeEnum.PolyPop: actionPageName = "polypop-action"; break;
                         case ActionTypeEnum.RahiTuber: actionPageName = "rahituber-action"; break;
+                        case ActionTypeEnum.RearSilver:
+                            ServiceManager.Get<IProcessService>().LaunchLink("https://wiki.mixitup.bot/actions");
+                            return;
                         case ActionTypeEnum.Random: actionPageName = "random-action"; break;
                         case ActionTypeEnum.Repeat: actionPageName = "repeat-action"; break;
                         case ActionTypeEnum.SAMMI: actionPageName = "sammi-action"; break;
@@ -255,7 +270,14 @@ namespace MixItUp.Base.ViewModel.Actions
                         case ActionTypeEnum.Serial: actionPageName = "serial-action"; break;
                         case ActionTypeEnum.Sound: actionPageName = "sound-action"; break;
                         case ActionTypeEnum.SpecialIdentifier: actionPageName = "special-identifier-action"; break;
+                        case ActionTypeEnum.Aitum:
                         case ActionTypeEnum.StreamingSoftware: actionPageName = "streaming-software-action"; break;
+                        case ActionTypeEnum.Streamfog:
+                            ServiceManager.Get<IProcessService>().LaunchLink("https://streamfog.com/help/");
+                            return;
+                        case ActionTypeEnum.Warudo:
+                            ServiceManager.Get<IProcessService>().LaunchLink("https://docs.warudo.app/docs/blueprints/tutorials/dance");
+                            return;
                         case ActionTypeEnum.Streamlabs: actionPageName = "streamlabs-action"; break;
                         case ActionTypeEnum.TextToSpeech: actionPageName = "text-to-speech-action"; break;
                         case ActionTypeEnum.TITS: actionPageName = "tits-action"; break;

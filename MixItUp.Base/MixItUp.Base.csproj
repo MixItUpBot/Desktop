@@ -3,8 +3,9 @@
   	<PropertyGroup>
 		<TargetFramework>net8.0</TargetFramework>
 		<AssemblyTitle>MixItUp.Base</AssemblyTitle>
-    <AssemblyVersion>1.8.200.0</AssemblyVersion>
-    <FileVersion>1.8.200.0</FileVersion>
+    <AssemblyVersion>1.9.000.0</AssemblyVersion>
+    <FileVersion>1.9.000.0</FileVersion>
+    <Version>1.8.210</Version>
 		<Company>Blazing Cacti LLC</Company>
 		<Copyright>Copyright © 2026 Blazing Cacti LLC, All Rights Reserved. </Copyright>
 		<Configurations>Debug;Dev;Public;Preview</Configurations>
@@ -12,10 +13,11 @@
 
   <ItemGroup>
     <None Remove="XSplit\Mix It Up.html" />
+    <EmbeddedResource Include="Services\External\Warudo\MixItUpSceneControls.cs.txt" WithCulture="false" LogicalName="MixItUp.Warudo.SceneControls" />
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="..\..\..\.secrets\MixItUpSecrets.cs" Link="MixItUpSecrets.cs" />
+    <Compile Include="$([System.Environment]::GetFolderPath(SpecialFolder.UserProfile))/Dev/Secrets/mixitup-desktop_compiler_secrets.cs" Link="mixitup-desktop_compiler_secrets.cs" />
   </ItemGroup>
 
 	<ItemGroup>
@@ -32,6 +34,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<PackageReference Include="AngleSharp" Version="1.10.0" />
 		<PackageReference Include="ExcelDataReader" Version="3.8.0" />
 		<PackageReference Include="ExcelDataReader.DataSet" Version="3.8.0" />
 		<PackageReference Include="Google.Apis.YouTube.v3" Version="1.74.0.4137" />
@@ -41,6 +44,7 @@
 		<PackageReference Include="SocketIOClient" Version="3.1.2" />
 		<PackageReference Include="System.IO.Ports" Version="10.0.8" />
 		<PackageReference Include="System.Net.ServerSentEvents" Version="10.0.8" />
+		<PackageReference Include="System.Text.Json" Version="8.0.5" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -53,6 +57,10 @@
 
 	<ItemGroup>
 		<None Update="LICENSE.txt">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+
+		<None Update="ThirdPartyNotices\AngleSharp.txt;ThirdPartyNotices\VelumStudio.txt">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 		<None Update="SettingsTemplateDatabase.db">

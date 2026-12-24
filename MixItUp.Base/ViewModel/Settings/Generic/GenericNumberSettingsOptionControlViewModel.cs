@@ -11,8 +11,8 @@ namespace MixItUp.Base.ViewModel.Settings.Generic
             {
                 if (value >= 0)
                 {
-                    this.value = value;
-                    this.valueSetter(value);
+                    this.value = Math.Clamp(value, this.Minimum, this.Maximum);
+                    this.valueSetter(this.value);
                 }
                 this.NotifyPropertyChanged();
             }
@@ -34,6 +34,8 @@ namespace MixItUp.Base.ViewModel.Settings.Generic
         // Wide enough for the two or three digits most of these take. Options expecting larger
         // numbers can widen their own field without disturbing every other one.
         public int ValueWidth { get; set; } = 50;
+        public int Minimum { get; init; }
+        public int Maximum { get; init; } = int.MaxValue;
 
         public GenericNumberSettingsOptionControlViewModel(string name, int initialValue, Action<int> valueSetter, string tooltip = null)
             : base(name, tooltip)

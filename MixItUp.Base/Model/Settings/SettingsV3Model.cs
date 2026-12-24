@@ -1,4 +1,4 @@
-﻿using MixItUp.Base.Model.Actions;
+using MixItUp.Base.Model.Actions;
 using MixItUp.Base.Model.Commands;
 using MixItUp.Base.Model.Commands.Games;
 using MixItUp.Base.Model.Currency;
@@ -68,6 +68,9 @@ namespace MixItUp.Base.Model.Settings
             }
         }
 
+        [JsonExtensionData]
+        private IDictionary<string, Newtonsoft.Json.Linq.JToken> AdditionalSettings { get; set; }
+
         [DataMember]
         public int Version { get; set; } = SettingsV3Model.LatestVersion;
 
@@ -78,6 +81,11 @@ namespace MixItUp.Base.Model.Settings
 
         [DataMember]
         public string TelemetryUserID { get; set; }
+
+        [DataMember]
+        public bool DontShowUpdateHighlights { get; set; }
+        [DataMember]
+        public string LastUpdateHighlightsVersion { get; set; }
 
         [DataMember]
         public string SettingsBackupLocation { get; set; }
@@ -92,6 +100,9 @@ namespace MixItUp.Base.Model.Settings
 
         [DataMember]
         public Dictionary<StreamingPlatformTypeEnum, StreamingPlatformAuthenticationSettingsModel> StreamingPlatformAuthentications { get; set; } = new Dictionary<StreamingPlatformTypeEnum, StreamingPlatformAuthenticationSettingsModel>();
+
+        [DataMember]
+        public TwitchAuthenticationMigrationModel TwitchAuthenticationMigration { get; set; }
 
         [DataMember]
         public OAuthTokenModel StreamlabsOAuthToken { get; set; }
@@ -162,6 +173,18 @@ namespace MixItUp.Base.Model.Settings
 
         [DataMember]
         public int MaxMessagesInChat { get; set; } = 100;
+        public const int MinimumChatScrollback = 1;
+        public const int MaximumChatScrollback = 1000;
+
+        // Older profiles used MaxMessagesInChat for both chat and dashboard alerts.
+        private int? chatScrollbackLimit;
+        [DataMember]
+        public int ChatScrollbackLimit
+        {
+            get => Math.Clamp(this.chatScrollbackLimit ?? this.MaxMessagesInChat, MinimumChatScrollback, MaximumChatScrollback);
+            set => this.chatScrollbackLimit = Math.Clamp(value, MinimumChatScrollback, MaximumChatScrollback);
+        }
+
         [DataMember]
         public int MaxUsersShownInChat { get; set; } = 100;
 
@@ -235,6 +258,8 @@ namespace MixItUp.Base.Model.Settings
         [DataMember]
         public bool IgnoreBotAccountCommands { get; set; }
         [DataMember]
+        public bool TwitchIgnoreRewardInputCommands { get; set; }
+        [DataMember]
         public bool DeleteChatCommandsWhenRun { get; set; }
         [DataMember]
         [Obsolete]
@@ -288,6 +313,9 @@ namespace MixItUp.Base.Model.Settings
 
         [DataMember]
         public HashSet<ActionTypeEnum> ActionsToHide { get; set; } = new HashSet<ActionTypeEnum>();
+
+        [DataMember]
+        public HashSet<StreamingPlatformTypeEnum> PlatformsToHide { get; set; } = new HashSet<StreamingPlatformTypeEnum>();
 
         [DataMember]
         public Dictionary<string, CommandGroupSettingsModel> CommandGroups { get; set; } = new Dictionary<string, CommandGroupSettingsModel>();
@@ -353,6 +381,12 @@ namespace MixItUp.Base.Model.Settings
         public string AlertVPZoneChannelPointsColor { get; set; }
         [DataMember]
         public string AlertVPZoneCheeredColor { get; set; }
+        [DataMember]
+        public string AlertAltStreamChannelPointsColor { get; set; }
+        [DataMember]
+        public string AlertJoystickTipsColor { get; set; }
+        [DataMember]
+        public string AlertRazoGiftsColor { get; set; }
         [DataMember]
         public string AlertTwitchUserWarnedColor { get; set; }
         [DataMember]
@@ -582,6 +616,8 @@ namespace MixItUp.Base.Model.Settings
         public string OBSStudioServerIP { get; set; }
         [DataMember]
         public string OBSStudioServerPassword { get; set; }
+        [DataMember]
+        public bool OBSStudioDisableAutomaticReplayBuffer { get; set; }
 
         [DataMember]
         public bool EnableStreamlabsOBSConnection { get; set; }
@@ -650,7 +686,25 @@ namespace MixItUp.Base.Model.Settings
         public int VConnectPortNumber { get; set; } = VConnectService.DefaultPortNumber;
 
         [DataMember]
+        public bool AitumEnabled { get; set; }
+
+        [DataMember]
+        public bool StreamfogEnabled { get; set; }
+
+        [DataMember]
+        public string StreamfogRemoteKey { get; set; }
+
+        [DataMember]
+        public bool WarudoEnabled { get; set; }
+
+        [DataMember]
+        public string WarudoWebSocketAddress { get; set; } = WarudoService.DefaultAddress;
+
+        [DataMember]
         public bool RahiTuberEnabled { get; set; }
+
+        [DataMember]
+        public bool RearSilverEnabled { get; set; }
 
         [DataMember]
         public int RahiTuberPortNumber { get; set; } = RahiTuberService.DefaultPortNumber;
@@ -699,6 +753,24 @@ namespace MixItUp.Base.Model.Settings
         public string MeldStudioWebSocketAddress { get; set; }
 
         [DataMember]
+        public bool VelumStudioEnabled { get; set; }
+        [DataMember]
+        public string VelumStudioWebSocketAddress { get; set; }
+        [DataMember]
+        public string VelumStudioToken { get; set; }
+        [DataMember]
+        public string VelumStudioCertificateFingerprint { get; set; }
+
+        [DataMember]
+        public bool VelumAvatarsEnabled { get; set; }
+        [DataMember]
+        public string VelumAvatarsWebSocketAddress { get; set; }
+        [DataMember]
+        public string VelumAvatarsToken { get; set; }
+        [DataMember]
+        public string VelumAvatarsCertificateFingerprint { get; set; }
+
+        [DataMember]
         public string GoogleCloudTTSCustomKey { get; set; }
 
         [DataMember]
@@ -735,6 +807,8 @@ namespace MixItUp.Base.Model.Settings
         public bool MusicPlayerShuffle { get; set; } = false;
         [DataMember]
         public bool MusicPlayerRepeat { get; set; } = false;
+        [DataMember]
+        public bool MusicPlayerRepeatOne { get; set; } = false;
 
         #endregion
 
@@ -840,7 +914,7 @@ namespace MixItUp.Base.Model.Settings
             this.InitializeMissingData();
         }
 
-        public async Task Initialize()
+        public async Task Initialize(bool failOnCommandErrors = false)
         {
             if (!ServiceManager.Get<IFileService>().FileExists(this.DatabaseFilePath))
             {
@@ -850,6 +924,8 @@ namespace MixItUp.Base.Model.Settings
                     Logger.Log(LogLevel.Error, $"Failed to create settings database from template: {this.DatabaseFilePath}");
                 }
             }
+
+            await this.AddMissingChatPlatformUserColumns();
 
             await ServiceManager.Get<IDatabaseService>().Read(this.DatabaseFilePath, "SELECT * FROM Quotes", (Dictionary<string, object> data) =>
             {
@@ -900,6 +976,7 @@ namespace MixItUp.Base.Model.Settings
                             else
                             {
                                 Logger.Log(ex);
+                                if (failOnCommandErrors) { throw; }
                             }
                         }
                     }
@@ -961,6 +1038,10 @@ namespace MixItUp.Base.Model.Settings
                     {
                         command = JSONSerializerHelper.DeserializeFromString<VPZoneChannelPointsCommandModel>(commandData);
                     }
+                    else if (type == CommandTypeEnum.AltStreamChannelPoints)
+                    {
+                        command = JSONSerializerHelper.DeserializeFromString<AltStreamChannelPointsCommandModel>(commandData);
+                    }
 
                     if (command != null)
                     {
@@ -970,6 +1051,7 @@ namespace MixItUp.Base.Model.Settings
                 catch (Exception ex)
                 {
                     Logger.Log(ex);
+                    if (failOnCommandErrors) { throw; }
                 }
             });
             this.Commands.ClearTracking();
@@ -1164,8 +1246,8 @@ namespace MixItUp.Base.Model.Settings
 
             IEnumerable<UserV2Model> changedUsers = this.Users.GetAddedChangedValues();
             await ServiceManager.Get<IDatabaseService>().BulkWrite(this.DatabaseFilePath,
-                "REPLACE INTO Users(ID, TwitchID, TwitchUsername, YouTubeID, YouTubeUsername, FacebookID, FacebookUsername, TrovoID, TrovoUsername, Data, KickID, KickUsername, VeloraID, VeloraUsername, VPZoneID, VPZoneUsername) " +
-                "VALUES($ID, $TwitchID, $TwitchUsername, $YouTubeID, $YouTubeUsername, $FacebookID, $FacebookUsername, $TrovoID, $TrovoUsername, $Data, $KickID, $KickUsername, $VeloraID, $VeloraUsername, $VPZoneID, $VPZoneUsername)",
+                "REPLACE INTO Users(ID, TwitchID, TwitchUsername, YouTubeID, YouTubeUsername, FacebookID, FacebookUsername, TrovoID, TrovoUsername, Data, KickID, KickUsername, VeloraID, VeloraUsername, VPZoneID, VPZoneUsername, JoystickID, JoystickUsername, AltStreamID, AltStreamUsername, RazoID, RazoUsername) " +
+                "VALUES($ID, $TwitchID, $TwitchUsername, $YouTubeID, $YouTubeUsername, $FacebookID, $FacebookUsername, $TrovoID, $TrovoUsername, $Data, $KickID, $KickUsername, $VeloraID, $VeloraUsername, $VPZoneID, $VPZoneUsername, $JoystickID, $JoystickUsername, $AltStreamID, $AltStreamUsername, $RazoID, $RazoUsername)",
                 changedUsers.Select(u => new Dictionary<string, object>()
                 {
                     { "$ID", u.ID.ToString() },
@@ -1178,7 +1260,10 @@ namespace MixItUp.Base.Model.Settings
                     { "$Data", JSONSerializerHelper.SerializeToString(u) },
                     { "$KickID", u.GetPlatformID(StreamingPlatformTypeEnum.Kick) }, { "$KickUsername", u.GetPlatformUsername(StreamingPlatformTypeEnum.Kick) },
                     { "$VeloraID", u.GetPlatformID(StreamingPlatformTypeEnum.Velora) }, { "$VeloraUsername", u.GetPlatformUsername(StreamingPlatformTypeEnum.Velora) },
-                    { "$VPZoneID", u.GetPlatformID(StreamingPlatformTypeEnum.VPZone) }, { "$VPZoneUsername", u.GetPlatformUsername(StreamingPlatformTypeEnum.VPZone) }
+                    { "$VPZoneID", u.GetPlatformID(StreamingPlatformTypeEnum.VPZone) }, { "$VPZoneUsername", u.GetPlatformUsername(StreamingPlatformTypeEnum.VPZone) },
+                    { "$JoystickID", u.GetPlatformID(StreamingPlatformTypeEnum.Joystick) }, { "$JoystickUsername", u.GetPlatformUsername(StreamingPlatformTypeEnum.Joystick) },
+                    { "$AltStreamID", u.GetPlatformID(StreamingPlatformTypeEnum.AltStream) }, { "$AltStreamUsername", u.GetPlatformUsername(StreamingPlatformTypeEnum.AltStream) },
+                    { "$RazoID", u.GetPlatformID(StreamingPlatformTypeEnum.Razo) }, { "$RazoUsername", u.GetPlatformUsername(StreamingPlatformTypeEnum.Razo) }
                 }));
 
             List<Guid> removedCommands = new List<Guid>();
@@ -1398,6 +1483,20 @@ namespace MixItUp.Base.Model.Settings
             if (!hasVeloraUsername)
             {
                 await ServiceManager.Get<IDatabaseService>().Write(this.DatabaseFilePath, "ALTER TABLE Users ADD COLUMN VeloraUsername TEXT");
+            }
+        }
+
+        private async Task AddMissingChatPlatformUserColumns()
+        {
+            var columns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var database = ServiceManager.Get<IDatabaseService>();
+            await database.Read(this.DatabaseFilePath, "PRAGMA table_info(Users)", row => columns.Add(row["name"].ToString()));
+            foreach (string column in new[] { "JoystickID", "JoystickUsername", "AltStreamID", "AltStreamUsername", "RazoID", "RazoUsername" })
+            {
+                if (!columns.Contains(column))
+                {
+                    await database.Write(this.DatabaseFilePath, $"ALTER TABLE Users ADD COLUMN {column} TEXT");
+                }
             }
         }
 

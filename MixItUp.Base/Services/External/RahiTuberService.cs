@@ -2,8 +2,10 @@ using MixItUp.Base.Util;
 using MixItUp.Base.Web;
 using Newtonsoft.Json;
 using System;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -13,13 +15,9 @@ namespace MixItUp.Base.Services.External
     /// https://rahisaurus.itch.io/rahituber
     /// </summary>
     /// <remarks>
-    /// The whole integration surface is one route. RahiTuber listens on
-    /// GET /state?[state,active], where state is either the state's name as a JSON string or its
-    /// zero-based index as a number, and active is 1 to trigger the state or 0 to stop it. The query
-    /// string is the JSON array itself rather than a set of named parameters. Every other path
-    /// answers 400, which is what tells us the listener on that port is RahiTuber rather than
-    /// something else. There is no way to ask it what states exist and nothing is ever pushed back,
-    /// so the action editor takes the state as text and there are no events to raise.
+    /// GET /state?[state,active] presses or releases a State. Builds with the optional /status
+    /// route can also read a named State or a snapshot of all States. Both routes accept a JSON
+    /// array as their query. Connection checks use the routes supported by older releases.
     /// </remarks>
     public class RahiTuberService : IExternalService
     {
@@ -51,6 +49,9 @@ namespace MixItUp.Base.Services.External
         public string ConnectedAddress { get; private set; }
 
         private AdvancedHttpClient client;
+        // The status handler replies to every open HTTP connection. Keep one request in flight,
+        // including legacy state changes and the connection check.
+        private readonly SemaphoreSlim requestLock = new SemaphoreSlim(1, 1);
 
         private CancellationTokenSource watchdogCancellationTokenSource;
         private readonly object reconnectLock = new object();
@@ -63,18 +64,20 @@ namespace MixItUp.Base.Services.External
             return this.ConnectInternal();
         }
 
-        public Task Disconnect()
+        public async Task Disconnect()
         {
             Logger.Log(LogLevel.Debug, "RahiTuber Service - Disconnect requested");
 
             this.userRequestedDisconnect = true;
-            this.StopWatchdog();
-            this.DisposeClient();
-
-            this.IsConnected = false;
-            this.ConnectedAddress = null;
-
-            return Task.CompletedTask;
+            await this.requestLock.WaitAsync();
+            try
+            {
+                this.StopWatchdog();
+                this.DisposeClient();
+                this.IsConnected = false;
+                this.ConnectedAddress = null;
+            }
+            finally { this.requestLock.Release(); }
         }
 
         /// <summary>
@@ -91,19 +94,10 @@ namespace MixItUp.Base.Services.External
                 return new Result(Resources.RahiTuberActionMissingState);
             }
 
-            // Both read once. A reconnect running alongside this replaces the client and blanks the
-            // address, and half of each is not something to build a request out of.
-            AdvancedHttpClient httpClient = this.client;
-            string address = this.ConnectedAddress;
-            if (httpClient == null || address == null || !this.IsConnected)
-            {
-                return new Result(Resources.RahiTuberNotConnected);
-            }
-
-            string url = BuildStateRequest(address, state, active);
             try
             {
-                HttpResponseMessage response = await httpClient.GetAsync(url);
+                using HttpResponseMessage response = await this.GetFromConnectedService(BuildStateRequest(string.Empty, state, active));
+                if (response == null) { return new Result(Resources.RahiTuberNotConnected); }
 
                 // Only the status code is worth reading. RahiTuber builds its reply with a format
                 // string that hands the state id to an integer conversion, so the body it sends back
@@ -119,14 +113,62 @@ namespace MixItUp.Base.Services.External
             catch (Exception ex)
             {
                 Logger.Log(LogLevel.Error, "RahiTuber Service - State \"" + state + "\" failed: " + ex.GetBaseException().Message);
-
-                // A state request is the most frequent thing we do, so a failure here is the earliest
-                // sign that RahiTuber has gone away rather than something to wait for the check on.
-                // Deliberately not awaited: the reconnect loop runs until RahiTuber comes back, and
-                // the command that happened to notice the drop must not sit inside it.
-                _ = Task.Run(this.HandleConnectionLost);
             }
             return new Result(Resources.RahiTuberStateRequestFailed);
+        }
+
+        public async Task<Result<string>> GetStateStatus(string state, bool allStates)
+        {
+            if (!allStates && string.IsNullOrEmpty(state))
+            {
+                return new Result<string>(message: Resources.RahiTuberActionMissingState);
+            }
+
+            string path = "/status";
+            if (!allStates) { path += "?" + Uri.EscapeDataString(JsonConvert.SerializeObject(new[] { state })); }
+            try
+            {
+                using HttpResponseMessage response = await this.GetFromConnectedService(path);
+                if (response == null) { return new Result<string>(message: Resources.RahiTuberNotConnected); }
+                if (response.StatusCode != HttpStatusCode.OK)
+                {
+                    return new Result<string>(message: $"{Resources.RahiTuberStateStatusFailed} (HTTP {(int)response.StatusCode})");
+                }
+
+                string value = (await response.Content.ReadAsStringAsync()).Trim();
+                if (allStates)
+                {
+                    using JsonDocument snapshot = JsonDocument.Parse(value);
+                    if (snapshot.RootElement.ValueKind == JsonValueKind.Object && snapshot.RootElement.EnumerateObject().All(p =>
+                        p.Value.ValueKind == JsonValueKind.Number && p.Value.TryGetInt32(out int active) && (active == 0 || active == 1)))
+                    {
+                        return new Result<string>(result: value);
+                    }
+                }
+                else if (value == "0" || value == "1") { return new Result<string>(result: value); }
+            }
+            catch (Exception ex)
+            {
+                return new Result<string>(message: Resources.RahiTuberStateStatusFailed) { Exception = ex };
+            }
+            return new Result<string>(message: Resources.RahiTuberStateStatusFailed);
+        }
+
+        private async Task<HttpResponseMessage> GetFromConnectedService(string path)
+        {
+            await this.requestLock.WaitAsync();
+            try
+            {
+                if (!this.IsConnected || this.userRequestedDisconnect || this.client == null) { return null; }
+                return await this.client.GetAsync(this.ConnectedAddress + path);
+            }
+            catch
+            {
+                // HandleConnectionLost records the loss before it yields to wait for RahiTuber.
+                _ = this.HandleConnectionLost();
+                throw;
+            }
+            finally { this.requestLock.Release(); }
         }
 
         /// <summary>
@@ -150,6 +192,17 @@ namespace MixItUp.Base.Services.External
 
         private async Task<Result> ConnectInternal()
         {
+            await this.requestLock.WaitAsync();
+            try
+            {
+                if (this.userRequestedDisconnect) { return new Result(Resources.RahiTuberNotConnected); }
+                return await this.OpenConnection();
+            }
+            finally { this.requestLock.Release(); }
+        }
+
+        private async Task<Result> OpenConnection()
+        {
             int port = ChannelSession.Settings.RahiTuberPortNumber;
             if (port <= 0 || port > 65535)
             {
@@ -159,9 +212,13 @@ namespace MixItUp.Base.Services.External
 
             string address = string.Format(addressFormat, port);
 
+            this.StopWatchdog();
+            this.IsConnected = false;
+            this.ConnectedAddress = null;
             this.DisposeClient();
             AdvancedHttpClient httpClient = new AdvancedHttpClient();
             httpClient.Timeout = TimeSpan.FromSeconds(RequestTimeoutSeconds);
+            httpClient.DefaultRequestHeaders.ConnectionClose = true;
             this.client = httpClient;
 
             try
@@ -171,7 +228,7 @@ namespace MixItUp.Base.Services.External
                 // Nothing in the protocol names the server, so the shape of the routing stands in for
                 // it. RahiTuber answers the state route and rejects everything else, and a server
                 // that accepts both is something other than RahiTuber sitting on that port.
-                HttpResponseMessage rootResponse = await httpClient.GetAsync(address + "/");
+                using HttpResponseMessage rootResponse = await httpClient.GetAsync(address + "/");
                 if (rootResponse.StatusCode != HttpStatusCode.BadRequest)
                 {
                     Logger.Log(LogLevel.Error, "RahiTuber Service - " + address + "/ returned " + (int)rootResponse.StatusCode +
@@ -183,7 +240,7 @@ namespace MixItUp.Base.Services.External
                 // No query at all leaves RahiTuber reading the state id as -1, which matches no state
                 // and is discarded on its next frame, so this proves the route is there without
                 // changing the avatar.
-                HttpResponseMessage stateResponse = await httpClient.GetAsync(address + stateRoute);
+                using HttpResponseMessage stateResponse = await httpClient.GetAsync(address + stateRoute);
                 if (stateResponse.StatusCode != HttpStatusCode.OK)
                 {
                     Logger.Log(LogLevel.Error, "RahiTuber Service - " + address + stateRoute + " returned " + (int)stateResponse.StatusCode +
@@ -232,23 +289,15 @@ namespace MixItUp.Base.Services.External
                     {
                         await Task.Delay(ConnectionCheckMilliseconds, token);
 
-                        AdvancedHttpClient httpClient = this.client;
                         string address = this.ConnectedAddress;
-                        if (!this.IsConnected || httpClient == null || address == null)
-                        {
-                            return;
-                        }
-
                         try
                         {
-                            // Any answer at all is enough. The status only has to come from RahiTuber
-                            // rather than from a refused connection.
-                            await httpClient.GetAsync(address + "/");
+                            using HttpResponseMessage response = await this.GetFromConnectedService("/");
+                            if (response == null) { return; }
                         }
                         catch (Exception ex)
                         {
                             Logger.Log(LogLevel.Debug, "RahiTuber Service - Check against " + address + " failed, most likely RahiTuber was closed or Control States via HTTP was turned off: " + ex.GetBaseException().Message);
-                            await this.HandleConnectionLost();
                             return;
                         }
                     }
