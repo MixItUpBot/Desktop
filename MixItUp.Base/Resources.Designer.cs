@@ -25,12 +25,6 @@ namespace MixItUp.Base {
     public class Resources {
         
         private static global::System.Resources.ResourceManager resourceMan;
-
-        public static string RestoreSelectAgain => ResourceManager.GetString("RestoreSelectAgain", resourceCulture);
-        public static string UpdateBackupFailed => ResourceManager.GetString("UpdateBackupFailed", resourceCulture);
-        public static string RewardInputRequired => ResourceManager.GetString("RewardInputRequired", resourceCulture);
-        public static string RewardSkipQueue => ResourceManager.GetString("RewardSkipQueue", resourceCulture);
-        public static string RewardChangedConfirmation => ResourceManager.GetString("RewardChangedConfirmation", resourceCulture);
         
         private static global::System.Globalization.CultureInfo resourceCulture;
         
@@ -23935,6 +23929,15 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A previous restore request was cleared to protect your current profiles. Select the backup again to restore it..
+        /// </summary>
+        public static string RestoreSelectAgain {
+            get {
+                return ResourceManager.GetString("RestoreSelectAgain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Restore Settings.
         /// </summary>
         public static string RestoreSettings {
@@ -24088,11 +24091,38 @@ namespace MixItUp.Base {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to “{0}” changed on Twitch. Recreate it with the current Twitch settings?  {1}  Choose No to keep the original reward and its commands unchanged..
+        /// </summary>
+        public static string RewardChangedConfirmation {
+            get {
+                return ResourceManager.GetString("RewardChangedConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Viewer input required.
+        /// </summary>
+        public static string RewardInputRequired {
+            get {
+                return ResourceManager.GetString("RewardInputRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reward Name.
         /// </summary>
         public static string RewardName {
             get {
                 return ResourceManager.GetString("RewardName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip request queue.
+        /// </summary>
+        public static string RewardSkipQueue {
+            get {
+                return ResourceManager.GetString("RewardSkipQueue", resourceCulture);
             }
         }
         
@@ -31691,7 +31721,7 @@ namespace MixItUp.Base {
                 return ResourceManager.GetString("TwitchMigrationCopySignInLink", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The profile database could not be verified. Preserve the Settings folder before attempting recovery..
         /// </summary>
@@ -32346,6 +32376,15 @@ namespace MixItUp.Base {
         public static string Update {
             get {
                 return ResourceManager.GetString("Update", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The update was paused because Mix It Up could not back up all profiles. Check free space and file access, then restart Mix It Up..
+        /// </summary>
+        public static string UpdateBackupFailed {
+            get {
+                return ResourceManager.GetString("UpdateBackupFailed", resourceCulture);
             }
         }
         
