@@ -13827,4 +13827,23 @@ sendParentMessage({ 型別: "ScriptComplete", ID: "{ID}", 結果: 結果 });</va
   <data name="TwitchMigrationDatabaseError" xml:space="preserve">
     <value>無法驗證設定檔資料庫。復原前請保留 Settings 資料夾。</value>
   </data>
+  <data name="RestoreSelectAgain" xml:space="preserve">
+    <value>為保護目前的設定檔，已清除先前的還原要求。請重新選取備份以進行還原。</value>
+  </data>
+  <data name="UpdateBackupFailed" xml:space="preserve">
+    <value>無法備份所有設定檔，已暫停更新。請檢查可用空間和檔案權限，然後重新啟動 Mix It Up。</value>
+  </data>
+  <data name="RewardInputRequired" xml:space="preserve">
+    <value>需要觀眾輸入文字</value>
+  </data>
+  <data name="RewardSkipQueue" xml:space="preserve">
+    <value>略過要求佇列</value>
+  </data>
+  <data name="RewardChangedConfirmation" xml:space="preserve">
+    <value>「{0}」已在 Twitch 上變更。要以目前的 Twitch 設定重新建立獎勵嗎？
+
+{1}
+
+選擇「否」即可保留原始獎勵及其指令。</value>
+  </data>
 </root>

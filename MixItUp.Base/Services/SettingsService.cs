@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -116,35 +117,33 @@ namespace MixItUp.Base.Services
             {
                 try
                 {
-                    Logger.Log(LogLevel.Debug, "Restored settings file detected, starting restore process");
-
-                    // Seed recovery for pre-hotfix profiles before a backup replaces their migration journal.
-                    foreach (SettingsV3Model existing in allSettings)
+                    var app = ChannelSession.AppSettings;
+                    string archive = app.SettingsRestoreFilePath;
+                    Guid replace = app.SettingsToReplaceDuringRestore;
+                    Guid request = app.SettingsRestoreRequestID;
+                    // Commit consumption before touching a live profile, even on a failed restore.
+                    ClearRestoreRequest(app);
+                    string digest = null;
+                    try
                     {
-                        await Twitch.New.TwitchRewardMigrationRecovery.Save(existing, onlyIfMissing: true);
-                    }
-
-                    if (ChannelSession.AppSettings.SettingsToReplaceDuringRestore != Guid.Empty)
-                    {
-                        SettingsV3Model settings = allSettings.FirstOrDefault(s => s.ID.Equals(ChannelSession.AppSettings.SettingsToReplaceDuringRestore));
-                        if (settings != null)
+                        string receipt = RestoreReceipt(request);
+                        if (request != Guid.Empty && File.Exists(receipt))
                         {
-
-                                File.Delete(settings.SettingsFilePath);
-                                File.Delete(settings.DatabaseFilePath);
-
-                                // Adding delay to ensure the above files are actually deleted
-                                await Task.Delay(2000);
-
+                            digest = await File.ReadAllTextAsync(receipt);
+                            File.Delete(receipt);
                         }
                     }
-
-                    await ServiceManager.Get<IFileService>().UnzipFiles(ChannelSession.AppSettings.SettingsRestoreFilePath, SettingsV3Model.SettingsDirectoryName);
-
-                    ChannelSession.AppSettings.SettingsRestoreFilePath = null;
-                    ChannelSession.AppSettings.SettingsToReplaceDuringRestore = Guid.Empty;
-
-                    return await this.GetAllSettings();
+                    finally { await app.SaveRestoreRequest(); }
+                    if (string.IsNullOrEmpty(digest))
+                    {
+                        // Older builds also left completed requests on disk. Require a fresh selection.
+                        await DialogHelper.ShowMessage(Resources.RestoreSelectAgain);
+                    }
+                    else
+                    {
+                        await ApplyRestore(archive, digest, replace, allSettings);
+                        return await this.GetAllSettings();
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -281,67 +280,150 @@ namespace MixItUp.Base.Services
             await DialogHelper.ShowMessage(MixItUp.Base.Resources.BackupGenerationFailed);
         }
 
-        public async Task<Result<SettingsV3Model>> RestorePackagedBackup(string filePath)
+        private static void ClearRestoreRequest(ApplicationSettingsV2Model app)
         {
+            app.SettingsRestoreFilePath = null;
+            app.SettingsToReplaceDuringRestore = Guid.Empty;
+            app.SettingsRestoreRequestID = Guid.Empty;
+        }
+
+        private static string RestoreReceipt(Guid request) => Path.Combine(SettingsV3Model.SettingsDirectoryName, request + ".restore-request");
+
+        private static void RemoveRestoreStage(string directory)
+        {
+            try { if (Directory.Exists(directory)) { Directory.Delete(directory, true); } }
+            catch (Exception ex) { Logger.Log(ex); }
+        }
+
+        private static async Task<SettingsV3Model> ReadBackup(FileStream input, string directory)
+        {
+            input.Position = 0;
+            using var zip = new ZipArchive(input, ZipArchiveMode.Read, leaveOpen: true);
+            var file = zip.Entries.Single(e => e.Name.EndsWith(".miu3", StringComparison.OrdinalIgnoreCase));
+            if (!Guid.TryParseExact(Path.GetFileNameWithoutExtension(file.Name), "D", out Guid id) || id == Guid.Empty)
+            {
+                throw new InvalidDataException(Resources.SettingsBackupNotValid);
+            }
+            var expected = new SettingsV3Model { ID = id };
+            var names = new List<string> { expected.SettingsFileName, expected.DatabaseFileName };
+            foreach (string suffix in new[] { "-journal", "-wal", "-shm" })
+            {
+                string companion = expected.DatabaseFileName + suffix;
+                if (zip.Entries.Any(e => companion.Equals(e.FullName, StringComparison.OrdinalIgnoreCase))) { names.Add(companion); }
+            }
+            if (zip.Entries.Count != names.Count) { throw new InvalidDataException(Resources.SettingsBackupNotValid); }
+            foreach (string name in names)
+            {
+                var entry = zip.Entries.Single(e => name.Equals(e.FullName, StringComparison.OrdinalIgnoreCase));
+                string path = Path.Combine(directory, name);
+                entry.ExtractToFile(path);
+                if ((entry.Length == 0 && name == expected.DatabaseFileName) || new FileInfo(path).Length != entry.Length) { throw new InvalidDataException(); }
+            }
+            string settingsPath = Path.Combine(directory, expected.SettingsFileName);
+            int version = await SettingsV3Upgrader.GetSettingsVersion(settingsPath);
+            if (version > SettingsV3Model.LatestVersion) { throw new UnsupportedSettingsVersionException(); }
+            var profile = await FileSerializerHelper.DeserializeFromFile<SettingsV3Model>(settingsPath);
+            if (version < 0 || profile?.ID != id) { throw new InvalidDataException(Resources.SettingsBackupNotValid); }
+            return profile;
+        }
+
+        internal async Task<Result<SettingsV3Model>> QueueRestore(string filePath, Guid replace)
+        {
+            var app = ChannelSession.AppSettings;
+            Guid request = Guid.NewGuid();
+            string stage = Path.Combine(SettingsV3Model.SettingsDirectoryName, Guid.NewGuid().ToString("N") + ".restore");
             try
             {
-                string tempFilePath = ServiceManager.Get<IFileService>().GetTempFolder();
-                string tempFolder = Path.GetDirectoryName(tempFilePath);
-
-                string settingsFile = null;
-                string databaseFile = null;
-
-                ServiceManager.Get<IDatabaseService>().ClearAllPools();
-
-                try
-                {
-                    using (ZipArchive zipFile = ZipFile.Open(filePath, ZipArchiveMode.Read))
-                    {
-                        foreach (ZipArchiveEntry entry in zipFile.Entries)
-                        {
-                            string extractedFilePath = Path.Combine(tempFolder, entry.Name);
-                            if (File.Exists(extractedFilePath))
-                            {
-                                File.Delete(extractedFilePath);
-                            }
-
-                            if (extractedFilePath.EndsWith(SettingsV3Model.SettingsFileExtension, StringComparison.InvariantCultureIgnoreCase))
-                            {
-                                settingsFile = extractedFilePath;
-                            }
-                            else if (extractedFilePath.EndsWith(SettingsV3Model.DatabaseFileExtension, StringComparison.InvariantCultureIgnoreCase))
-                            {
-                                databaseFile = extractedFilePath;
-                            }
-                        }
-                        zipFile.ExtractToDirectory(tempFolder);
-                    }
-                }
-                catch (Exception ex) { Logger.Log(ex); }
-
-                int currentVersion = -1;
-                if (!string.IsNullOrEmpty(settingsFile))
-                {
-                    currentVersion = await SettingsV3Upgrader.GetSettingsVersion(settingsFile);
-                }
-
-                if (currentVersion == -1)
-                {
-                    return new Result<SettingsV3Model>(MixItUp.Base.Resources.SettingsBackupNotValid);
-                }
-
-                if (currentVersion > SettingsV3Model.LatestVersion)
-                {
-                    return new Result<SettingsV3Model>(MixItUp.Base.Resources.SettingsBackupTooNew);
-                }
-
-                return new Result<SettingsV3Model>(await FileSerializerHelper.DeserializeFromFile<SettingsV3Model>(settingsFile, ignoreErrors: true));
+                Directory.CreateDirectory(stage);
+                using var input = File.OpenRead(filePath);
+                var profile = await ReadBackup(input, stage);
+                input.Position = 0;
+                app.SettingsRestoreRequestID = request;
+                // A failed ApplicationSettings write must not silently retry a consumed request.
+                await File.WriteAllTextAsync(RestoreReceipt(request), Convert.ToHexString(await SHA256.HashDataAsync(input)));
+                app.SettingsRestoreFilePath = filePath;
+                app.SettingsToReplaceDuringRestore = replace;
+                await app.SaveRestoreRequest();
+                return new Result<SettingsV3Model>(profile);
             }
             catch (Exception ex)
             {
+                ClearRestoreRequest(app);
+                try { File.Delete(RestoreReceipt(request)); }
+                catch (IOException cleanupError) { Logger.Log(cleanupError); }
+                catch (UnauthorizedAccessException cleanupError) { Logger.Log(cleanupError); }
                 Logger.Log(ex);
-                return new Result<SettingsV3Model>(ex);
+                return new Result<SettingsV3Model>(ex is UnsupportedSettingsVersionException ? Resources.SettingsBackupTooNew : Resources.SettingsBackupNotValid);
             }
+            finally { RemoveRestoreStage(stage); }
+        }
+
+        private static async Task ApplyRestore(string filePath, string digest, Guid replace, List<SettingsV3Model> profiles)
+        {
+            string root = SettingsV3Model.SettingsDirectoryName;
+            string stage = Path.Combine(root, Guid.NewGuid().ToString("N") + ".restore");
+            Directory.CreateDirectory(stage);
+            try
+            {
+                using var input = File.OpenRead(filePath);
+                if (Convert.ToHexString(await SHA256.HashDataAsync(input)) != digest) { throw new InvalidDataException(); }
+                var profile = await ReadBackup(input, stage);
+                var database = ServiceManager.Get<IDatabaseService>();
+                database.ClearAllPools();
+                if (database is not ISettingsHistoryRecovery recovery) { throw new InvalidDataException("Cannot verify backup."); }
+                await recovery.EnsureReadableBackup(Path.Combine(stage, profile.DatabaseFileName));
+
+                var selected = profiles.FirstOrDefault(p => p.ID == replace);
+                if (File.Exists(profile.SettingsFilePath) && !profiles.Any(p => p.ID == profile.ID))
+                {
+                    throw new InvalidDataException("Unable to preserve migration state for the existing profile.");
+                }
+                if (selected != null && selected.ID != profile.ID &&
+                    (File.Exists(profile.SettingsFilePath) || File.Exists(profile.DatabaseFilePath)))
+                {
+                    throw new InvalidDataException("Backup belongs to a different existing profile.");
+                }
+
+                // A local restore cannot undo changes already made on Twitch.
+                foreach (var existing in profiles.Where(p => p.ID == profile.ID || p == selected))
+                {
+                    await Twitch.New.TwitchRewardMigrationRecovery.Save(existing, onlyIfMissing: true);
+                }
+                string previous = Path.Combine(root, "RestoreBackups", Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(previous);
+                var moves = new Stack<(string Source, string Destination)>();
+                void Move(string source, string destination)
+                {
+                    File.Move(source, destination);
+                    moves.Push((source, destination));
+                }
+                try
+                {
+                    foreach (var old in new[] { profile, selected }.Where(p => p != null).DistinctBy(p => p.ID))
+                    {
+                        string db = old.DatabaseFilePath;
+                        if (Path.Exists(db + ".rollback")) { throw new IOException("Unfinished database recovery."); }
+                        // Hide the profile first and publish the new settings last. Keep the old pair together.
+                        foreach (string path in new[] { old.SettingsFilePath, old.SettingsFilePath + ".backup", db, db + "-journal", db + "-wal", db + "-shm" })
+                        {
+                            if (File.Exists(path)) { Move(path, Path.Combine(previous, Path.GetFileName(path))); }
+                        }
+                    }
+                    Move(Path.Combine(stage, profile.DatabaseFileName), profile.DatabaseFilePath);
+                    foreach (string suffix in new[] { "-wal", "-shm", "-journal" })
+                    {
+                        string companion = Path.Combine(stage, profile.DatabaseFileName + suffix);
+                        if (File.Exists(companion)) { Move(companion, profile.DatabaseFilePath + suffix); }
+                    }
+                    Move(Path.Combine(stage, profile.SettingsFileName), profile.SettingsFilePath);
+                }
+                catch
+                {
+                    foreach (var move in moves) { File.Move(move.Destination, move.Source); }
+                    throw;
+                }
+            }
+            finally { RemoveRestoreStage(stage); }
         }
 
         public async Task<bool> PerformAutomaticBackupIfApplicable(SettingsV3Model settings)

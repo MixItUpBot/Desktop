@@ -3,6 +3,7 @@ using AngleSharp.Html.Dom;
 using AngleSharp.Html.Parser;
 using MixItUp.Base.Model.Commands;
 using MixItUp.Base.Model.Overlay;
+using MixItUp.Base.Services;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -26,6 +27,13 @@ namespace MixItUp.Base.Util
             string current;
             switch (type)
             {
+                case OverlayItemV3Type.YouTube:
+                    // Only replace the exact stock temporary action saved by earlier builds.
+                    if (javascript == null) { return null; }
+                    byte[] bytes = Encoding.UTF8.GetBytes(javascript.Replace("\r\n", "\n"));
+                    return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)) ==
+                        "B465249C6FB58E222337B1B66B7024AF639CCCFEC099998CD53EBD76C9C81512"
+                        ? OverlayYouTubeV3Model.DefaultJavascript : javascript;
                 case OverlayItemV3Type.Chat: current = OverlayResources.OverlayChatDefaultJavascript; break;
                 case OverlayItemV3Type.StreamBoss: current = OverlayResources.OverlayStreamBossDefaultJavascript; break;
                 case OverlayItemV3Type.Goal: current = OverlayResources.OverlayGoalDefaultJavascript; break;
@@ -109,6 +117,14 @@ namespace MixItUp.Base.Util
             }
             bool HasValues(string text) => SpecialIdentifierStringBuilder.ContainsSpecialIdentifiers(text) || values.Keys.Any(text.Contains);
 
+            // LocalFile is a filesystem token, not HTML. Shield only its authored
+            // ampersands until serialization, including literal names like "&copy;".
+            string ampersand = null;
+            if (html.Contains(OverlayV3Service.LocalFilePropertyName) && html.Contains('&'))
+            {
+                ampersand = "miuamp" + Guid.NewGuid().ToString("N");
+                html = Regex.Replace(html, OverlayV3Service.LocalFilePropertyRegexPattern, m => m.Value.Replace("&", ampersand));
+            }
             // Parse only the author's template. Viewer text must never be parsed as markup.
             HtmlParser parser = new HtmlParser(new HtmlParserOptions { IsScripting = true });
             using (var parsed = parser.ParseDocument(document ? html : string.Empty))
@@ -118,7 +134,8 @@ namespace MixItUp.Base.Util
                     foreach (INode node in parser.ParseFragment(html, parsed.Body).ToArray()) { parsed.Body.AppendChild(node); }
                 }
                 await ProcessNode(document ? (INode)parsed.DocumentElement : parsed.Body, Resolve, HasValues);
-                return document ? "<!DOCTYPE html>\n" + parsed.DocumentElement.OuterHtml : parsed.Body.InnerHtml;
+                string result = document ? "<!DOCTYPE html>\n" + parsed.DocumentElement.OuterHtml : parsed.Body.InnerHtml;
+                return ampersand == null ? result : result.Replace(ampersand, "&");
             }
         }
 

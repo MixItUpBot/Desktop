@@ -13797,4 +13797,23 @@ Dit kun je doen door op Kanaalpuntbeloning maken te klikken op de Kanaalpuntenpa
   <data name="TwitchMigrationDatabaseError" xml:space="preserve">
     <value>De profieldatabase kon niet worden geverifieerd. Bewaar de map Settings vóór herstel.</value>
   </data>
+  <data name="RestoreSelectAgain" xml:space="preserve">
+    <value>Een eerder herstelverzoek is gewist om je profielen te beschermen. Selecteer de back-up opnieuw.</value>
+  </data>
+  <data name="UpdateBackupFailed" xml:space="preserve">
+    <value>De update is gepauzeerd omdat niet alle profielen konden worden geback-upt. Controleer de vrije ruimte en bestandstoegang en start Mix It Up opnieuw.</value>
+  </data>
+  <data name="RewardInputRequired" xml:space="preserve">
+    <value>Invoer van kijker vereist</value>
+  </data>
+  <data name="RewardSkipQueue" xml:space="preserve">
+    <value>Wachtrij overslaan</value>
+  </data>
+  <data name="RewardChangedConfirmation" xml:space="preserve">
+    <value>‘{0}’ is gewijzigd op Twitch. Opnieuw aanmaken met de huidige Twitch-instellingen?
+
+{1}
+
+Kies Nee om de beloning en bijbehorende opdrachten ongewijzigd te laten.</value>
+  </data>
 </root>

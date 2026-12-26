@@ -14,7 +14,31 @@ namespace MixItUp.WPF.Services
         private const string InvalidHistory = "SELECT ID FROM SettingsBackupHistory WHERE NOT json_valid(SettingsJSON) LIMIT 1";
 
         public Task EnsureReadableHistory(string databaseFilePath) =>
-            WithFileSnapshot(() => Task.Run(() => CheckHistory(Path.GetFullPath(databaseFilePath))));
+            WithFileSnapshot(() => Task.Run(() => VerifyProfile(Path.GetFullPath(databaseFilePath))));
+
+        public Task EnsureReadableBackup(string databaseFilePath) =>
+            WithFileSnapshot(() => Task.Run(() =>
+            {
+                string path = Path.GetFullPath(databaseFilePath);
+                VerifyProfile(path);
+                ValidateProfileData(path);
+            }));
+
+        // A database about to replace a profile needs stronger checks than a normal login.
+        private static void ValidateProfileData(string path)
+        {
+            using var db = OpenDatabase(path, SqliteOpenMode.ReadOnly);
+            bool HasTable(string name) => Execute(db, "SELECT 1 FROM sqlite_master WHERE type='table' AND name=$p0", name) != null;
+            if (!Equals(Execute(db, "PRAGMA integrity_check"), "ok") ||
+                Execute(db, "PRAGMA foreign_key_check") != null ||
+                !HasTable("Commands") ||
+                Execute(db, "SELECT 1 FROM Commands WHERE ID IS NULL OR Data IS NULL OR NOT json_valid(Data) LIMIT 1") != null ||
+                (HasTable("Users") && Execute(db, "SELECT 1 FROM Users WHERE Data IS NULL OR NOT json_valid(Data) LIMIT 1") != null) ||
+                (HasTable(History) && Execute(db, InvalidHistory) != null))
+            {
+                throw new InvalidDataException("Recovered database verification failed.");
+            }
+        }
 
         private static SqliteConnection OpenDatabase(string path, SqliteOpenMode mode)
         {

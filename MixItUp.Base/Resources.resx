@@ -13862,4 +13862,23 @@ This can be done by clicking on Create Channel Point Reward on the Kick Channel 
   <data name="TwitchMigrationDatabaseError" xml:space="preserve">
     <value>The profile database could not be verified. Preserve the Settings folder before attempting recovery.</value>
   </data>
+  <data name="RestoreSelectAgain" xml:space="preserve">
+    <value>A previous restore request was cleared to protect your current profiles. Select the backup again to restore it.</value>
+  </data>
+  <data name="UpdateBackupFailed" xml:space="preserve">
+    <value>The update was paused because Mix It Up could not back up all profiles. Check free space and file access, then restart Mix It Up.</value>
+  </data>
+  <data name="RewardInputRequired" xml:space="preserve">
+    <value>Viewer input required</value>
+  </data>
+  <data name="RewardSkipQueue" xml:space="preserve">
+    <value>Skip request queue</value>
+  </data>
+  <data name="RewardChangedConfirmation" xml:space="preserve">
+    <value>“{0}” changed on Twitch. Recreate it with the current Twitch settings?
+
+{1}
+
+Choose No to keep the original reward and its commands unchanged.</value>
+  </data>
 </root>

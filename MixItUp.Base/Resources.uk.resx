@@ -13827,4 +13827,23 @@ print(run())</value>
   <data name="TwitchMigrationDatabaseError" xml:space="preserve">
     <value>Не вдалося перевірити базу даних профілю. Збережіть папку Settings перед відновленням.</value>
   </data>
+  <data name="RestoreSelectAgain" xml:space="preserve">
+    <value>Попередній запит на відновлення скасовано для захисту профілів. Виберіть резервну копію ще раз.</value>
+  </data>
+  <data name="UpdateBackupFailed" xml:space="preserve">
+    <value>Оновлення призупинено. Не вдалося створити резервні копії всіх профілів. Перевірте вільне місце й доступ до файлів і перезапустіть Mix It Up.</value>
+  </data>
+  <data name="RewardInputRequired" xml:space="preserve">
+    <value>Потрібен текст від глядача</value>
+  </data>
+  <data name="RewardSkipQueue" xml:space="preserve">
+    <value>Пропустити чергу запитів</value>
+  </data>
+  <data name="RewardChangedConfirmation" xml:space="preserve">
+    <value>Нагорода «{0}» змінилася на Twitch. Створити її знову з поточними налаштуваннями Twitch?
+
+{1}
+
+Виберіть «Ні», щоб залишити нагороду та її команди без змін.</value>
+  </data>
 </root>

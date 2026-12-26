@@ -13832,4 +13832,23 @@ sendParentMessage({ Тип: "ScriptComplete", ID: "{ID}", Результат: р
   <data name="TwitchMigrationDatabaseError" xml:space="preserve">
     <value>Не удалось проверить базу данных профиля. Сохраните папку Settings перед восстановлением.</value>
   </data>
+  <data name="RestoreSelectAgain" xml:space="preserve">
+    <value>Предыдущий запрос на восстановление сброшен для защиты профилей. Выберите резервную копию заново.</value>
+  </data>
+  <data name="UpdateBackupFailed" xml:space="preserve">
+    <value>Обновление приостановлено. Не удалось создать резервные копии всех профилей. Проверьте свободное место и доступ к файлам и перезапустите Mix It Up.</value>
+  </data>
+  <data name="RewardInputRequired" xml:space="preserve">
+    <value>Требуется ввод зрителя</value>
+  </data>
+  <data name="RewardSkipQueue" xml:space="preserve">
+    <value>Пропустить очередь запросов</value>
+  </data>
+  <data name="RewardChangedConfirmation" xml:space="preserve">
+    <value>Награда «{0}» изменилась на Twitch. Создать её заново с текущими настройками Twitch?
+
+{1}
+
+Выберите «Нет», чтобы оставить награду и её команды без изменений.</value>
+  </data>
 </root>

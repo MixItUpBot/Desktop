@@ -21,6 +21,8 @@ namespace MixItUp.Base.Model.Actions
         [Obsolete]
         public WaitActionModel() { }
 
+        internal virtual Task Delay(int milliseconds) => Task.Delay(milliseconds);
+
         protected override async Task PerformInternal(CommandParametersModel parameters)
         {
             string amountText = await ReplaceStringWithSpecialModifiers(this.Amount, parameters);
@@ -28,16 +30,11 @@ namespace MixItUp.Base.Model.Actions
 
             if (amount > 0.0)
             {
-                if (amount > 30)
-                {
-                    Logger.Log(LogLevel.Error, $"Command: {parameters.InitialCommandID} - Wait Action - Wait for longer than 30 seconds detected.");
-                }
-
                 double remaining = amount;
                 while (remaining > 0.0 && !parameters.ExitCommand)
                 {
                     double chunk = Math.Min(remaining, 1.0);
-                    await Task.Delay((int)(1000 * chunk));
+                    await this.Delay((int)(1000 * chunk));
                     remaining -= chunk;
                 }
             }

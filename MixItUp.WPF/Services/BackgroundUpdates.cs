@@ -24,6 +24,7 @@ namespace MixItUp.WPF.Services
         private static readonly TimeSpan PollInterval = UpdateCheckSchedule.Interval;
         private static readonly CancellationTokenSource Lifetime = new CancellationTokenSource();
         private static bool restartRequested;
+        private static DateTimeOffset retryAfter;
 
         internal static event EventHandler ReadyChanged;
         internal static bool IsReady { get; private set; }
@@ -155,7 +156,7 @@ namespace MixItUp.WPF.Services
         private static async Task<TimeSpan> RestartWhenDue(DateTimeOffset deadline)
         {
             TimeSpan remaining = deadline - DateTimeOffset.UtcNow;
-            if (remaining <= TimeSpan.Zero && !restartRequested)
+            if (remaining <= TimeSpan.Zero && !restartRequested && DateTimeOffset.UtcNow >= retryAfter)
             {
                 await Application.Current.Dispatcher.InvokeAsync(RestartIfReady);
             }
@@ -229,6 +230,8 @@ namespace MixItUp.WPF.Services
 
         public static bool TryApplyAtStartup(string[] arguments)
         {
+            // Avoid immediately relaunching into the same failed backup at an elapsed deadline.
+            if (arguments.Contains("--profile-backup-failed")) { retryAfter = DateTimeOffset.UtcNow + PollInterval; }
             if (arguments.Contains("--skip-background-update") || !Directory.Exists(Cache)) { return false; }
             try
             {

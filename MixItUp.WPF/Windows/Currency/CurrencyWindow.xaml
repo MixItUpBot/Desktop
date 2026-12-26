@@ -33,7 +33,7 @@
 
         <MaterialDesign:DialogHost x:Name="MDDialogHost" Identifier="RootDialog" AutomationProperties.AutomationId="Currency.MDDialogHost" />
 
-        <ScrollViewer Grid.Row="0">
+        <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto">
             <Grid Margin="10">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -42,7 +42,18 @@
                     <RowDefinition Height="20" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="20" />
-                    <RowDefinition Height="Auto" />
+                    <RowDefinition>
+                        <RowDefinition.Style>
+                            <Style TargetType="RowDefinition">
+                                <Setter Property="Height" Value="Auto" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsRank}" Value="True">
+                                        <Setter Property="Height" Value="*" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </RowDefinition.Style>
+                    </RowDefinition>
                     <RowDefinition Height="0" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="20" />
@@ -59,7 +70,7 @@
                     AutomationProperties.AutomationId="Currency.HelpButton"
                     AutomationProperties.Name="{x:Static resx:Resources.Help}" />
 
-                <Grid Grid.Row="0" HorizontalAlignment="Center">
+                <Grid Grid.Row="0" Margin="40,0" HorizontalAlignment="Center">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="10" />
@@ -293,23 +304,19 @@
                     HorizontalAlignment="Center"
                     Visibility="{Binding IsRank, Converter={StaticResource BooleanToVisibilityConverter}}">
                     <GroupBox Header="{x:Static resx:Resources.UserRanks}">
-                        <Grid
-                            Margin="10"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Top">
+                        <Grid Margin="10" HorizontalAlignment="Center">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="40" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
-                            <ScrollViewer
-                                Grid.Column="0"
-                                Width="380"
-                                MinHeight="200"
-                                MaxHeight="300"
-                                VerticalScrollBarVisibility="Visible">
+                            <!-- Bound the grid to the arranged space, independent of the number of ranks. -->
+                            <Canvas x:Name="RanksViewport" Width="380" MinHeight="200">
                                 <DataGrid
+                                    Width="{Binding ActualWidth, ElementName=RanksViewport}"
+                                    Height="{Binding ActualHeight, ElementName=RanksViewport}"
+                                    VerticalScrollBarVisibility="Visible"
                                     HorizontalContentAlignment="Center"
                                     CellStyle="{StaticResource StandardDataGridCell}"
                                     ItemsSource="{Binding Ranks}"
@@ -342,7 +349,7 @@
                                         </DataGridTemplateColumn>
                                     </DataGrid.Columns>
                                 </DataGrid>
-                            </ScrollViewer>
+                            </Canvas>
 
                             <Grid Grid.Column="2">
                                 <Grid.RowDefinitions>

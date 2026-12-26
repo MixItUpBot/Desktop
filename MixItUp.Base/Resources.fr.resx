@@ -13797,4 +13797,23 @@ Cela peut être fait en cliquant sur Créer une récompense de points de chaîne
   <data name="TwitchMigrationDatabaseError" xml:space="preserve">
     <value>Impossible de vérifier la base de données du profil. Sauvegardez le dossier Settings avant la récupération.</value>
   </data>
+  <data name="RestoreSelectAgain" xml:space="preserve">
+    <value>Une ancienne demande de restauration a été effacée pour protéger vos profils. Sélectionnez à nouveau la sauvegarde.</value>
+  </data>
+  <data name="UpdateBackupFailed" xml:space="preserve">
+    <value>La mise à jour a été suspendue car certains profils n’ont pas pu être sauvegardés. Vérifiez l’espace libre et les droits d’accès, puis relancez Mix It Up.</value>
+  </data>
+  <data name="RewardInputRequired" xml:space="preserve">
+    <value>Saisie requise</value>
+  </data>
+  <data name="RewardSkipQueue" xml:space="preserve">
+    <value>Ignorer la file de demandes</value>
+  </data>
+  <data name="RewardChangedConfirmation" xml:space="preserve">
+    <value>« {0} » a changé sur Twitch. Recréer cette récompense avec les paramètres actuels de Twitch ?
+
+{1}
+
+Choisissez Non pour garder la récompense et ses commandes intactes.</value>
+  </data>
 </root>

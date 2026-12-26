@@ -13798,4 +13798,23 @@ Esto se puede hacer haciendo clic en Crear recompensa de puntos de canal en la p
   <data name="TwitchMigrationDatabaseError" xml:space="preserve">
     <value>No se pudo verificar la base de datos del perfil. Guarda la carpeta Settings antes de iniciar la recuperación.</value>
   </data>
+  <data name="RestoreSelectAgain" xml:space="preserve">
+    <value>Se borró una solicitud de restauración anterior para proteger tus perfiles. Vuelve a seleccionar la copia de seguridad.</value>
+  </data>
+  <data name="UpdateBackupFailed" xml:space="preserve">
+    <value>Se pausó la actualización porque no se pudieron respaldar todos los perfiles. Comprueba el espacio libre y el acceso a los archivos y reinicia Mix It Up.</value>
+  </data>
+  <data name="RewardInputRequired" xml:space="preserve">
+    <value>Se requiere texto del espectador</value>
+  </data>
+  <data name="RewardSkipQueue" xml:space="preserve">
+    <value>Omitir la cola de solicitudes</value>
+  </data>
+  <data name="RewardChangedConfirmation" xml:space="preserve">
+    <value>«{0}» cambió en Twitch. ¿Quieres volver a crear la recompensa con los ajustes actuales de Twitch?
+
+{1}
+
+Elige No para conservar la recompensa original y sus comandos sin cambios.</value>
+  </data>
 </root>

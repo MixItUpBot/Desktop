@@ -97,6 +97,10 @@ namespace MixItUp.WPF
                 Shutdown();
                 return;
             }
+            if (Array.IndexOf(e.Args, "--profile-backup-failed") >= 0)
+            {
+                System.Windows.MessageBox.Show(MixItUp.Base.Resources.UpdateBackupFailed, "Mix It Up", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
             MainWindow = null;
             StartupUri = new Uri("MainWindow.xaml", UriKind.Relative);
             ShutdownMode = ShutdownMode.OnMainWindowClose;

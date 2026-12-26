@@ -53,11 +53,9 @@ namespace MixItUp.Base.Model.Settings
                 string filePath = ServiceManager.Get<IFileService>().ShowOpenFileDialog(string.Format("Mix It Up Settings V2 Backup (*.{0})|*.{0}|All files (*.*)|*.*", SettingsV3Model.SettingsBackupFileExtension));
                 if (!string.IsNullOrEmpty(filePath))
                 {
-                    Result<SettingsV3Model> result = await ServiceManager.Get<SettingsService>().RestorePackagedBackup(filePath);
+                    Result<SettingsV3Model> result = await ServiceManager.Get<SettingsService>().QueueRestore(filePath, ChannelSession.Settings?.ID ?? Guid.Empty);
                     if (result.Success)
                     {
-                        ChannelSession.AppSettings.SettingsRestoreFilePath = filePath;
-                        ChannelSession.AppSettings.SettingsToReplaceDuringRestore = (ChannelSession.Settings != null) ? ChannelSession.Settings.ID : Guid.Empty;
                         ChannelSession.RestartRequested();
                     }
                     else
@@ -916,6 +914,11 @@ namespace MixItUp.Base.Model.Settings
 
         public async Task Initialize(bool failOnCommandErrors = false)
         {
+            if (Path.Exists(this.DatabaseFilePath + ".rollback"))
+            {
+                if (ServiceManager.Get<IDatabaseService>() is not ISettingsHistoryRecovery recovery) { throw new IOException("Incomplete database recovery."); }
+                await recovery.EnsureReadableHistory(this.DatabaseFilePath);
+            }
             if (!ServiceManager.Get<IFileService>().FileExists(this.DatabaseFilePath))
             {
                 await ServiceManager.Get<IFileService>().CopyFile(Path.Combine(AppContext.BaseDirectory, SettingsV3Model.SettingsTemplateDatabaseFileName), this.DatabaseFilePath);

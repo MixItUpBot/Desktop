@@ -68,6 +68,7 @@ namespace MixItUp.Updates
                     try { Recover(root, cache); }
                     catch (Exception recoveryError) { Log(cache, recoveryError); return 1; }
                     if (ex is InvalidDataException) { File.Delete(Path.Combine(cache, PendingUpdate.StateName)); }
+                    if (ex is ProfileBackupException) { launch.Arguments += " --profile-backup-failed"; }
                     try { if (!IsRunning(app)) { using (Process.Start(launch)) { } } }
                     catch (Exception launchError) { Log(cache, launchError); }
                     return 1;
@@ -122,6 +123,9 @@ namespace MixItUp.Updates
                 return;
             }
 
+            try { ProfileBackup.Create(root); }
+            catch (Exception ex) { throw new ProfileBackupException(ex); }
+
             var ordered = files.OrderBy(name => string.Equals(name, "MixItUp.exe", StringComparison.OrdinalIgnoreCase) ? 1 : 0).ToList();
             string journal = Path.Combine(cache, Journal);
             using (var stream = File.Create(journal + ".tmp"))
@@ -146,6 +150,11 @@ namespace MixItUp.Updates
                 ReplaceFile(Destination(incoming, name), dest);
             }
             // Keep rollback data until Windows successfully creates the new root process.
+        }
+
+        private sealed class ProfileBackupException : IOException
+        {
+            public ProfileBackupException(Exception cause) : base("Update stopped before replacing files. Profile backup failed.", cause) { }
         }
 
         private static void Recover(string root, string cache)

@@ -30,7 +30,7 @@
         </Grid.RowDefinitions>
         <MaterialDesign:DialogHost x:Name="MDDialogHost" Identifier="RootDialog" AutomationProperties.AutomationId="Inventory.MDDialogHost" />
 
-        <ScrollViewer Grid.Row="0">
+        <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto">
             <Grid Margin="10">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -51,7 +51,7 @@
                     AutomationProperties.AutomationId="Inventory.HelpButton"
                     AutomationProperties.Name="{x:Static resx:Resources.Help}" />
 
-                <Grid Grid.Row="0" HorizontalAlignment="Center">
+                <Grid Grid.Row="0" Margin="44,0" HorizontalAlignment="Center">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="40" />
@@ -103,12 +103,12 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
-                            <ScrollViewer
-                                Grid.Column="0"
-                                MaxHeight="400"
-                                HorizontalScrollBarVisibility="Disabled"
-                                VerticalScrollBarVisibility="Visible">
+                            <!-- The form scrolls when cramped. Only the grid scrolls through the item rows. -->
+                            <Canvas x:Name="ItemsViewport" MinHeight="300">
                                 <DataGrid
+                                    Width="{Binding ActualWidth, ElementName=ItemsViewport}"
+                                    Height="{Binding ActualHeight, ElementName=ItemsViewport}"
+                                    VerticalScrollBarVisibility="Visible"
                                     HorizontalContentAlignment="Center"
                                     AutoGenerateColumns="False"
                                     CanUserResizeColumns="True"
@@ -186,7 +186,7 @@
                                         </DataGridTemplateColumn>
                                     </DataGrid.Columns>
                                 </DataGrid>
-                            </ScrollViewer>
+                            </Canvas>
 
                             <Grid Grid.Row="2" HorizontalAlignment="Center">
                                 <Grid.ColumnDefinitions>

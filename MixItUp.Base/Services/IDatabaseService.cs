@@ -8,6 +8,7 @@ namespace MixItUp.Base.Services
     public interface ISettingsHistoryRecovery
     {
         Task EnsureReadableHistory(string databaseFilePath);
+        Task EnsureReadableBackup(string databaseFilePath);
     }
 
     public interface IDatabaseService

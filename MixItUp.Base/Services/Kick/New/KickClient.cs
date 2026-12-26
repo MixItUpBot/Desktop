@@ -182,6 +182,7 @@ namespace MixItUp.Base.Services.Kick.New
             CommandParametersModel parameters = new CommandParametersModel(user, StreamingPlatformTypeEnum.Kick);
             if (await ServiceManager.Get<EventService>().PerformEvent(EventTypeEnum.KickChannelFollowed, parameters))
             {
+                ChannelSession.Settings.LatestSpecialIdentifiersData[SpecialIdentifierStringBuilder.LatestFollowerUserData] = user.ID;
                 EventService.FollowOccurred(user);
                 await ServiceManager.Get<AlertsService>().AddAlert(new AlertChatMessageViewModel(user, string.Format(MixItUp.Base.Resources.AlertFollow, user.FullDisplayName), ChannelSession.Settings.AlertFollowColor));
             }
@@ -222,6 +223,8 @@ namespace MixItUp.Base.Services.Kick.New
             parameters.SpecialIdentifiers["usersubplanname"] = SubPlanName;
             if (await ServiceManager.Get<EventService>().PerformEvent(EventTypeEnum.KickChannelSubscribed, parameters))
             {
+                ChannelSession.Settings.LatestSpecialIdentifiersData[SpecialIdentifierStringBuilder.LatestSubscriberUserData] = user.ID;
+                ChannelSession.Settings.LatestSpecialIdentifiersData[SpecialIdentifierStringBuilder.LatestSubscriberSubMonthsData] = Math.Max(subEvent.Duration, 1);
                 EventService.SubscribeOccurred(new SubscriptionDetailsModel(StreamingPlatformTypeEnum.Kick, user, months: Math.Max(subEvent.Duration, 1), tier: 1));
                 await ServiceManager.Get<AlertsService>().AddAlert(new AlertChatMessageViewModel(user, string.Format(MixItUp.Base.Resources.AlertSubscribedTier, user.FullDisplayName, "Kick Subscription"), ChannelSession.Settings.AlertSubColor));
             }
@@ -263,6 +266,8 @@ namespace MixItUp.Base.Services.Kick.New
             parameters.SpecialIdentifiers["usersubplanname"] = SubPlanName;
             if (await ServiceManager.Get<EventService>().PerformEvent(EventTypeEnum.KickChannelResubscribed, parameters))
             {
+                ChannelSession.Settings.LatestSpecialIdentifiersData[SpecialIdentifierStringBuilder.LatestSubscriberUserData] = user.ID;
+                ChannelSession.Settings.LatestSpecialIdentifiersData[SpecialIdentifierStringBuilder.LatestSubscriberSubMonthsData] = Math.Max(subEvent.Duration, 1);
                 EventService.ResubscribeOccurred(new SubscriptionDetailsModel(StreamingPlatformTypeEnum.Kick, user, months: Math.Max(subEvent.Duration, 1), tier: 1));
                 await ServiceManager.Get<AlertsService>().AddAlert(new AlertChatMessageViewModel(user, string.Format(MixItUp.Base.Resources.AlertResubscribedTier, user.FullDisplayName, Math.Max(subEvent.Duration, 1), "Kick Subscription"), ChannelSession.Settings.AlertSubColor));
             }

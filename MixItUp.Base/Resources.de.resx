@@ -13802,4 +13802,23 @@ Dies kann durch Klicken auf „Channel Point Reward erstellen“ auf der Channel
   <data name="TwitchMigrationDatabaseError" xml:space="preserve">
     <value>Profildatenbank konnte nicht überprüft werden. Vor der Wiederherstellung den Ordner Settings sichern.</value>
   </data>
+  <data name="RestoreSelectAgain" xml:space="preserve">
+    <value>Eine frühere Wiederherstellungsanfrage wurde zum Schutz deiner Profile gelöscht. Wähle die Sicherung erneut aus.</value>
+  </data>
+  <data name="UpdateBackupFailed" xml:space="preserve">
+    <value>Das Update wurde angehalten, da nicht alle Profile gesichert werden konnten. Prüfe Speicherplatz und Dateizugriff und starte Mix It Up neu.</value>
+  </data>
+  <data name="RewardInputRequired" xml:space="preserve">
+    <value>Eingabe erforderlich</value>
+  </data>
+  <data name="RewardSkipQueue" xml:space="preserve">
+    <value>Warteschlange überspringen</value>
+  </data>
+  <data name="RewardChangedConfirmation" xml:space="preserve">
+    <value>„{0}“ wurde auf Twitch geändert. Mit den aktuellen Twitch-Einstellungen neu erstellen?
+
+{1}
+
+Wähle Nein, um die Belohnung und ihre Befehle unverändert zu lassen.</value>
+  </data>
 </root>

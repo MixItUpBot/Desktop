@@ -16,7 +16,9 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-		<TextBlock Grid.Row="0" TextWrapping="Wrap" Text="{Binding}" Foreground="{DynamicResource MaterialDesign.Brush.Foreground}" />
+        <ScrollViewer Grid.Row="0" MaxHeight="360" VerticalScrollBarVisibility="Auto">
+            <TextBlock TextWrapping="Wrap" Text="{Binding}" Foreground="{DynamicResource MaterialDesign.Brush.Foreground}" />
+        </ScrollViewer>
 
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>

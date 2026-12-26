@@ -59,7 +59,8 @@ namespace MixItUp.Base.Services.Twitch.New
                 auth.UserOAuthToken = current.GetOAuthTokenCopy();
                 await SaveProgress(settings);
                 await Authorize(legacy, null, TwitchSession.StreamerScopes, state.UserID);
-                await TwitchRewardMigration.Run(state, legacy, current, () => SaveProgress(settings), retrySkipped: true);
+                await TwitchRewardMigration.Run(state, legacy, current, () => SaveProgress(settings), retrySkipped: true,
+                    confirmChanged: (saved, live) => DialogHelper.ShowConfirmation(RewardChanges(saved, live)));
             }
             catch (Exception ex) when (ex is HttpRestRequestException or System.Net.Http.HttpRequestException or
                 TimeoutException or OperationCanceledException || ex.Message == Resources.TwitchMigrationFailed ||
@@ -426,6 +427,32 @@ namespace MixItUp.Base.Services.Twitch.New
             if (reward.max_per_user_per_stream_setting?.max_per_user_per_stream > 0) { result["max_per_user_per_stream"] = reward.max_per_user_per_stream_setting.max_per_user_per_stream; }
             if (reward.global_cooldown_setting?.global_cooldown_seconds > 0) { result["global_cooldown_seconds"] = reward.global_cooldown_setting.global_cooldown_seconds; }
             return result;
+        }
+
+        internal static string RewardChanges(CustomChannelPointRewardModel saved, CustomChannelPointRewardModel live)
+        {
+            var changes = new List<string>();
+            string Display(object value) => value is bool enabled ? (enabled ? Resources.Yes : Resources.No) :
+                string.IsNullOrEmpty(value?.ToString()) ? "—" : value.ToString();
+            void Compare(string label, object previous, object current)
+            {
+                if (!Equals(previous, current)) { changes.Add($"{label}   {Display(previous)} → {Display(current)}"); }
+            }
+            Compare(Resources.Title, saved.title, live.title);
+            Compare(Resources.Cost, saved.cost, live.cost);
+            Compare(Resources.Description, saved.prompt ?? "", live.prompt ?? "");
+            Compare(Resources.BackgroundColor, saved.background_color?.ToUpperInvariant(), live.background_color?.ToUpperInvariant());
+            Compare(Resources.Enable, saved.is_enabled, live.is_enabled);
+            Compare(Resources.Pause, saved.is_paused, live.is_paused);
+            Compare(Resources.RewardInputRequired, saved.is_user_input_required, live.is_user_input_required);
+            Compare(Resources.RewardSkipQueue, saved.should_redemptions_skip_request_queue, live.should_redemptions_skip_request_queue);
+            Compare(Resources.ChannelPointsRewardMaxPerStream, saved.max_per_stream_setting?.is_enabled == true ? saved.max_per_stream_setting.max_per_stream : null,
+                live.max_per_stream_setting?.is_enabled == true ? live.max_per_stream_setting.max_per_stream : null);
+            Compare(Resources.ChannelPointsRewardMaxPerUser, saved.max_per_user_per_stream_setting?.is_enabled == true ? saved.max_per_user_per_stream_setting.max_per_user_per_stream : null,
+                live.max_per_user_per_stream_setting?.is_enabled == true ? live.max_per_user_per_stream_setting.max_per_user_per_stream : null);
+            Compare($"{Resources.Cooldown} ({Resources.Seconds})", saved.global_cooldown_setting?.is_enabled == true ? saved.global_cooldown_setting.global_cooldown_seconds : null,
+                live.global_cooldown_setting?.is_enabled == true ? live.global_cooldown_setting.global_cooldown_seconds : null);
+            return string.Format(Resources.RewardChangedConfirmation, live.title, string.Join(Environment.NewLine, changes));
         }
 
         internal static bool SameDefinition(CustomChannelPointRewardModel first, CustomChannelPointRewardModel second)

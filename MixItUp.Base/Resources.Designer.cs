@@ -25,6 +25,12 @@ namespace MixItUp.Base {
     public class Resources {
         
         private static global::System.Resources.ResourceManager resourceMan;
+
+        public static string RestoreSelectAgain => ResourceManager.GetString("RestoreSelectAgain", resourceCulture);
+        public static string UpdateBackupFailed => ResourceManager.GetString("UpdateBackupFailed", resourceCulture);
+        public static string RewardInputRequired => ResourceManager.GetString("RewardInputRequired", resourceCulture);
+        public static string RewardSkipQueue => ResourceManager.GetString("RewardSkipQueue", resourceCulture);
+        public static string RewardChangedConfirmation => ResourceManager.GetString("RewardChangedConfirmation", resourceCulture);
         
         private static global::System.Globalization.CultureInfo resourceCulture;
         

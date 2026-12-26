@@ -13796,4 +13796,23 @@ sendParentMessage({ タイプ: "ScriptComplete"、ID: "{ID}"、結果: 結果 })
   <data name="TwitchMigrationDatabaseError" xml:space="preserve">
     <value>プロフィールのデータベースを検証できません。復旧の前に Settings フォルダーを保存してください。</value>
   </data>
+  <data name="RestoreSelectAgain" xml:space="preserve">
+    <value>現在のプロフィールを保護するため、以前の復元リクエストを解除しました。復元するにはバックアップを再度選択してください。</value>
+  </data>
+  <data name="UpdateBackupFailed" xml:space="preserve">
+    <value>すべてのプロフィールをバックアップできなかったため、更新を一時停止しました。空き容量とファイルの権限を確認し、Mix It Up を再起動してください。</value>
+  </data>
+  <data name="RewardInputRequired" xml:space="preserve">
+    <value>視聴者の入力が必要</value>
+  </data>
+  <data name="RewardSkipQueue" xml:space="preserve">
+    <value>リクエストキューをスキップ</value>
+  </data>
+  <data name="RewardChangedConfirmation" xml:space="preserve">
+    <value>Twitch で「{0}」が変更されました。現在の Twitch の設定で作り直しますか？
+
+{1}
+
+元の報酬とコマンドを変更しない場合は「いいえ」を選択してください。</value>
+  </data>
 </root>

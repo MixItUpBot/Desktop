@@ -1,23 +1,40 @@
+let youtubeVideoPlayer;
+let youtubeStarted = false;
+let youtubeFinished = false;
+let youtubeClosed = false;
+
+// The duration timer also calls removeSelf. Dispose even when OBS keeps the iframe hidden.
+const removeYouTubeAction = removeSelf;
+removeSelf = function () {
+    if (youtubeClosed) { return; }
+    youtubeClosed = true;
+    try { youtubeVideoPlayer?.destroy(); }
+    finally { removeYouTubeAction(); }
+};
+
 function onYouTubeIframeAPIReady() {
-    var youtubeVideoPlayer = new YT.Player("youtube-player", {
+    if (youtubeClosed || youtubeVideoPlayer) { return; }
+    youtubeVideoPlayer = new YT.Player("youtube-player", {
         height: {HeightNumber},
         width: {WidthNumber},
         videoId: '{VideoID}',
         playerVars: { 'controls': 0, 'modestbranding': 1, 'start': {StartTime} },
         events: {
-            'onReady': function () {
-                youtubeVideoPlayer.setVolume({Volume});
-                youtubeVideoPlayer.setLoop(false);
-                youtubeVideoPlayer.frameBorder = 0;
-                youtubeVideoPlayer.playVideo();
+            'onReady': function (event) {
+                if (youtubeStarted || youtubeFinished || youtubeClosed) { return; }
+                youtubeStarted = true;
+                event.target.setVolume({Volume});
+                event.target.setLoop(false);
+                event.target.frameBorder = 0;
+                event.target.playVideo();
             },
             'onStateChange': function (event) {
-                if (event.data == YT.PlayerState.ENDED) {
+                if (!youtubeFinished && !youtubeClosed && event.data == YT.PlayerState.ENDED) {
+                    youtubeFinished = true;
                     if (duration == 0.0)
                     {
                         performAnimation("{ExitAnimationFramework}", "{ExitAnimationName}", main).then((result) =>
                         {
-                            event.target.destroy();
                             removeSelf();
                         });
                     }

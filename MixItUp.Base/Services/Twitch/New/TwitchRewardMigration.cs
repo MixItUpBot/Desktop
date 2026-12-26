@@ -24,7 +24,7 @@ namespace MixItUp.Base.Services.Twitch.New
                 .ToDictionary(r => r.Original.id, r => r.NewRewardID);
 
         private static bool IsRetryable(TwitchRewardMigrationModel reward) =>
-            reward.SkipReason is Reason.Capacity or Reason.PendingRedemptions;
+            reward.SkipReason is Reason.Capacity or Reason.PendingRedemptions or Reason.ChangedOriginal;
 
         internal static bool CanRetry(TwitchAuthenticationMigrationModel state) =>
             state is { Completed: true, InventorySaved: true } && state.Rewards.Any(IsRetryable);
@@ -61,14 +61,81 @@ namespace MixItUp.Base.Services.Twitch.New
             return Matches(live, expected, owner) && live.is_enabled == expected.is_enabled && live.is_paused == expected.is_paused;
         }
 
+        private static bool SameReward(Reward first, Reward second) =>
+            first.id == second.id && first.is_enabled == second.is_enabled && first.is_paused == second.is_paused &&
+            TwitchAuthenticationMigrationService.SameDefinition(first, second);
+
+        private static Reward AgreedOriginal(Reward saved, string owner, List<Reward> managed, List<Reward> channel)
+        {
+            if (string.IsNullOrEmpty(owner) || (!string.IsNullOrEmpty(saved.broadcaster_id) && saved.broadcaster_id != owner)) { return null; }
+            var legacy = managed.Where(r => r.id == saved.id).ToList();
+            var visible = channel.Where(r => r.id == saved.id).ToList();
+            if (legacy.Count != 1 || visible.Count != 1 || legacy[0].broadcaster_id != owner || visible[0].broadcaster_id != owner ||
+                string.IsNullOrWhiteSpace(legacy[0].title) || legacy[0].cost < 1 || !SameReward(legacy[0], visible[0])) { return null; }
+            return legacy[0];
+        }
+
+        private static async Task ReviewOriginals(List<TwitchRewardMigrationModel> batch, string owner, TwitchService legacy,
+            TwitchService current, Func<Task> save, Func<Reward, Reward, Task<bool>> confirmChanged)
+        {
+            var managed = await legacy.GetMigrationRewards(owner);
+            var channel = await current.GetMigrationRewards(owner, manageableOnly: false);
+            foreach (var entry in batch.ToList())
+            {
+                Guid id = entry.Original.id;
+                var live = AgreedOriginal(entry.Original, owner, managed, channel);
+                // Never refresh an interrupted operation's definition or authorization to create.
+                if (entry.DeleteStarted && !managed.Any(r => r.id == id) && !channel.Any(r => r.id == id) &&
+                    (string.IsNullOrEmpty(entry.Original.broadcaster_id) || entry.Original.broadcaster_id == owner)) { continue; }
+                if (live != null && entry.DeferredForCapacity && !entry.CreateStarted && entry.NewRewardID == Guid.Empty)
+                {
+                    // Intent was saved but the original is still present. Re-evaluate capacity.
+                    entry.DeferredForCapacity = entry.DeleteStarted = false;
+                    await save();
+                }
+                if (live != null && (OriginalMatches(live, entry, owner) ||
+                    (entry.TemporaryTitle != null && OriginalMatches(live, entry, owner, renamed: true)))) { continue; }
+                if (entry.SkipReason != Reason.ChangedOriginal) { await Skip(entry, Reason.ChangedOriginal, save); }
+                if (live == null || !Untouched(entry))
+                {
+                    Logger.Log(LogLevel.Warning, $"Reward {id} deferred. Could not verify original ownership, inventory agreement or checkpoint.");
+                }
+                else if (await legacy.HasPendingMigrationRedemptions(owner, id))
+                {
+                    Logger.Log(LogLevel.Warning, $"Reward {id} deferred for pending redemptions.");
+                }
+                else
+                {
+                    var proposed = JObject.FromObject(live).ToObject<Reward>();
+                    if (confirmChanged != null && await confirmChanged(entry.Original, proposed))
+                    {
+                        managed = await legacy.GetMigrationRewards(owner);
+                        channel = await current.GetMigrationRewards(owner, manageableOnly: false);
+                        var latest = AgreedOriginal(entry.Original, owner, managed, channel);
+                        if (latest != null && SameReward(latest, proposed) && !await legacy.HasPendingMigrationRedemptions(owner, id))
+                        {
+                            entry.Original = proposed;
+                            entry.ReplacementPrompt = null;
+                            await save();
+                            continue;
+                        }
+                        Logger.Log(LogLevel.Warning, $"Reward {id} or its pending redemptions changed during confirmation.");
+                    }
+                    else { Logger.Log(LogLevel.Information, $"Reward {id} changes were not approved."); }
+                }
+                batch.Remove(entry);
+            }
+        }
+
         internal static async Task Run(TwitchAuthenticationMigrationModel state, TwitchService legacy,
-            TwitchService current, Func<Task> save, bool retrySkipped = false)
+            TwitchService current, Func<Task> save, bool retrySkipped = false, Func<Reward, Reward, Task<bool>> confirmChanged = null)
         {
             TwitchRewardMigrationRecovery.ValidateInventory(state.Rewards, state.ExistingNewRewardIDs, state.Completed);
             if (retrySkipped && (!CanRetry(state) || legacy == null)) { return; }
             // Keep the skip reason until the replacement is verified and the original is settled.
             bool InBatch(TwitchRewardMigrationModel reward) => retrySkipped ? IsRetryable(reward) : reward.SkipReason == Reason.None;
             var batch = state.Rewards.Where(InBatch).ToList();
+            if (retrySkipped) { await ReviewOriginals(batch, state.UserID, legacy, current, save, confirmChanged); }
             foreach (var entry in batch.Where(r => r.NewRewardID == Guid.Empty))
             {
                 if (entry.Original.cost < 1) { await Skip(entry, Reason.Cost, save); }
@@ -114,12 +181,13 @@ namespace MixItUp.Base.Services.Twitch.New
                     }
                     continue;
                 }
-                if (entry.TemporaryTitle != null && legacy != null)
+                if (reason != Reason.PendingRedemptions && entry.TemporaryTitle != null && legacy != null)
                 {
                     await RestoreOriginalTitle(entry, state.UserID, legacy, current);
                 }
                 full |= reason == Reason.Capacity;
-                if (retrySkipped && reason is Reason.PendingRedemptions or Reason.RequestFailed or Reason.UnconfirmedCreate)
+                if (retrySkipped && (entry.SkipReason == Reason.ChangedOriginal ||
+                    reason is Reason.PendingRedemptions or Reason.RequestFailed or Reason.UnconfirmedCreate))
                 {
                     Logger.Log(LogLevel.Warning, $"Twitch recovery deferred for {entry.Original.id}: {reason}.");
                     continue;
@@ -170,7 +238,8 @@ namespace MixItUp.Base.Services.Twitch.New
                 selected.DeferredForCapacity = selected.DeleteStarted = true;
                 await save();
                 // Viewers can still redeem an enabled reward while we save the checkpoint.
-                if ((selected.Original.is_enabled || retrySkipped) && await legacy.HasPendingMigrationRedemptions(owner, selected.Original.id))
+                if ((retrySkipped && !await StillMatches(selected, owner, legacy, current)) ||
+                    ((selected.Original.is_enabled || retrySkipped) && await legacy.HasPendingMigrationRedemptions(owner, selected.Original.id)))
                 {
                     selected.DeferredForCapacity = selected.DeleteStarted = false;
                     await save();
@@ -216,8 +285,16 @@ namespace MixItUp.Base.Services.Twitch.New
             catch (JsonException) { return Reason.Rejected; }
         }
 
+        private static async Task<bool> StillMatches(TwitchRewardMigrationModel entry, string owner, TwitchService legacy,
+            TwitchService current, bool renamed = false)
+        {
+            var live = AgreedOriginal(entry.Original, owner, await legacy.GetMigrationRewards(owner),
+                await current.GetMigrationRewards(owner, manageableOnly: false));
+            return OriginalMatches(live, entry, owner, renamed);
+        }
+
         private static async Task<Reason> PrepareOriginal(TwitchRewardMigrationModel entry, string owner, TwitchService legacy,
-            List<Reward> channel, Func<Task> save)
+            TwitchService current, List<Reward> channel, Func<Task> save)
         {
             var original = entry.Original;
             if (legacy == null || string.IsNullOrWhiteSpace(original.title)) { return Reason.MissingOriginal; }
@@ -231,7 +308,10 @@ namespace MixItUp.Base.Services.Twitch.New
             }
             if (entry.DeferredForCapacity) { return Reason.Capacity; }
             if (entry.TemporaryTitle != null && OriginalMatches(live, entry, owner, renamed: true) &&
-                OriginalMatches(visible, entry, owner, renamed: true)) { return Reason.None; }
+                OriginalMatches(visible, entry, owner, renamed: true))
+            {
+                return await legacy.HasPendingMigrationRedemptions(owner, original.id) ? Reason.PendingRedemptions : Reason.None;
+            }
             if (!OriginalMatches(live, entry, owner) || !OriginalMatches(visible, entry, owner)) { return Reason.ChangedOriginal; }
             string temporary = OldTitle(original.title);
             if (SameTitle(temporary, original.title) || channel.Any(r => SameTitle(r.title, temporary))) { return Reason.Conflict; }
@@ -239,6 +319,13 @@ namespace MixItUp.Base.Services.Twitch.New
 
             entry.TemporaryTitle = temporary;
             await save();
+            if (IsRetryable(entry) && (!await StillMatches(entry, owner, legacy, current) ||
+                await legacy.HasPendingMigrationRedemptions(owner, original.id)))
+            {
+                entry.TemporaryTitle = null;
+                await save();
+                return Reason.ChangedOriginal;
+            }
             await legacy.RenameMigrationReward(owner, original.id, temporary);
             live = (await legacy.GetMigrationRewards(owner)).FirstOrDefault(r => r.id == original.id);
             return OriginalMatches(live, entry, owner, renamed: true) ? Reason.None : Reason.ChangedOriginal;
@@ -253,6 +340,8 @@ namespace MixItUp.Base.Services.Twitch.New
                 if (!OriginalMatches(live, entry, owner, renamed: true)) { return; }
                 var channel = await current.GetMigrationRewards(owner, manageableOnly: false);
                 if (channel.Any(r => SameTitle(r.title, entry.Original.title))) { return; }
+                if (IsRetryable(entry) && (!await StillMatches(entry, owner, legacy, current, renamed: true) ||
+                    await legacy.HasPendingMigrationRedemptions(owner, live.id))) { return; }
                 await legacy.RenameMigrationReward(owner, live.id, entry.Original.title);
                 var restored = (await legacy.GetMigrationRewards(owner)).FirstOrDefault(r => r.id == entry.Original.id);
                 if (OriginalMatches(restored, entry, owner)) { return; }
@@ -272,7 +361,7 @@ namespace MixItUp.Base.Services.Twitch.New
                 if (full && !entry.DeferredForCapacity) { return Reason.Capacity; }
                 var channel = await current.GetMigrationRewards(owner, manageableOnly: false);
                 if (channel.Count >= ChannelLimit) { return Reason.Capacity; }
-                var prepared = await PrepareOriginal(entry, owner, legacy, channel, save);
+                var prepared = await PrepareOriginal(entry, owner, legacy, current, channel, save);
                 if (prepared != Reason.None) { return prepared; }
                 var fields = TwitchAuthenticationMigrationService.RewardFields(definition);
                 fields["is_enabled"] = false;
@@ -347,11 +436,20 @@ namespace MixItUp.Base.Services.Twitch.New
             if (entry.TemporaryTitle == null) { return Reason.None; }
             if (legacy == null) { return Reason.ChangedOriginal; }
             var old = (await legacy.GetMigrationRewards(owner)).FirstOrDefault(r => r.id == original.id);
-            if (old == null && entry.DeleteStarted) { return Reason.None; }
+            if (old == null && entry.DeleteStarted)
+            {
+                return IsRetryable(entry) && (await current.GetMigrationRewards(owner, manageableOnly: false)).Any(r => r.id == original.id)
+                    ? Reason.ChangedOriginal : Reason.None;
+            }
             if (!OriginalMatches(old, entry, owner, renamed: true)) { return Reason.ChangedOriginal; }
             if (await legacy.HasPendingMigrationRedemptions(owner, original.id)) { return Reason.PendingRedemptions; }
             entry.DeleteStarted = true;
             await save();
+            if (IsRetryable(entry))
+            {
+                if (!await StillMatches(entry, owner, legacy, current, renamed: true)) { return Reason.ChangedOriginal; }
+                if (await legacy.HasPendingMigrationRedemptions(owner, original.id)) { return Reason.PendingRedemptions; }
+            }
             await legacy.DeleteMigrationReward(owner, original.id);
             return Reason.None;
         }

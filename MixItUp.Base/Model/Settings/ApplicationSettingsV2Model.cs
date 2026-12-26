@@ -178,6 +178,11 @@ namespace MixItUp.Base.Model.Settings
         public string SettingsRestoreFilePath { get; set; }
 
         [DataMember]
+        public Guid SettingsRestoreRequestID { get; set; }
+
+        internal Task SaveRestoreRequest() => FileSerializerHelper.SerializeSettingsToFile(ApplicationSettingsFileName, this);
+
+        [DataMember]
         public Guid SettingsToReplaceDuringRestore { get; set; }
 
         [DataMember]

@@ -13796,4 +13796,23 @@ Questo può essere fatto facendo clic su Crea ricompensa punti canale nella pagi
   <data name="TwitchMigrationDatabaseError" xml:space="preserve">
     <value>Impossibile verificare il database del profilo. Salva la cartella Settings prima del ripristino.</value>
   </data>
+  <data name="RestoreSelectAgain" xml:space="preserve">
+    <value>Per proteggere i profili è stata cancellata una richiesta di ripristino precedente. Seleziona di nuovo il backup.</value>
+  </data>
+  <data name="UpdateBackupFailed" xml:space="preserve">
+    <value>L’aggiornamento è sospeso perché non è stato possibile salvare tutti i profili. Controlla lo spazio libero e i permessi dei file e riavvia Mix It Up.</value>
+  </data>
+  <data name="RewardInputRequired" xml:space="preserve">
+    <value>Testo dello spettatore richiesto</value>
+  </data>
+  <data name="RewardSkipQueue" xml:space="preserve">
+    <value>Salta la coda delle richieste</value>
+  </data>
+  <data name="RewardChangedConfirmation" xml:space="preserve">
+    <value>«{0}» è cambiata su Twitch. Ricreare la ricompensa con le impostazioni attuali di Twitch?
+
+{1}
+
+Scegli No per lasciare invariati la ricompensa e i suoi comandi.</value>
+  </data>
 </root>

@@ -13796,4 +13796,23 @@ Można to zrobić, klikając opcję Utwórz nagrodę za punkty kanału na stroni
   <data name="TwitchMigrationDatabaseError" xml:space="preserve">
     <value>Nie udało się zweryfikować bazy danych profilu. Zachowaj folder Settings przed odzyskiwaniem.</value>
   </data>
+  <data name="RestoreSelectAgain" xml:space="preserve">
+    <value>Aby chronić profile, usunięto poprzednie żądanie przywrócenia. Wybierz kopię zapasową ponownie.</value>
+  </data>
+  <data name="UpdateBackupFailed" xml:space="preserve">
+    <value>Wstrzymano aktualizację, ponieważ nie udało się utworzyć kopii wszystkich profili. Sprawdź wolne miejsce i dostęp do plików, a następnie uruchom ponownie Mix It Up.</value>
+  </data>
+  <data name="RewardInputRequired" xml:space="preserve">
+    <value>Wymagany tekst od widza</value>
+  </data>
+  <data name="RewardSkipQueue" xml:space="preserve">
+    <value>Pomiń kolejkę próśb</value>
+  </data>
+  <data name="RewardChangedConfirmation" xml:space="preserve">
+    <value>Nagroda „{0}” zmieniła się na Twitchu. Utworzyć ją ponownie z bieżącymi ustawieniami Twitcha?
+
+{1}
+
+Wybierz Nie, aby zachować oryginalną nagrodę i jej polecenia bez zmian.</value>
+  </data>
 </root>
